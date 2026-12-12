@@ -158,6 +158,7 @@ def main() -> int:
     for orphan in sorted(chinese_wiki - english_wiki):
         errors.append(f"Chinese Wiki page has no English peer: ZH-CN-{orphan}")
 
+    releases = f"https://github.com/{REPOSITORY}/releases"
     for document in sorted(documents):
         if not document.is_file():
             continue
@@ -166,7 +167,11 @@ def main() -> int:
             errors.append(f"document has no leading heading: {document.relative_to(ROOT)}")
         if sum(line.startswith("```") for line in body.splitlines()) % 2:
             errors.append(f"unbalanced code fence: {document.relative_to(ROOT)}")
-        for number, target in markdown_links(body):
+        links = markdown_links(body)
+        if document.parent in (ROOT, ROOT / "docs") and document.name in ("README.md", "README.zh-CN.md"):
+            if not any(target == releases for _, target in links):
+                errors.append(f"{document.relative_to(ROOT)} must link to {releases}")
+        for number, target in links:
             error = link_error(document, target)
             if error:
                 errors.append(
@@ -174,8 +179,6 @@ def main() -> int:
                 )
 
     for required in (
-        ROOT / "README.md",
-        ROOT / "README.zh-CN.md",
         ROOT / "docs/deployment/CONTAINER.md",
         ROOT / "docs/deployment/CONTAINER.zh-CN.md",
         ROOT / "examples" / "compose.env.example",

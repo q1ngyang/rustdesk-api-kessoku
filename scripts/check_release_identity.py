@@ -43,8 +43,6 @@ def main() -> int:
             errors.append(f"{label} version is {actual!r}, expected {version!r}")
 
     required_mentions = (
-        ROOT / "README.md",
-        ROOT / "README.zh-CN.md",
         ROOT / "docker-compose.yaml",
         ROOT / "examples/compose.env.example",
         ROOT / "examples/combined/compose.yaml",
