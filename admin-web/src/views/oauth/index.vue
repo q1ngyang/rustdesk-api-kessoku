@@ -1,23 +1,20 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="80px">
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"/>
+
+    <RecordPanel :result="listRes" :query="listQuery" caption="OauthManage" @search="handlerQuery" columns v-model:technical="technical">
+      <template #actions><router-link class="return-auth" to="/system/platform?view=auth">← {{T('Nav39')}}</router-link></template>
+      <template #primary>
+        <el-button type="primary" :icon="AddIcon" @click="toAdd">{{T('Add')}}</el-button>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading">
+        <el-table-column v-if="technical" prop="id" label="ID" align="center"/>
         <el-table-column prop="op" :label="T('IdP')" align="center"/>
         <el-table-column prop="oauth_type" :label="T('Type')" align="center"/>
-        <el-table-column prop="auto_register" :label="T('AutoRegister')" align="center"/>
-        <el-table-column prop="pkce_enable" :label="T('PkceEnable')" align="center"/>
-        <el-table-column prop="pkce_method" :label="T('PkceMethod')" align="center"/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center"/>
+        <el-table-column prop="auto_register" :label="T('AutoRegister')" align="center"><template #default="{row}"><el-tag :type="row.auto_register?'success':'info'">{{T(row.auto_register?'OnState':'OffState')}}</el-tag></template></el-table-column>
+        <el-table-column prop="pkce_enable" :label="T('PkceEnable')" align="center"><template #default="{row}"><el-tag :type="row.pkce_enable?'success':'info'">{{T(row.pkce_enable?'OnState':'OffState')}}</el-tag></template></el-table-column>
+        <el-table-column v-if="technical" prop="pkce_method" :label="T('PkceMethod')" align="center"/>
+        <el-table-column v-if="technical" prop="created_at" :label="T('CreatedAt')" align="center"/>
+        <el-table-column v-if="technical" prop="updated_at" :label="T('UpdatedAt')" align="center"/>
         <el-table-column :label="T('Actions')" align="center">
           <template #default="{row}">
             <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
@@ -25,62 +22,49 @@
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
-    <el-dialog v-model="formVisible" :title="!formData.id?T('Create') :T('Update')" width="800">
-      <el-form class="dialog-form" ref="form" :model="formData" :rules="rules" label-width="120px">
-        <el-form-item label="Type" prop="oauth_type">
+    </RecordPanel>
+    <el-dialog v-model="formVisible" :title="!formData.id?T('Create') :T('Update')" width="min(640px,94vw)" destroy-on-close>
+      <el-form class="dialog-form" ref="form" :model="formData" :rules="rules" label-position="top">
+        <el-form-item :label="T('Type')" prop="oauth_type">
           <el-radio-group v-model="formData.oauth_type" :disabled="!!formData.id">
             <el-radio v-for="item in types" :key="item.value" :value="item.value" style="display: block">
               {{ item.label }}
             </el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item v-if="formData.oauth_type === 'oidc'" label="IdP" prop="op">
+        <el-form-item v-if="formData.oauth_type === 'oidc'" :label="T('IdP')" prop="op">
           <el-input v-model="formData.op" :placeholder="T('Your IdP Name')"></el-input>
         </el-form-item>
-        <el-form-item v-if="formData.oauth_type === 'oidc'" label="Issuer" prop="issuer">
+        <el-form-item v-if="formData.oauth_type === 'oidc'" :label="T('OIDCIssuer')" prop="issuer">
           <el-input v-model="formData.issuer" :placeholder="`${T('Check your IdP docs, without')} '/.well-known/openid-configuration'`"></el-input>
         </el-form-item>
-        <el-form-item v-show="formData.oauth_type === 'oidc'" label="Scopes" prop="scopes">
+        <el-form-item v-show="formData.oauth_type === 'oidc'" :label="T('OIDCScopes')" prop="scopes">
           <el-input v-model="formData.scopes" :placeholder="`${T('Optional, default is')} 'openid,profile,email'`"></el-input>
         </el-form-item>
-        <el-form-item label="ClientId" prop="client_id">
+        <el-form-item :label="T('AppID')" prop="client_id">
           <el-input v-model="formData.client_id"></el-input>
         </el-form-item>
-        <el-form-item label="ClientSecret" prop="client_secret">
+        <el-form-item :label="T('AppSecret')" prop="client_secret">
           <el-input
               v-model="formData.client_secret"
-              :type="formData.id ? 'password' : 'text'"
+              type="password" autocomplete="new-password"
               :show-password="!formData.id"
           >
           </el-input>
         </el-form-item>
-        <el-form-item label="RedirectUrl" prop="redirect_url">
-          <div @click="copyRedirectUrl">{{ defaultRedirect() }}
-            <el-icon>
-              <CopyDocument></CopyDocument>
-            </el-icon>
-          </div>
+        <el-form-item :label="T('RedirectUrl')" prop="redirect_url">
+          <el-input :model-value="defaultRedirect()" readonly><template #append><el-button @click="copyRedirectUrl" :icon="CopyDocument">{{T('Copy')}}</el-button></template></el-input>
         </el-form-item>
-        <el-form-item label="PkceEnable" prop="pkce_enable">
+        <el-form-item :label="T('PkceEnable')" prop="pkce_enable">
           <el-switch v-model="formData.pkce_enable"
                      :active-value="true"
                      :inactive-value="false">
           </el-switch>
         </el-form-item>
 
-        <el-form-item v-if="formData.pkce_enable" label="PkceMethod" prop="pkce_method">
-          <el-select v-model="formData.pkce_method" placeholder="Select PKCE Method">
-            <el-option label="S256 (Recommended)" value="S256"></el-option>
+        <el-form-item v-if="formData.pkce_enable" :label="T('PkceMethod')" prop="pkce_method">
+          <el-select v-model="formData.pkce_method" :placeholder="T('PkceMethod')">
+            <el-option label="S256" value="S256"></el-option>
             <el-option label="Plain" value="plain"></el-option>
           </el-select>
         </el-form-item>
@@ -91,9 +75,10 @@
           ></el-switch>
           <div style="display: block;margin-left: 10px">{{ T('AutoRegisterNote') }}</div>
         </el-form-item>
-        <el-form-item>
+        <el-alert type="info" :title="T('VerifyLogin')" :closable="false"/>
+        <el-form-item class="confirm">
           <el-button @click="formVisible = false">{{ T('Cancel') }}</el-button>
-          <el-button @click="submit" type="primary">{{ T('Submit') }}</el-button>
+          <el-button :loading="submitting" @click="submit" type="primary">{{ T('Submit') }}</el-button>
         </el-form-item>
       </el-form>
     </el-dialog>
@@ -101,6 +86,10 @@
 </template>
 
 <script setup>
+import {Plus as AddIcon} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import {ref as makeFlag} from 'vue'
+const technical=makeFlag(false)
   import { onMounted, reactive, watch, ref, onActivated } from 'vue'
   import { list, create, update, detail, remove } from '@/api/oauth'
   import { ElMessage, ElMessageBox } from 'element-plus'
@@ -236,7 +225,11 @@
     formData.pkce_method = 'S256'
   }
   const form = ref(null)
+  const submitting=ref(false)
   const submit = async () => {
+    if(submitting.value)return
+    submitting.value=true
+    try {
     const v = await form.value.validate().catch(err => false)
     if (!v) {
       return
@@ -248,10 +241,13 @@
       formVisible.value = false
       getList()
     }
+    }finally{submitting.value=false}
   }
 
 </script>
 
 <style scoped lang="scss">
 
+.return-auth{font-size:14px;text-decoration:none;color:var(--primary)}
+.confirm{margin:18px 0 0}.confirm :deep(.el-form-item__content){justify-content:space-between}
 </style>

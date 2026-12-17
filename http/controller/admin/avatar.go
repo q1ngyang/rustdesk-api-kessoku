@@ -31,6 +31,6 @@ func (ct *User) UploadAvatar(c *gin.Context) {
 		response.Fail(c, 101, err.Error())
 		return
 	}
-	absolute := strings.TrimRight(service.Config.Rustdesk.ApiServer, "/") + mediaURL
+	absolute := strings.TrimRight(service.CurrentPolicy(service.Config).ClientAPI, "/") + mediaURL
 	response.Success(c, gin.H{"avatar": mediaURL, "official_client_avatar": absolute})
 }

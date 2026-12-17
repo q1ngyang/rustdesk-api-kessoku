@@ -13,6 +13,9 @@ Kessoku 不包含 HBBS/HBBR。它可以搭配官方 RustDesk Server；推荐搭�
 
 ## 功能
 
+- 一次性配对码添加中继，可按两端的城市、运营商和线路质量选路。查看各节点账期流量及运行状态。
+- 个人工作区提供远控历史和网页客户端入口。支持查看网络内未登录设备，兼容模式下的设备封禁有局限。
+
 - **账户与权限**　支持密码登录、TOTP 双重认证、LDAP、GitHub、Google 和 OpenID Connect。可按用户、用户组和设备限定管理员的管理范围。
 - **设备与地址簿**　自动发现已登录的客户端，同步更新各地址簿中的设备资料，支持个人地址簿、公共地址簿和分组共享。
 - **审计与维护**　可查询登录、连接、文件传输和管理操作记录，通过本地命令行校验配置、迁移数据库或恢复管理员权限。
@@ -22,7 +25,25 @@ Kessoku 不包含 HBBS/HBBR。它可以搭配官方 RustDesk Server；推荐搭�
 浏览器客户端目前不支持点对点、被控端、文件传输、剪贴板、音频、终端、多显示器切换、
 输入法组合输入或 VP9 以外的视频编码。桌面 RustDesk 客户端不受这些限制。
 
-## 选择部署方式
+## 新服务器安装
+
+准备 Linux amd64、Docker Compose v2、域名和 Nginx 或 Caddy。打开[稳定版下载页](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest)，下载 `guided-setup-版本号.tar.gz` 和 `SHA256SUMS` 到空目录。确认只有一个向导压缩包，执行以下命令。
+
+```sh
+sha256sum --ignore-missing -c SHA256SUMS && tar -xzf guided-setup-*.tar.gz
+cd guided
+cp -n .env.example .env
+docker compose up -d --build
+docker compose ps
+```
+
+1. 在可信网络访问 `http://服务器IP:21114/`。按向导配置反向代理，验证域名并切换到 HTTPS。
+2. 在 `https://你的域名/_setup/` 按提示输入服务器终端运行 `docker compose exec kessoku ./kessoku-api setup code` 生成的验证码。
+3. 创建管理员或向空站点恢复备份，按需启用中心、中继和设备管理。进入 `/dash/` 获取客户端配置。网页远控需要独立 HTTPS 域名。
+
+[安装、备份与救援](examples/guided/README.zh-CN.md) · [升级与回退](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Upgrade-and-Rollback)。保留 `/app/deployment` 对应的数据卷。已有服务请先停写并备份，禁止直接覆盖原部署。
+
+## 分组件安装
 
 | 场景 | 教程 |
 | --- | --- |
@@ -31,7 +52,7 @@ Kessoku 不包含 HBBS/HBBR。它可以搭配官方 RustDesk Server；推荐搭�
 | 为现有中心增加独立 HBBR | [纯中继节点教程](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Relay-Only-Deployment) |
 | 查询 Compose、目录和更新命令 | [Docker 部署参考](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Docker-Deployment) |
 
-推荐在 Linux amd64 上使用 Docker Compose。首次部署时，从[同一个稳定版](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest)
+仅安装 API 和管理后台时，从[同一个稳定版](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest)
 下载 `docker-compose.yaml`、`compose.env.example`、`config.docker-builtin.yaml` 和
 `SHA256SUMS`，放入新目录并校验文件。
 

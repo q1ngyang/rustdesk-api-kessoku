@@ -39,6 +39,10 @@ func (ct *LoginLog) List(c *gin.Context) {
 	}
 	u := service.AllService.UserService.CurUser(c)
 	res := service.AllService.LoginLogService.List(query.Page, query.PageSize, func(tx *gorm.DB) *gorm.DB {
+		if query.Search != "" {
+			pattern := "%" + query.Search + "%"
+			tx = tx.Where("(device_id LIKE ? OR ip LIKE ? OR platform LIKE ? OR client LIKE ?)", pattern, pattern, pattern, pattern)
+		}
 		return dateRange.Apply(tx).Where("user_id = ? and is_deleted = ?", u.Id, model.IsDeletedNo).Order("id desc")
 	})
 	response.Success(c, res)

@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { useRoute } from 'vue-router'
 import { list, remove, fileList, fileRemove, batchDelete, fileBatchDelete } from '@/api/audit'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { T } from '@/utils/i18n'
@@ -10,7 +11,9 @@ export function useRepositories () {
   const listRes = reactive({
     list: [], total: 0, loading: false,
   })
+  const route = useRoute()
   const listQuery = reactive({
+    search: typeof route.query.device === 'string' ? route.query.device : '',
     page: 1,
     page_size: 10,
     peer_id: null,
@@ -100,7 +103,9 @@ export function useFileRepositories () {
   const listRes = reactive({
     list: [], total: 0, loading: false,
   })
+  const route = useRoute()
   const listQuery = reactive({
+    search: typeof route.query.device === 'string' ? route.query.device : '',
     page: 1,
     page_size: 10,
     peer_id: null,

@@ -1,3 +1,4 @@
+import { passwordLengthError } from '@/utils/passwordLength'
 import { reactive } from 'vue'
 import { list, remove, changePwd } from '@/api/user'
 import { list as groups } from '@/api/group'
@@ -119,8 +120,10 @@ export function useChangePwd () {
       cancelButtonText: T('Cancel'),
 	  customClass: 'compact-message-box',
 	  inputType: 'password',
-	  inputPattern: /^.{12,128}$/,
-	  inputErrorMessage: T('PasswordLengthInvalid'),
+	  inputValidator: value => {
+        const error = passwordLengthError(value)
+        return error ? T(error) : true
+      },
     }).catch(_ => false)
     if (!input) {
       return

@@ -1,5 +1,7 @@
 # rustdesk-api-kessoku documentation
 
+Kessoku **3.1.0** · Starry **1.4.0** · official RustDesk desktop **1.5.5** or newer. Start with [guided installation](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.md) or review [upgrade and rollback](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.md).
+
 **English** | [简体中文](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Home)
 
 Kessoku is an unofficial RustDesk account, administration, and policy plane.
@@ -39,7 +41,7 @@ authorization, and Relay allocation.
 
 ## Safe defaults
 
-- Use the immutable v3.0.7 image tag, then pin its resolved digest.
+- Use the immutable v3.1.0 image tag, then pin its resolved digest.
 - Keep public registration, Swagger, and legacy-token compatibility disabled
   unless they are intentionally required. Publish the browser client only on
   its own HTTPS origin with working Starry WSS paths.
@@ -53,7 +55,7 @@ authorization, and Relay allocation.
 
 ## Release and legal status
 
-v3.0.7 is the stable release. Production deployments should verify release
+v3.1.0 is the stable release. Production deployments should verify release
 checksums and pin the versioned GHCR digest. The project is MIT licensed and is
 not affiliated with RustDesk. The repository-owned browser client is MIT;
 third-party licences are included with release artifacts. Historical

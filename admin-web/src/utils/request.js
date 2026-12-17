@@ -1,4 +1,5 @@
 import axios from 'axios'
+import {T} from './i18n'
 import { ElMessage } from 'element-plus'
 import { getToken, removeToken } from '@/utils/auth'
 import { useUserStore } from '@/store/user'
@@ -62,11 +63,19 @@ service.interceptors.response.use(
 
     // if the custom code is not 20000, it is judged as an error.
     if (res.code !== 0) {
-      ElMessage({
-        message: res.message || 'error',
-        type: 'error',
-        duration: 5 * 1000,
-      })
+      if (res.code===422 && response.config.url==='/config/system-settings/services')return Promise.reject(res)
+      if (!response.config.suppressErrorMessage) {
+        ElMessage({
+          message: res.code===409 ? T('NewerValue') : ({
+            'link a working external login first': T('KeepSignIn'),
+            'existing accounts still use two-factor authentication': T('KeepFactor'),
+            'invalid client ID server': T('ClientIDHelp'),
+            'invalid client API server': T('ClientAPIHelp'),
+          })[res.message] || res.message || T('OperationFailed'),
+          type: 'error',
+          duration: 5 * 1000,
+        })
+      }
 
       if (res.code === 403) {
         removeToken()
@@ -78,12 +87,10 @@ service.interceptors.response.use(
     }
   },
   error => {
-    if (error.code === 'ECONNABORTED'
-      && error.message.indexOf('timeout') > -1) {
-      error.message = 'Connection Time Out!'
-    }
+    if (error.config?.suppressErrorMessage) return Promise.reject(error)
     ElMessage({
-      message: error.message,
+      message: T(error.response?.status === 429 ? 'ControlPace' : error.response ? 'OperationFailed' : 'NetworkFailure'),
+      grouping:true,
       type: 'error',
       duration: 5 * 1000,
     })

@@ -8,7 +8,7 @@ import (
 
 const (
 	Component      = "kessoku"
-	DatabaseSchema = uint(313)
+	DatabaseSchema = uint(327)
 )
 
 // Version, GitCommit, and BuildTime are intentionally variables so release
@@ -16,7 +16,7 @@ const (
 // The defaults keep local and test builds useful without requiring Git or a
 // configured runtime environment.
 var (
-	Version   = "3.0.8"
+	Version   = "3.1.0"
 	GitCommit = "unknown"
 	BuildTime = "unknown"
 )

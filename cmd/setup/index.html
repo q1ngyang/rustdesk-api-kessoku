@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-t="title"></title>
+<link rel="icon" href="/_setup/brand.svg"><link rel="icon" media="(prefers-color-scheme:dark)" href="/_setup/brand-dark.svg">
+<style>
+:root{color-scheme:light;--ink:#192642;--muted:#596882;--line:#dce3ef;--paper:white;--ground:#f4f7fc;--select:#edf3ff;--brand:#2957c6;--warn:#a04219;--ok:#097356}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--ground)}
+main,footer{max-width:1096px;margin:auto;padding:0 32px}
+header{display:flex;align-items:center;justify-content:space-between;margin:38px 0 26px}
+img{width:191px;display:block}header picture{display:block;flex-shrink:0}
+header span,small,p,footer{color:var(--muted)}h1{font-size:26px;letter-spacing:-.5px;margin:0 0 7px}h2{font-size:17px;margin:23px 0 6px}p{margin:6px 0 17px}b{font-weight:650}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
+aside{position:sticky;top:20px}ol{margin:0;padding:12px 0}li{list-style:none;color:var(--muted);padding:12px;display:flex;align-items:center;gap:13px;border-radius:10px;font-weight:540}
+li::before{content:attr(data-step);width:27px;height:27px;border:1px solid var(--line);border-radius:50%;text-align:center;font-size:14px;line-height:26px;background:var(--paper)}
+li[aria-current]{background:var(--select);color:var(--brand);font-weight:650}li[aria-current]::before{background:var(--brand);color:white;border-color:transparent}
+.stripe{height:4px;background:linear-gradient(90deg,#ef8ebb 25%,#df5967 25% 50%,#f5c952 50% 75%,#479de4 75%)}
+article{background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 50px #243e7210;border-radius:19px;overflow:hidden}
+.box{padding:30px 35px}label{display:block;margin:16px 0 8px;font-weight:600}small{display:block;font-weight:400;font-size:14px}
+input:not([type=radio],[type=checkbox]),select{display:block;width:100%;font:inherit;padding:10px 13px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px;margin:6px 0}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;margin:2px;accent-color:var(--brand);vertical-align:middle}
+button,.button{font:inherit;text-decoration:none;border-radius:9px;color:var(--ink);cursor:pointer;background:var(--paper);border:1px solid var(--line);padding:9px 17px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+a{color:var(--brand);font-weight:580;text-decoration:none}a:hover{text-decoration:underline}
+.primary{color:white;background:var(--brand);border-color:var(--brand)}button:disabled{opacity:.58;cursor:wait}
+button:hover,.button:hover{box-shadow:0 2px 7px #2957c622;border-color:var(--brand);text-decoration:none}
+:focus-visible{outline:3px solid #71a8fa;outline-offset:2px}
+.bar,.tabs,.status{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar{justify-content:flex-end;border-top:1px solid var(--line);margin-top:24px;padding-top:21px}
+.tabs button{font-size:14px;padding:6px 14px}
+.tabs button[aria-pressed=true],.choice:has(:checked){color:var(--brand);background:var(--select);border-color:var(--brand)}
+.choice,.notice,details{display:block;border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:10px 0}.choice,summary{cursor:pointer}.choice small{margin-left:28px}
+.notice{background:var(--ground);color:var(--muted);border:none;font-size:14px}
+.warn,#error{color:var(--warn)}#error,#wait{position:sticky;bottom:10px;background:var(--paper);border:1px solid currentColor;padding:13px;border-radius:10px;margin-top:14px}
+code,pre{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{border-radius:10px;background:#152340;color:#edf4ff;white-space:pre-wrap;padding:15px 17px;max-height:235px;overflow:auto;margin:11px 0}
+.status span{color:var(--ok);border:1px solid var(--line);padding:6px 12px;border-radius:30px;font-size:14px}.status .warn{color:var(--warn)}
+footer{padding-top:24px;padding-bottom:25px;font-size:13px;text-align:right}
+@media(max-width:770px){main,footer{padding:0 14px}.layout{grid-template-columns:minmax(0,1fr);gap:10px}header{margin:16px 0 10px}img{width:140px}header span{font-size:12px}.box{padding:22px 18px}h1{font-size:22px}aside{position:static}ol{display:flex;justify-content:space-between;padding:0}li{font-size:12px;flex-direction:column;gap:4px;padding:7px 2px;flex:1}.bar>*{flex:1 0 auto}footer{text-align:center;margin:22px 0}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#182235;--ground:#10182b;--select:#203557;--ink:#edf2ff;--muted:#b1bed2;--brand:#90baff;--line:#374865;--ok:#8adaac;--warn:#ffc290}.primary,li[aria-current]::before{color:#10213f}pre{background:#10182b}}
+header{gap:16px;flex-wrap:wrap}
+header>span{margin-left:auto}
+header #language{width:auto;font-size:14px;min-height:40px;margin:0;padding:7px 10px}
+main,footer{overflow-wrap:anywhere}
+li::before{flex-shrink:0}
+.box{min-width:0}
+.box h1:focus{outline:0}
+button,.button{max-width:100%;text-align:center}
+button:disabled{cursor:progress}
+pre{word-break:normal}
+#future{display:block;margin:5px 0;user-select:all}
+#saved{color:var(--ok)}
+.file{display:flex;align-items:center;gap:12px;position:relative;margin-top:6px;font-weight:400;font-size:14px}
+.file span:first-child{flex-shrink:0;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--ground)}
+.file:focus-within span:first-child{outline:2px solid var(--brand)}
+.file input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+button[data-t=clear]{border:0;text-decoration:underline;color:var(--brand);font-size:14px;padding:1px 2px}
+#proxyCommand,#override,#hosts{max-height:none;user-select:all}
+#proxy details{background:var(--ground);font-size:14px}
+#proxy summary{font-weight:580}
+#proxy details p{margin:14px 0 5px}
+@media(max-width:770px){
+ header>span{display:none}
+ header{gap:6px}
+ header #language{font-size:13px;max-width:45%}
+ img{width:min(36vw,156px)}
+ li{flex:0 0 34px;justify-content:center}
+ li:not([aria-current]){font-size:0;gap:0}
+ li::before{font-size:14px}
+ li[aria-current]{flex:1 1 auto;flex-direction:row;text-align:center;font-size:14px;padding-inline:6px}
+ .bar>*{flex:1 1 auto}
+ .box{padding:20px 16px}
+ pre{font-size:13px}
+ .tabs>*{flex:1 1 auto}
+}
+@media(max-width:350px){li{flex-basis:30px}.box{padding:15px 12px}main{padding:0 8px}}
+.db-source{padding:14px 16px;border:1px solid var(--line);border-radius:11px;margin:12px 0;min-width:0}
+.db-source h2{margin:0 0 10px}.db-source .tabs{gap:6px;margin-bottom:10px}
+.db-source label{margin-top:10px}.db-source input[type=url]{font-size:14px;font-weight:400}
+#resetLinks{color:var(--brand);padding:4px 0;border:0;font-size:14px;background:none}
+#geoLater{margin:0;font-size:14px}#geoModes button{padding-inline:10px}
+</style></head>
+<body>
+<main><header><picture><source media="(prefers-color-scheme:dark)" srcset="/_setup/brand-dark.svg"><img src="/_setup/brand.svg" alt="StarryDesk"></picture><span data-t="brand"></span><select id="language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option></select></header>
+<div class="layout"><aside><ol><li data-step="1" data-t="address"></li><li data-step="2" data-t="verify"></li><li data-step="3" data-t="admin"></li><li data-step="4" data-t="services"></li><li data-step="5" data-t="finish"></li></ol></aside>
+<article><div class="stripe"></div><div class="box">
+<section id="proxy" hidden>
+<h1 tabindex="-1" data-t="setSite"></h1><p data-t="intro"></p>
+<label> <span data-t="domain"></span> <input id="domain" placeholder="desk.example.com" autocomplete="off" spellcheck="false"></label>
+<div class="tabs" id="proxies"><button data-kind="nginx">Nginx</button><button data-kind="caddy">Caddy</button><button data-kind="panel" data-t="panel"></button></div>
+<h2 data-t="makeProxy"></h2>
+<p id="guide"></p><pre id="sample" tabindex="0"></pre>
+<div class="tabs"><button id="copy"></button><button id="save" data-t="save"></button></div>
+<h2 data-t="apply"></h2><p id="reload"></p><pre id="proxyCommand"></pre>
+<details id="monitor"><summary data-t="monitor"></summary>
+<p data-t="dockerHosts"></p><pre id="override"></pre>
+<p data-t="binaryHosts"></p><pre id="hosts"></pre></details>
+<div class="notice"> <span data-t="httpsHint"></span> </div>
+<div class="bar"><a id="enter" class="button primary" hidden></a><button class="primary" id="test" data-t="test"></button></div>
+</section>
+<section id="verify" hidden>
+<h1 tabindex="-1" data-t="verifyTitle"></h1><p id="verified"></p>
+<label> <span data-t="platform"></span> <select id="platform"><option value="docker">Docker Compose</option><option value="binary" data-t="binary"></option></select></label>
+<p data-t="codeHint"></p>
+<pre id="command"></pre>
+<label> <span data-t="code"></span> <input id="code" autocomplete="one-time-code" type="password" maxlength="128"></label>
+<div class="notice"> <span data-t="secure"></span> <strong id="future"></strong> <span data-t="reauth"></span> </div>
+<div class="bar"><button class="primary" id="open" data-t="open"></button></div>
+</section>
+<section id="account" hidden>
+<h1 tabindex="-1" data-t="create"></h1><p data-t="adminHint"></p>
+<label> <span data-t="username"></span> <input id="user" autocomplete="username" minlength="3" maxlength="32" placeholder="deskadmin"></label><small data-t="usernameHint"></small>
+<label> <span data-t="password"></span> <input type="password" id="password" autocomplete="new-password"></label><small data-t="passwordHint"></small>
+<label> <span data-t="confirm"></span> <input type="password" id="confirm" autocomplete="new-password"></label>
+<div class="bar"><button id="import" data-t="restore"></button><button id="next" class="primary" data-t="choose"></button></div>
+</section>
+<section id="services" hidden>
+<h1 tabindex="-1" data-t="selectServices"></h1><p data-t="serviceHint"></p>
+<label class="choice"><input type="radio" name="mode" value="local" checked> <span data-t="local"></span> <small data-t="localHint"></small></label>
+<label class="choice"><input type="radio" name="mode" value="remote"> <span data-t="remote"></span> <small data-t="remoteHint"></small></label>
+<label class="choice"><input type="radio" name="mode" value="existing"> <span data-t="existing"></span> <small data-t="externalHint"></small></label>
+<div id="external" hidden><label> <span data-t="server"></span> <input id="server" placeholder="id.example.com"></label>
+<label> <span data-t="pubkey"></span> <input id="public_key" placeholder="id_ed25519.pub"></label></div>
+<label id="other" hidden> <span data-t="relay"></span> <input id="relay" placeholder="relay.example.com"></label>
+<div id="remoteOptions" hidden><label class="choice"><input id="relayWSS" type="checkbox"> <span data-t="wss"></span> <small data-t="wssHint"></small></label></div>
+<div id="managed">
+<div class="db-source">
+<h2 data-t="geoTitle"></h2>
+<div class="tabs" id="geoModes" role="group"><button id="geoDownload" data-geo="download" data-t="geo"></button><button data-geo="upload" data-t="uploadMode"></button><button data-geo="later" data-t="skipMode"></button></div>
+<div id="geoLinks">
+<small data-t="geoHint"></small>
+<label><span data-t="country"></span><input id="countryURL" type="url" spellcheck="false" maxlength="1024" dir="ltr" autocomplete="off"></label>
+<label><span data-t="city"></span><input id="cityURL" type="url" spellcheck="false" maxlength="1024" dir="ltr" autocomplete="off"></label>
+<label><span data-t="asn"></span><input id="asnURL" type="url" spellcheck="false" maxlength="1024" dir="ltr" autocomplete="off"></label>
+<button data-t="resetLinks" id="resetLinks"></button>
+</div>
+<p id="geoLater" hidden data-t="laterHint"></p>
+<div id="geoFiles" hidden><p data-t="mmdbHelp"></p>
+<label> <span data-t="country"></span> <input id="country" type="file" accept=".mmdb"></label><label> <span data-t="city"></span> <input id="city" type="file" accept=".mmdb"></label><label> <span data-t="asn"></span> <input id="asn" type="file" accept=".mmdb"></label></div></div><label class="choice"><input type="checkbox" checked id="write"> <span data-t="write"></span> <small data-t="writeHint"></small></label>
+<label class="choice"><input type="checkbox" id="peerAccess"> <span data-t="peerAccess"></span> <small data-t="peerAccessHint"></small></label>
+<div class="notice"> <span data-t="ports"></span> </div></div>
+<details id="webmode"><summary data-t="web"></summary><label> <span data-t="webDomain"></span> <input id="web" placeholder="client.example.com"></label><small data-t="webHint"></small></details>
+<div class="bar"><button id="back" data-t="back"></button><button class="primary" id="install" data-t="install"></button></div>
+</section>
+<section id="restore" hidden>
+<h1 tabindex="-1" data-t="restore"></h1><p data-t="restoreHelp"></p>
+<label> <span data-t="archive"></span> <input type="file" accept=".zip" id="archive"></label>
+<div class="notice"> <span data-t="restoreHint"></span> </div>
+<div class="bar"><button id="cancel" data-t="cancel"></button><button id="restoreNow" class="primary" data-t="restoreNow"></button></div>
+</section>
+<section id="finish" hidden>
+<h1 tabindex="-1" id="done"></h1><p id="summary"></p><div class="status" id="checks"></div><p id="geoProgress" data-t="geoProgress" hidden></p>
+<p><small data-t="checkHelp"></small></p>
+<div class="tabs"><a class="button primary" href="/dash/" data-t="workspace"></a><button id="refresh" data-t="refresh"></button></div>
+<h2 data-t="expand"></h2><p id="extend"></p>
+<h2 data-t="backup"></h2>
+<p data-t="backupHint"></p>
+<label class="choice"><input type="checkbox" id="allowPause"> <span data-t="allowPause"></span> <small data-t="pauseHint"></small></label>
+<div class="tabs"><button id="download" data-t="download"></button></div>
+<p id="saved" data-t="saved" role="status" hidden></p>
+<details><summary data-t="move"></summary><p data-t="moveHint"></p></details>
+<details><summary data-t="update"></summary><p id="update"></p><p data-t="rollback"></p></details>
+</section>
+<div id="error" tabindex="-1" role="alert" hidden></div><div id="wait" role="status" hidden></div>
+</div></article></div></main>
+<footer data-t="rescue"></footer>
+<script>
+const locales=__SETUP_LOCALES__
+const id=k=>document.getElementById(k), val=k=>id(k).value.trim()
+const steps=['proxy','verify','account','services','finish']
+let lang, errorKey, lastState, copyTimer, busy=false
+const t=k=>locales[lang][k] || locales.en[k] || locales[lang].UNKNOWN
+const https=location.protocol==='https:'
+function initialLanguage(){
+ let saved
+ try{saved=localStorage.getItem(https?'lang':'setup-language')}catch{}
+ const query=new URL(location.href).searchParams.get('lang')
+ for(const tag of [query,saved,...navigator.languages,navigator.language]){
+  if(!tag)continue
+  if(Object.hasOwn(locales,tag))return tag
+  if(/^zh(-|$)/i.test(tag))return /-(tw|hk|mo|hant)(-|$)/i.test(tag)?'zh-TW':'zh-CN'
+  const base=tag.split('-')[0].toLowerCase()
+  if(Object.hasOwn(locales,base))return base
+ }
+ return 'en'
+}
+function remember(){
+ try{
+  localStorage.setItem(https?'lang':'setup-language',lang)
+  if(https)document.cookie='kessoku-language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax; Secure'
+ }catch{}
+}
+function translate(l){
+ lang=l
+ document.documentElement.lang=l
+ id('language').value=l
+ id('language').setAttribute('aria-label',t('language'))
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+ if(https){
+  id('verified').textContent=t('connected').replace('{host}',location.host)
+  id('future').textContent=location.origin+'/_setup/'
+  if(lastState?.installed)renderChecks(lastState)
+ }else sample()
+ if(!id('error').hidden)fail(errorKey)
+}
+id('language').onchange=()=>{
+ const link=new URL(location.href)
+ link.searchParams.set('lang',val('language'))
+ history.replaceState(null,'',link)
+ translate(val('language'));remember()
+}
+const show=k=>{
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==k)
+ document.querySelectorAll('li').forEach((el,i)=>{
+  if(i===steps.indexOf(k==='restore'?'account':k))el.setAttribute('aria-current','step')
+  else el.removeAttribute('aria-current')
+ })
+ id('error').hidden=true
+ id(k).querySelector('h1').focus({preventScroll:true})
+ scrollTo(0,0)
+}
+const fail=k=>{
+ errorKey=k
+ id('error').textContent=Object.hasOwn(locales.en,k)?t(k):t('UNKNOWN')
+ id('error').hidden=false
+ id('error').scrollIntoView({block:'nearest'})
+}
+function click(key,handler,label='checking'){
+ id(key).onclick=async()=>{
+  if(busy)return
+  busy=true;id('error').hidden=true;id('wait').textContent=t(label);id('wait').hidden=false
+  const buttons=document.querySelectorAll('button,#language')
+  buttons.forEach(b=>b.disabled=true)
+  try{await handler()}catch(e){if(e.message==='CODE')show('verify');fail(e.message)}
+  finally{id('wait').hidden=true;buttons.forEach(b=>b.disabled=false);busy=false}
+ }
+}
+const api=async(path,body='')=>{
+ let r
+ try{r=await fetch('/_setup/'+path,{method:'POST',body})}catch{throw Error('NETWORK')}
+ if(!r.ok)throw Error(r.status===413?'TOO_LARGE':r.status===502?'GATEWAY':r.status===504?'NETWORK':(await r.text()).trim().slice(0,200))
+ return path==='backup'?r:r.json()
+}
+function download(data,name){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(data);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+const lines=(...l)=>l.join('\n')
+let kind='nginx'
+function domain(){
+ const d=val('domain').toLowerCase()
+ return d.length<=253&&d.includes('.')&&!/^[0-9.]+$/.test(d)&&d.split('.').every(n=>/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(n))?d:''
+}
+function sample(){
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)))
+ id('enter').hidden=true;id('test').hidden=false
+ const d=domain()||'desk.example.com'
+ const ws=(path,port,local=false)=>lines('  location = /ws/'+path+' {',...(local?['    allow 127.0.0.1; allow ::1; deny all;']:[]),
+ '    proxy_pass http://127.0.0.1:'+port+';','    proxy_http_version 1.1;','    proxy_set_header Host $host;','    proxy_set_header X-Forwarded-Proto https;','    proxy_set_header Upgrade $http_upgrade;','    proxy_set_header Connection "upgrade";','    proxy_set_header X-Forwarded-For $remote_addr;','    proxy_read_timeout 1h;','  }')
+ const body=lines('  client_max_body_size 2048m;','  location / {','    proxy_pass http://127.0.0.1:21124;','    proxy_set_header Host $host;','    proxy_set_header X-Forwarded-Proto https;','    proxy_set_header X-Forwarded-For $remote_addr;','    proxy_read_timeout 1800s;','  }',ws('id',21118),ws('relay',21119),ws('telemetry',21119,true))
+ const nginx=lines('server {','  listen 443 ssl;','  server_name '+d+';','  ssl_certificate /etc/letsencrypt/live/'+d+'/fullchain.pem;','  ssl_certificate_key /etc/letsencrypt/live/'+d+'/privkey.pem;',body,'}')
+ const caddy=lines(d+' {','  handle /ws/id {','    reverse_proxy 127.0.0.1:21118','  }','  handle /ws/relay {','    reverse_proxy 127.0.0.1:21119','  }','  @health {','    path /ws/telemetry','    remote_ip 127.0.0.1 ::1','  }','  handle @health {','    reverse_proxy 127.0.0.1:21119','  }','  handle /ws/telemetry {','    respond 403','  }','  handle {','    reverse_proxy 127.0.0.1:21124','  }','}')
+ id('guide').textContent=t(kind+'Guide')
+ id('sample').textContent={nginx,caddy,panel:body}[kind]
+ id('reload').textContent=t(kind==='panel'?'panelApply':'run')
+ id('proxyCommand').hidden=kind==='panel'
+ id('proxyCommand').textContent=kind==='nginx'?'sudo nginx -t && sudo systemctl reload nginx':'sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy'
+ id('override').textContent=lines('services:','  kessoku:','    extra_hosts:','      - "'+d+'=127.0.0.1"')
+ id('hosts').textContent='127.0.0.1 '+d
+ id('copy').textContent=t('copy')
+ id('error').hidden=true
+}
+id('domain').oninput=sample
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;sample()})
+click('copy',async()=>{
+ const text=id('sample').textContent
+ try{await navigator.clipboard.writeText(text)}catch{
+  const r=document.createRange();r.selectNodeContents(id('sample'));const s=getSelection();s.removeAllRanges();s.addRange(r)
+  if(!document.execCommand('copy'))throw Error('COPY')
+ }
+ id('copy').textContent=t('copied');clearTimeout(copyTimer);copyTimer=setTimeout(()=>id('copy').textContent=t('copy'),2000)
+})
+click('save',()=>download(new Blob([id('sample').textContent+'\n']),kind==='caddy'?'Caddyfile':'starrydesk.conf'))
+click('test',async()=>{
+ const d=domain()
+ if(!d)throw Error('HOST')
+ const url='https://'+d+'/_setup/'
+ let ok=false
+ try{const res=await fetch(url+'ready',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});ok=res.ok&&(await res.text())==='kessoku-https:'+d}catch{}
+ if(!ok||domain()!==d)throw Error('HTTPS')
+ id('enter').href=url+'?lang='+encodeURIComponent(lang);id('enter').textContent=t('tested');id('enter').hidden=false;id('test').hidden=true;id('enter').focus()
+})
+function command(){id('command').textContent=val('platform')==='docker'?'docker compose exec kessoku ./kessoku-api setup code':'./kessoku-api setup code'}
+id('platform').onchange=command
+const mode=()=>document.querySelector('[name=mode]:checked').value
+document.querySelectorAll('[name=mode]').forEach(el=>el.onchange=()=>{
+ clearGeoError()
+ id('remoteOptions').hidden=mode()!=='remote';id('external').hidden=mode()!=='existing';id('other').hidden=mode()==='local';id('managed').hidden=mode()==='existing';id('webmode').hidden=mode()!=='local'
+})
+function state(data){
+ lastState=data
+ if(!data.installed)return show('account')
+ for(const k of ['password','confirm','archive'])id(k).value=''
+ renderChecks(data)
+ show('finish')
+}
+function renderChecks(data){
+ id('summary').textContent=data.site.host+' · '+(data.docker?'Docker':'Linux')+' · '+t(data.site.mode==='existing'?'external':data.site.write?'editable':'readonly')
+ id('done').textContent=t(Object.values(data.checks).every(Boolean)?'ready':'pending')
+ id('checks').replaceChildren()
+ id('geoProgress').hidden=!Object.entries(data.checks).some(([name,ok])=>name.startsWith('MMDB ')&&!ok)
+ for(const [name,ok] of Object.entries(data.checks)){
+  const span=document.createElement('span')
+  span.textContent=(ok?'✓ ':'× ')+name+(ok?'':' · '+t(name.startsWith('MMDB ')?'geoWaiting':'stopped'))
+  span.className=ok?'':'warn'
+  id('checks').append(span)
+ }
+ id('extend').textContent=t(data.site.mode==='existing'?'externalRelays':'addRelay')
+ id('update').textContent=t(data.docker?'dockerUpdate':'binaryUpdate')
+}
+click('open',async()=>{const data=await api('open',val('code'));id('code').value='';state(data)})
+click('import',()=>show('restore'));click('cancel',()=>show('account'))
+click('next',()=>{
+ const password=id('password').value
+ if(!/^[A-Za-z][A-Za-z0-9_.-]{2,31}$/.test(val('user'))||[...password].length<12||new TextEncoder().encode(password).length>72)throw Error('ADMIN')
+ if(password!==id('confirm').value)throw Error('PASSWORD')
+ show('services')
+})
+const geoDefaults=__GEO_SOURCES__
+const geoKeys=['country','city','asn']
+let geoMode='download'
+function clearGeoError(){
+ if(['MMDB_URL','MMDB_FILE','MMDB'].includes(errorKey))id('error').hidden=true
+}
+function setGeoMode(mode){
+ if(geoMode!==mode)clearGeoError()
+ geoMode=mode
+ document.querySelectorAll('[data-geo]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.geo===mode)))
+ id('geoLinks').hidden=mode!=='download'
+ id('geoFiles').hidden=mode!=='upload'
+ id('geoLater').hidden=mode!=='later'
+}
+function resetLinks(){
+ for(const k of geoKeys)id(k+'URL').value=geoDefaults[k]
+ clearGeoError()
+}
+for(const k of geoKeys){
+ id(k+'URL').addEventListener('input',clearGeoError)
+ id(k).addEventListener('change',clearGeoError)
+}
+document.querySelectorAll('[data-geo]').forEach(el=>el.onclick=()=>setGeoMode(el.dataset.geo))
+id('resetLinks').onclick=resetLinks
+resetLinks()
+setGeoMode(geoMode)
+click('install',async()=>{
+ const m=mode(),payload={user:val('user'),password:id('password').value,mode:m,peer_access:m!=='existing'&&id('peerAccess').checked,write:m!=='existing'&&id('write').checked,server:val('server'),relay:val('relay'),public_key:val('public_key'),web:m==='local'?val('web'):''}
+ if(m!=='existing'&&geoMode==='upload'){
+  const files=['country','city','asn'].map(k=>id(k).files[0]?.size||0)
+  if(!files.some(Boolean))throw Error('MMDB_FILE')
+  if(files.some(n=>n>512*2**20)||files.reduce((n,i)=>n+i,0)>2**30)throw Error('MMDB')
+ }
+ payload.relay_wss=m==='remote'&&id('relayWSS').checked
+ if(payload.relay_wss&&/^[0-9.]+$/.test(payload.relay))throw Error('WSS')
+ payload.geo_download=m!=='existing'&&geoMode==='download'
+ if(payload.geo_download){
+  payload.geo_sources={}
+  for(const k of geoKeys){
+   const value=val(k+'URL')
+   try{
+    const u=new URL(value)
+    if(!value.startsWith('https://')||!u.hostname||u.username||u.password||u.port==='0'||/[\s\u200b\ufeff#\\]/.test(value))throw Error()
+   }catch{id(k+'URL').focus();throw Error('MMDB_URL')}
+   payload.geo_sources[k]=value
+  }
+ }
+ const upload=new FormData()
+ upload.append('site',JSON.stringify(payload))
+ if(m!=='existing'&&geoMode==='upload')for(const key of geoKeys)if(id(key).files.length)upload.append(key,id(key).files[0])
+ const data=await api('install',upload)
+ id('password').value=id('confirm').value='';state(data)
+},'installing')
+click('refresh',async()=>state(await api('state')))
+click('restoreNow',async()=>{
+ const file=id('archive').files[0];if(!file||file.size>2**31)throw Error('ARCHIVE')
+ state(await api('restore',file))
+},'restoring')
+click('download',async()=>{
+ if(!id('allowPause').checked)throw Error('PAUSE')
+ id('saved').hidden=true
+ const res=await api('backup')
+ download(await res.blob(),res.headers.get('Content-Disposition').split('filename=')[1]);id('allowPause').checked=false;id('saved').hidden=false
+},'saving')
+for(const input of document.querySelectorAll('input[type=file]')){
+ const picker=document.createElement('span')
+ picker.className='file'
+ const title=document.createElement('span')
+ title.dataset.t='select'
+ const name=document.createElement('span')
+ const clear=document.createElement('button')
+ clear.type='button';clear.dataset.t='clear';clear.hidden=true
+ input.after(picker)
+ picker.append(title,input,name)
+ input.closest('label').after(clear)
+ input.addEventListener('change',()=>{
+  const file=input.files[0]
+  name.textContent=file?.name||''
+  clear.hidden=!file
+ })
+ clear.onclick=()=>{input.value='';input.dispatchEvent(new Event('change'));input.focus()}
+}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT'||!['text','password'].includes(e.target.type))return
+ const next={proxy:id('enter').hidden?'test':'enter',verify:'open',account:'next'}[e.target.closest('section')?.id]
+ if(next){e.preventDefault();id(next).click()}
+})
+translate(initialLanguage())
+if(https){
+ remember()
+ command()
+ show('verify')
+ api('state').then(state).catch(e=>{if(e.message!=='CODE')fail(e.message)})
+}else show('proxy')
+</script></body></html>

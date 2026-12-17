@@ -16,8 +16,9 @@ func (r UserRole) Valid() bool {
 
 type User struct {
 	IdModel
-	Username string `json:"username" gorm:"default:'';not null;uniqueIndex"`
-	Email    string `json:"email" gorm:"default:'';not null;index"`
+	RecentSyncOff bool   `json:"-" gorm:"default:false;not null"`
+	Username      string `json:"username" gorm:"default:'';not null;uniqueIndex"`
+	Email         string `json:"email" gorm:"default:'';not null;index"`
 	// Email	string     	`json:"email" `
 	Password string `json:"-" gorm:"default:'';not null;"`
 	Nickname string `json:"nickname" gorm:"default:'';not null;"`
@@ -87,9 +88,9 @@ type UserList struct {
 }
 
 var UserRouteNames = []string{
-	"MyTagList", "MyAddressBookList", "MyInfo", "MyAddressBookCollection", "MyPeer", "MyLoginLog", "AboutService",
+	"MyTagList", "MyAddressBookList", "MyInfo", "MyAddressBookCollection", "MyPeer", "MyWebClient", "MyConnections", "MyLoginLog", "AboutService",
 }
 var ScopedAdminRouteNames = []string{
-	"Peer", "UserGroup", "UserList", "UserAdd", "UserEdit", "UserAddressBookName", "UserAddressBook", "UserTag",
+	"TeamOverview", "Peer", "UserGroup", "UserList", "UserAdd", "UserEdit", "UserAddressBookName", "UserAddressBook", "UserTag",
 }
 var AdminRouteNames = []string{"*"}

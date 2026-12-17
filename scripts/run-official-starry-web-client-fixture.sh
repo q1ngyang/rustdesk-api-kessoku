@@ -15,7 +15,7 @@ starry_image=ghcr.io/q1ngyang/rustdesk-server-starry:1.1.16-patch-v1.2.2
 starry_digest=sha256:e839b849137ab3a15b6c7dbe5f7be28c494137bc56cae939aa68ffa66215ae1b
 client_image=starry-release-client@sha256:79e92e8ddd992852682168a15914e791931d65b88747d13942342255a833c7b0
 client_image_id=sha256:79e92e8ddd992852682168a15914e791931d65b88747d13942342255a833c7b0
-go_image=golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36
+go_image=golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
 
 if [[ -z "$starry_repo" ]] || \
   ! git -C "$starry_repo" rev-parse --is-inside-work-tree 2>/dev/null \

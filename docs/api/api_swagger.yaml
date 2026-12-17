@@ -16,12 +16,15 @@ definitions:
         type: string
       ip:
         type: string
+      nonce:
+        type: string
       peer:
         items:
           type: string
         type: array
       session_id:
-        type: number
+        format: uint64
+        type: integer
       type:
         type: integer
       uuid:
@@ -35,6 +38,8 @@ definitions:
         type: string
       is_file:
         type: boolean
+      nonce:
+        type: string
       path:
         type: string
       peer_id:
@@ -210,16 +215,6 @@ definitions:
       status:
         type: integer
     type: object
-  internalapi.StarryPairingAPIError:
-    properties:
-      code:
-        type: string
-    type: object
-  internalapi.StarryPairingAPIProblem:
-    properties:
-      error:
-        $ref: '#/definitions/internalapi.StarryPairingAPIError'
-    type: object
   model.AddressBookCollection:
     properties:
       created_at:
@@ -287,45 +282,6 @@ definitions:
       data: {}
       message:
         type: string
-    type: object
-  servercontrolregistry.ClaimRequest:
-    properties:
-      action:
-        type: string
-      configuration_digest:
-        type: string
-      csr_pem:
-        type: string
-      enrollment_id:
-        type: string
-      instance_id:
-        type: string
-      key_fingerprint:
-        type: string
-      purpose:
-        type: string
-      request_digest:
-        type: string
-      secret:
-        type: string
-      version:
-        type: integer
-    type: object
-  servercontrolregistry.ClaimResponse:
-    properties:
-      bundle: {}
-      configuration_digest:
-        type: string
-      enrollment_id:
-        type: string
-      key_fingerprint:
-        type: string
-      purpose:
-        type: string
-      request_digest:
-        type: string
-      version:
-        type: integer
     type: object
 info:
   contact: {}
@@ -752,10 +708,18 @@ paths:
           description: OK
           schema:
             type: string
-        "500":
-          description: Internal Server Error
+        "400":
+          description: Invalid device or report
           schema:
-            $ref: '#/definitions/response.Response'
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Nonce already used with a different report
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "503":
+          description: Audit storage unavailable
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
       summary: 审计连接
       tags:
       - 审计
@@ -778,10 +742,18 @@ paths:
           description: OK
           schema:
             type: string
-        "500":
-          description: Internal Server Error
+        "400":
+          description: Invalid device or report
           schema:
-            $ref: '#/definitions/response.Response'
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Nonce already used with a different report
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "503":
+          description: Audit storage unavailable
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
       summary: 审计文件
       tags:
       - 审计
@@ -815,6 +787,10 @@ paths:
       - description: 页码
         in: query
         name: page
+        type: integer
+      - description: 客户端页码，兼容 page
+        in: query
+        name: current
         type: integer
       - description: 每页数量
         in: query
@@ -861,55 +837,6 @@ paths:
       summary: 心跳
       tags:
       - 首页
-  /internal/v1/starry/pairing/claim:
-    post:
-      consumes:
-      - application/json
-      parameters:
-      - description: Request UUID
-        in: header
-        name: X-Request-ID
-        type: string
-      - description: Frozen SP1 claim
-        in: body
-        name: body
-        required: true
-        schema:
-          $ref: '#/definitions/servercontrolregistry.ClaimRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/servercontrolregistry.ClaimResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/internalapi.StarryPairingAPIProblem'
-        "409":
-          description: Conflict
-          schema:
-            $ref: '#/definitions/internalapi.StarryPairingAPIProblem'
-        "410":
-          description: Gone
-          schema:
-            $ref: '#/definitions/internalapi.StarryPairingAPIProblem'
-        "415":
-          description: Unsupported Media Type
-          schema:
-            $ref: '#/definitions/internalapi.StarryPairingAPIProblem'
-        "429":
-          description: Too Many Requests
-          schema:
-            $ref: '#/definitions/internalapi.StarryPairingAPIProblem'
-        "503":
-          description: Service Unavailable
-          schema:
-            $ref: '#/definitions/internalapi.StarryPairingAPIProblem'
-      summary: Claim a pre-approved SP1 enrollment
-      tags:
-      - Starry Pairing
   /login:
     post:
       consumes:
@@ -1044,6 +971,10 @@ paths:
       - description: 页码
         in: query
         name: page
+        type: integer
+      - description: 客户端页码，兼容 page
+        in: query
+        name: current
         type: integer
       - description: 每页数量
         in: query
@@ -1291,6 +1222,10 @@ paths:
       - description: 页码
         in: query
         name: page
+        type: integer
+      - description: 客户端页码，兼容 page
+        in: query
+        name: current
         type: integer
       - description: 每页数量
         in: query

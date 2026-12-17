@@ -85,6 +85,8 @@ func (ll *LoginLimiter) RegisterProvider(p CaptchaProvider) {
 
 // isDisabled 检查是否禁用登录限制
 func (ll *LoginLimiter) isDisabled() bool {
+	ll.mu.Lock()
+	defer ll.mu.Unlock()
 	return ll.policy.CaptchaThreshold < 0 && ll.policy.BanThreshold == 0
 }
 
@@ -155,6 +157,15 @@ func (ll *LoginLimiter) RequireCaptcha() (error, CaptchaMeta) {
 
 // 验证验证码
 func (ll *LoginLimiter) VerifyCaptcha(id, answer string) bool {
+	return ll.verifyCaptcha(id, answer, false)
+}
+
+// ConsumeCaptcha permits a single attempt, including an incorrect answer.
+func (ll *LoginLimiter) ConsumeCaptcha(id, answer string) bool {
+	return ll.verifyCaptcha(id, answer, true)
+}
+
+func (ll *LoginLimiter) verifyCaptcha(id, answer string, consume bool) bool {
 	ll.mu.Lock()
 	defer ll.mu.Unlock()
 
@@ -176,9 +187,9 @@ func (ll *LoginLimiter) VerifyCaptcha(id, answer string) bool {
 	}
 
 	// 验证并清理状态
-	if answer == captcha.Answer {
+	if consume || answer == captcha.Answer {
 		delete(ll.captchas, id)
-		return true
+		return answer == captcha.Answer
 	}
 
 	return false
@@ -217,7 +228,7 @@ func (ll *LoginLimiter) CheckSecurityStatus(ip string) (banned bool, captchaRequ
 	ll.pruneAttempts(ip, time.Now().Add(-ll.policy.AttemptsWindow))
 
 	// 检查验证码要求
-	captchaRequired = len(ll.attempts[ip]) >= ll.policy.CaptchaThreshold
+	captchaRequired = ll.policy.CaptchaThreshold >= 0 && len(ll.attempts[ip]) >= ll.policy.CaptchaThreshold
 
 	return
 }
@@ -304,4 +315,11 @@ func (ll *LoginLimiter) cleanupExpired() {
 	for id := range ll.captchas {
 		ll.pruneCaptchas(id)
 	}
+}
+
+// Changing thresholds does not clear pending challenges or active restrictions.
+func (ll *LoginLimiter) UpdatePolicy(p SecurityPolicy) {
+	ll.mu.Lock()
+	defer ll.mu.Unlock()
+	ll.policy = p
 }

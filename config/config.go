@@ -62,6 +62,9 @@ type Config struct {
 }
 
 func (c Config) Validate() error {
+	if seconds := c.Rustdesk.LegacyOnlineTimeoutSeconds; seconds != 0 && (seconds < 60 || seconds > 360) {
+		return errors.New("rustdesk.legacy-online-timeout-seconds must be 0 or between 60 and 360")
+	}
 	if c.App.LegacyWebClient != 0 {
 		return errors.New("app.web-client is removed; configure web-client.mode instead")
 	}
@@ -120,11 +123,6 @@ func newViper(path string) *viper.Viper {
 	v.SetDefault("server-control::read-only", true)
 	v.SetDefault("server-control::legacy-command-enabled", false)
 	v.SetDefault("server-control::log-directory", "")
-	v.SetDefault("server-control::registry-directory", "./data/server-control")
-	v.SetDefault("server-control::host-identity-file", "")
-	v.SetDefault("server-control::pairing::enabled", false)
-	v.SetDefault("server-control::pairing::code-ttl", 10*time.Minute)
-	v.SetDefault("server-control::pairing::recovery-ttl", 10*time.Minute)
 	v.SetDefault("web-client::mode", WebClientDisabled)
 	v.SetDefault("web-client::connection-token-ttl", defaultConnectionTokenTTL)
 	v.SetDefault("media::directory", "./data/media")
@@ -175,6 +173,9 @@ func Load(rowVal *Config, path string) (*viper.Viper, error) {
 	*/
 	if err := v.Unmarshal(rowVal); err != nil {
 		return nil, fmt.Errorf("decode config: %w", err)
+	}
+	if err := rowVal.ServerControl.selectFleetInstance(os.Getenv("KESSOKU_FLEET_INSTANCE")); err != nil {
+		return nil, err
 	}
 	rowVal.Admin.Init()
 	rowVal.Media.Init()

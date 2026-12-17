@@ -29,7 +29,7 @@ type Login struct {
 // @Failure 500 {object} response.ErrorResponse
 // @Router /login [post]
 func (l *Login) Login(c *gin.Context) {
-	if global.Config.App.DisablePwdLogin {
+	if !service.CurrentPolicy(&global.Config).Password {
 		response.Error(c, response.TranslateMsg(c, "PwdLoginDisabled"))
 		return
 	}
@@ -128,10 +128,10 @@ func (l *Login) Login(c *gin.Context) {
 // @Router /login-options [get]
 func (l *Login) LoginOptions(c *gin.Context) {
 	ops := service.AllService.OauthService.GetOauthProviders()
-	if global.Config.App.WebSso {
+	if service.CurrentPolicy(&global.Config).SSO {
 		ops = append(ops, model.OauthTypeWebauth)
 	}
-	var oidcItems []map[string]string
+	oidcItems := make([]map[string]string, 0, len(ops))
 	for _, v := range ops {
 		oidcItems = append(oidcItems, map[string]string{"name": v})
 	}

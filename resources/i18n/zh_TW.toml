@@ -1,17 +1,12 @@
-[Test]
-description = "test"
-one = "測試1 {{.P0}}"
-other = "測試2 {{.P0}}"
-
 [ParamsError]
 description = "Params validation failed."
-one = "參數驗證失敗。"
-other = "參數驗證失敗。"
+one = "請檢查輸入的內容。"
+other = "請檢查輸入的內容。"
 
 [OperationFailed]
 description = "OperationFailed."
-one = "操作失敗。"
-other = "操作失敗。"
+one = "操作未完成，請再試一次。"
+other = "操作未完成，請再試一次。"
 
 [OperationSuccess]
 description = "OperationSuccess."
@@ -45,8 +40,8 @@ other = "使用者名稱或密碼錯誤。"
 
 [SystemError]
 description = "System error."
-one = "系統錯誤。"
-other = "系統錯誤。"
+one = "服務暫時無法使用，請稍後再試。"
+other = "服務暫時無法使用，請稍後再試。"
 
 [ConfigNotFound]
 description = "Config not found."
@@ -167,3 +162,23 @@ other = "已被禁用。"
 description = "Register success, wait admin confirm."
 one = "註冊成功，等待管理員確認。"
 other = "註冊成功，等待管理員確認。"
+
+[LoginBanned]
+one = "登入次數過多，請稍後再試。"
+other = "登入次數過多，請稍後再試。"
+
+[LoginFailed]
+one = "登入失敗，請再試一次。"
+other = "登入失敗，請再試一次。"
+
+[UserDisabled]
+one = "此帳號已停用，請聯絡管理員。"
+other = "此帳號已停用，請聯絡管理員。"
+
+[NoCaptchaRequired]
+one = "這次登入不需要驗證碼。"
+other = "這次登入不需要驗證碼。"
+
+[UserNotFound]
+one = "找不到這位使用者。"
+other = "找不到這位使用者。"

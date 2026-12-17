@@ -1,7 +1,10 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="120px">
+    <RecordPanel :result="listRes" :query="listQuery" caption="AddressBooks" @search="handlerQuery" :filters="['user_id', 'collection_id', 'id', 'username', 'hostname']" columns v-model:technical="technical">
+      <template #primary>
+        <el-button type="primary" :icon="AddIcon" @click="openAdd">{{T('Add')}}</el-button>
+      </template>
+      <template #filters>
         <el-form-item v-if="isSuperAdmin" :label="T('Owner')">
           <el-select v-model="listQuery.user_id" clearable @change="changeQueryUser">
             <el-option
@@ -27,15 +30,8 @@
         <el-form-item :label="T('Hostname')">
           <el-input v-model="listQuery.hostname" clearable></el-input>
         </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="openAdd">{{ T('Add') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <!--      <el-tag type="danger" style="margin-bottom: 10px">不建议在此操作地址簿，可能会造成数据不同步</el-tag>-->
-      <el-table :data="listRes.list" v-loading="listRes.loading" border>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading">
         <el-table-column prop="id" label="ID" align="center" width="200">
           <template #default="{row}">
             <div>
@@ -58,32 +54,23 @@
             <span v-else>{{ row.collection?.name }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="username" :label="T('Username')" align="center" width="150"/>
+        <el-table-column v-if="technical" prop="username" :label="T('Username')" align="center" width="150"/>
         <el-table-column prop="hostname" :label="T('Hostname')" align="center" width="150"/>
         <el-table-column prop="tags" :label="T('Tags')" align="center"/>
-        <!--        <el-table-column prop="created_at" label="创建时间" align="center"/>-->
-        <!--        <el-table-column prop="updated_at" label="更新时间" align="center"/>-->
+
+
         <el-table-column prop="alias" :label="T('Alias')" align="center" width="150"/>
-        <el-table-column prop="peer.version" :label="T('Version')" align="center" width="100"/>
-        <el-table-column prop="hash" :label="T('Hash')" align="center" width="150" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="peer.version" :label="T('Version')" align="center" width="100"/>
+        <el-table-column v-if="technical" prop="hash" :label="T('Hash')" align="center" width="150" show-overflow-tooltip/>
         <el-table-column :label="T('Actions')" align="center" class-name="table-actions" width="230" fixed="right">
           <template #default="{row}">
-            <el-button type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
+            <el-button v-if="appStore.webClientEnabled" type="primary" text @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
             <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+    </RecordPanel>
     <el-dialog v-model="formVisible" width="800" :title="!formData.row_id?T('Create') :T('Update') ">
       <el-form class="dialog-form" ref="form" :model="formData" label-width="120px">
         <el-form-item v-if="isSuperAdmin" :label="T('Owner')" prop="user_id" required>
@@ -170,6 +157,13 @@
 </template>
 
 <script setup>
+  import { useAppStore } from '@/store/app'
+  import {useRouter} from 'vue-router'
+  const router=useRouter()
+import {Plus as AddIcon} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import {ref as makeFlag} from 'vue'
+const technical=makeFlag(false)
   import { computed, onActivated, onMounted, watch } from 'vue'
   import { useRepositories } from '@/views/address_book/index'
   import { T } from '@/utils/i18n'
@@ -180,6 +174,7 @@
   import PlatformIcons from '@/components/icons/platform.vue'
   import { loadAllUsers } from '@/global'
   import { useUserStore } from '@/store/user'
+  const appStore = useAppStore()
 
   const route = useRoute()
   const userStore = useUserStore()
@@ -215,6 +210,16 @@
     listQuery.user_id = parseInt(route.query.user_id)
   }
   onMounted(getAllUsers)
+  onMounted(()=>{
+    if(route.query.add!=='1'||!listQuery.collection_id)return
+    openAdd()
+    const owner=Number(route.query.owner)
+    if(isSuperAdmin.value&&owner){formData.user_id=owner;changeUserForUpdate(owner)}
+    formData.collection_id=listQuery.collection_id
+    if(!isSuperAdmin.value)formData.user_id=owner
+    changeCollectionForUpdate(formData.collection_id)
+    router.replace({query:{book:route.query.book}})
+  })
   onMounted(() => { if (!isSuperAdmin.value) getCollectionList() })
   onMounted(getList)
   onActivated(getList)

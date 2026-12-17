@@ -151,6 +151,10 @@ func (a *Ab) UpAb(c *gin.Context) {
 // @Security BearerAuth
 func (a *Ab) PTags(c *gin.Context) {
 	u := service.AllService.UserService.CurUser(c)
+	if c.Param("guid") == recentBookGUID(u.Id) && service.RecentSync(c.Request.Context(), u.Id) {
+		c.JSON(http.StatusOK, []string{})
+		return
+	}
 	guid := c.Param("guid")
 	_, uid, cid, err := a.CheckGuid(u, guid)
 	if err != nil {
@@ -404,7 +408,7 @@ func (a *Ab) Personal(c *gin.Context) {
 	       note = json['note'] ?? '',
 	       rule = json['rule'] ?? 0;
 	*/
-	if global.Config.Rustdesk.Personal == 1 {
+	if service.CurrentPolicy(&global.Config).Personal {
 		guid := a.ComposeGuid(user.GroupId, user.Id, 0)
 		//如果返回了guid，后面的请求会有变化
 		c.JSON(http.StatusOK, gin.H{
@@ -447,6 +451,31 @@ func (a *Ab) Settings(c *gin.Context) {
 // @Failure 500 {object} response.Response
 // @Router /ab/shared/profiles [post]
 // @Security BearerAuth
+// Not a numeric collection GUID: all standard write routes reject it.
+func recentBookGUID(uid uint) string { return "recent-" + strconv.FormatUint(uint64(uid), 10) }
+
+func recentBookLabel(lang string) string {
+	switch strings.ToLower(strings.SplitN(lang, "-", 2)[0]) {
+	case "zh":
+		if strings.Contains(strings.ToLower(lang), "tw") || strings.Contains(strings.ToLower(lang), "hant") {
+			return "最近連線"
+		}
+		return "最近连接"
+	case "fr":
+		return "Connexions récentes"
+	case "ja":
+		return "最近の接続"
+	case "ko":
+		return "최근 연결"
+	case "es":
+		return "Conexiones recientes"
+	case "ru":
+		return "Недавние подключения"
+	default:
+		return "Recent connections"
+	}
+}
+
 func (a *Ab) SharedProfiles(c *gin.Context) {
 
 	var res []*api.SharedProfilesPayload
@@ -501,8 +530,18 @@ func (a *Ab) SharedProfiles(c *gin.Context) {
 		})
 	}
 
+	if service.RecentSync(c.Request.Context(), user.Id) {
+		ids, e := service.RecentOutgoing(c.Request.Context(), user.Id, c.GetString("rustdeskDeviceID"))
+		if e == nil && len(ids) > 0 {
+			l := user.PreferenceLanguage
+			if l == "" {
+				l = c.GetHeader("Accept-Language")
+			}
+			res = append(res, &api.SharedProfilesPayload{Guid: recentBookGUID(user.Id), Name: recentBookLabel(l), Owner: user.Username, Rule: model.ShareAddressBookRuleRuleRead})
+		}
+	}
 	c.JSON(http.StatusOK, gin.H{
-		"total": 0, //len(res),
+		"total": len(res),
 		"data":  res,
 	})
 }
@@ -597,6 +636,19 @@ func (a *Ab) CheckGuid(cu *model.User, guid string) (gid, uid, cid uint, err err
 func (a *Ab) Peers(c *gin.Context) {
 	u := service.AllService.UserService.CurUser(c)
 	guid := c.Query("ab")
+	if guid == recentBookGUID(u.Id) {
+		recent := []service.RecentPeer{}
+		if service.RecentSync(c.Request.Context(), u.Id) {
+			var err error
+			recent, err = service.RecentDevicesForClient(c.Request.Context(), u.Id, c.GetString("rustdeskDeviceID"))
+			if err != nil {
+				response.Error(c, response.TranslateMsg(c, "OperationFailed"))
+				return
+			}
+		}
+		c.JSON(http.StatusOK, gin.H{"total": len(recent), "data": recent, "licensed_devices": 99999})
+		return
+	}
 	_, uid, cid, err := a.CheckGuid(u, guid)
 	if err != nil {
 		response.Error(c, response.TranslateMsg(c, err.Error()))

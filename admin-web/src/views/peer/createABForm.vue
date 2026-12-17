@@ -18,7 +18,7 @@
       </el-select>
     </el-form-item>
     <el-form-item label="ID" prop="id" required>
-      <el-input v-model="ABFormData.id"></el-input>
+      <el-input v-model="ABFormData.id" readonly></el-input>
     </el-form-item>
     <el-form-item :label="T('Username')" prop="username">
       <el-input v-model="ABFormData.username"></el-input>
@@ -77,7 +77,7 @@
     },
   })
   const { allUsers, getAllUsers } = loadAllUsers()
-  onMounted(getAllUsers)
+  onMounted(() => { if (isSuperAdmin.value) getAllUsers() })
   const {
     platformList: ABPlatformList,
     formData: ABFormData,

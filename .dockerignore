@@ -47,3 +47,12 @@ web-client/dist/
 # client profiles. It must never enter a source-build context.
 deploy-local-test/state/
 deploy-local-test/.env
+
+# Never include local management identity, pairing codes or deployment state.
+examples/managed-relay/.env
+examples/managed-relay/pair.code
+examples/managed-relay/data/
+examples/combined/.env
+examples/combined/deployment/
+examples/relay/.env
+examples/relay/data/

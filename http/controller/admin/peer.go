@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"errors"
 	"github.com/gin-gonic/gin"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/global"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/http/request/admin"
@@ -100,6 +101,17 @@ func (ct *Peer) List(c *gin.Context) {
 	res := service.AllService.PeerService.List(query.Page, query.PageSize, func(tx *gorm.DB) {
 		actor := service.AllService.UserService.CurUser(c)
 		service.AllService.AdminScopeService.ApplyPeerScope(tx, actor)
+		service.FilterPeerAccess(tx, query.Access)
+		if query.Recent {
+			tx.Order("last_online_time DESC")
+		}
+		if query.Search != "" {
+			pattern := "%" + query.Search + "%"
+			tx.Where("(hostname LIKE ? OR alias LIKE ? OR id LIKE ?)", pattern, pattern, "%"+utils.NormalizeRustDeskID(query.Search)+"%")
+		}
+		if query.GroupID != 0 {
+			tx.Where("group_id = ?", query.GroupID)
+		}
 		if query.TimeAgo > 0 {
 			lt := time.Now().Unix() - int64(query.TimeAgo)
 			tx.Where("last_online_time < ?", lt)
@@ -127,7 +139,52 @@ func (ct *Peer) List(c *gin.Context) {
 			tx.Where("alias like ?", "%"+query.Alias+"%")
 		}
 	})
+	for _, peer := range res.Peers {
+		service.PresentPeerAccess(peer)
+	}
 	response.Success(c, res)
+}
+
+func (ct *Peer) AccessState(c *gin.Context) {
+	row, err := strconv.ParseUint(c.Param("row"), 10, 32)
+	if err != nil || row == 0 {
+		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	actor := service.AllService.UserService.CurUser(c)
+	if !service.AllService.AdminScopeService.CanManagePeer(actor, uint(row)) {
+		denyScopedAccess(c, "peer", uint(row))
+		return
+	}
+	result, err := service.AllService.PeerService.AccessState(c.Request.Context(), actor, uint(row))
+	if err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
+		return
+	}
+	c.Header("Cache-Control", "no-store")
+	response.Success(c, result)
+}
+
+func (ct *Peer) Access(c *gin.Context) {
+	var f struct {
+		RowID   uint  `json:"row_id" binding:"required"`
+		Blocked *bool `json:"blocked" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&f); err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	actor := service.AllService.UserService.CurUser(c)
+	if !service.AllService.AdminScopeService.CanManagePeer(actor, f.RowID) {
+		denyScopedAccess(c, "peer", f.RowID)
+		return
+	}
+	result, err := service.AllService.PeerService.ChangeAccess(c.Request.Context(), actor, controlRequestID(c), f.RowID, *f.Blocked)
+	if err != nil && !errors.Is(err, service.ErrPeerAccessPending) {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
+		return
+	}
+	response.Success(c, result)
 }
 
 // Update 编辑

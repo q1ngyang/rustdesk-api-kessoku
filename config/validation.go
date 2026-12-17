@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net"
 	"net/url"
+	"strconv"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -55,6 +56,15 @@ func fixedHTTPSURL(value string, originOnly bool) (*url.URL, error) {
 }
 
 func validURLHost(value *url.URL) bool {
+	if strings.HasSuffix(value.Host, ":") {
+		return false
+	}
+	if port := value.Port(); port != "" {
+		n, err := strconv.ParseUint(port, 10, 16)
+		if err != nil || n == 0 {
+			return false
+		}
+	}
 	hostname := value.Hostname()
 	if hostname == "" || strings.Contains(hostname, "%") {
 		return false

@@ -3,6 +3,7 @@ package admin
 import "github.com/q1ngyang/rustdesk-api-kessoku/v3/model"
 
 type LoginPayload struct {
+	HasPassword        bool           `json:"has_password"`
 	Username           string         `json:"username"`
 	Email              string         `json:"email"`
 	Avatar             string         `json:"avatar"`
@@ -15,6 +16,7 @@ type LoginPayload struct {
 }
 
 func (lp *LoginPayload) FromUser(user *model.User) {
+	lp.HasPassword = user.Password != ""
 	lp.Username = user.Username
 	lp.Email = user.Email
 	lp.Avatar = user.Avatar

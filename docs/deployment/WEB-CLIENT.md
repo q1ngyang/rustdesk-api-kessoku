@@ -2,6 +2,14 @@
 
 **English** | [简体中文](WEB-CLIENT.zh-CN.md)
 
+## Connect from the v3.1.0 workspace
+
+1. Follow the [guided installation](../../examples/guided/README.md) to enable the built-in client on its own HTTPS origin. Members and administrators can open **Web client** from the personal workspace or the top of the overview.
+2. Enter the remote device ID or select **Connect** in the recent devices list. Allow the popup and enter the remote device password. Choose **Open web client separately** to sign in on the independent site and bookmark it. Installations with the client disabled hide these controls.
+3. If prompted to switch sites, copy the device ID and sign back in at the displayed HTTPS workspace. HTTP, local IP addresses and aliases cannot substitute for `web-client.api-origin`. Check that `api-origin` and `public-origin` are distinct HTTPS origins if the client reports an invalid configuration.
+
+Browser sessions use static WSS relays. Map each static relay address and port returned by the ID server to the corresponding `wss://hostname/ws/relay` in `relay-wss-urls`. The browser must trust the hostname's certificate. Test WebRTC and managed geographic routing separately with desktop clients. The following sections retain the original implementation background.
+
 Kessoku v2.8.3 includes a repository-owned, MIT-licensed browser remote-
 desktop MVP. Its reviewed TypeScript source is in `web-client/`; release builds
 place only the reproducible production output in `resources/client`. It does

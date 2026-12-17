@@ -48,7 +48,7 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     container:
-      image: golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36
+      image: golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
     timeout-minutes: 20
     services:
       postgres:
@@ -87,7 +87,7 @@ jobs:
 
       - name: Verify dependency lock
         run: |
-          test "$(go version | awk '{print $3}')" = "go1.26.6"
+          test "$(go version | awk '{print $3}')" = "go1.26.12"
           test -s go.mod
           test -s go.sum
           mod_before="$(sha256sum go.mod)"
@@ -178,7 +178,7 @@ jobs:
   race:
     runs-on: ubuntu-24.04
     container:
-      image: golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36
+      image: golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -188,13 +188,13 @@ jobs:
 
       - name: Race test
         run: |
-          test "$(go version | awk '{print $3}')" = "go1.26.6"
+          test "$(go version | awk '{print $3}')" = "go1.26.12"
           go test -race -timeout=5m ./...
 
   security-evidence:
     runs-on: ubuntu-24.04
     container:
-      image: golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36
+      image: golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
     timeout-minutes: 15
     steps:
       - name: Checkout full history
@@ -212,7 +212,7 @@ jobs:
 
       - name: Scan reachable Go vulnerabilities
         run: |
-          test "$(go version | awk '{print $3}')" = "go1.26.6"
+          test "$(go version | awk '{print $3}')" = "go1.26.12"
           go run golang.org/x/vuln/cmd/govulncheck@v1.7.0 ./...
 
       - name: Scan Git history for secrets

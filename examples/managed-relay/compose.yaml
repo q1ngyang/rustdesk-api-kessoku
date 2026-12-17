@@ -1,0 +1,53 @@
+name: starry-managed-relay
+x-log: &bounded-log
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+services:
+  hbbr:
+    image: ${STARRY_IMAGE:?set the tested Starry 1.4.0 image}
+    command: ["hbbr"]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging: *bounded-log
+    environment:
+      KESSOKU_URL: ${KESSOKU_URL:?set the HTTPS API origin}
+      STARRY_PAIR_CODE_FILE: /run/secrets/pair.code
+    ports:
+      - "21117:21117/tcp"
+      - "127.0.0.1:21119:21119/tcp"
+    volumes:
+      - type: bind
+        source: ./data
+        target: /root
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./pair.code
+        target: /run/secrets/pair.code
+        read_only: true
+        bind: {create_host_path: false}
+
+  caddy:
+    profiles: ["caddy"]
+    image: caddy:2-alpine
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        : "$${RELAY_DOMAIN:?set RELAY_DOMAIN in .env before enabling Caddy}"
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:-}
+    depends_on: [hbbr]
+    restart: unless-stopped
+    logging: *bounded-log
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

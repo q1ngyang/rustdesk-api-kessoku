@@ -6,7 +6,7 @@
       </button>
     </el-tooltip>
     <el-dropdown trigger="click">
-      <button class="auth-preferences__button" type="button" :aria-label="T('ChangeLang')"><el-icon><Guide/></el-icon></button>
+      <button class="auth-preferences__button" type="button" :aria-label="T('ChangeLang')"><el-icon><LanguageIcon/></el-icon></button>
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item v-for="(language, key) in appStore.setting.langs" :key="key" :class="{ 'is-active-language': key === appStore.setting.lang }" @click="appStore.changeLang(key)">{{ language.name }}</el-dropdown-item>
@@ -17,9 +17,10 @@
 </template>
 
 <script setup>
+import LanguageIcon from '@/components/common/LanguageIcon.vue'
 import { watch } from 'vue'
 import { useDark } from '@vueuse/core'
-import { Guide, Moon, Sunny } from '@element-plus/icons-vue'
+import { Moon, Sunny } from '@element-plus/icons-vue'
 import { useAppStore } from '@/store/app'
 import { T } from '@/utils/i18n'
 import { writeSharedPreference } from '@/utils/themeAssets'

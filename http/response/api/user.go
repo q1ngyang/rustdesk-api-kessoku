@@ -5,6 +5,7 @@ import (
 
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/global"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/model"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/service"
 )
 
 /*
@@ -47,7 +48,7 @@ func (up *UserPayload) FromUser(user *model.User) *UserPayload {
 		up.DisplayName = user.Username
 	}
 	if strings.HasPrefix(user.Avatar, "/media/avatars/") && !strings.Contains(user.Avatar, "..") {
-		up.Avatar = strings.TrimRight(global.Config.Rustdesk.ApiServer, "/") + user.Avatar
+		up.Avatar = strings.TrimRight(service.CurrentPolicy(&global.Config).ClientAPI, "/") + user.Avatar
 	}
 	return up
 }

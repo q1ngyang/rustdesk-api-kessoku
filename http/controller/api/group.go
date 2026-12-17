@@ -20,6 +20,7 @@ type Group struct {
 // @Accept  json
 // @Produce  json
 // @Param page query int false "页码"
+// @Param current query int false "客户端页码，兼容 page"
 // @Param pageSize query int false "每页数量"
 // @Param status query int false "状态"
 // @Param accessible query string false "accessible"
@@ -29,7 +30,7 @@ type Group struct {
 // @Security BearerAuth
 func (g *Group) Users(c *gin.Context) {
 	q := &apiReq.UserListQuery{}
-	err := c.ShouldBindQuery(&q)
+	err := c.ShouldBindQuery(q)
 	if err != nil {
 		response.Error(c, err.Error())
 		return
@@ -39,10 +40,12 @@ func (g *Group) Users(c *gin.Context) {
 	userList := &model.UserList{}
 	if !service.AllService.UserService.IsSuperAdmin(u) && gr.Type != model.GroupTypeShare {
 		//仅能获取到自己
-		userList.Users = append(userList.Users, u)
+		if q.PageNumber() <= 1 {
+			userList.Users = append(userList.Users, u)
+		}
 		userList.Total = 1
 	} else {
-		userList = service.AllService.UserService.ListByGroupId(u.GroupId, q.Page, q.PageSize)
+		userList = service.AllService.UserService.ListByGroupId(u.GroupId, q.PageNumber(), q.PageSize)
 	}
 
 	data := make([]*apiResp.UserPayload, 0, len(userList.Users))
@@ -69,6 +72,7 @@ func (g *Group) Users(c *gin.Context) {
 // @Accept  json
 // @Produce  json
 // @Param page query int false "页码"
+// @Param current query int false "客户端页码，兼容 page"
 // @Param pageSize query int false "每页数量"
 // @Param status query int false "状态"
 // @Param accessible query string false "accessible"
@@ -79,7 +83,7 @@ func (g *Group) Users(c *gin.Context) {
 func (g *Group) Peers(c *gin.Context) {
 	u := service.AllService.UserService.CurUser(c)
 	q := &apiReq.PeerListQuery{}
-	err := c.ShouldBindQuery(&q)
+	err := c.ShouldBindQuery(q)
 	if err != nil {
 		response.Error(c, err.Error())
 		return
@@ -99,12 +103,16 @@ func (g *Group) Peers(c *gin.Context) {
 		namesById[user.Id] = user.Username
 		userIds = append(userIds, user.Id)
 	}
-	dGroupNameById := make(map[uint]string)
-	allGroup := service.AllService.GroupService.DeviceGroupList(1, 999, nil)
-	for _, group := range allGroup.DeviceGroups {
+	peerList := service.AllService.PeerService.ListByUserIds(userIds, q.PageNumber(), q.PageSize)
+	groups, err := service.AllService.GroupService.DeviceGroupsForPeers(peerList.Peers)
+	if err != nil {
+		response.Error(c, response.TranslateMsg(c, "SystemError"))
+		return
+	}
+	dGroupNameById := make(map[uint]string, len(groups))
+	for _, group := range groups {
 		dGroupNameById[group.Id] = group.Name
 	}
-	peerList := service.AllService.PeerService.ListByUserIds(userIds, q.Page, q.PageSize)
 	data := make([]*apiResp.GroupPeerPayload, 0, len(peerList.Peers))
 	for _, peer := range peerList.Peers {
 		uname, ok := namesById[peer.UserId]
@@ -133,6 +141,7 @@ func (g *Group) Peers(c *gin.Context) {
 // @Accept  json
 // @Produce  json
 // @Param page query int false "页码"
+// @Param current query int false "客户端页码，兼容 page"
 // @Param pageSize query int false "每页数量"
 // @Param status query int false "状态"
 // @Param accessible query string false "accessible"
@@ -146,10 +155,17 @@ func (g *Group) Device(c *gin.Context) {
 		response.Error(c, "Permission denied")
 		return
 	}
-	allGroup := service.AllService.GroupService.DeviceGroupList(1, 999, nil)
-
+	q := &apiReq.UserListQuery{}
+	if err := c.ShouldBindQuery(q); err != nil {
+		response.Error(c, err.Error())
+		return
+	}
+	if q.PageSize == 0 {
+		q.PageSize = 999 // Preserve the unpaged device-list response size.
+	}
+	groups := service.AllService.GroupService.DeviceGroupList(q.PageNumber(), q.PageSize, nil)
 	c.JSON(http.StatusOK, response.DataResponse{
-		Total: 0,
-		Data:  allGroup.DeviceGroups,
+		Total: uint(groups.Total),
+		Data:  groups.DeviceGroups,
 	})
 }

@@ -57,6 +57,7 @@ export function useRepositories (api_type = 'my') {
   const formVisible = ref(false)
   const formData = reactive({
     id: 0,
+    ...(api_type==='admin'?{user_id:null}:{}),
     name: '',
   })
 

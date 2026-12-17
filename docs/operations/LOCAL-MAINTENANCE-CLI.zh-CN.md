@@ -1,6 +1,6 @@
 # 本地维护 CLI
 
-Kessoku v3.0.7 为 S6 supervisor 与人工救援提供有边界的本地命令面。这些都是进程本地
+Kessoku v3.1.0 为 S6 supervisor 与人工救援提供有边界的本地命令面。这些都是进程本地
 Cobra 命令；没有对应的恢复 HTTP 路由、任意 SQL、shell 或任意文件读取能力。
 
 [English](LOCAL-MAINTENANCE-CLI.md)
@@ -11,10 +11,11 @@ Cobra 命令；没有对应的恢复 HTTP 路由、任意 SQL、shell 或任意�
 | --- | --- | --- | --- |
 | `version` | 不加载 | 不打开 | 无 |
 | `config validate` | 解析并检查引用 | 不打开 | 无 |
+| `fleet image-status --node UUID` | 解析 | 只读连接，不接受工作进程升级节点 | 无 |
 | `database status` | 解析 | 只读连接 | 无 |
 | `database migrate` | 解析 | 读写连接及排他迁移锁 | 仅 schema 迁移 |
-| `maintenance recover-admin` | 解析 | 必须精确 schema 313 | 一个审计事务 |
-| `maintenance reset-2fa` | 解析 | 必须精确 schema 313 | 一个审计事务 |
+| `maintenance recover-admin` | 解析 | 必须精确 schema 327 | 一个审计事务 |
+| `maintenance reset-2fa` | 解析 | 必须精确 schema 327 | 一个审计事务 |
 
 所有命令支持 `--json`；每个 JSON 对象都含 `schema_version: 1`。JSON 只写 stdout，人工
 诊断写 stderr。结构化输出不包含密码、密码哈希、Token、TOTP 密钥、私钥或完整 DSN。

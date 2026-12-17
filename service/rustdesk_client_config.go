@@ -31,13 +31,14 @@ func RustDeskClientConfigurationFor(cfg *config.Config) RustDeskClientConfigurat
 	if cfg == nil {
 		return RustDeskClientConfiguration{}
 	}
-	key := strings.TrimSpace(cfg.Rustdesk.Key)
+	policy := CurrentPolicy(cfg)
+	key := strings.TrimSpace(RuntimeConfig(cfg).Rustdesk.Key)
 	result := RustDeskClientConfiguration{
-		IDServer: strings.TrimSpace(cfg.Rustdesk.IdServer),
+		IDServer: policy.ClientID,
 		// The portable configuration deliberately leaves Relay blank. The ID
 		// server then selects a compatible native/WSS/mixed relay automatically.
 		RelayServer: "",
-		APIServer:   strings.TrimSpace(cfg.Rustdesk.ApiServer),
+		APIServer:   policy.ClientAPI,
 		Key:         key,
 	}
 	// Keep relay empty in the portable string. Official clients will use the

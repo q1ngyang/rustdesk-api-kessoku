@@ -1,7 +1,7 @@
 import { systemSettings, updateSystemSettings } from '@/api/config'
 
 export const systemSettingDefaults = Object.freeze({
-  announcement: '',
+  announcement: '', team_announcement: '', team_announcement_mode: '',
   geoip_enabled: true,
   geoip_city_url: 'https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-City.mmdb',
   geoip_country_url: 'https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-Country.mmdb',
@@ -20,22 +20,19 @@ export const systemSettingDefaults = Object.freeze({
   control_audit_retention_days: 0,
 })
 
-export const loadSystemSettingForm = async form => {
-  Object.assign(form, systemSettingDefaults, (await systemSettings()).data || {})
-}
 
-export const saveSystemSettingForm = form => updateSystemSettings({
-  announcement: form.announcement,
-  geoip_enabled: form.geoip_enabled,
-  geoip_city_url: form.geoip_city_url,
-  geoip_country_url: form.geoip_country_url,
-  geoip_asn_url: form.geoip_asn_url,
-  geoip_update_hours: form.geoip_update_hours,
-  web_login_hours: form.web_login_hours,
-  client_login_hours: form.client_login_hours,
-  user_token_retention_days: form.user_token_retention_days,
-  login_log_retention_days: form.login_log_retention_days,
-  audit_conn_retention_days: form.audit_conn_retention_days,
-  audit_file_retention_days: form.audit_file_retention_days,
-  control_audit_retention_days: form.control_audit_retention_days,
-})
+const originals = new WeakMap()
+export const loadSystemSettingForm = async form => {
+  const {data} = await systemSettings()
+  Object.assign(form,systemSettingDefaults,data)
+  originals.set(form,{...form})
+}
+export const saveSystemSettingForm = async form => {
+  const base=originals.get(form)
+  if(!base) throw new Error('Settings unavailable')
+  const patch={revision:base.revision}
+  for(const key of ['announcement','announcement_mode','team_announcement','team_announcement_mode','geoip_enabled','geoip_city_url','geoip_country_url','geoip_asn_url','geoip_update_hours']){
+    if(form[key]!==base[key])patch[key]=form[key]
+  }
+  if(Object.keys(patch).length>1)await updateSystemSettings(patch)
+}

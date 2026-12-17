@@ -1,165 +1,399 @@
 {
-  "Login": {
-    "One": "Login"
+  "APIOriginLabel": {
+    "One": "Confirm the Kessoku URL"
   },
-  "Logout": {
-    "One": "Logout"
+  "APIServer": {
+    "One": "API server"
   },
-  "Register": {
-    "One": "Register"
+  "ASNDatabaseURL": {
+    "One": "GeoLite2 ASN MMDB URL"
   },
-  "Confirm": {
-    "One": "Confirm"
+  "ASNHelp": {
+    "One": "Enter an ASN from 1 to 4294967295, with or without AS."
   },
-  "Username": {
-    "One": "Username"
+  "About": {
+    "One": "About"
   },
-  "Password": {
-    "One": "Password"
+  "AboutDescription": {
+    "One": "Kessoku manages users, devices, address books, audit records and site appearance. Starry handles connections, relay selection and WebSocket access."
   },
-  "LoginSuccess": {
-    "One": "Login Success"
+  "AboutService": {
+    "One": "About the service"
   },
-  "ForgotPassword": {
-    "One": "Forgot Password"
+  "AccessAbsent": {
+    "One": "Device not registered here"
   },
-  "ResetPassword": {
-    "One": "Reset Password"
+  "AccessAllow": {
+    "One": "Unblock device"
   },
-  "ChangePassword": {
-    "One": "Change Password"
+  "AccessAllowed": {
+    "One": "Allowed"
   },
-  "Userinfo": {
-    "One": "User Info"
+  "AccessBlock": {
+    "One": "Block device"
   },
-  "ParamRequired": {
-    "One": "{param} is required"
+  "AccessBlocked": {
+    "One": "Blocked"
   },
-  "HasBind": {
-    "One": "Has bind"
+  "AccessBoundary": {
+    "One": "In compatibility mode, blocking prevents registration and incoming connections. The device may still start remote sessions or transfers. Existing sessions may continue."
   },
-  "NoBind": {
-    "One": "No bind"
+  "AccessDisabled": {
+    "One": "Server disabled"
   },
-  "UnBind": {
-    "One": "UnBind"
+  "AccessEnable": {
+    "One": "Check the server connection and enable peer_access_enabled in a compatible Starry Agent."
   },
-  "ToBind": {
-    "One": "To Bind"
+  "AccessFound": {
+    "One": "Verified by server"
   },
-  "Confirm?": {
-    "One": "{param} Confirm?"
+  "AccessGuest": {
+    "One": "Signed out"
   },
-  "Cancel": {
-    "One": "Cancel"
+  "AccessIncomplete": {
+    "One": "Change pending. Check each server and try again."
   },
-  "Platform": {
-    "One": "Platform"
+  "AccessInspect": {
+    "One": "Check device access"
   },
-  "Status": {
-    "One": "Status"
+  "AccessManual": {
+    "One": "Awaiting device"
+  },
+  "AccessNoRead": {
+    "One": "Status unavailable"
+  },
+  "AccessPaths": {
+    "One": "Connection type"
+  },
+  "AccessPending": {
+    "One": "Pending"
+  },
+  "AccessReadHelp": {
+    "One": "Check that the Starry server and Agent support status checks and enable device access control."
+  },
+  "AccessReady": {
+    "One": "Ready to receive"
+  },
+  "AccessReadyHint": {
+    "One": "This is the current signaling status. Wait for the client to register again after unblocking it."
+  },
+  "AccessRestored": {
+    "One": "Access restored. Wait for the client to register again before connecting."
+  },
+  "AccessRetry": {
+    "One": "Retry access change"
+  },
+  "AccessScope": {
+    "One": "Access scope"
+  },
+  "AccessSigned": {
+    "One": "Signed in"
+  },
+  "AccessStrict": {
+    "One": "This center requires source verification. The stock client may be unable to initiate connections."
+  },
+  "AccessTimeout": {
+    "One": "No acknowledgment"
+  },
+  "AccessUnsupported": {
+    "One": "Access management not enabled"
+  },
+  "AccessWaiting": {
+    "One": "Waiting for registration"
+  },
+  "Account": {
+    "One": "Account"
+  },
+  "AccountAndSecurity": {
+    "One": "Account and security"
+  },
+  "AccountGrant": {
+    "One": "Web connection approval"
+  },
+  "AccountLink": {
+    "One": "Link external account"
+  },
+  "AccountProtected": {
+    "One": "Session protected by your configured server"
+  },
+  "Action": {
+    "One": "Action"
   },
   "Actions": {
     "One": "Actions"
   },
-  "Filter": {
-    "One": "Filter"
+  "Active": {
+    "One": "Active"
+  },
+  "ActiveCount": {
+    "One": "Unexpired, unrevoked sessions"
+  },
+  "Actor": {
+    "One": "Actor"
+  },
+  "AdaptiveRole": {
+    "One": "Test plan"
+  },
+  "AdaptiveSimulationFlow": {
+    "One": "Try {primary} first. If quality is low, also test {expansion}."
   },
   "Add": {
     "One": "Add"
   },
-  "Hostname": {
-    "One": "Hostname"
+  "AddBook": {
+    "One": "New address book"
+  },
+  "AddException": {
+    "One": "Reroute exceptions"
+  },
+  "AddItem": {
+    "One": "Add {item}"
+  },
+  "AddRelayHere": {
+    "One": "Add or pair a server in Relay nodes"
+  },
+  "AddRule": {
+    "One": "Add Rule"
+  },
+  "AddToAddressBook": {
+    "One": "Add To Address Book"
+  },
+  "AddToConfig": {
+    "One": "Add to configuration draft"
+  },
+  "AddressBook": {
+    "One": "Address Book"
+  },
+  "AddressBookCollection": {
+    "One": "Address book"
+  },
+  "AddressBookManage": {
+    "One": "Address Books"
+  },
+  "AddressBookName": {
+    "One": "Address Book Name"
+  },
+  "AddressBookNameManage": {
+    "One": "Address Book Names"
+  },
+  "AddressBooks": {
+    "One": "Address books"
+  },
+  "AdminAccessScope": {
+    "One": "Management scope"
+  },
+  "AdminAccessScopeDescription": {
+    "One": "Assign the users, groups, shared address books and ID devices this administrator can manage."
+  },
+  "AdminBrand": {
+    "One": "Administration console"
+  },
+  "AdminGroupDN": {
+    "One": "Administrator group DN"
+  },
+  "AdminIcon": {
+    "One": "Shared icon"
+  },
+  "AdminLogo": {
+    "One": "Shared logo"
+  },
+  "AdminOverviewDescription": {
+    "One": "View team members and devices, and manage access."
+  },
+  "AdminScopeHint": {
+    "One": "Only users and devices in your scope are shown."
+  },
+  "Administrator": {
+    "One": "Administrator"
+  },
+  "AdmissionUnavailable": {
+    "One": "The center could not confirm relay admission. The batch stopped. Check the agent version, read permissions and relay connectivity."
+  },
+  "Advanced": {
+    "One": "Advanced"
+  },
+  "AlertWebhook": {
+    "One": "Alert webhook"
   },
   "Alias": {
     "One": "Alias"
   },
-  "Hash": {
-    "One": "Hash"
+  "AllDevicesDescription": {
+    "One": "Review devices across all managed users"
   },
-  "Tags": {
-    "One": "Tags"
+  "AllItems": {
+    "One": "View all"
   },
-  "Edit": {
-    "One": "Edit"
+  "AllUsersDescription": {
+    "One": "Manage accounts, access and status"
   },
-  "Delete": {
-    "One": "Delete"
+  "AllocationSimulation": {
+    "One": "Preview a route by IP"
   },
-  "Create": {
-    "One": "Create"
+  "AllowGroupDN": {
+    "One": "Allowed group DN"
   },
-  "Update": {
-    "One": "Update"
+  "AllowPopups": {
+    "One": "Allow pop-ups for this site and try again."
   },
-  "LoginName": {
-    "One": "Login Name"
+  "AllowScope": {
+    "One": "The client will register again automatically. If it still appears offline, retry later or restart RustDesk on that device."
   },
-  "Submit": {
-    "One": "Submit"
+  "AlreadyHaveAccount": {
+    "One": "Already have an account?"
   },
-  "OperationSuccess": {
-    "One": "Operation Success"
+  "AlwaysCaptcha": {
+    "One": "Every sign-in"
   },
-  "Owner": {
-    "One": "Owner"
+  "Announcement": {
+    "One": "Announcement"
   },
-  "Name": {
-    "One": "Name"
+  "AnnouncementContent": {
+    "One": "Announcement content (Markdown)"
   },
-  "Color": {
-    "One": "Color"
+  "AnnouncementHelp": {
+    "One": "Set separate notices for personal and team overviews."
   },
-  "CreatedAt": {
-    "One": "Created At"
+  "AnnouncementSettings": {
+    "One": "Announcement settings"
   },
-  "UpdatedAt": {
-    "One": "Updated At"
+  "AnnouncementSettingsDescription": {
+    "One": "Publish the administrator message shown prominently on every user's Overview."
   },
-  "Memory": {
-    "One": "Memory"
+  "AppID": {
+    "One": "Client ID"
   },
-  "Os": {
-    "One": "Os"
+  "AppSecret": {
+    "One": "Client secret"
   },
-  "Uuid": {
-    "One": "Uuid"
+  "ApplyConfigAction": {
+    "One": "Apply settings"
   },
-  "Version": {
-    "One": "Version"
+  "ApplyCrop": {
+    "One": "Apply crop"
   },
-  "Type": {
-    "One": "Type"
+  "ApplyExactPlan": {
+    "One": "Apply exact reviewed plan"
   },
-  "Group": {
-    "One": "Group"
+  "ApplyLinks": {
+    "One": "Apply and reload"
   },
-  "CommonGroup": {
-    "One": "Common Group"
+  "ApprovedManifest": {
+    "One": "Map each full version to the verified SHA-256 digest in lowercase hex (64 characters). Docker mounts /approved read-only."
   },
-  "CommonGroupNote": {
-    "One": "Only admins can see group members and their devices"
+  "AreaNameAF": {
+    "One": "Africa"
   },
-  "SharedGroup": {
-    "One": "Shared Group"
+  "AreaNameAN": {
+    "One": "Antarctica"
   },
-  "SharedGroupNote": {
-    "One": "All users can see group members and their devices"
+  "AreaNameAS": {
+    "One": "Asia"
   },
-  "Nickname": {
-    "One": "Nickname"
+  "AreaNameEU": {
+    "One": "Europe"
   },
-  "UserTags": {
-    "One": "User Tags"
+  "AreaNameNA": {
+    "One": "North America"
   },
-  "UserAddressBook": {
-    "One": "User Address Book"
+  "AreaNameOC": {
+    "One": "Oceania"
   },
-  "IsAdmin": {
-    "One": "Is Admin"
+  "AreaNameSA": {
+    "One": "South America"
   },
-  "PleaseInputNewPassword": {
-    "One": "Please input new password"
+  "AttemptWindow": {
+    "One": "Time window for failed attempts"
+  },
+  "Audit": {
+    "One": "Audit"
+  },
+  "AuditConnLog": {
+    "One": "Connection Log"
+  },
+  "AuditFileLog": {
+    "One": "File Log"
+  },
+  "AuditLocalAddress": {
+    "One": "Only a loopback address was reported"
+  },
+  "AuditReportedName": {
+    "One": "Client name"
+  },
+  "AuditRequested": {
+    "One": "Request submitted"
+  },
+  "AuditScope": {
+    "One": "Filter requests and node responses by component. For process output, see"
+  },
+  "AuthIntroduction": {
+    "One": "Manage devices, users, address books and service health together, then start and audit secure RustDesk connections"
+  },
+  "AuthMetricAllowed": {
+    "One": "Verified"
+  },
+  "AuthMetricAllowedHelp": {
+    "One": "Connections with verified tokens. Connections allowed only in audit mode are counted separately."
+  },
+  "AuthMetricAttempts": {
+    "One": "Total checks"
+  },
+  "AuthMetricAttemptsHelp": {
+    "One": "All connections checked since Starry started or the counters were reset, including audit decisions."
+  },
+  "AuthMetricAuditWouldDeny": {
+    "One": "Allowed in audit mode only"
+  },
+  "AuthMetricAuditWouldDenyHelp": {
+    "One": "These connections passed in audit mode and would be blocked in enforcement mode."
+  },
+  "AuthMetricCacheHits": {
+    "One": "Cached results"
+  },
+  "AuthMetricCacheHitsHelp": {
+    "One": "Times Starry reused a cached result without querying Kessoku again."
+  },
+  "AuthMetricDenied": {
+    "One": "Blocked"
+  },
+  "AuthMetricDeniedHelp": {
+    "One": "Connections blocked in enforcement mode because a token was missing, invalid or lacked permissions."
+  },
+  "AuthMetricIntrospectionFailures": {
+    "One": "Online verification errors"
+  },
+  "AuthMetricIntrospectionFailuresHelp": {
+    "One": "Timeouts, authentication failures or invalid responses. Check the network and certificates if this keeps rising."
+  },
+  "AuthMetricIntrospectionRequests": {
+    "One": "Online verification requests"
+  },
+  "AuthMetricIntrospectionRequestsHelp": {
+    "One": "Requests from Starry to Kessoku to check token and session status."
+  },
+  "AuthTotals": {
+    "One": "Counters reset when hbbs restarts. Allowed connections can increase even with token checks off."
+  },
+  "AuthenticationMetricHelp": {
+    "One": "Total for “{name}” reported by Starry."
+  },
+  "AuthenticationMetrics": {
+    "One": "Authentication metrics"
+  },
+  "AuthenticatorCode": {
+    "One": "Authenticator code"
+  },
+  "AuthenticatorName": {
+    "One": "Service name in the authenticator"
+  },
+  "AuthenticatorSecret": {
+    "One": "Authenticator secret"
+  },
+  "AuthorizationCompleted": {
+    "One": "Authorization completed"
+  },
+  "AuthorizationRequest": {
+    "One": "Authorization request"
   },
   "AutoRegister": {
     "One": "Auto Register"
@@ -167,127 +401,929 @@
   "AutoRegisterNote": {
     "One": "If Enable,An account will be automatically registered when a user logs in with OAuth without binding an existing account"
   },
-  "ThirdName": {
-    "One": "Third Name"
+  "AutoRouteHelp": {
+    "One": "Keep existing rules and fill gaps with local, same-continent and other nodes in that order. For different countries the first matching side wins."
   },
-  "Close": {
-    "One": "Close"
+  "AutomaticRelay": {
+    "One": "Blank (automatic)"
   },
-  "OauthBinding": {
-    "One": "You are authorizing the binding"
+  "AutomaticUpdateInterval": {
+    "One": "Automatic update interval"
   },
-  "OauthLogining": {
-    "One": "You are authorizing the login"
+  "Available": {
+    "One": "Available"
   },
-  "OauthCloseNote": {
-    "One": "If it is not authorized by you, please close the page directly"
+  "AvailableRelayNodes": {
+    "One": "Available relay nodes"
   },
-  "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "Operation Success,Close after 3 seconds"
+  "AvatarCrop": {
+    "One": "Crop avatar"
   },
-  "ConfirmOauth": {
-    "One": "Confirm OAuth"
+  "AvatarUpdated": {
+    "One": "Avatar updated"
   },
-  "Device": {
-    "One": "Device"
+  "AvatarUploadFailed": {
+    "One": "Avatar upload failed. Please select a PNG, JPEG or WebP image under the configured size limit."
+  },
+  "Back": {
+    "One": "Back"
+  },
+  "BackLoginAction": {
+    "One": "Back to sign in"
+  },
+  "BackToUsers": {
+    "One": "Back to users"
+  },
+  "BackToWorkspace": {
+    "One": "Back to workspace"
+  },
+  "BackupCopy": {
+    "One": "Encrypt a copy of the entire persistent root, .env, templates, image versions and each relay’s data folder. Preserve owners and permissions. Take consistent external database backups."
+  },
+  "BackupRestore": {
+    "One": "For import or migration restore the same snapshot to an empty folder and restore external databases. Start matching images with the new path. Verify users, devices, key fingerprints and relays."
+  },
+  "BackupRollback": {
+    "One": "Never let both installations write at once. To roll back, stop the new service, retain its data, restore the full old snapshot and check revoked nodes."
+  },
+  "BackupStart": {
+    "One": "For a backup, restart in place. For migration leave the old installation stopped."
+  },
+  "BackupStop": {
+    "One": "Pause all writes in a maintenance window and stop services from the Compose folder."
+  },
+  "BadPeer": {
+    "One": "Check the device ID"
+  },
+  "BanHint": {
+    "One": "Counted per IP, including incorrect image codes. Defaults to 10."
+  },
+  "BanLimit": {
+    "One": "Failed attempts before temporarily blocking sign-in"
+  },
+  "BaseDN": {
+    "One": "Search base DN"
+  },
+  "BaseGeneration": {
+    "One": "Base generation"
+  },
+  "BasicSignIn": {
+    "One": "Sign-in methods"
+  },
+  "BatchAddToAB": {
+    "One": "Batch Add To Address Book"
+  },
+  "BatchDelete": {
+    "One": "Batch Delete"
+  },
+  "BatchEditTags": {
+    "One": "Batch Edit Tags"
+  },
+  "BatchPreflight": {
+    "One": "Checking update and rollback packages on all targets"
+  },
+  "BinaryFresh": {
+    "One": "For a fresh install run this as root, or use the temporary start below. Choose one method."
+  },
+  "Bind": {
+    "One": "Bind"
+  },
+  "BindDN": {
+    "One": "Bind DN"
+  },
+  "BindPassword": {
+    "One": "Bind password"
+  },
+  "BindingCompleted": {
+    "One": "Account binding completed"
+  },
+  "BindingRequest": {
+    "One": "Account binding"
+  },
+  "BlockScope": {
+    "One": "In compatibility mode, blocking prevents registration and incoming connections. The device may still start remote sessions or transfers. Existing sessions may continue."
+  },
+  "BlockWindow": {
+    "One": "Block duration"
+  },
+  "BodyCopy": {
+    "One": "Introduction"
+  },
+  "BookHint": {
+    "One": "Older clients use /ab/personal. Turning it off stops returning a book ID and keeps saved devices and contacts."
+  },
+  "BothClientIPsRequired": {
+    "One": "Both client IP addresses are required"
+  },
+  "Branding": {
+    "One": "Branding"
+  },
+  "BrandingDescription": {
+    "One": "Manage deployment identity for the sign-in page, administration console, and Web Client from one place."
+  },
+  "BriefView": {
+    "One": "Summary"
+  },
+  "BrowserSetup": {
+    "One": "Web client URL"
+  },
+  "Cancel": {
+    "One": "Cancel"
+  },
+  "Candidate": {
+    "One": "Candidate"
+  },
+  "CandidateDigest": {
+    "One": "Candidate digest"
+  },
+  "CandidateOrder": {
+    "One": "Test order"
+  },
+  "CannotOpenSchemaForm": {
+    "One": "Check the YAML before opening the visual editor. {message}"
+  },
+  "Captcha": {
+    "One": "Captcha"
+  },
+  "CaptchaHint": {
+    "One": "At this limit the client must wait for failures from its IP to expire. −1 uses only temporary blocks. 0 blocks client password sign-in."
+  },
+  "CaptchaLimit": {
+    "One": "Client sign-in failure limit"
+  },
+  "CenterHelp": {
+    "One": "Enable a centre to see its status. Turn on node management to sync relay settings and accept reports."
+  },
+  "CenterLinksHint": {
+    "One": "Access, node management and alerts"
+  },
+  "CenterPurpose": {
+    "One": "This file belongs to the selected Starry centre. Its hbbs service helps devices connect and uses the file for authentication, static relays and default routing."
+  },
+  "CentersImpact": {
+    "One": "Turning off node management stops sync. Nodes stop accepting new connections when their leases expire."
+  },
+  "CentreCombined": {
+    "One": "If live contains manifest.json, startup verifies the files. Back up the entire directory. Test and switch over to a separate deployment, keeping the original for rollback. Leave the originals and manifest intact."
+  },
+  "CentreEdit": {
+    "One": "Back up the live file. Compare it with the validated draft, apply only reviewed changes and preserve ownership and permissions. Share configuration privately."
+  },
+  "CentreLatency": {
+    "One": "Probe latency from centre"
+  },
+  "CentreLocate": {
+    "One": "Combined deployment · Active file"
+  },
+  "CentreManual": {
+    "One": "How do I update the centre manually in read-only mode?"
+  },
+  "CentreOther": {
+    "One": "Standalone deployments · Check that hbbs and the Agent use the same file"
+  },
+  "CentreReload": {
+    "One": "Restart hbbs during maintenance. New connections may pause briefly. For a Compose service named hbbs, run in the deployment directory"
+  },
+  "CentreVerify": {
+    "One": "Refresh and check the file and deployment status. If startup fails, restore the backup and restart."
+  },
+  "CentreWriteSteps": {
+    "One": "Validate your draft, create a plan and review the impact and rollback steps before applying. Reload reads the file on disk and leaves your draft unsaved."
+  },
+  "CertScope": {
+    "One": "This lists trusted CAs and Kessoku certificates. Combined deployment tools also check the Agent certificate. Renew public HTTPS at the proxy."
+  },
+  "Change": {
+    "One": "Change"
   },
   "ChangeLang": {
     "One": "Change language"
   },
-  "My": {
-    "One": "My"
+  "ChangeLogLevel": {
+    "One": "Change log level"
   },
-  "Info": {
-    "One": "Info"
+  "ChangePassword": {
+    "One": "Change Password"
   },
-  "AddressBooks": {
-    "One": "Address Books"
+  "Check your IdP docs, without": {
+    "One": "Use the issuer from your IdP documentation, without"
   },
-  "System": {
-    "One": "System"
+  "CheckGeneration": {
+    "One": "Active generation or digest does not match. Check the operation before retrying."
   },
-  "PeerManage": {
-    "One": "Peers"
+  "CheckLinks": {
+    "One": "Check and preview"
   },
-  "AddressBookManage": {
-    "One": "Address Books"
+  "CheckNodeHost": {
+    "One": "Enter a hostname or IP address, optionally followed by a port, e.g. relay.example.com:21117."
   },
-  "GroupManage": {
-    "One": "Groups"
+  "CheckNodeWSS": {
+    "One": "Use the format wss://host/ws/relay."
   },
-  "UserManage": {
-    "One": "Users"
+  "CheckPackageHint": {
+    "One": "Check the approved list, target file and previous version on this relay before retrying."
   },
-  "UserAdd": {
-    "One": "User Add"
+  "ChooseAlternative": {
+    "One": "Choose a different relay or order for exceptions."
   },
-  "UserEdit": {
-    "One": "User Edit"
+  "ChooseColor": {
+    "One": "Choose a color"
   },
-  "TagsManage": {
-    "One": "Tags"
+  "ChooseEndpoints": {
+    "One": "Enter at least one condition."
   },
-  "OauthManage": {
-    "One": "OAuth"
+  "ChooseIdentityProvider": {
+    "One": "Choose your identity provider to continue."
   },
-  "LoginLog": {
-    "One": "Login Log"
+  "City": {
+    "One": "City"
   },
-  "LastOnlineTime": {
-    "One": "Last Online Time"
+  "CityDatabaseURL": {
+    "One": "GeoLite2 City MMDB URL"
   },
-  "JustNow": {
-    "One": "Just Now"
+  "ClearSearchFilters": {
+    "One": "Clear search and filters"
   },
-  "MinutesAgo": {
-    "One": "{param} Minute Ago",
-    "Other": "{param} Minutes Ago"
+  "ClientAIP": {
+    "One": "Client A IP"
   },
-  "HoursAgo": {
-    "One": "{param} Hour Ago",
-    "Other": "{param} Hours Ago"
+  "ClientAPIHelp": {
+    "One": "Enter an HTTPS origin, e.g. https://api.example.com"
+  },
+  "ClientBIP": {
+    "One": "Client B IP"
+  },
+  "ClientConfigurationIncomplete": {
+    "One": "Service connection details are incomplete"
+  },
+  "ClientConfigurationStepOne": {
+    "One": "Open RustDesk settings and go to Network or ID/Relay server settings."
+  },
+  "ClientConfigurationStepThree": {
+    "One": "Save and check that both devices use the same service. You can usually leave the relay server blank."
+  },
+  "ClientConfigurationStepTwo": {
+    "One": "Scan the QR code, paste the configuration string, or enter ID, API and Key individually."
+  },
+  "ClientDefault": {
+    "One": "Default sign-in duration"
+  },
+  "ClientDesktop": {
+    "One": "Desktop"
+  },
+  "ClientExportHelp": {
+    "One": "Verify the addresses before saving. The About page and QR code will use them. Existing clients must import them again. Browser and OAuth endpoints stay unchanged."
+  },
+  "ClientIDHelp": {
+    "One": "Enter host and port, e.g. id.example.com:21116"
+  },
+  "ClientImpact": {
+    "One": "New pages and exports will use these addresses. Check the reverse proxy settings too."
+  },
+  "ClientLinksHint": {
+    "One": "Static relay and web access"
+  },
+  "ClientLoginValidity": {
+    "One": "RustDesk client login"
+  },
+  "ClientLoginValidityHelp": {
+    "One": "Applies to official desktop and mobile clients."
+  },
+  "ClientRelayHint": {
+    "One": "This relay serves native clients only. Web connections are off."
+  },
+  "ClientRelayOnly": {
+    "One": "Client only"
+  },
+  "ClientType": {
+    "One": "Client type"
+  },
+  "Close": {
+    "One": "Close"
+  },
+  "CloseTime": {
+    "One": "Close Time"
+  },
+  "Code": {
+    "One": "Code"
+  },
+  "CodeIssued": {
+    "One": "Pairing code created"
+  },
+  "Color": {
+    "One": "Color"
+  },
+  "Columns": {
+    "One": "Columns"
+  },
+  "Comment": {
+    "One": "Comment"
+  },
+  "Common": {
+    "One": "Common"
+  },
+  "CommonGroup": {
+    "One": "Common Group"
+  },
+  "CommonGroupNote": {
+    "One": "Only admins can see group members and their devices"
+  },
+  "CommonTasksDescription": {
+    "One": "Continue with common tasks"
+  },
+  "CompareHint": {
+    "One": "Enter both measured round-trip times, including third-country relays. Planning score equals their sum plus a quarter of the difference. Blank pairs are skipped."
+  },
+  "CompareHops": {
+    "One": "Compare cross-region paths"
+  },
+  "Compatibility": {
+    "One": "Client compatibility"
+  },
+  "ConfigDriftDetected": {
+    "One": "Disk/runtime drift detected. Reconcile before applying another change."
+  },
+  "ConfigReload": {
+    "One": "Restart required"
+  },
+  "Configuration": {
+    "One": "Configuration"
+  },
+  "ConfigurationRootMapping": {
+    "One": "Configuration root must be a mapping"
+  },
+  "ConfigurationString": {
+    "One": "One-click configuration string"
+  },
+  "ConfigurationStringDescription": {
+    "One": "Contains the ID server, API server and key; relay remains automatic"
+  },
+  "ConfigureLinks": {
+    "One": "View and configure"
+  },
+  "ConfiguredAuth": {
+    "One": "Configured mode"
+  },
+  "ConfiguredAuthHelp": {
+    "One": "Off skips token checks. Audit records failed checks. Enforce blocks connections that fail."
+  },
+  "Confirm": {
+    "One": "Confirm"
+  },
+  "Confirm?": {
+    "One": "{param} Confirm?"
+  },
+  "ConfirmApplyPlan": {
+    "One": "{risk}Apply plan {id} with {count} reviewed changes?"
+  },
+  "ConfirmAuditedRuntimeReload": {
+    "One": "Confirm audited runtime reload"
+  },
+  "ConfirmExactPlanApply": {
+    "One": "Confirm exact plan apply"
+  },
+  "ConfirmGuardedRollback": {
+    "One": "Confirm guarded rollback"
+  },
+  "ConfirmOauth": {
+    "One": "Confirm OAuth"
+  },
+  "ConfirmPassword": {
+    "One": "Confirm Password"
+  },
+  "ConfirmRollbackRevision": {
+    "One": "Rollback to revision {id} (generation {generation})?"
+  },
+  "ConfirmRuntimeReload": {
+    "One": "Reload runtime only if disk source digest is still {digest}?"
+  },
+  "ConnectionLogRetention": {
+    "One": "Connection logs"
+  },
+  "ConnectionLogRetentionHelp": {
+    "One": "Retains desktop, file, tunnel, camera and terminal sessions."
+  },
+  "ConnectionManagement": {
+    "One": "Connection management"
+  },
+  "ConnectionServerInformation": {
+    "One": "ID and relay servers"
+  },
+  "ConnectionServerInformationDescription": {
+    "One": "Network endpoints and public key required by an official RustDesk client to use this service."
+  },
+  "ConnectionTypeHelp": {
+    "One": "0 Remote desktop; 1 File transfer; 2 TCP tunnel/port forwarding; 3 View camera; 4 Terminal."
+  },
+  "Continent": {
+    "One": "Continent"
+  },
+  "ContractAndAuthentication": {
+    "One": "Contract and authentication"
+  },
+  "ControlAuditRetention": {
+    "One": "Server-control audit"
+  },
+  "ControlAuditRetentionHelp": {
+    "One": "Removes only audit events associated with Starry instances."
+  },
+  "ControlMax": {
+    "One": "Maximum centre response (bytes)"
+  },
+  "ControlModeGuide": {
+    "One": "How to allow configuration changes"
+  },
+  "ControlModeReadOnlyDescription": {
+    "One": "In read-only mode you can edit and validate a temporary draft. Download it for the server administrator before refreshing or leaving."
+  },
+  "ControlModeReadOnlyTitle": {
+    "One": "This Starry agent is in read-only control mode"
+  },
+  "ControlModeRiskDescription": {
+    "One": "An invalid routing, authentication or listener change can disconnect clients or lock out operators. Keep out-of-band access, tested rollback history and a recovery copy of the YAML before enabling writes."
+  },
+  "ControlModeRiskTitle": {
+    "One": "Write mode can interrupt remote access"
+  },
+  "ControlModeStepFour": {
+    "One": "Refresh the center status. Check that changes and rollback are supported before creating and reviewing a plan."
+  },
+  "ControlModeStepOne": {
+    "One": "Back up the active Starry YAML and its signing/TLS material, then test apply and rollback in a staging instance."
+  },
+  "ControlModeStepThree": {
+    "One": "Ask the deployment administrator to allow configuration changes in Agent and Kessoku. Then turn off read-only mode under Platform settings → Deployment and services."
+  },
+  "ControlModeStepTwo": {
+    "One": "Give the Starry control agent exclusive read/write ownership of the managed YAML and a private 0700 history directory; mount that YAML read-only into HBBS."
+  },
+  "ControlOnly": {
+    "One": "Read-only centre settings"
+  },
+  "ControlPace": {
+    "One": "The center is busy. Wait a minute before refreshing."
+  },
+  "ControlPlaneAudit": {
+    "One": "Service operations"
+  },
+  "ControlProtocol": {
+    "One": "Control protocol"
+  },
+  "ControlSide": {
+    "One": "Controlling device"
+  },
+  "ControlUnavailable": {
+    "One": "Cannot reach the center. Check the service status."
+  },
+  "ControlWait": {
+    "One": "Centre request timeout (ms)"
+  },
+  "ControlledDevice": {
+    "One": "Controlled device"
+  },
+  "ControlledFullPath": {
+    "One": "Full controlled-device path"
+  },
+  "ControlledID": {
+    "One": "Controlled ID"
+  },
+  "ControlledToController": {
+    "One": "Controlled → Controller"
+  },
+  "Controller": {
+    "One": "Controlling device"
+  },
+  "ControllerID": {
+    "One": "Controller ID"
+  },
+  "ControllerToControlled": {
+    "One": "Controller → Controlled"
+  },
+  "Copied": {
+    "One": "Copied"
+  },
+  "Copy": {
+    "One": "Copy"
+  },
+  "CopyConfig": {
+    "One": "Copy configuration"
+  },
+  "CopyFailed": {
+    "One": "Copy Failed"
+  },
+  "CopySuccess": {
+    "One": "Copy Success"
+  },
+  "Country": {
+    "One": "Country"
+  },
+  "CountryDatabaseHelp": {
+    "One": "The City database normally includes country data. The separate, smaller Country database is retained as an independent fallback when City data is missing or temporarily unavailable."
+  },
+  "CountryDatabaseURL": {
+    "One": "GeoLite2 Country MMDB URL"
+  },
+  "Create": {
+    "One": "Create"
+  },
+  "CreateAccount": {
+    "One": "Create account"
+  },
+  "CreateAccountDescription": {
+    "One": "Set up an account for this Kessoku workspace."
+  },
+  "CreateReviewPlan": {
+    "One": "Create review plan"
+  },
+  "Created": {
+    "One": "Created"
+  },
+  "CreatedAt": {
+    "One": "Created At"
+  },
+  "CreatedIP": {
+    "One": "Created IP"
+  },
+  "CredentialsStayPrivate": {
+    "One": "Credentials are sent only to your configured Kessoku server."
+  },
+  "CurrentAccount": {
+    "One": "Signed in as"
+  },
+  "CurrentGroupRetained": {
+    "One": "Keep current group"
+  },
+  "CurrentPolicy": {
+    "One": "Current policy"
+  },
+  "CurrentPolicyHelp": {
+    "One": "Adaptive mode tests the preferred relay first. Parallel mode tests several relays at once."
+  },
+  "CurrentSessionActive": {
+    "One": "Current session is active"
+  },
+  "CurrentStatus": {
+    "One": "Current status"
+  },
+  "CustomCSS": {
+    "One": "Custom CSS"
+  },
+  "CustomCSSSafety": {
+    "One": "Scoped to the custom container. Remote URLs, imports, fixed positioning, and active CSS constructs are rejected."
+  },
+  "CustomHTML": {
+    "One": "Custom HTML"
+  },
+  "CustomHTMLSafety": {
+    "One": "Rendered in an isolated, sanitized container; scripts, forms, media, and inline styles are removed."
+  },
+  "CustomNotice": {
+    "One": "Custom announcement"
+  },
+  "DarkMode": {
+    "One": "Dark mode"
+  },
+  "DataGuide": {
+    "One": "Backup, restore and migration"
+  },
+  "DataHome": {
+    "One": "Combined installs keep settings and data under deployment in the Compose directory. For custom paths check STARRYDESK_HOME in .env."
+  },
+  "DataRetention": {
+    "One": "Log and record retention"
+  },
+  "DataRetentionDescription": {
+    "One": "Expired records are removed periodically in bounded batches to control database growth."
+  },
+  "DatabaseNotDownloaded": {
+    "One": "Database has not been downloaded yet"
+  },
+  "DatabaseSource": {
+    "One": "Database download URLs"
+  },
+  "DateRange": {
+    "One": "Date range"
+  },
+  "DayUnit": {
+    "One": "days"
+  },
+  "Days": {
+    "One": "{param} Day",
+    "Other": "{param} Days"
   },
   "DaysAgo": {
     "One": "{param} Day Ago",
     "Other": "{param} Days Ago"
   },
-  "MonthsAgo": {
-    "One": "{param} Month Ago",
-    "Other": "{param} Months Ago"
-  },
-  "YearsAgo": {
-    "One": "{param} Year Ago",
-    "Other": "{param} Years Ago"
-  },
-  "MinutesLess": {
-    "One": "Less than {param} minute",
-    "Other": "Less than {param} minutes"
-  },
-  "HoursLess": {
-    "One": "Less than {param} hour",
-    "Other": "Less than {param} hours"
-  },
   "DaysLess": {
     "One": "Less than {param} day",
     "Other": "Less than {param} days"
   },
+  "DefaultAnnouncementMarkdown": {
+    "One": "### Welcome to RustDesk API Kessoku\n\nDeployment notices and remote-support updates from your administrator appear here."
+  },
+  "DefaultAsset": {
+    "One": "Default asset"
+  },
+  "DefaultBackground": {
+    "One": "Default gradient background"
+  },
+  "DefaultCustomHTML": {
+    "One": "<p><strong>Centralized remote support</strong></p>\n<p>Manage devices, identities and connections in one workspace.</p>"
+  },
+  "DefaultSetting": {
+    "One": "Use default"
+  },
+  "Delete": {
+    "One": "Delete"
+  },
+  "DeploymentManagedLevel": {
+    "One": "Deployment-managed level"
+  },
+  "DeploymentOnly": {
+    "One": "Provided by deployment"
+  },
+  "DeploymentVersions": {
+    "One": "Deployment and node versions"
+  },
+  "DeploymentVersionsDescription": {
+    "One": "Latest versions reported by centres and relays."
+  },
+  "DesktopTabletMobile": {
+    "One": "Desktop · tablet · mobile"
+  },
+  "Details": {
+    "One": "Details"
+  },
+  "Device": {
+    "One": "Device"
+  },
+  "DeviceAccess": {
+    "One": "Account and access"
+  },
+  "DeviceEntry": {
+    "One": "Device entries"
+  },
+  "DeviceGroupManage": {
+    "One": "Device Group Manage"
+  },
+  "Devices": {
+    "One": "Devices"
+  },
+  "DiagnosticLogs": {
+    "One": "Kessoku, Starry and Relay diagnostic logs"
+  },
+  "DigitPrompt": {
+    "One": "Enter the 4 digits"
+  },
+  "DirectoryHelp": {
+    "One": "Use a read-only account for directory lookups. Re-enter the password if you change the address or bind account."
+  },
+  "DirectoryImpact": {
+    "One": "The directory and group rules apply at next sign-in."
+  },
+  "DirectoryMap": {
+    "One": "User attributes and groups"
+  },
+  "DirectorySync": {
+    "One": "Sync profiles at sign-in"
+  },
+  "DirectoryTest": {
+    "One": "Test user lookup (optional)"
+  },
+  "DirectoryURL": {
+    "One": "Directory URL"
+  },
+  "Disable": {
+    "One": "Disable"
+  },
+  "DisableTwoFactor": {
+    "One": "Disable two-factor authentication"
+  },
+  "DiscardAndReload": {
+    "One": "Discard and reload"
+  },
+  "DiscardDraft": {
+    "One": "Discard unsaved changes?"
+  },
+  "DiscardSettings": {
+    "One": "Discard unsaved changes?"
+  },
+  "DisconnectHint": {
+    "One": "This device will need to sign in again. Other devices stay signed in."
+  },
+  "DownloadDraft": {
+    "One": "Download validated draft"
+  },
+  "DraftDirty": {
+    "One": "Unsaved"
+  },
+  "DraftOnly": {
+    "One": "New rules go first and enable GEO in the draft. Check order, databases and relays before validation and apply."
+  },
+  "DraftPreview": {
+    "One": "Test the draft with two regions"
+  },
+  "Drop file here or click to upload": {
+    "One": "Drop file here or click to upload"
+  },
+  "EagerCandidate": {
+    "One": "Tested in parallel"
+  },
+  "EagerSimulationFlow": {
+    "One": "The client compares these relays in parallel and chooses one. {candidates}"
+  },
+  "Edit": {
+    "One": "Edit"
+  },
+  "EditPersonalInformation": {
+    "One": "Edit personal information"
+  },
+  "EditSite": {
+    "One": "Edit appearance"
+  },
+  "EffectiveAuth": {
+    "One": "Active mode"
+  },
+  "EffectiveAuthHelp": {
+    "One": "Mode currently used by hbbs. Compare it with the configured mode after reloading."
+  },
+  "EffectiveNow": {
+    "One": "Current settings"
+  },
+  "EitherSide": {
+    "One": "Either side"
+  },
+  "Eligible": {
+    "One": "Eligible"
+  },
+  "EligibleFor": {
+    "One": "Eligible for"
+  },
+  "Email": {
+    "One": "Email"
+  },
+  "EmailNotSet": {
+    "One": "Email address not set"
+  },
+  "EmptyList": {
+    "One": "No records yet"
+  },
+  "EmptyNotice": {
+    "One": "No default announcement"
+  },
+  "Enable": {
+    "One": "Enable"
+  },
+  "EnableTwoFactor": {
+    "One": "Enable two-factor authentication"
+  },
+  "EnabledAttr": {
+    "One": "Account status attribute"
+  },
+  "EnabledValue": {
+    "One": "Enabled value"
+  },
+  "EndDate": {
+    "One": "End date"
+  },
+  "EndSession": {
+    "One": "End this session"
+  },
+  "EnterAuthenticatorCode": {
+    "One": "Enter the six-digit authenticator code"
+  },
+  "EnterCaptcha": {
+    "One": "Enter the verification code"
+  },
+  "EnterCredentials": {
+    "One": "Enter your username and password"
+  },
+  "EnterEmail": {
+    "One": "Enter your email address"
+  },
+  "EnterPassword": {
+    "One": "Enter your password"
+  },
+  "EnterUsername": {
+    "One": "Enter your username"
+  },
+  "Error": {
+    "One": "Error"
+  },
+  "EstimatedProbeAttemptsSaved": {
+    "One": "Estimated tests avoided"
+  },
+  "EstimatedProbeAttemptsSavedHelp": {
+    "One": "Estimated number of tests avoided by checking relays in stages."
+  },
+  "EventFeed": {
+    "One": "Recent events"
+  },
+  "EventRecorded": {
+    "One": "Recorded"
+  },
+  "EventWarning": {
+    "One": "Attention"
+  },
+  "EventsTab": {
+    "One": "Events and alerts"
+  },
+  "EveryInstance": {
+    "One": "All instances"
+  },
+  "EverySource": {
+    "One": "All components"
+  },
+  "ExceptionHint": {
+    "One": "Exceptions match first. Select an alternate relay."
+  },
+  "Exclude": {
+    "One": "Exclude"
+  },
+  "Excluded": {
+    "One": "Excluded"
+  },
+  "ExclusionReason": {
+    "One": "Reason for exclusion"
+  },
+  "ExistingPermissionModel": {
+    "One": "Enterprise role tiers with isolated resource scopes"
+  },
+  "ExpansionTriggeredRatio": {
+    "One": "Further tests"
+  },
+  "ExpansionTriggeredRatioHelp": {
+    "One": "Share of decisions that tested more relays. Only selections and extended tests count."
+  },
+  "ExpireTime": {
+    "One": "Expire Time"
+  },
+  "Expired": {
+    "One": "Expired"
+  },
+  "Expires": {
+    "One": "Expires"
+  },
+  "ExpiresLabel": {
+    "One": "Expires"
+  },
+  "ExplicitApplyPlan": {
+    "One": "Explicit apply plan"
+  },
   "Export": {
     "One": "Export"
   },
-  "AddToAddressBook": {
-    "One": "Add To Address Book"
+  "FactorWindow": {
+    "One": "Verification time limit"
   },
-  "BatchDelete": {
-    "One": "Batch Delete"
+  "FallbackReasons": {
+    "One": "Fallback reasons"
   },
-  "PleaseSelectData": {
-    "One": "Please select data"
+  "FamilyName": {
+    "One": "Family name"
   },
-  "PasswordType": {
-    "One": "Password Type"
+  "File": {
+    "One": "File"
   },
-  "OncePassword": {
-    "One": "One-time Password"
+  "FileAuditTypeHelp": {
+    "One": "0 means controlled device to controller; 1 means controller to controlled device."
+  },
+  "FileCount": {
+    "One": "{count} files"
+  },
+  "FileInfo": {
+    "One": "File Info"
+  },
+  "FileLogRetention": {
+    "One": "File logs"
+  },
+  "FileLogRetentionHelp": {
+    "One": "Retains transfer direction, endpoints and file details."
+  },
+  "FileName": {
+    "One": "File Name"
+  },
+  "FileTransfer": {
+    "One": "File transfer"
+  },
+  "Filter": {
+    "One": "Filter"
+  },
+  "FilterLogs": {
+    "One": "Filter visible logs"
+  },
+  "FindOperation": {
+    "One": "Look up operation ID"
+  },
+  "FirstPassword": {
+    "One": "Set a password"
+  },
+  "FirstReading": {
+    "One": "The trend appears after consecutive readings."
+  },
+  "FixValidationBeforePlanning": {
+    "One": "Fix validation diagnostics before planning"
   },
   "FixedPassword": {
     "One": "Fixed Password"
@@ -295,40 +1331,1511 @@
   "FixedPasswordWarning": {
     "One": "Fixed passwords may be leaked, so please use them with caution and use one-time passwords is recommended"
   },
-  "ExpireTime": {
-    "One": "Expire Time"
+  "FleetActivateAtLeastOnePairedNodeFirst": {
+    "One": "Activate at least one paired node first"
   },
-  "Minutes": {
-    "One": "{param} Minute",
-    "Other": "{param} Minutes"
+  "FleetAddARelayThenGiveHBBRThe": {
+    "One": "Add a relay, then enter the admin URL and pairing code on the relay server."
+  },
+  "FleetAddRegion": {
+    "One": "Add region"
+  },
+  "FleetAdmission": {
+    "One": "Admission"
+  },
+  "FleetAfterActivationAndIdentityPersistenceEmptyThe": {
+    "One": "After activation and identity persistence, empty the code file, leave it in place and check the node after restart."
+  },
+  "FleetAgentIdentityAndCapabilities": {
+    "One": "Agent identity and capabilities"
+  },
+  "FleetAllPaths": {
+    "One": "All paths"
+  },
+  "FleetAllRegions": {
+    "One": "All regions"
+  },
+  "FleetAllRegistered": {
+    "One": "All nodes"
+  },
+  "FleetAllStates": {
+    "One": "All states"
+  },
+  "FleetAllowClipboardAccess": {
+    "One": "Allow clipboard access"
+  },
+  "FleetAlreadyIssuedCommandsMayStillRunCheck": {
+    "One": "Already issued commands may still run. Check affected nodes and resume manually after cancellation."
+  },
+  "FleetAvailability": {
+    "One": "Availability"
+  },
+  "FleetAvailabilityOnlyCoversObservedTimeLightBars": {
+    "One": "Availability only covers observed time. Light bars indicate gaps or estimates."
+  },
+  "FleetAwaitingCentre": {
+    "One": "Awaiting centre"
+  },
+  "FleetAwaitingCentreAcknowledgementCheckRoutingAgainLater": {
+    "One": "Awaiting centre acknowledgement. Check routing again later."
+  },
+  "FleetBack": {
+    "One": "Back"
+  },
+  "FleetBandwidthCapacity": {
+    "One": "Bandwidth & capacity"
+  },
+  "FleetBillingTimeZone": {
+    "One": "Billing time zone"
+  },
+  "FleetBinary": {
+    "One": "Binary"
+  },
+  "FleetCalendarMonth": {
+    "One": "Calendar month"
+  },
+  "FleetCancelRemainingSteps": {
+    "One": "Cancel remaining steps"
+  },
+  "FleetCancelled": {
+    "One": "Cancelled"
+  },
+  "FleetCentreConfirmed": {
+    "One": "Centre confirmed"
+  },
+  "FleetCheckAgentAndSampleTime": {
+    "One": "Check Agent and sample time"
+  },
+  "FleetCheckClientConfigurationAndHTTPS": {
+    "One": "Check client configuration and HTTPS"
+  },
+  "FleetCheckHBBRAndPorts": {
+    "One": "Check HBBR and ports"
+  },
+  "FleetCheckPublicKey": {
+    "One": "Check public key"
+  },
+  "FleetCheckRequired": {
+    "One": "Check required"
+  },
+  "FleetCheckServiceAndHeartbeat": {
+    "One": "Check service and heartbeat"
+  },
+  "FleetCheckTelemetryEndpointAndVersion": {
+    "One": "Check telemetry endpoint and version"
+  },
+  "FleetCheckTheRelayAddressAndAPIOrigin": {
+    "One": "Check the relay address and admin URL"
+  },
+  "FleetCheckTheWSSProxyAndNativePort": {
+    "One": "Check the WSS proxy and native port"
+  },
+  "FleetChecking": {
+    "One": "Checking"
+  },
+  "FleetChooseANodeAndRemoveUnavailableReferences": {
+    "One": "Choose a node and remove unavailable references"
+  },
+  "FleetChooseOnlineActiveNodesWithDrainAnd": {
+    "One": "Choose online, active nodes with drain and upgrade enabled and no pending action. The server follows selection order, draining each node, waiting for zero sessions, upgrading and resuming it. Any failure stops the rollout."
+  },
+  "FleetClear": {
+    "One": "Clear"
+  },
+  "FleetClearDraft": {
+    "One": "Clear draft"
+  },
+  "FleetClosed": {
+    "One": "Closed"
+  },
+  "FleetCodeExpiredOrUsedPairAgainIf": {
+    "One": "Code expired or used. Pair again if needed."
+  },
+  "FleetCodeExpiredPairAgain": {
+    "One": "Code expired. Pair again."
+  },
+  "FleetCodeExpires": {
+    "One": "Code expires"
+  },
+  "FleetComplete": {
+    "One": "Complete"
+  },
+  "FleetCompleted": {
+    "One": "Completed"
+  },
+  "FleetConfigureWSS": {
+    "One": "Configure WSS"
+  },
+  "FleetConfirmCancellation": {
+    "One": "Confirm cancellation"
+  },
+  "FleetConfirmRollingUpgrade": {
+    "One": "Confirm rolling upgrade"
+  },
+  "FleetCopied": {
+    "One": "Copied"
+  },
+  "FleetCopyClientSettings": {
+    "One": "Copy client settings"
+  },
+  "FleetCopyCode": {
+    "One": "Copy code"
+  },
+  "FleetCopyLaunchCommand": {
+    "One": "Copy launch command"
+  },
+  "FleetCopyTheCodeManually": {
+    "One": "Copy the code manually"
+  },
+  "FleetCopyTheCommandManually": {
+    "One": "Copy the command manually"
+  },
+  "FleetCouldNotFetchStatisticsRetry": {
+    "One": "Could not fetch statistics. Retry."
+  },
+  "FleetCountriesOrRegions": {
+    "One": "Countries or regions"
+  },
+  "FleetCoverage": {
+    "One": "Coverage"
+  },
+  "FleetCoverage215": {
+    "One": "Coverage"
+  },
+  "FleetCreateCode": {
+    "One": "Create code"
+  },
+  "FleetCurrentCycle": {
+    "One": "Current cycle"
+  },
+  "FleetCurrentStateUnconfirmedShowingLastReadings": {
+    "One": "Current state unconfirmed. Showing last readings."
+  },
+  "FleetCycleUsage": {
+    "One": "Cycle usage"
+  },
+  "FleetDefault": {
+    "One": "Default"
+  },
+  "FleetDegraded": {
+    "One": "Degraded"
+  },
+  "FleetDeleteRevoke": {
+    "One": "Delete & revoke"
+  },
+  "FleetDetailsControls": {
+    "One": "Details & controls"
+  },
+  "FleetDisk": {
+    "One": "Disk"
+  },
+  "FleetDown": {
+    "One": "Down"
+  },
+  "FleetDownload": {
+    "One": "Download"
+  },
+  "FleetDownloadDeploymentFilesAndLaunchCommands": {
+    "One": "Download deployment files and launch commands"
+  },
+  "FleetDrain": {
+    "One": "Drain"
+  },
+  "FleetDrainResume": {
+    "One": "Drain & resume"
+  },
+  "FleetDraining": {
+    "One": "Draining"
+  },
+  "FleetDraining122": {
+    "One": "Draining"
+  },
+  "FleetDraining174": {
+    "One": "Draining"
+  },
+  "FleetEarlier": {
+    "One": "Earlier"
+  },
+  "FleetEnabledFeaturesEachMustPass": {
+    "One": "Enabled features (each must pass)"
+  },
+  "FleetEnterADistinctNonEmptyName": {
+    "One": "Enter a distinct, non-empty name"
+  },
+  "FleetEnterTheHTTPSOriginWithoutDashQuery": {
+    "One": "Enter the HTTPS origin without /dash/, query or path."
+  },
+  "FleetEstimatesOrGaps": {
+    "One": "Estimates or gaps"
+  },
+  "FleetEventsAlerts": {
+    "One": "Events & alerts"
+  },
+  "FleetExpires": {
+    "One": "Expires"
+  },
+  "FleetExportRedactedChecks": {
+    "One": "Export redacted checks"
+  },
+  "FleetFailed": {
+    "One": "Failed"
+  },
+  "FleetFailed74": {
+    "One": "Failed"
+  },
+  "FleetFailed88": {
+    "One": "Failed"
+  },
+  "FleetFallbackIncludingUnknownLocations": {
+    "One": "Fallback including unknown locations"
+  },
+  "FleetFindARelayOrGEORule": {
+    "One": "Find a relay or regional rule"
+  },
+  "FleetFindByNameAddressOrRegion": {
+    "One": "Find by name, address or region"
+  },
+  "FleetFindEventsNodesOrErrorCodes": {
+    "One": "Find events, nodes or error codes"
+  },
+  "FleetForDirectLaunchPlaceHbbrAndPrivate": {
+    "One": "For direct launch, place hbbr and private pair.code in the current directory. For systemd set KESSOKU_URL in /etc/starry-relay/relay.env and store pair.code beside it."
+  },
+  "FleetFull": {
+    "One": "Full"
+  },
+  "FleetGEORouting": {
+    "One": "GEO routing"
+  },
+  "FleetGap": {
+    "One": "Gap since the previous reading"
+  },
+  "FleetGaps": {
+    "One": "Sampling gaps"
+  },
+  "FleetGenerateFromRegions": {
+    "One": "Generate from regions"
+  },
+  "FleetHBBRHostnameOrIPDefaultPort21117": {
+    "One": "HBBR hostname or IP, default port 21117"
+  },
+  "FleetHealthy": {
+    "One": "Healthy"
+  },
+  "FleetHide": {
+    "One": "Hide"
+  },
+  "FleetHighestLoad": {
+    "One": "Highest load"
+  },
+  "FleetHighestProbeLatency": {
+    "One": "Highest probe latency"
+  },
+  "FleetHistory": {
+    "One": "History"
+  },
+  "FleetHostMetrics": {
+    "One": "Host metrics"
+  },
+  "FleetInspectTheLastNodeSVersionDrain": {
+    "One": "Inspect the last node’s version, drain state and acknowledgement. Resume it manually when healthy."
+  },
+  "FleetInstallPair": {
+    "One": "Install & pair"
+  },
+  "FleetInstallTheLocationInTheExistingHTTPS": {
+    "One": "Install the location in the existing HTTPS site. Nginx manages TLS and proxies to local port 21119."
+  },
+  "FleetInstallationChecks": {
+    "One": "Installation checks"
+  },
+  "FleetInvalidCodeOrAlreadyUsedInAnother": {
+    "One": "Invalid code or already used in another rule"
+  },
+  "FleetInventoryChangedCloseAndCheckTheLatest": {
+    "One": "Inventory changed. Close and check the latest state."
+  },
+  "FleetInventoryOrNodeStateChangedReviewAgain": {
+    "One": "Inventory or node state changed. Review again."
+  },
+  "FleetInventoryUnavailable": {
+    "One": "Inventory unavailable"
+  },
+  "FleetInvited": {
+    "One": "Invited"
+  },
+  "FleetIssues": {
+    "One": "Issues"
+  },
+  "FleetIssuesFirst": {
+    "One": "Issues first"
+  },
+  "FleetKeepAnotherOnlineRelayAvailableToAccept": {
+    "One": "Keep another online relay available to accept traffic."
+  },
+  "FleetLastAction": {
+    "One": "Last action"
+  },
+  "FleetLastHealthySample": {
+    "One": "Last healthy sample"
+  },
+  "FleetLastIssueSample": {
+    "One": "Last issue sample"
+  },
+  "FleetLastSeen": {
+    "One": "Last seen"
+  },
+  "FleetLastSync": {
+    "One": "Last sync"
+  },
+  "FleetLater": {
+    "One": "Later"
+  },
+  "FleetLifetime": {
+    "One": "Lifetime"
+  },
+  "FleetMaintenance": {
+    "One": "Maintenance"
+  },
+  "FleetMaintenanceUntil": {
+    "One": "Maintenance until"
+  },
+  "FleetMapTheAdvertisedPortToLocalTCP": {
+    "One": "Map the advertised port to local TCP 21117."
+  },
+  "FleetMatchEitherEndpointFromTopToBottom": {
+    "One": "The first rule matching either endpoint wins. Other connections use the last rule. The center uses MMDB to identify regions."
+  },
+  "FleetMemory": {
+    "One": "Memory"
+  },
+  "FleetMetric": {
+    "One": "Metric"
+  },
+  "FleetMixedReady": {
+    "One": "Mixed ready"
+  },
+  "FleetMixedVersions": {
+    "One": "Mixed versions"
+  },
+  "FleetMonthlyResetDay": {
+    "One": "Monthly reset day"
+  },
+  "FleetName": {
+    "One": "Name"
+  },
+  "FleetNativePathProbe": {
+    "One": "Native path probe"
+  },
+  "FleetNativeRelay": {
+    "One": "Native relay"
+  },
+  "FleetNewNode": {
+    "One": "New node"
+  },
+  "FleetNewRejections": {
+    "One": "New rejections"
+  },
+  "FleetNextReset": {
+    "One": "Next reset"
+  },
+  "FleetNo": {
+    "One": "No"
+  },
+  "FleetNoEligibleNodes": {
+    "One": "No eligible nodes."
+  },
+  "FleetNoMatchingNodes": {
+    "One": "No matching nodes"
+  },
+  "FleetNoReadingsInThisRange": {
+    "One": "No readings in this range"
+  },
+  "FleetNoRecentEvents": {
+    "One": "No recent events"
+  },
+  "FleetNoSamples": {
+    "One": "No samples"
+  },
+  "FleetNoSnapshotRequestFreshLogsAndWait": {
+    "One": "No snapshot. Request fresh logs and wait for the node."
+  },
+  "FleetNoTelemetry": {
+    "One": "No telemetry"
+  },
+  "FleetNodePairingIsOffForThisCentre": {
+    "One": "Node pairing is off for this centre"
+  },
+  "FleetNodeState": {
+    "One": "Node state"
+  },
+  "FleetNodeTraffic": {
+    "One": "Node traffic"
+  },
+  "FleetNotConfigured": {
+    "One": "Not configured"
+  },
+  "FleetNotProvided": {
+    "One": "Not provided"
+  },
+  "FleetOfficialClientSettingsForThisAPI": {
+    "One": "Official client settings for this API"
+  },
+  "FleetOffline": {
+    "One": "Offline"
+  },
+  "FleetOnline": {
+    "One": "Online"
+  },
+  "FleetOnlyTheFinalRuleMustOmitCountries": {
+    "One": "Only the final rule must omit countries"
+  },
+  "FleetPairAgain": {
+    "One": "Pair again"
+  },
+  "FleetPairingRequiresStarry140And": {
+    "One": "Pairing requires Starry 1.4.0 and centre support. See Connection quality for existing relays."
+  },
+  "FleetPassed": {
+    "One": "Passed"
+  },
+  "FleetPathProbe": {
+    "One": "path probe"
+  },
+  "FleetPause": {
+    "One": "Pause"
+  },
+  "FleetPeakBandwidth": {
+    "One": "Peak bandwidth"
+  },
+  "FleetPeakSessions": {
+    "One": "Peak sessions"
+  },
+  "FleetPending": {
+    "One": "Pending"
+  },
+  "FleetPending106": {
+    "One": "Pending"
+  },
+  "FleetPerSessionMbitS": {
+    "One": "Per session Mbit/s"
+  },
+  "FleetPointTheDomainAtThisNodeAnd": {
+    "One": "Point the domain at this node and reserve ports 80 and 443. Keep Caddyfile beside compose.yaml."
+  },
+  "FleetPreviousCycle": {
+    "One": "Previous cycle"
+  },
+  "FleetPriority": {
+    "One": "Priority"
+  },
+  "FleetPriorityTriesNodesInOrderWeightedUses": {
+    "One": "Priority tries nodes in order. Weighted uses node weights. Quality delegates selection to HBBS. Clear all rules to remove custom routing."
+  },
+  "FleetProbe": {
+    "One": "probe"
+  },
+  "FleetProxyWsRelayToLocal21119And": {
+    "One": "Proxy /ws/relay to local 21119 and only allow the proxy to reach the backend."
+  },
+  "FleetQuality": {
+    "One": "Quality"
+  },
+  "FleetQuotaGB0ForNone": {
+    "One": "Quota (GB, 0 for none)"
+  },
+  "FleetReadLogSnapshot": {
+    "One": "Read log snapshot"
+  },
+  "FleetReadLogs": {
+    "One": "Read logs"
+  },
+  "FleetReceived": {
+    "One": "Received"
+  },
+  "FleetRegion": {
+    "One": "Region"
+  },
+  "FleetRegionTwoLetterCode": {
+    "One": "Region (two-letter code)"
+  },
+  "FleetRejected": {
+    "One": "Rejected"
+  },
+  "FleetRelayProbeResults": {
+    "One": "Relay probe results"
+  },
+  "FleetRelays": {
+    "One": "Relays"
+  },
+  "FleetReload": {
+    "One": "Reload"
+  },
+  "FleetRemainingSessions": {
+    "One": "Remaining sessions"
+  },
+  "FleetRemoteUpgrades": {
+    "One": "Remote upgrades"
+  },
+  "FleetRemove": {
+    "One": "Remove"
+  },
+  "FleetRequestFreshLogs": {
+    "One": "Request fresh logs"
+  },
+  "FleetRequestRecordedCheckTheNodeAcknowledgementAnd": {
+    "One": "Request recorded. Check the node acknowledgement and centre sync."
+  },
+  "FleetReset": {
+    "One": "Reset"
+  },
+  "FleetResetDayDefaultCalendarMonth": {
+    "One": "Reset day (default calendar month)"
+  },
+  "FleetRestart": {
+    "One": "Restart"
+  },
+  "FleetRestarts": {
+    "One": "Restarts"
+  },
+  "FleetResume": {
+    "One": "Resume"
+  },
+  "FleetResume204": {
+    "One": "Resume"
+  },
+  "FleetResuming": {
+    "One": "Resuming"
+  },
+  "FleetReviewFailedChecksAndPairAgain": {
+    "One": "Review failed checks and pair again."
+  },
+  "FleetReviewRollout": {
+    "One": "Review rollout"
+  },
+  "FleetRevocationAwaitingSync": {
+    "One": "Revocation awaiting sync"
+  },
+  "FleetRevokeThisPairingGEOReferencesWillBe": {
+    "One": "The center will stop assigning new connections to this relay and remove it from regional rules. To use it again, wait for confirmation and pair it again."
+  },
+  "FleetRevoked": {
+    "One": "Revoked"
+  },
+  "FleetRollingUpgrade": {
+    "One": "Rolling upgrade"
+  },
+  "FleetRouteByRegion": {
+    "One": "Route by region"
+  },
+  "FleetRoutingWeight": {
+    "One": "Routing weight"
+  },
+  "FleetRuleName": {
+    "One": "Rule name"
+  },
+  "FleetRunning": {
+    "One": "Running"
+  },
+  "FleetRuntimeReady": {
+    "One": "Runtime ready"
+  },
+  "FleetSampleAge": {
+    "One": "Last sample"
+  },
+  "FleetSaveGEORouting": {
+    "One": "Save GEO routing"
+  },
+  "FleetSaveOrReloadYourGEODraftBefore": {
+    "One": "Save or reload your GEO draft before changing nodes"
+  },
+  "FleetSaveRouting": {
+    "One": "Save routing"
+  },
+  "FleetSaveTheFilesInADedicatedFolder": {
+    "One": "Use one empty folder. Rename env.example to .env, set STARRY_IMAGE to your loaded Starry 1.4.0 image and keep the data directory."
+  },
+  "FleetSavedCheckCentreSync": {
+    "One": "Saved. Check centre sync."
+  },
+  "FleetSearchByNameOrCode": {
+    "One": "Search by name or code"
+  },
+  "FleetSelectAStrategy": {
+    "One": "Select a strategy"
+  },
+  "FleetSelectNodesInOrder": {
+    "One": "Select nodes in order"
+  },
+  "FleetSelectRolloutTargets": {
+    "One": "Select rollout targets"
+  },
+  "FleetSent": {
+    "One": "Sent"
+  },
+  "FleetServiceControl": {
+    "One": "Service control"
+  },
+  "FleetServiceMayBeInterruptedConfirmSpareCapacity": {
+    "One": "Check spare capacity and keep the previous release on every relay. A failure stops the batch. Review the recovery status before retrying."
+  },
+  "FleetSessionLimit": {
+    "One": "Session limit"
+  },
+  "FleetSessionTrend": {
+    "One": "Session trend"
+  },
+  "FleetSessions": {
+    "One": "Sessions"
+  },
+  "FleetSessions27": {
+    "One": "sessions"
+  },
+  "FleetSessionsLimit": {
+    "One": "Sessions / limit"
+  },
+  "FleetSessionsLimit29": {
+    "One": "Sessions limit"
+  },
+  "FleetSessionsOverTheLastHourSamplesReset": {
+    "One": "The chart shows session counts observed in the last hour. Pausing or closing the page can leave gaps. Readings over 30 seconds apart stay unconnected. History starts over when Kessoku restarts."
+  },
+  "FleetSettings": {
+    "One": "Settings"
+  },
+  "FleetShortMonthsUseTheFinalDayChanging": {
+    "One": "Short months use the final day. Changing the cycle preserves history."
+  },
+  "FleetShownOnceSaveToAPrivateFile": {
+    "One": "Shown once. Save to a private file on the node. Keep out of URLs and logs."
+  },
+  "FleetSort": {
+    "One": "Sort"
+  },
+  "FleetStale": {
+    "One": "Stale"
+  },
+  "FleetStart": {
+    "One": "Start"
+  },
+  "FleetStartHBBROnTheRelayHost": {
+    "One": "Start HBBR on the relay host"
+  },
+  "FleetStartRollingUpgrade": {
+    "One": "Start rolling upgrade"
+  },
+  "FleetStatus": {
+    "One": "Status"
+  },
+  "FleetStop": {
+    "One": "Stop"
+  },
+  "FleetStopAdmittingNewConnectionsWaitForExisting": {
+    "One": "Stop admitting new connections. Wait for existing sessions before shutdown."
+  },
+  "FleetStrategy": {
+    "One": "Strategy"
+  },
+  "FleetSyncedCurrentRevision": {
+    "One": "Synced / current revision"
+  },
+  "FleetTargetVersion": {
+    "One": "Target version"
+  },
+  "FleetTheInventoryChangedReloadBeforeEditing": {
+    "One": "The inventory changed. Reload before editing."
+  },
+  "FleetThisCanInterruptLiveSessionsDrainFirst": {
+    "One": "This can interrupt live sessions. Drain first and confirm the node."
+  },
+  "FleetThisMonth": {
+    "One": "This month"
+  },
+  "FleetThisNodeIsInARolloutRevoking": {
+    "One": "This node is in a rollout. Revoking it cancels future steps for the batch. Issued actions may still run."
+  },
+  "FleetThisReplacesPreviousCodesAndCredentialsRepeat": {
+    "One": "This replaces previous codes and credentials. Repeat all node checks."
+  },
+  "FleetThisSubmitsRoutingToTheCentreAnd": {
+    "One": "Saving sends the rules to the centre and may change the relay used for new connections."
+  },
+  "FleetToday": {
+    "One": "Today"
+  },
+  "FleetTotal": {
+    "One": "Total"
+  },
+  "FleetTotalMbitS": {
+    "One": "Total Mbit/s"
+  },
+  "FleetTotalSingleBandwidth": {
+    "One": "Total / single bandwidth"
+  },
+  "FleetTotalsAddReceivedAndSentInDecimal": {
+    "One": "Totals add ↓ received and ↑ sent, in decimal GB. Your VPS provider may count traffic differently."
+  },
+  "FleetTrafficSessions": {
+    "One": "Traffic & sessions"
+  },
+  "FleetTransport": {
+    "One": "Transport"
+  },
+  "FleetUnassigned": {
+    "One": "Unassigned"
+  },
+  "FleetUnavailable": {
+    "One": "Unavailable"
+  },
+  "FleetUntilBrowserTimeZone": {
+    "One": "Until (browser time zone)"
+  },
+  "FleetUp": {
+    "One": "Up"
+  },
+  "FleetUpTo128Rules": {
+    "One": "Up to 128 rules"
+  },
+  "FleetUpgrading": {
+    "One": "Upgrading"
+  },
+  "FleetVerifyDNSAndTLSProxyWsId": {
+    "One": "Check DNS and TLS. Forward /ws/id to port 21118 on the centre and /ws/relay to port 21119 on the corresponding relay."
+  },
+  "FleetVerifyThatHBBRCanReachThisAPI": {
+    "One": "Verify that HBBR can reach this API origin. Requires Starry 1.4.0 with pairing support."
+  },
+  "FleetVerifying": {
+    "One": "Verifying"
+  },
+  "FleetViewNode": {
+    "One": "View node"
+  },
+  "FleetWSSRelay": {
+    "One": "WSS relay"
+  },
+  "FleetWSSRelayURL": {
+    "One": "WSS relay URL"
+  },
+  "FleetWaitForActiveSessionsToFinish": {
+    "One": "Wait for active sessions to finish"
+  },
+  "FleetWaiting": {
+    "One": "Waiting"
+  },
+  "FleetWaiting200": {
+    "One": "Waiting"
+  },
+  "FleetWaitingForZeroSessions": {
+    "One": "Waiting for zero sessions"
+  },
+  "FleetWeighted": {
+    "One": "Weighted"
+  },
+  "FleetYes": {
+    "One": "Yes"
+  },
+  "FollowPersonal": {
+    "One": "Use personal notice"
+  },
+  "FooterHTML": {
+    "One": "Footer HTML"
+  },
+  "FooterHTMLHelp": {
+    "One": "Used on the sign-in page, administration console and Web Client. Safe links and simple inline text are supported; unsafe content is removed."
+  },
+  "FooterText": {
+    "One": "Footer"
+  },
+  "Forever": {
+    "One": "Forever"
+  },
+  "ForgotPassword": {
+    "One": "Forgot Password"
+  },
+  "Fresh": {
+    "One": "Fresh"
+  },
+  "FromAdministrator": {
+    "One": "Message from your administrator"
+  },
+  "FromDeployment": {
+    "One": "Deployment default"
+  },
+  "FromName": {
+    "One": "From Name"
+  },
+  "FromPeer": {
+    "One": "From Peer"
+  },
+  "FromSite": {
+    "One": "Site setting"
+  },
+  "FullControl": {
+    "One": "Full Control"
+  },
+  "FullView": {
+    "One": "Details"
+  },
+  "GEOPrimary": {
+    "One": "Preferred relay for region"
+  },
+  "GEORule": {
+    "One": "GEO rule"
+  },
+  "Generation": {
+    "One": "Generation"
+  },
+  "GenerationHelp": {
+    "One": "A revision number increased after every successful activation. Use it to confirm that the running service has acknowledged the change you applied."
+  },
+  "GeoActive": {
+    "One": "In effect"
+  },
+  "GeoActiveDraft": {
+    "One": "Draft"
+  },
+  "GeoAddNetwork": {
+    "One": "Add provider group"
+  },
+  "GeoAny": {
+    "One": "Any"
+  },
+  "GeoApply": {
+    "One": "Apply to center"
+  },
+  "GeoAutoHint": {
+    "One": "Automatic routing tries local, national, then continental relays. For international links, a relay elsewhere can win if both ends have enough data and the path is clearly faster."
+  },
+  "GeoBackup": {
+    "One": "Backup group"
+  },
+  "GeoBoth": {
+    "One": "Both directions"
+  },
+  "GeoBridge": {
+    "One": "Preferred paths between countries"
+  },
+  "GeoBridgeHelp": {
+    "One": "Choose both countries and candidate relays, including any transit countries. Compare quality in both directions and use the fallback if none are available."
+  },
+  "GeoCheck": {
+    "One": "Check conditions and relays"
+  },
+  "GeoChecked": {
+    "One": "Validated by the center"
+  },
+  "GeoCityFiles": {
+    "One": "Import city directory"
+  },
+  "GeoCityHint": {
+    "One": "Search cities or enter a GeoNames ID"
+  },
+  "GeoCommitHint": {
+    "One": "Only new connections change. This disables writes from the country editor. Apply now?"
+  },
+  "GeoConvert": {
+    "One": "Copy country rules to draft"
+  },
+  "GeoCost": {
+    "One": "Path cost"
+  },
+  "GeoCovered": {
+    "One": "Duplicates an earlier rule"
+  },
+  "GeoDecisionID": {
+    "One": "Decision ID"
+  },
+  "GeoDefault": {
+    "One": "When no rule matches"
+  },
+  "GeoDirection": {
+    "One": "Direction"
+  },
+  "GeoDisabled": {
+    "One": "Managed sync is disabled"
+  },
+  "GeoDraftChanged": {
+    "One": "This draft is based on another revision. Review nodes and conditions before applying it."
+  },
+  "GeoDraftPreview": {
+    "One": "Preview draft"
+  },
+  "GeoDraftSaved": {
+    "One": "Routing draft saved"
+  },
+  "GeoEmpty": {
+    "One": "When all groups are unavailable"
+  },
+  "GeoFilesHint": {
+    "One": "Choose a GeoNames cities TXT file up to 32 MB. It stays on this page."
+  },
+  "GeoForbidHint": {
+    "One": "All managed rules, backups and automatic routing skip these relays. Location bans also exclude relays missing required tags."
+  },
+  "GeoForbidden": {
+    "One": "Blocked relays"
+  },
+  "GeoForward": {
+    "One": "Forward only"
+  },
+  "GeoGeneration": {
+    "One": "Static configuration generation"
+  },
+  "GeoHealthSnap": {
+    "One": "Health snapshot"
+  },
+  "GeoIPSettingsDescription": {
+    "One": "Manage the country, city and network databases used by IP hover cards across the console."
+  },
+  "GeoIPUpdateFailed": {
+    "One": "MMDB update failed: {message}"
+  },
+  "GeoIPUpdateInProgress": {
+    "One": "An MMDB update is already running; completion will be reported automatically"
+  },
+  "GeoIPUpdateNotStarted": {
+    "One": "The MMDB update could not be started"
+  },
+  "GeoIPUpdateStarted": {
+    "One": "MMDB update started; completion will be reported automatically"
+  },
+  "GeoIPUpdateStatusTimeout": {
+    "One": "The MMDB update is still running in the background. Check its status again later."
+  },
+  "GeoIPUpdateSucceeded": {
+    "One": "MMDB databases updated successfully"
+  },
+  "GeoImpossible": {
+    "One": "All selected values are excluded"
+  },
+  "GeoInclude": {
+    "One": "Include"
+  },
+  "GeoJitter": {
+    "One": "Jitter"
+  },
+  "GeoLegacy": {
+    "One": "Back to country rules"
+  },
+  "GeoLegacyOnly": {
+    "One": "This center only offers country rules or has endpoint routing turned off."
+  },
+  "GeoLegacyPreview": {
+    "One": "Legacy route preview"
+  },
+  "GeoLookup": {
+    "One": "Find by ID"
+  },
+  "GeoLoss": {
+    "One": "Loss"
+  },
+  "GeoLost": {
+    "One": "Two-endpoint routing is unavailable. Keep the current policy and check the centre version and permissions."
+  },
+  "GeoManaged": {
+    "One": "Managed relays"
+  },
+  "GeoMatchHint": {
+    "One": "Any value within a field can match. All fields must match. Excluded or unknown conditions skip this rule."
+  },
+  "GeoMigration": {
+    "One": "Copying keeps country rules in order. Reconfigure the final fallback before applying."
+  },
+  "GeoMissing": {
+    "One": "Set each relay’s region to generate rules automatically, or add a region manually."
+  },
+  "GeoNear": {
+    "One": "Prefer local relays"
+  },
+  "GeoNetworkHint": {
+    "One": "Use letters A–Z, digits, - or _. Press Enter after each ASN. Assign each ASN to one group."
+  },
+  "GeoNoDatabase": {
+    "One": "Database unavailable at the center"
+  },
+  "GeoNoHistory": {
+    "One": "No recent decisions"
+  },
+  "GeoOrderHint": {
+    "One": "The first match wins. Try its backup groups in order, then its fallback action."
+  },
+  "GeoOrg": {
+    "One": "Network organization"
+  },
+  "GeoPending": {
+    "One": "Routing changes sent, awaiting confirmation"
+  },
+  "GeoPerm": {
+    "One": "The centre has not granted this permission"
+  },
+  "GeoPreview": {
+    "One": "Route preview"
+  },
+  "GeoPreviewActive": {
+    "One": "Preview active policy"
+  },
+  "GeoPrevious": {
+    "One": "Previous policy"
+  },
+  "GeoPrimary": {
+    "One": "Primary group"
+  },
+  "GeoProvider": {
+    "One": "Provider group"
+  },
+  "GeoQualitySnap": {
+    "One": "Path quality snapshot"
+  },
+  "GeoReady": {
+    "One": "Generate rules from these relay locations. Before saving, choose both endpoints’ regions to preview the route."
+  },
+  "GeoRecent": {
+    "One": "Recent decisions"
+  },
+  "GeoRecentHint": {
+    "One": "The centre keeps records for up to 15 minutes. Assignment identifies the chosen relay. Observed traffic confirms forwarding."
+  },
+  "GeoRefreshHours": {
+    "One": "Update interval (hours)"
+  },
+  "GeoRegionSnap": {
+    "One": "Geographic data snapshot"
+  },
+  "GeoRelations": {
+    "One": "Both ends must also share"
+  },
+  "GeoRemoveRule": {
+    "One": "Delete this rule?"
+  },
+  "GeoRestore": {
+    "One": "Load saved draft"
+  },
+  "GeoRevision": {
+    "One": "Policy revision"
+  },
+  "GeoRuleIdentity": {
+    "One": "Rule ID"
+  },
+  "GeoSamples": {
+    "One": "Samples"
+  },
+  "GeoSaveDraft": {
+    "One": "Save draft"
+  },
+  "GeoScenario": {
+    "One": "Region and network"
+  },
+  "GeoSelectNodes": {
+    "One": "Select relays"
+  },
+  "GeoSiteHint": {
+    "One": "Check the country or region, city and ASNs. Leave unknown locations blank. Region codes can prefill the form."
+  },
+  "GeoSites": {
+    "One": "Relay locations and networks"
+  },
+  "GeoSkipRule": {
+    "One": "Skip this rule on match"
+  },
+  "GeoSources": {
+    "One": "Quality data"
+  },
+  "GeoSourcesTitle": {
+    "One": "Center geolocation databases"
+  },
+  "GeoTierContinent": {
+    "One": "Continent of either endpoint"
+  },
+  "GeoTierCountry": {
+    "One": "Country of either endpoint"
+  },
+  "GeoTrace": {
+    "One": "Matching details and snapshots"
+  },
+  "GeoTry": {
+    "One": "Set up endpoint routing"
+  },
+  "GeoTwoEnds": {
+    "One": "Endpoint routing"
+  },
+  "GeoUpgrade": {
+    "One": "Set conditions for each end. Country rules stay active until you apply changes."
+  },
+  "GeoUseDefault": {
+    "One": "Use recommended fallback"
+  },
+  "GeoWeb": {
+    "One": "Static WSS only"
+  },
+  "GeoWeightHelp": {
+    "One": "Within each area, matching networks come first. Health and weight break ties. Set each node’s country, city and ASN."
+  },
+  "GeoWeights": {
+    "One": "Edit weights under Relays"
+  },
+  "GeoWhy_admission_closed": {
+    "One": "Not accepting connections"
+  },
+  "GeoWhy_affinity_unknown": {
+    "One": "Weighted estimate. Enter IPs for a specific relay."
+  },
+  "GeoWhy_assigned": {
+    "One": "Assigned"
+  },
+  "GeoWhy_better_path": {
+    "One": "Faster combined path"
+  },
+  "GeoWhy_client_probe": {
+    "One": "Client probes"
+  },
+  "GeoWhy_cohort": {
+    "One": "Network history estimate"
+  },
+  "GeoWhy_cold_start": {
+    "One": "No path samples yet"
+  },
+  "GeoWhy_comparable": {
+    "One": "Comparable"
+  },
+  "GeoWhy_estimated": {
+    "One": "Estimate"
+  },
+  "GeoWhy_excluded": {
+    "One": "Excluded"
+  },
+  "GeoWhy_forbidden": {
+    "One": "Blocked by policy"
+  },
+  "GeoWhy_full": {
+    "One": "At capacity"
+  },
+  "GeoWhy_group_empty": {
+    "One": "Empty group. Add relays."
+  },
+  "GeoWhy_insufficient_samples": {
+    "One": "Too few samples"
+  },
+  "GeoWhy_lease_expired": {
+    "One": "Lease expired"
+  },
+  "GeoWhy_lookup": {
+    "One": "IP lookup"
+  },
+  "GeoWhy_match": {
+    "One": "Matched"
+  },
+  "GeoWhy_miss": {
+    "One": "No match"
+  },
+  "GeoWhy_no_eligible": {
+    "One": "No eligible relays"
+  },
+  "GeoWhy_no_wss": {
+    "One": "WSS not configured"
+  },
+  "GeoWhy_offered": {
+    "One": "Offered"
+  },
+  "GeoWhy_one_sided": {
+    "One": "One end missing"
+  },
+  "GeoWhy_outside_group": {
+    "One": "Outside selected group"
+  },
+  "GeoWhy_private_address": {
+    "One": "Private address"
+  },
+  "GeoWhy_probe_missing": {
+    "One": "Waiting for path check"
+  },
+  "GeoWhy_probe_stale": {
+    "One": "Path check expired"
+  },
+  "GeoWhy_proxy_only": {
+    "One": "Proxy path only"
+  },
+  "GeoWhy_relaying": {
+    "One": "Traffic observed"
+  },
+  "GeoWhy_server_health": {
+    "One": "Center health check"
+  },
+  "GeoWhy_stale": {
+    "One": "Stale samples"
+  },
+  "GeoWhy_sticky": {
+    "One": "Retained path"
+  },
+  "GeoWhy_unknown_exclusion": {
+    "One": "Skipped because an exclusion could not be checked"
+  },
+  "GeoWorld": {
+    "One": "Other regions"
+  },
+  "Geo_auto": {
+    "One": "Automatic managed relay"
+  },
+  "Geo_auto_static": {
+    "One": "Automatic, then static"
+  },
+  "Geo_same_asn": {
+    "One": "Same ASN"
+  },
+  "Geo_same_city": {
+    "One": "Same city"
+  },
+  "Geo_same_continent": {
+    "One": "Same continent"
+  },
+  "Geo_same_country": {
+    "One": "Same country or region"
+  },
+  "Geo_same_provider": {
+    "One": "Same provider group"
+  },
+  "Geo_static": {
+    "One": "Static relays only"
+  },
+  "Geo_stop": {
+    "One": "Do not assign a relay"
+  },
+  "GivenName": {
+    "One": "Given name"
+  },
+  "Group": {
+    "One": "Group"
+  },
+  "GroupCodes": {
+    "One": "Add unassigned countries by continent. Exclude removes them from this rule."
+  },
+  "GroupManage": {
+    "One": "User groups"
+  },
+  "GuardedImage": {
+    "One": "Replacing the image disconnects active sessions. The optional update tool can restore the previous image on failure. Pause other update jobs first."
+  },
+  "GuideSteps": {
+    "One": "Setup instructions"
+  },
+  "GuidedCert": {
+    "One": "Startup checks the internal CA. With fewer than 90 days left, it renews both certificates and keeps the server public key."
+  },
+  "GuidedData": {
+    "One": "Data lives in deployment/live, in a named volume on Docker. Schedule downtime before downloading a backup."
+  },
+  "GuidedHelp": {
+    "One": "Edit the center file in the persistent directory, then restart the guided service."
+  },
+  "GuidedMode": {
+    "One": "Guided install"
+  },
+  "GuidedTools": {
+    "One": "Backup, migration and upgrades"
+  },
+  "HandshakeLimit": {
+    "One": "Handshake timeout"
+  },
+  "HasBind": {
+    "One": "Has bind"
+  },
+  "Hash": {
+    "One": "Hash"
+  },
+  "HbbsAuth": {
+    "One": "Remote connection authentication · hbbs"
+  },
+  "HbbsAuthOff": {
+    "One": "The centre does not check connection tokens. Web sign-in and relay pairing use their own settings."
+  },
+  "HbbsAuthScope": {
+    "One": "The centre checks remote connection tokens. If denials keep rising, check the client and centre settings."
+  },
+  "HeadingText": {
+    "One": "Heading"
+  },
+  "HeartbeatEvery": {
+    "One": "Keepalive interval"
+  },
+  "HelloUser": {
+    "One": "Hello, {name}"
+  },
+  "HideNotice": {
+    "One": "Hide announcement"
+  },
+  "HighRiskPrefix": {
+    "One": "This can interrupt service. "
+  },
+  "HistoryAll": {
+    "One": "All"
+  },
+  "HistoryCoverage": {
+    "One": "Shows remote desktop sessions reported by RustDesk while you were signed in."
+  },
+  "HistoryDirection": {
+    "One": "Direction"
+  },
+  "HistoryDuration": {
+    "One": "Duration"
+  },
+  "HistoryEmpty": {
+    "One": "No matching connections"
+  },
+  "HistoryReceived": {
+    "One": "Incoming"
+  },
+  "HistorySent": {
+    "One": "Outgoing"
+  },
+  "HistoryUnclosed": {
+    "One": "No end time"
+  },
+  "Hostname": {
+    "One": "Hostname"
+  },
+  "HourSessions": {
+    "One": "Sessions · Last hour"
+  },
+  "HourUnit": {
+    "One": "hours"
   },
   "Hours": {
     "One": "{param} Hour",
     "Other": "{param} Hours"
   },
-  "Days": {
-    "One": "{param} Day",
-    "Other": "{param} Days"
+  "HoursAgo": {
+    "One": "{param} Hour Ago",
+    "Other": "{param} Hours Ago"
   },
-  "Weeks": {
-    "One": "{param} Week",
-    "Other": "{param} Weeks"
-  },
-  "Months": {
-    "One": "{param} Month",
-    "Other": "{param} Months"
-  },
-  "Forever": {
-    "One": "Forever"
-  },
-  "Error": {
-    "One": "Error"
+  "HoursLess": {
+    "One": "Less than {param} hour",
+    "Other": "Less than {param} hours"
   },
   "IDNotExist": {
     "One": "ID does not exist"
   },
-  "RemoteDesktopOffline": {
-    "One": "Remote desktop is offline"
+  "IDServer": {
+    "One": "ID server"
+  },
+  "IPDatabaseUnavailable": {
+    "One": "IP database is not available yet"
+  },
+  "IPGeolocation": {
+    "One": "IP geolocation"
+  },
+  "IPGeolocationDescription": {
+    "One": "Show Country, City and ASN in a quick hover card wherever an IP address appears."
+  },
+  "IPRefreshFailed": {
+    "One": "Last update failed. Check the download URLs and network connection."
+  },
+  "IPUnavailable": {
+    "One": "IP unavailable"
+  },
+  "ISPName": {
+    "One": "Provider name"
+  },
+  "Id": {
+    "One": "ID"
+  },
+  "IdP": {
+    "One": "Identity provider"
+  },
+  "IdWSS": {
+    "One": "ID server · WSS"
+  },
+  "IdentityProviderConnected": {
+    "One": "Connected identity provider"
+  },
+  "IdentityProviderNotConnected": {
+    "One": "Not connected"
+  },
+  "IdleTimeout": {
+    "One": "Idle timeout"
+  },
+  "ImageLimit": {
+    "One": "Image upload limit (KiB)"
+  },
+  "ImageURL": {
+    "One": "Image URL"
+  },
+  "ImageUpdates": {
+    "One": "Keep the data mount for Watchtower image updates. Drain sessions first. After recreation, check the version and heartbeat before resuming."
+  },
+  "ImageUploaded": {
+    "One": "Image uploaded; save the configuration to apply it"
+  },
+  "Import": {
+    "One": "Import"
+  },
+  "IndexNum": {
+    "One": "Index Num"
+  },
+  "Info": {
+    "One": "Info"
+  },
+  "Information": {
+    "One": "Information"
+  },
+  "Initiator": {
+    "One": "Connecting device"
+  },
+  "InstallFiles": {
+    "One": "Prepare files on the relay server"
+  },
+  "Instance": {
+    "One": "Instance"
+  },
+  "InstanceReadOnlyNotice": {
+    "One": "This instance is read-only. Validation and planning remain available; mutations are disabled."
+  },
+  "Invalid": {
+    "One": "invalid"
+  },
+  "InvalidEmail": {
+    "One": "Enter a valid email address"
+  },
+  "InvalidParam": {
+    "One": "Invalid parameter"
+  },
+  "InvalidReport": {
+    "One": "Invalid report"
+  },
+  "InvalidReports": {
+    "One": "Invalid reports"
+  },
+  "InvalidReportsHelp": {
+    "One": "Reports that failed validation by Starry."
+  },
+  "Ip": {
+    "One": "Ip"
+  },
+  "IsAdmin": {
+    "One": "Is Admin"
+  },
+  "IssuedAt": {
+    "One": "Issued at"
+  },
+  "Item": {
+    "One": "item"
+  },
+  "JustNow": {
+    "One": "Just Now"
+  },
+  "KeepFactor": {
+    "One": "Some accounts still use two-step verification."
+  },
+  "KeepSecret": {
+    "One": "Leave empty to keep the current value"
+  },
+  "KeepSignIn": {
+    "One": "Link an external sign-in method for this administrator first."
+  },
+  "KessokuProjectIntroduction": {
+    "One": "The account, device, address-book, audit, branding, and access-management plane for a self-hosted RustDesk deployment."
+  },
+  "Key": {
+    "One": "Public key"
   },
   "KeyMismatch": {
     "One": "Key mismatch"
@@ -336,168 +2843,1892 @@
   "KeyOveruse": {
     "One": "Key overuse"
   },
+  "Keys": {
+    "One": "Keys"
+  },
+  "KeysHelp": {
+    "One": "How many Kessoku public signing keys Starry currently trusts. More than one is normal during a planned key rotation."
+  },
+  "KickerText": {
+    "One": "Login brand title"
+  },
+  "Kind": {
+    "One": "Kind"
+  },
+  "LastError": {
+    "One": "Last error"
+  },
+  "LastErrorHelp": {
+    "One": "The latest load, validation, or activation error reported by Starry. A dash means no error has been reported since startup."
+  },
+  "LastOnlineIp": {
+    "One": "Last Online Ip"
+  },
+  "LastOnlineTime": {
+    "One": "Last Online Time"
+  },
+  "LastSample": {
+    "One": "Last updated"
+  },
+  "LastSnapshot": {
+    "One": "Relay snapshot from the last 24 hours"
+  },
+  "LastUpdatedAt": {
+    "One": "Last updated {time}"
+  },
+  "LateReports": {
+    "One": "Late reports"
+  },
+  "LateReportsHelp": {
+    "One": "Reports received after the test stage ended."
+  },
+  "LatestChanges": {
+    "One": "Recent events"
+  },
+  "LeaveBlankRecommended": {
+    "One": "Leave blank (recommended)"
+  },
+  "LegacyBook": {
+    "One": "Offer the personal address book to older clients"
+  },
+  "LegacyDefault": {
+    "One": "Use 0 for the default or enter 60 to 360 seconds."
+  },
+  "LegacyFallback": {
+    "One": "Legacy routing"
+  },
+  "LegacyOnline": {
+    "One": "Legacy device timeout in seconds"
+  },
+  "LegacyShareRecordsDescription": {
+    "One": "This list preserves audits from legacy WebClient guest shares. v3 no longer creates unauthenticated temporary public links, so there is no new-share entry point. Address-book sharing rules are a separate feature."
+  },
+  "LegacyShareRecordsTitle": {
+    "One": "Historical temporary-share records"
+  },
+  "LightAndDark": {
+    "One": "Light · dark"
+  },
+  "LightMode": {
+    "One": "Light mode"
+  },
+  "LimitHint": {
+    "One": "Valid for starting a remote connection, up to one hour."
+  },
+  "Lines": {
+    "One": "lines"
+  },
   "Link": {
-    "One": "Link"
+    "One": "Connect"
   },
-  "CopySuccess": {
-    "One": "Copy Success"
+  "LinkBind": {
+    "One": "Directory connection failed. Check the URL, certificate, bind DN and password."
   },
-  "CopyFailed": {
-    "One": "Copy Failed"
+  "LinkCenter": {
+    "One": "Check the centre identity, certificates and agent status."
   },
-  "Timeout": {
-    "One": "Timeout"
+  "LinkHook": {
+    "One": "Enter the full HTTPS webhook URL."
   },
-  "AuditConnLog": {
-    "One": "Connection Log"
+  "LinkInvalid": {
+    "One": "Check the format, required fields and duplicate entries."
+  },
+  "LinkKey": {
+    "One": "Enter the server’s Ed25519 public key."
+  },
+  "LinkListen": {
+    "One": "The web service cannot start. Check the port and client files."
+  },
+  "LinkMismatch": {
+    "One": "Use the same server public key for web and app clients."
+  },
+  "LinkRelay": {
+    "One": "Enter the relay host and port."
+  },
+  "LinkReview": {
+    "One": "Preview expired or settings changed. Check again."
+  },
+  "LinkSearch": {
+    "One": "Expected one match. Check search bases, filters and groups."
+  },
+  "LinkStorage": {
+    "One": "Check the local encryption key and file permissions."
+  },
+  "LinkTTL": {
+    "One": "Web connection authorization"
+  },
+  "LinkTooLarge": {
+    "One": "Too much data. Reduce the mapping count."
+  },
+  "LinkWeb": {
+    "One": "Check the domain, protocol, path and grant duration."
+  },
+  "LinkedServices": {
+    "One": "Service connections"
+  },
+  "LinksApplied": {
+    "One": "Settings applied"
+  },
+  "LinksCenters": {
+    "One": "Centres and nodes"
+  },
+  "LinksClient": {
+    "One": "Endpoints and public keys"
+  },
+  "LinksDirectory": {
+    "One": "LDAP directory"
+  },
+  "LinuxHelp": {
+    "One": "Check the startup arguments and working directory. Replace hbbs with your actual systemd unit name."
+  },
+  "LinuxMode": {
+    "One": "Linux binary"
+  },
+  "LiveRelays": {
+    "One": "Relays online"
+  },
+  "LoadProblem": {
+    "One": "Could not load data. Try again."
+  },
+  "LoadProtocol": {
+    "One": "load"
+  },
+  "LockedControl": {
+    "One": "This deployment allows read access only."
+  },
+  "LogCaller": {
+    "One": "Include source location"
+  },
+  "LogCompress": {
+    "One": "Compress old logs"
+  },
+  "LogCount": {
+    "One": "Number of backups"
+  },
+  "LogDays": {
+    "One": "Log retention in days"
+  },
+  "LogDefault": {
+    "One": "Default log level"
+  },
+  "LogLevelUpdated": {
+    "One": "Kessoku log level updated for this process"
+  },
+  "LogLocal": {
+    "One": "Use local time in archive names"
+  },
+  "LogRotation": {
+    "One": "Log rotation"
+  },
+  "LogSize": {
+    "One": "Log file size (MB)"
+  },
+  "LogSourcesNotConfigured": {
+    "One": "No readable deployment logs are configured"
+  },
+  "LogSourcesNotConfiguredDescription": {
+    "One": "Kessoku exposes its own file log automatically. Starry, Relay and control-agent logs must be mounted as read-only files and explicitly allowlisted under server-control.log-sources."
+  },
+  "LogSourcesUnavailable": {
+    "One": "Some log sources cannot be read"
+  },
+  "LogSourcesUnavailableDescription": {
+    "One": "Check the read-only mounts, file permissions and allowlisted filenames for: {sources}"
+  },
+  "Login": {
+    "One": "Login"
+  },
+  "Login30": {
+    "One": "Set app sessions and the limit to 30 days"
+  },
+  "LoginApp": {
+    "One": "Desktop and mobile apps"
+  },
+  "LoginBackground": {
+    "One": "Sign-in background"
+  },
+  "LoginBrandTitleHelp": {
+    "One": "Optional text above the heading. Leave the heading and description blank to use the visitor’s language."
+  },
+  "LoginCap": {
+    "One": "Maximum session duration"
+  },
+  "LoginCapHint": {
+    "One": "Web and app sessions cannot exceed this limit."
+  },
+  "LoginClientHelp": {
+    "One": "webadmin: admin panel; webclient: WebClient; client: current official client; app: legacy client value."
+  },
+  "LoginConflict": {
+    "One": "Shorten these durations or raise the limit."
+  },
+  "LoginExperience": {
+    "One": "Sign-in experience"
+  },
+  "LoginImpact": {
+    "One": "Changes apply to new sign-ins. Existing sessions keep their expiry times."
+  },
+  "LoginLog": {
+    "One": "Sign-in history"
+  },
+  "LoginLogRetention": {
+    "One": "Login logs"
+  },
+  "LoginLogRetentionHelp": {
+    "One": "Retains account, OAuth and grant login events."
+  },
+  "LoginLogo": {
+    "One": "Sign-in logo"
+  },
+  "LoginName": {
+    "One": "Login Name"
+  },
+  "LoginPreview": {
+    "One": "Preview sign-in page"
+  },
+  "LoginProtection": {
+    "One": "Sign-in protection"
+  },
+  "LoginSuccess": {
+    "One": "Login Success"
+  },
+  "LoginTypeHelp": {
+    "One": "Account sign-in uses a username and password. OAuth uses an external account. An existing session can also approve a web connection."
+  },
+  "LoginValidity": {
+    "One": "Login validity"
+  },
+  "LoginValidityDescription": {
+    "One": "Web and native clients can differ; the deployment limit is {hours} hours."
+  },
+  "LoginValidityMaximumHelp": {
+    "One": "Web and app sessions cannot exceed this limit."
+  },
+  "LoginWeb": {
+    "One": "Web"
+  },
+  "Logout": {
+    "One": "Logout"
+  },
+  "Logs": {
+    "One": "Logs"
+  },
+  "LogsTruncated": {
+    "One": "Only the newest bounded log window is shown. Export the current window or inspect the deployment log system for older entries."
+  },
+  "LookingUpIP": {
+    "One": "Looking up IP address…"
+  },
+  "MMDBHint": {
+    "One": "Use authorized MMDB download URLs or leave blank to use local files. Missing databases leave the corresponding country, city or network unknown."
+  },
+  "MainTitle": {
+    "One": "Main title"
+  },
+  "ManageDevices": {
+    "One": "Manage devices"
+  },
+  "ManageDevicesDescription": {
+    "One": "Review and connect to your devices"
+  },
+  "ManageItems": {
+    "One": "Manage"
+  },
+  "ManageNode": {
+    "One": "Manage node"
+  },
+  "ManageSignInMethods": {
+    "One": "Manage your password and connected identity providers"
+  },
+  "ManagedIdDevices": {
+    "One": "Assigned ID devices"
+  },
+  "ManagedIdDevicesNote": {
+    "One": "Use this to grant individual devices outside the assigned users or groups."
+  },
+  "ManagedInstance": {
+    "One": "Managed instance"
+  },
+  "ManagedLive": {
+    "One": "Managed relays online"
+  },
+  "ManagedNode": {
+    "One": "Managed relay"
+  },
+  "ManagedPublicAddressBooks": {
+    "One": "Assigned shared address books"
+  },
+  "ManagedPublicAddressBooksNote": {
+    "One": "Entries, tags and sharing rules can be maintained; share targets are limited to managed users and groups."
+  },
+  "ManagedUserGroups": {
+    "One": "Assigned user groups"
+  },
+  "ManagedUserGroupsNote": {
+    "One": "The administrator can manage ordinary users in each group and the devices owned by those users."
+  },
+  "ManagedUsers": {
+    "One": "Assigned users"
+  },
+  "ManagedUsersNote": {
+    "One": "The administrator can manage these users and their devices, but does not inherit their personal address books."
+  },
+  "ManagedYAML": {
+    "One": "Centre configuration · YAML"
+  },
+  "ManualFields": {
+    "One": "Manual setup"
+  },
+  "ManualOverride": {
+    "One": "Manual selection"
+  },
+  "ManualSetup": {
+    "One": "Enter the key manually"
+  },
+  "MarkdownSupported": {
+    "One": "Markdown is supported. Unsafe HTML is removed before display."
+  },
+  "MatchLimit": {
+    "One": "Shorten all longer sessions to"
+  },
+  "MatchReverse": {
+    "One": "Match both directions"
+  },
+  "MeasuredOrder": {
+    "One": "Suggested order (lower is better)"
+  },
+  "Memory": {
+    "One": "Memory"
+  },
+  "Message": {
+    "One": "Message"
+  },
+  "MinuteUnit": {
+    "One": "min"
+  },
+  "Minutes": {
+    "One": "{param} Minute",
+    "Other": "{param} Minutes"
+  },
+  "MinutesAgo": {
+    "One": "{param} Minute Ago",
+    "Other": "{param} Minutes Ago"
+  },
+  "MinutesLess": {
+    "One": "Less than {param} minute",
+    "Other": "Less than {param} minutes"
+  },
+  "MixedConnection": {
+    "One": "Mixed"
+  },
+  "MonthlyDay": {
+    "One": "Resets on day {day} of each month"
+  },
+  "Months": {
+    "One": "{param} Month",
+    "Other": "{param} Months"
+  },
+  "MonthsAgo": {
+    "One": "{param} Month Ago",
+    "Other": "{param} Months Ago"
+  },
+  "More": {
+    "One": "More"
+  },
+  "MoreActions": {
+    "One": "More"
+  },
+  "MoreEvents": {
+    "One": "Show more events"
+  },
+  "MoreFields": {
+    "One": "Show more columns"
+  },
+  "MoveDown": {
+    "One": "Move down"
+  },
+  "MoveUp": {
+    "One": "Move up"
+  },
+  "My": {
+    "One": "My"
+  },
+  "MyAddressBook": {
+    "One": "My Address Book"
+  },
+  "MyAddressBookTips": {
+    "One": "The default address book can’t be renamed or deleted."
+  },
+  "MyPeer": {
+    "One": "My devices"
+  },
+  "MySide": {
+    "One": "My device"
+  },
+  "Name": {
+    "One": "Name"
+  },
+  "Native": {
+    "One": "Native"
+  },
+  "Nav0": {
+    "One": "Workspace"
+  },
+  "Nav1": {
+    "One": "All features"
+  },
+  "Nav10": {
+    "One": "Address books"
+  },
+  "Nav11": {
+    "One": "Entries, tags and sharing"
+  },
+  "Nav12": {
+    "One": "My activity"
+  },
+  "Nav13": {
+    "One": "Remote connections and sign-ins"
+  },
+  "Nav14": {
+    "One": "About the service"
+  },
+  "Nav15": {
+    "One": "Connection settings and versions"
+  },
+  "Nav16": {
+    "One": "Team management"
+  },
+  "Nav17": {
+    "One": "Admin overview"
+  },
+  "Nav18": {
+    "One": "Team overview and tasks"
+  },
+  "Nav19": {
+    "One": "Users and groups"
+  },
+  "Nav2": {
+    "One": "Super admin"
+  },
+  "Nav20": {
+    "One": "Members, groups and admin scope"
+  },
+  "Nav21": {
+    "One": "Managed devices"
+  },
+  "Nav22": {
+    "One": "Device owners and groups"
+  },
+  "Nav23": {
+    "One": "Shared address books"
+  },
+  "Nav24": {
+    "One": "Owners, entries and access"
+  },
+  "Nav25": {
+    "One": "Audit logs"
+  },
+  "Nav26": {
+    "One": "Sign-ins, connections and file transfers"
+  },
+  "Nav27": {
+    "One": "Service management"
+  },
+  "Nav28": {
+    "One": "Service overview"
+  },
+  "Nav29": {
+    "One": "Health and deployment checks"
+  },
+  "Nav3": {
+    "One": "Super admin · 22 features"
+  },
+  "Nav30": {
+    "One": "Relays"
+  },
+  "Nav31": {
+    "One": "Pairing, traffic and rolling updates"
+  },
+  "Nav32": {
+    "One": "Regional routing"
+  },
+  "Nav33": {
+    "One": "Regional rules and route preview"
+  },
+  "Nav34": {
+    "One": "Operations log"
+  },
+  "Nav35": {
+    "One": "Alerts, logs and admin activity"
+  },
+  "Nav36": {
+    "One": "Hub configuration"
+  },
+  "Nav37": {
+    "One": "Checks, changes and version history"
+  },
+  "Nav38": {
+    "One": "Platform settings"
+  },
+  "Nav39": {
+    "One": "Sign-in and registration"
+  },
+  "Nav4": {
+    "One": "Account and security"
+  },
+  "Nav40": {
+    "One": "Sign-in methods and account policies"
+  },
+  "Nav41": {
+    "One": "Session duration"
+  },
+  "Nav42": {
+    "One": "Time limit and duration by client"
+  },
+  "Nav43": {
+    "One": "Records and logs"
+  },
+  "Nav44": {
+    "One": "Retention and log rotation"
+  },
+  "Nav45": {
+    "One": "Client access"
+  },
+  "Nav46": {
+    "One": "Addresses, ports and web access"
+  },
+  "Nav47": {
+    "One": "Site content"
+  },
+  "Nav48": {
+    "One": "Branding, notices and default language"
+  },
+  "Nav49": {
+    "One": "IP geolocation"
+  },
+  "Nav5": {
+    "One": "My workspace"
+  },
+  "Nav50": {
+    "One": "Databases and update schedule"
+  },
+  "Nav51": {
+    "One": "Deployment and services"
+  },
+  "Nav52": {
+    "One": "Service controls and active settings"
+  },
+  "Nav53": {
+    "One": "Admin"
+  },
+  "Nav54": {
+    "One": "Devices"
+  },
+  "Nav55": {
+    "One": "Relays"
+  },
+  "Nav56": {
+    "One": "More"
+  },
+  "Nav57": {
+    "One": "Profile"
+  },
+  "Nav58": {
+    "One": "Switch theme"
+  },
+  "Nav59": {
+    "One": "Sign out"
+  },
+  "Nav6": {
+    "One": "My overview"
+  },
+  "Nav7": {
+    "One": "Frequent devices and recent activity"
+  },
+  "Nav8": {
+    "One": "My devices"
+  },
+  "Nav9": {
+    "One": "View devices and connect"
+  },
+  "NavShortBooks": {
+    "One": "Contacts"
+  },
+  "NavShortHome": {
+    "One": "Home"
+  },
+  "NavShortManaged": {
+    "One": "Devices"
+  },
+  "NavShortPeople": {
+    "One": "Users"
+  },
+  "NeedsAttention": {
+    "One": "Needs attention"
+  },
+  "NetworkFailure": {
+    "One": "Cannot connect to the server. Check your network and try again."
+  },
+  "NetworkProvider": {
+    "One": "Network / provider"
+  },
+  "NeverCleanup": {
+    "One": "Never clean"
+  },
+  "NewNode": {
+    "One": "Add relay"
+  },
+  "NewPassword": {
+    "One": "New Password"
+  },
+  "NewPasswordEqualOldPassword": {
+    "One": "New Password cannot be the same as Old Password"
+  },
+  "NewerValue": {
+    "One": "Settings changed. Reload to review the latest values."
+  },
+  "NextStep": {
+    "One": "Next"
+  },
+  "Nickname": {
+    "One": "Nickname"
+  },
+  "NoAnnouncements": {
+    "One": "No announcement has been published."
+  },
+  "NoBind": {
+    "One": "No bind"
+  },
+  "NoDataSource": {
+    "One": "Not connected"
+  },
+  "NoDevicesYet": {
+    "One": "No devices yet"
+  },
+  "NoIdentityProviders": {
+    "One": "No external identity providers are configured."
+  },
+  "NoIssues": {
+    "One": "No issues to review"
+  },
+  "NoLinkChanges": {
+    "One": "Checks passed. No changes."
+  },
+  "NoLinkedDevices": {
+    "One": "Sign in to the client with this account to see your devices here."
+  },
+  "NoLogsAvailable": {
+    "One": "No log lines are available for this source"
+  },
+  "NoProbeHistory": {
+    "One": "No static relay probes recorded since startup."
+  },
+  "NoQualityCandidateAlert": {
+    "One": "No relays available for quality-based selection"
+  },
+  "NoQualityCandidateAlertHelp": {
+    "One": "Fallback rules may apply. Check each relay’s connection modes, test support and latest load report."
+  },
+  "NoRelayNodesConfigured": {
+    "One": "This deployment does not publish a dedicated relay node"
+  },
+  "NoServerInstancesConfigured": {
+    "One": "No server-control instances are configured"
+  },
+  "NoSpareHint": {
+    "One": "Keep another eligible relay online with spare capacity for this route."
+  },
+  "NoStarryInstance": {
+    "One": "No available Starry instance is configured"
+  },
+  "NoStaticNodes": {
+    "One": "Add a static relay to relay_servers first."
+  },
+  "NoVisibleStarryInstances": {
+    "One": "No Starry instance details are available for this account"
+  },
+  "NodeActivated": {
+    "One": "Checks passed, relay active"
+  },
+  "NodeHeartbeat": {
+    "One": "Node heartbeat"
+  },
+  "NodeHint": {
+    "One": "Enter the relay’s public IP or domain. During setup, enter the admin URL and pairing code on that server."
+  },
+  "NodeHint2": {
+    "One": "Desktop relay and traffic metrics are included. For browsers, enable web connections and enter a WSS address. Other features are optional."
+  },
+  "NodeHint3": {
+    "One": "The code is valid for 15 minutes. Finish setup on the relay server, then return here to check the results."
+  },
+  "NodeIdentifier": {
+    "One": "Node ID"
+  },
+  "NodeLiveRate": {
+    "One": "Current bandwidth"
+  },
+  "NodeManagement": {
+    "One": "Manage relay"
+  },
+  "NodePaired": {
+    "One": "Paired, checking features"
+  },
+  "NodePairing": {
+    "One": "Node pairing"
+  },
+  "NodeStep1": {
+    "One": "Enter address"
+  },
+  "NodeStep2": {
+    "One": "Choose features"
+  },
+  "NodeStep3": {
+    "One": "Review and pair"
+  },
+  "NonBindingSimulation": {
+    "One": "Route preview"
+  },
+  "NonBindingSimulationHelp": {
+    "One": "Based on current settings. Relay selection may change with load and availability."
+  },
+  "None": {
+    "One": "none"
+  },
+  "NotAvailable": {
+    "One": "Not Available"
+  },
+  "NotConfigured": {
+    "One": "Not configured"
+  },
+  "NotQualityCandidate": {
+    "One": "Not scored"
+  },
+  "NoticePreview": {
+    "One": "Announcement preview"
+  },
+  "Num": {
+    "One": "Num"
+  },
+  "OIDCIssuer": {
+    "One": "Issuer URL"
+  },
+  "OIDCScopes": {
+    "One": "Scopes"
+  },
+  "OTPAuthURI": {
+    "One": "OTPAuth URI"
+  },
+  "OauthBind": {
+    "One": "Connect OAuth"
+  },
+  "OauthBinding": {
+    "One": "Link this account?"
+  },
+  "OauthCloseNote": {
+    "One": "If it is not authorized by you, please close the page directly"
+  },
+  "OauthLogin": {
+    "One": "OAuth sign-in"
+  },
+  "OauthLogining": {
+    "One": "Allow this device to sign in?"
+  },
+  "OauthManage": {
+    "One": "External sign-in"
+  },
+  "OffState": {
+    "One": "Off"
+  },
+  "OfficialClientConfiguration": {
+    "One": "Official client setup"
+  },
+  "OfficialClientConfigurationRequired": {
+    "One": "The original RustDesk client must be configured first"
+  },
+  "OfficialClientConfigurationRequiredDescription": {
+    "One": "In the standard RustDesk client, enter the ID server, API server and public key before signing in."
+  },
+  "OfficialFallback": {
+    "One": "official fallback"
+  },
+  "OldPassword": {
+    "One": "Old Password"
+  },
+  "OnState": {
+    "One": "On"
+  },
+  "OncePassword": {
+    "One": "One-time Password"
+  },
+  "Op": {
+    "One": "Provider code"
+  },
+  "OpenAddressBook": {
+    "One": "Open address book"
+  },
+  "OpenAddressBookDescription": {
+    "One": "Organize saved connections"
+  },
+  "OpenLogin": {
+    "One": "Sign in to your workspace"
+  },
+  "Operation": {
+    "One": "Operation"
+  },
+  "OperationConfirmed": {
+    "One": "Relay acknowledged the action"
+  },
+  "OperationFailed": {
+    "One": "Operation failed"
+  },
+  "OperationNonTerminal": {
+    "One": "Operation remains non-terminal; use its ID to continue investigation"
+  },
+  "OperationSucceededAcknowledged": {
+    "One": "Operation succeeded and runtime acknowledgement was received"
+  },
+  "OperationSuccess": {
+    "One": "Operation Success"
+  },
+  "OperationSuccessAndCloseAfter3Seconds": {
+    "One": "Operation Success,Close after 3 seconds"
+  },
+  "OperatorContextPlaceholder": {
+    "One": "Operator context is recommended"
+  },
+  "Optional, default is": {
+    "One": "Optional; the default is"
+  },
+  "OptionalField": {
+    "One": "Optional"
+  },
+  "Order": {
+    "One": "Order"
+  },
+  "OrderRules": {
+    "One": "Rule order"
+  },
+  "OrdinaryUser": {
+    "One": "User"
+  },
+  "OriginsHelp": {
+    "One": "Use separate HTTPS origins for the web client and API. Match each relay address to its WSS URL."
+  },
+  "Os": {
+    "One": "Os"
+  },
+  "OtherLogs": {
+    "One": "For separate deployments, mount the log directory and configure log-sources. For remote relays, enable logs and request a snapshot in node details."
+  },
+  "OtherRegions": {
+    "One": "Other regions"
+  },
+  "OtherSide": {
+    "One": "Other device"
+  },
+  "OtherTargets": {
+    "One": "Relays for exceptions"
+  },
+  "Overview": {
+    "One": "Overview"
+  },
+  "OverviewDescription": {
+    "One": "Check your devices, recent sign-ins and account security."
+  },
+  "Owner": {
+    "One": "Owner"
+  },
+  "P2PCancelled": {
+    "One": "Tests cancelled after direct connection"
+  },
+  "P2PCancelledHelp": {
+    "One": "Times a direct connection ended testing of the preferred relay."
+  },
+  "PageNotFound": {
+    "One": "This page could not be found"
+  },
+  "PageNotFoundDescription": {
+    "One": "The address may have changed, or your account may not have access to it."
+  },
+  "PageSize": {
+    "One": "Rows per page"
+  },
+  "PageUnit": {
+    "One": "page"
+  },
+  "PairInventory": {
+    "One": "Paired relays"
+  },
+  "PairShell": {
+    "One": "In Bash, run each block in the relay install folder. At pair.code paste the code and press Enter. Input stays hidden."
+  },
+  "ParamRequired": {
+    "One": "Enter {param}"
+  },
+  "ParamsError": {
+    "One": "Invalid parameters"
+  },
+  "Password": {
+    "One": "Password"
+  },
+  "PasswordByteLimit": {
+    "One": "Shorten your password to 128 bytes or fewer."
+  },
+  "PasswordChangeNote": {
+    "One": "Sign in again after saving."
+  },
+  "PasswordLengthInvalid": {
+    "One": "Use 12 to 128 characters"
+  },
+  "PasswordNotMatchConfirmPassword": {
+    "One": "Password not match Confirm Password"
+  },
+  "PasswordSecurityDescription": {
+    "One": "Update the password used for this workspace"
+  },
+  "PasswordType": {
+    "One": "Password Type"
+  },
+  "PastAccount": {
+    "One": "Deleted user"
+  },
+  "Path": {
+    "One": "Path"
+  },
+  "PathAdmission": {
+    "One": "Connections and admission"
+  },
+  "PathDesktopDown": {
+    "One": "Native relay unavailable"
+  },
+  "PathWebDown": {
+    "One": "Web relay unavailable"
+  },
+  "PathWebMissing": {
+    "One": "Web relay not configured"
+  },
+  "PauseAssignments": {
+    "One": "Pause new sessions"
   },
   "Peer": {
     "One": "Peer",
     "Other": "Peers"
   },
-  "FromPeer": {
-    "One": "From Peer"
+  "PeerManage": {
+    "One": "Devices"
   },
-  "FromName": {
-    "One": "From Name"
+  "PendingFields": {
+    "One": "Changes to review · {n}"
   },
-  "CloseTime": {
-    "One": "Close Time"
+  "PendingSection": {
+    "One": "Save or discard your edits first."
   },
-  "AuditFileLog": {
-    "One": "File Log"
+  "PeriodVolume": {
+    "One": "Cycle traffic"
   },
-  "Common": {
-    "One": "Common"
+  "PersonalWorkspace": {
+    "One": "My workspace"
   },
-  "File": {
-    "One": "File"
+  "PkceEnable": {
+    "One": "Enable PKCE"
   },
-  "Num": {
-    "One": "Num"
+  "PkceMethod": {
+    "One": "PKCE method"
   },
-  "Ip": {
-    "One": "Ip"
+  "PlanID": {
+    "One": "Plan ID"
   },
-  "FileName": {
-    "One": "File Name"
+  "PlanMissingOrExpired": {
+    "One": "The plan is missing or expired; create a new plan"
   },
-  "FileInfo": {
-    "One": "File Info"
+  "Platform": {
+    "One": "Platform"
   },
-  "Path": {
-    "One": "Path"
+  "PlatformIntro": {
+    "One": "Site-wide settings. Save each section separately."
   },
-  "IndexNum": {
-    "One": "Index Num"
+  "PlatformSettings": {
+    "One": "Platform settings"
   },
-  "ToRemote": {
-    "One": "To Remote"
+  "PlatformSettingsDescription": {
+    "One": "Manage Kessoku session lifetimes and database retention policies in one place."
   },
-  "ToLocal": {
-    "One": "To Local"
+  "Please upload csv file": {
+    "One": "Please upload csv file"
   },
-  "AddressBookName": {
-    "One": "Address Book Name"
+  "PleaseInputNewPassword": {
+    "One": "Please input new password"
   },
-  "AddRule": {
-    "One": "Add Rule"
+  "PleaseSelectData": {
+    "One": "Please select data"
   },
-  "ShareRules": {
-    "One": "Share Rules"
+  "Pointer": {
+    "One": "Pointer"
   },
-  "Rule": {
-    "One": "Rule"
+  "PoolHint": {
+    "One": "Enter a host and port. Pair managed nodes under Relays."
+  },
+  "PossibleAdaptiveFlow": {
+    "One": "Test order"
+  },
+  "PossibleExpansionCandidate": {
+    "One": "Alternative relay"
+  },
+  "PreviewRoute": {
+    "One": "Route preview"
+  },
+  "PreviousStep": {
+    "One": "Back"
+  },
+  "PrimaryAcceptedRatio": {
+    "One": "Preferred relay rate"
+  },
+  "PrimaryAcceptedRatioHelp": {
+    "One": "Share of decisions that used the preferred relay without further tests. Only selections and extended tests count."
+  },
+  "Priority": {
+    "One": "Priority"
+  },
+  "PrivateNetwork": {
+    "One": "Private network"
+  },
+  "ProbeDomain": {
+    "One": "WSS requires a relay hostname. Set custom probe URLs under Advanced."
+  },
+  "ProbeFailure": {
+    "One": "Test failed"
+  },
+  "ProbeHint": {
+    "One": "Relay reachability"
+  },
+  "ProbeProtocol": {
+    "One": "probe"
+  },
+  "ProfileUpdated": {
+    "One": "Profile updated"
+  },
+  "ProjectIdentity": {
+    "One": "Project identity"
+  },
+  "ProjectIdentityDescription": {
+    "One": "The application icon is paired with KESSOKU throughout the management interface."
+  },
+  "Protocol": {
+    "One": "Protocol"
+  },
+  "ProtocolHelp": {
+    "One": "API version used by Kessoku and the Starry Agent. Incompatible versions disable affected actions."
+  },
+  "PwdSwitch": {
+    "One": "Allow password sign-in"
+  },
+  "QualityAdaptive": {
+    "One": "Adaptive"
+  },
+  "QualityCandidate": {
+    "One": "Included in scoring"
+  },
+  "QualityEager": {
+    "One": "Parallel tests"
+  },
+  "QualityProtocolVersion": {
+    "One": "Test protocol"
+  },
+  "QualityProtocolVersionHelp": {
+    "One": "Version of the relay quality protocol in use by Starry."
+  },
+  "QuickAccess": {
+    "One": "Quick access"
+  },
+  "QuickSetup": {
+    "One": "Quick setup"
+  },
+  "QuotaReached": {
+    "One": "Traffic quota reached"
   },
   "Read": {
     "One": "Read"
   },
+  "ReadAudit": {
+    "One": "View audit records"
+  },
+  "ReadCapabilities": {
+    "One": "Check Agent capabilities"
+  },
+  "ReadConfig": {
+    "One": "View center settings"
+  },
+  "ReadFailed": {
+    "One": "Couldn’t load data. Try again."
+  },
+  "ReadHealth": {
+    "One": "Check service status"
+  },
+  "ReadHistory": {
+    "One": "View setting history"
+  },
+  "ReadInstances": {
+    "One": "View instances"
+  },
+  "ReadLogs": {
+    "One": "Read logs"
+  },
+  "ReadOnlyMode": {
+    "One": "Read-only"
+  },
+  "ReadOperation": {
+    "One": "Check operation progress"
+  },
+  "ReadRelays": {
+    "One": "View relays"
+  },
+  "ReadSchema": {
+    "One": "View setting definitions"
+  },
+  "ReadSources": {
+    "One": "List log sources"
+  },
   "ReadWrite": {
     "One": "Read And Write"
   },
-  "FullControl": {
-    "One": "Full Control"
+  "Ready": {
+    "One": "Ready"
   },
-  "ShareTo": {
-    "One": "Share To"
+  "ReadyCheck": {
+    "One": "Ready"
   },
-  "MyAddressBook": {
-    "One": "My Address Book"
+  "ReadyHelp": {
+    "One": "Shows whether Kessoku can reach the Starry control agent, the agent can reach the local HBBS control port, and the active configuration loaded successfully. False means configuration changes should stop until the reported error is resolved."
   },
-  "AddressBook": {
-    "One": "Address Book"
+  "Receiver": {
+    "One": "Target device"
   },
-  "AddressBookNameManage": {
-    "One": "Address Book Names"
+  "RecentBook": {
+    "One": "Recent connections"
   },
-  "MyAddressBookTips": {
-    "One": "\"My Address Book\" is the default of the system, cannot be modified or deleted"
+  "RecentDevices": {
+    "One": "Recent devices"
   },
-  "LastOnlineIp": {
-    "One": "Last Online Ip"
+  "RecentExplain": {
+    "One": "RustDesk shows the last 50 devices you connected to in a read-only address book on this account. Only IDs and personal aliases sync. Turning this off removes the book on refresh and keeps your history here."
   },
-  "OldPassword": {
-    "One": "Old Password"
+  "RecentSignIns": {
+    "One": "Recent sign-ins"
   },
-  "NewPasswordEqualOldPassword": {
-    "One": "New Password cannot be the same as Old Password"
+  "RecentSync": {
+    "One": "Sync recent connections across devices"
   },
-  "NewPassword": {
-    "One": "New Password"
+  "RecentVolume": {
+    "One": "Total traffic · Last 30 days"
   },
-  "ConfirmPassword": {
-    "One": "Confirm Password"
+  "Recheck": {
+    "One": "Check again"
   },
-  "PasswordNotMatchConfirmPassword": {
-    "One": "Password not match Confirm Password"
-  },
-  "ToLogin": {
-    "One": "To Login"
-  },
-  "UserToken": {
-    "One": "User Token"
-  },
-  "BatchAddToAB": {
-    "One": "Batch Add To Address Book"
-  },
-  "BatchEditTags": {
-    "One": "Batch Edit Tags"
-  },
-  "User": {
-    "One": "User"
-  },
-  "ShareRecord": {
-    "One": "Share Record"
-  },
-  "Second": {
-    "One": "Second"
-  },
-  "Captcha": {
-    "One": "Captcha"
-  },
-  "ServerControl": {
-    "One": "Server Control"
-  },
-  "Simple": {
-    "One": "Simple"
-  },
-  "Advanced": {
-    "One": "Advanced"
-  },
-  "Available": {
-    "One": "Available"
-  },
-  "NotAvailable": {
-    "One": "Not Available"
+  "RedirectUrl": {
+    "One": "Callback URL"
   },
   "Refresh": {
     "One": "Refresh"
   },
+  "RefreshCaptcha": {
+    "One": "Refresh verification code"
+  },
+  "RefreshOnStart": {
+    "One": "Update databases on start"
+  },
+  "RegApproval": {
+    "One": "Require approval for new users"
+  },
+  "RegChallenge": {
+    "One": "Self-registration requires an email address."
+  },
+  "RegOpen": {
+    "One": "Allow registration"
+  },
+  "RegUnavailable": {
+    "One": "Registration is closed"
+  },
+  "Register": {
+    "One": "Register"
+  },
+  "Relay": {
+    "One": "Relay"
+  },
+  "RelayAutomatic": {
+    "One": "QR setup keeps automatic routing. Use the fixed relay only for devices that need a specific node."
+  },
+  "RelayCapability": {
+    "One": "Relay capabilities"
+  },
+  "RelayCount": {
+    "One": "Relays"
+  },
+  "RelayInventory": {
+    "One": "Relay list"
+  },
+  "RelayLeaveBlankHelp": {
+    "One": "The ID server will automatically select a compatible relay transport."
+  },
+  "RelayNodeStatus": {
+    "One": "Relay nodes and protocols"
+  },
+  "RelayNodeStatusHelp": {
+    "One": "Review Native, WSS and version status below; no port needs to be entered manually."
+  },
+  "RelayQualityAcceptScoreHelp": {
+    "One": "Use the primary relay if it reaches this score and meets the packet loss limit."
+  },
+  "RelayQualityControl": {
+    "One": "Relay connection quality"
+  },
+  "RelayQualityDisabledFlow": {
+    "One": "Relay scoring is off. Fallback rules apply."
+  },
+  "RelayQualityLossGateHelp": {
+    "One": "Maximum primary packet-loss rate, in basis points, allowed for primary acceptance. Exceeding it can trigger expansion even when the aggregate score passes."
+  },
+  "RelayQualityP2PGraceHelp": {
+    "One": "Adaptive mode waits for a direct connection. If it succeeds in time, relay checks are skipped."
+  },
+  "RelayQualityPrimarySamplesHelp": {
+    "One": "In adaptive mode, the primary relay is tested first. The results determine whether to test other relays."
+  },
+  "RelayQualityStrategyHelp": {
+    "One": "Adaptive mode tests the preferred relay first and checks others if needed. Parallel mode tests all candidates at once."
+  },
+  "RelayQualityUnsupported": {
+    "One": "This centre cannot measure relay quality"
+  },
+  "RelayQualityUnsupportedHelp": {
+    "One": "You can still view the relay list. Scores and test results are unavailable."
+  },
+  "RelaySelectionHelp": {
+    "One": "Normally leave Relay server blank for automatic selection. If you specify one manually, both devices in the connection must use the same Relay node."
+  },
+  "RelayServer": {
+    "One": "Relay server"
+  },
+  "RelayTelemetryStaleAlert": {
+    "One": "Relays with outdated data: {count}"
+  },
+  "RelayTelemetryStaleAlertHelp": {
+    "One": "Check when each relay last reported. Relays are evaluated again when new data arrives."
+  },
+  "RelayWSS": {
+    "One": "Relay addresses and WSS URLs"
+  },
+  "RelaysAndSimulation": {
+    "One": "Connection quality"
+  },
+  "ReloadRuntime": {
+    "One": "Reload runtime"
+  },
+  "Remark": {
+    "One": "Remark"
+  },
+  "RemoteDesktop": {
+    "One": "Remote desktop"
+  },
+  "RemoteDesktopOffline": {
+    "One": "Remote desktop is offline"
+  },
+  "RemoteHistory": {
+    "One": "Remote connections"
+  },
+  "RemoteSide": {
+    "One": "Remote device"
+  },
+  "Remove": {
+    "One": "Remove"
+  },
+  "RenewBack": {
+    "One": "Check the center and nodes. Roll back only if renewal failed and the old set is valid."
+  },
+  "RenewImpact": {
+    "One": "Rotating the CA and both certificates briefly restarts Agent and API. Sign-in and administration pause. hbbs and hbbr keep running. Clients keep their settings."
+  },
+  "RenewPlan": {
+    "One": "Schedule weekly in the host Compose folder. Renewal runs within 90 days of expiry. For custom certificates contact the issuer."
+  },
+  "Renewal": {
+    "One": "Internal certificate renewal"
+  },
+  "RepairInstall": {
+    "One": "Keep the data directory and start with the new pairing code. Once paired, empty the code file and remove STARRY_FLEET_REPAIR."
+  },
+  "ReportLate": {
+    "One": "Late report"
+  },
+  "RequestAccount": {
+    "One": "Contact the site administrator to request an account."
+  },
+  "RequestID": {
+    "One": "Request ID"
+  },
+  "RequestUnavailable": {
+    "One": "Request details unavailable. Start again on the original device."
+  },
+  "RequiredFeature": {
+    "One": "Required"
+  },
+  "ResetPassword": {
+    "One": "Reset Password"
+  },
+  "ResponsiveInterface": {
+    "One": "Responsive interface"
+  },
+  "ResponsiveInterfaceDescription": {
+    "One": "Core workflows adapt to the available space without changing the permission model."
+  },
+  "RestartRequired": {
+    "One": "Restart required"
+  },
+  "RestoreAssignments": {
+    "One": "Resume new sessions"
+  },
+  "RestoreDefault": {
+    "One": "Restore deployment defaults"
+  },
+  "RestoreDefaults": {
+    "One": "Restore default content"
+  },
+  "RestorePrevious": {
+    "One": "Restore previous version"
+  },
+  "RestoreValue": {
+    "One": "Discard changes"
+  },
+  "Result": {
+    "One": "Result"
+  },
+  "ResultsCount": {
+    "One": "Results: {n}"
+  },
+  "RetentionCleanupHelp": {
+    "One": "Cleanup cannot be undone. Choose periods that meet your compliance needs and back up the database regularly."
+  },
+  "RetentionZeroHelp": {
+    "One": "Set a value to 0 to retain records indefinitely and disable automatic cleanup."
+  },
+  "ReviewLoginActivity": {
+    "One": "Review login activity"
+  },
+  "ReviewLoginActivityDescription": {
+    "One": "Check recent account access"
+  },
+  "ReviewUpdate": {
+    "One": "Review changes"
+  },
+  "RevisionHistory": {
+    "One": "Revision history"
+  },
+  "RevisionLabel": {
+    "One": "Revision"
+  },
+  "RevokeSessions": {
+    "One": "Revoke sessions"
+  },
+  "Revoked": {
+    "One": "Revoked"
+  },
+  "Risk": {
+    "One": "risk"
+  },
+  "Role": {
+    "One": "Role"
+  },
+  "RoleChange": {
+    "One": "Change this user's role?"
+  },
+  "RollBusy": {
+    "One": "Under maintenance or command pending"
+  },
+  "RollNotReady": {
+    "One": "Offline, draining or missing recent status"
+  },
+  "RollPermissions": {
+    "One": "Enable draining and upgrades"
+  },
+  "Rollback": {
+    "One": "Rollback"
+  },
+  "RollbackToGeneration": {
+    "One": "Rollback to generation {generation}"
+  },
+  "RolloutTab": {
+    "One": "Rolling updates"
+  },
+  "RouteBuilder": {
+    "One": "Static relay rule builder"
+  },
+  "RouteLeaseExpired": {
+    "One": "Node lease expired"
+  },
+  "RouteMismatch": {
+    "One": "Connection type unavailable"
+  },
+  "RouteOnly": {
+    "One": "Only available relay"
+  },
+  "RouteRotation": {
+    "One": "Round robin"
+  },
+  "RouteSaved": {
+    "One": "Routing updated"
+  },
+  "RouteTargets": {
+    "One": "Candidate relays"
+  },
+  "RoutineActions": {
+    "One": "Common actions"
+  },
+  "Rule": {
+    "One": "Rule"
+  },
+  "RulePreview": {
+    "One": "Rule preview"
+  },
+  "Rules": {
+    "One": "Rules"
+  },
+  "RunRelay": {
+    "One": "Enter the pairing code and start"
+  },
+  "RunSimulationForAdaptiveFlow": {
+    "One": "Enter both IP addresses to see candidate relays."
+  },
+  "Runtime": {
+    "One": "Runtime"
+  },
+  "RuntimeGenerationAcknowledged": {
+    "One": "Runtime generation {generation} acknowledged"
+  },
+  "RuntimeStateHelp": {
+    "One": "The state of the configuration currently used by HBBS. Active means it loaded successfully; degraded means service is running with a warning; error means the latest configuration could not be activated."
+  },
+  "SameArea": {
+    "One": "Copy A to B"
+  },
+  "SampleSource": {
+    "One": "Data source"
+  },
   "Save": {
     "One": "Save"
   },
-  "SendCustom": {
-    "One": "Send Custom"
+  "SaveAccessScope": {
+    "One": "Save access scope"
+  },
+  "SaveProfile": {
+    "One": "Save profile"
+  },
+  "Saved": {
+    "One": "Saved"
+  },
+  "SavedValues": {
+    "One": "Saved settings"
+  },
+  "ScanToConfigure": {
+    "One": "Scan to add the server"
+  },
+  "ScanToConfigureDescription": {
+    "One": "Use a RustDesk client that supports scanning server configuration"
+  },
+  "Schema": {
+    "One": "Format version"
+  },
+  "SchemaAuthHint": {
+    "One": "If sign-in is required by the deployment, keep Enforce selected."
+  },
+  "SchemaDigest": {
+    "One": "Schema fingerprint"
+  },
+  "SchemaDigestHelp": {
+    "One": "Stable digest of the configuration JSON Schema used to keep UI and server contracts aligned."
+  },
+  "SchemaFallbackHint": {
+    "One": "These relays are reserved for fallback and do not count toward the candidate limit."
+  },
+  "SchemaFastHint": {
+    "One": "Short-lived grants are issued after secure signaling is authenticated and a relay is selected."
+  },
+  "SchemaFileHint": {
+    "One": "Read-only path to the last working key set."
+  },
+  "SchemaForm": {
+    "One": "Visual editor"
+  },
+  "SchemaHelp": {
+    "One": "The format version of Starry's YAML. It determines which fields are understood and validated before activation."
+  },
+  "SchemaKey_allocation_ttl_seconds": {
+    "One": "Allocation lifetime (s)"
+  },
+  "SchemaKey_allowed_origins": {
+    "One": "Allowed origins"
+  },
+  "SchemaKey_asn": {
+    "One": "Network (ASN)"
+  },
+  "SchemaKey_audience": {
+    "One": "Audience"
+  },
+  "SchemaKey_authorization_ttl_seconds": {
+    "One": "Authorization lifetime (s)"
+  },
+  "SchemaKey_ca_file": {
+    "One": "CA certificate file"
+  },
+  "SchemaKey_cache_ttl_seconds": {
+    "One": "Cache lifetime (s)"
+  },
+  "SchemaKey_cert_file": {
+    "One": "Certificate file"
+  },
+  "SchemaKey_city": {
+    "One": "City"
+  },
+  "SchemaKey_client_a": {
+    "One": "Device A"
+  },
+  "SchemaKey_client_b": {
+    "One": "Device B"
+  },
+  "SchemaKey_clock_skew_seconds": {
+    "One": "Allowed clock skew (s)"
+  },
+  "SchemaKey_connection_auth": {
+    "One": "Connection authentication"
+  },
+  "SchemaKey_country": {
+    "One": "Country or region"
+  },
+  "SchemaKey_download_timeout_seconds": {
+    "One": "Download timeout (s)"
+  },
+  "SchemaKey_enabled": {
+    "One": "Enable"
+  },
+  "SchemaKey_endpoints": {
+    "One": "Check endpoints"
+  },
+  "SchemaKey_failure_threshold": {
+    "One": "Consecutive failures to flag a problem"
+  },
+  "SchemaKey_fast_compat_enabled": {
+    "One": "Enable FastCompat"
+  },
+  "SchemaKey_fast_mode": {
+    "One": "Fast mode"
+  },
+  "SchemaKey_file": {
+    "One": "File"
+  },
+  "SchemaKey_force_update": {
+    "One": "Force update"
+  },
+  "SchemaKey_geo": {
+    "One": "Regional routing"
+  },
+  "SchemaKey_handshake_timeout_ms": {
+    "One": "Handshake timeout (ms)"
+  },
+  "SchemaKey_hysteresis_basis_points": {
+    "One": "Minimum score gain to switch (× 0.01%)"
+  },
+  "SchemaKey_idle_timeout_ms": {
+    "One": "Idle timeout (ms)"
+  },
+  "SchemaKey_interval_seconds": {
+    "One": "Check interval (s)"
+  },
+  "SchemaKey_introspection": {
+    "One": "Online token verification"
+  },
+  "SchemaKey_issuer": {
+    "One": "Issuer"
+  },
+  "SchemaKey_jitter": {
+    "One": "Jitter"
+  },
+  "SchemaKey_jitter_bad_ms": {
+    "One": "High jitter threshold (ms)"
+  },
+  "SchemaKey_jwks": {
+    "One": "Verification keys (JWKS)"
+  },
+  "SchemaKey_keepalive_interval_ms": {
+    "One": "Keepalive interval (ms)"
+  },
+  "SchemaKey_key_file": {
+    "One": "Private key file"
+  },
+  "SchemaKey_legacy_fallback_relays": {
+    "One": "Fallback relays"
+  },
+  "SchemaKey_load": {
+    "One": "Load"
+  },
+  "SchemaKey_loss": {
+    "One": "Packet loss"
+  },
+  "SchemaKey_match": {
+    "One": "Conditions"
+  },
+  "SchemaKey_max_allocations": {
+    "One": "Allocation limit"
+  },
+  "SchemaKey_max_bitrate_kbps": {
+    "One": "Bitrate limit (kbit/s)"
+  },
+  "SchemaKey_max_cache_entries": {
+    "One": "Maximum cache entries"
+  },
+  "SchemaKey_max_candidates": {
+    "One": "Candidate limit"
+  },
+  "SchemaKey_max_frame_bytes": {
+    "One": "Maximum frame size (B)"
+  },
+  "SchemaKey_max_sessions": {
+    "One": "Session limit"
+  },
+  "SchemaKey_max_sessions_per_effective_ip": {
+    "One": "Sessions per source IP"
+  },
+  "SchemaKey_max_stale_seconds": {
+    "One": "Maximum age of stale data (s)"
+  },
+  "SchemaKey_max_telemetry_age_seconds": {
+    "One": "Telemetry validity (s)"
+  },
+  "SchemaKey_max_token_bytes": {
+    "One": "Maximum token size (B)"
+  },
+  "SchemaKey_minimum_bytes": {
+    "One": "Minimum file size (B)"
+  },
+  "SchemaKey_missing_report_penalty_basis_points": {
+    "One": "Missing report penalty (× 0.01%)"
+  },
+  "SchemaKey_mmdb": {
+    "One": "IP location databases"
+  },
+  "SchemaKey_mode": {
+    "One": "Mode"
+  },
+  "SchemaKey_name": {
+    "One": "Name"
+  },
+  "SchemaKey_negative_cache_seconds": {
+    "One": "Cache duration for denials (s)"
+  },
+  "SchemaKey_outbound_queue_capacity": {
+    "One": "Send queue capacity"
+  },
+  "SchemaKey_p2p_probe_grace_ms": {
+    "One": "Wait for direct connection (ms)"
+  },
+  "SchemaKey_path": {
+    "One": "File path"
+  },
+  "SchemaKey_positive_cache_seconds": {
+    "One": "Cache duration for approvals (s)"
+  },
+  "SchemaKey_primary_accept_score": {
+    "One": "Minimum primary score (× 0.01%)"
+  },
+  "SchemaKey_primary_max_loss_basis_points": {
+    "One": "Maximum primary loss (× 0.01%)"
+  },
+  "SchemaKey_primary_probe_samples": {
+    "One": "Primary probe count"
+  },
+  "SchemaKey_probe_interval_ms": {
+    "One": "Probe interval (ms)"
+  },
+  "SchemaKey_probe_samples": {
+    "One": "Samples per probe"
+  },
+  "SchemaKey_probe_timeout_ms": {
+    "One": "Probe timeout (ms)"
+  },
+  "SchemaKey_refresh_interval_seconds": {
+    "One": "Refresh interval (s)"
+  },
+  "SchemaKey_registration_rate_per_minute": {
+    "One": "Registrations per minute"
+  },
+  "SchemaKey_registration_timeout_ms": {
+    "One": "Registration timeout (ms)"
+  },
+  "SchemaKey_relay": {
+    "One": "Relay"
+  },
+  "SchemaKey_relay_health": {
+    "One": "Relay health checks"
+  },
+  "SchemaKey_relay_quality": {
+    "One": "Relay quality and selection"
+  },
+  "SchemaKey_relay_servers": {
+    "One": "Relay servers"
+  },
+  "SchemaKey_relays": {
+    "One": "Candidate relays"
+  },
+  "SchemaKey_report_timeout_ms": {
+    "One": "Report timeout (ms)"
+  },
+  "SchemaKey_required": {
+    "One": "Require verification"
+  },
+  "SchemaKey_required_scope": {
+    "One": "Required scope"
+  },
+  "SchemaKey_rtt": {
+    "One": "Round-trip time"
+  },
+  "SchemaKey_rtt_bad_ms": {
+    "One": "High latency threshold (ms)"
+  },
+  "SchemaKey_rules": {
+    "One": "Routing rules"
+  },
+  "SchemaKey_secure_tcp": {
+    "One": "Secure TCP"
+  },
+  "SchemaKey_server_name": {
+    "One": "Server name"
+  },
+  "SchemaKey_strategy": {
+    "One": "Selection strategy"
+  },
+  "SchemaKey_success_threshold": {
+    "One": "Consecutive successes to recover"
+  },
+  "SchemaKey_symmetric": {
+    "One": "Match both directions"
+  },
+  "SchemaKey_telemetry_secret_file": {
+    "One": "Telemetry key file"
+  },
+  "SchemaKey_timeout_ms": {
+    "One": "Timeout (ms)"
+  },
+  "SchemaKey_token_use": {
+    "One": "Token use"
+  },
+  "SchemaKey_trusted_proxies": {
+    "One": "Trusted proxies"
+  },
+  "SchemaKey_update_interval_hours": {
+    "One": "Update interval (h)"
+  },
+  "SchemaKey_update_on_start": {
+    "One": "Update on startup"
+  },
+  "SchemaKey_url": {
+    "One": "URL"
+  },
+  "SchemaKey_version": {
+    "One": "Configuration version"
+  },
+  "SchemaKey_websocket_signal": {
+    "One": "WebSocket signaling"
+  },
+  "SchemaKey_weights": {
+    "One": "Scoring weights"
+  },
+  "SchemaOptadaptive": {
+    "One": "Adaptive"
+  },
+  "SchemaOptaudit": {
+    "One": "Log only"
+  },
+  "SchemaOptauto": {
+    "One": "Automatic"
+  },
+  "SchemaOpteager": {
+    "One": "Parallel probing"
+  },
+  "SchemaOptenforce": {
+    "One": "Enforce"
+  },
+  "SchemaOptoff": {
+    "One": "Off"
+  },
+  "SchemaPickSection": {
+    "One": "Settings group"
+  },
+  "SchemaWeightHint": {
+    "One": "The four weights must total 10,000. Every 100 points is 1%."
+  },
+  "ScopeUnionDescription": {
+    "One": "Each selection adds access. Users and groups include their devices. Select shared address books and other devices separately. Leave all fields empty to grant no team access."
+  },
+  "ScopeUnionNotice": {
+    "One": "What can this administrator see?"
+  },
+  "ScopedAdministrator": {
+    "One": "Administrator"
+  },
+  "SearchDevice": {
+    "One": "Device name, alias or ID"
+  },
+  "SearchIdDevices": {
+    "One": "Search by ID, hostname or alias"
+  },
+  "SearchLogin": {
+    "One": "Device, platform or IP"
+  },
+  "SearchNow": {
+    "One": "Search"
+  },
+  "SearchPeers": {
+    "One": "Device ID on either side"
+  },
+  "SearchPublicAddressBooks": {
+    "One": "Search and select shared address books"
+  },
+  "SearchSessions": {
+    "One": "Device ID or client"
+  },
+  "SearchUser": {
+    "One": "Username, display name or email"
+  },
+  "SearchUserGroups": {
+    "One": "Search and select user groups"
+  },
+  "SearchUsers": {
+    "One": "Search and select ordinary users"
+  },
+  "Second": {
+    "One": "Second"
+  },
+  "SecondUnit": {
+    "One": "s"
+  },
+  "SecureAuto": {
+    "One": "Negotiate secure TCP"
+  },
+  "SecureHelp": {
+    "One": "Prefer encryption where supported. Standard TCP remains available."
+  },
+  "SecureManagementConsole": {
+    "One": "Secure management console"
+  },
+  "SelectInstance": {
+    "One": "Select an available instance"
+  },
+  "SelectLogSource": {
+    "One": "Select a log source"
+  },
+  "SelectedCount": {
+    "One": "{n} selected"
+  },
+  "Selection": {
+    "One": "Route selection"
   },
   "Send": {
     "One": "Send"
@@ -505,280 +4736,621 @@
   "SendCmd": {
     "One": "Send Cmd"
   },
-  "Result": {
-    "One": "Result"
+  "SendCustom": {
+    "One": "Send Custom"
   },
-  "DeviceGroupManage": {
-    "One": "Device Group Manage"
+  "SeparateInstall": {
+    "One": "Combined installs use a managed manifest. Test path changes or write access on a separate copy and keep the original for rollback."
   },
-  "Drop file here or click to upload": {
-    "One": "Drop file here or click to upload"
+  "ServerControl": {
+    "One": "Service management"
   },
-  "Please upload csv file": {
-    "One": "Please upload csv file"
+  "ServerControlDescription": {
+    "One": "Inspect runtime health and safely manage typed Starry configuration."
   },
-  "Columns": {
-    "One": "Columns"
+  "ServerHealthAtAGlance": {
+    "One": "Server health and relay status at a glance"
+  },
+  "ServerInstanceNameFallback": {
+    "One": "Leave blank to use the deployment name: {name}"
+  },
+  "ServerInstanceNames": {
+    "One": "Server-control instance names"
+  },
+  "ServerInstanceNamesHelp": {
+    "One": "Changes display labels only; instance IDs, endpoints and credentials remain deployment-owned."
+  },
+  "ServerTime": {
+    "One": "Server time"
+  },
+  "ServiceActions": {
+    "One": "Service maintenance"
+  },
+  "ServiceInformation": {
+    "One": "Service information"
+  },
+  "ServiceTotals": {
+    "One": "Centers {centers} · Relays {relays}"
+  },
+  "SessionIdentifier": {
+    "One": "Session ID"
+  },
+  "SetupChecks": {
+    "One": "Deployment checks"
+  },
+  "SetupComplete": {
+    "One": "Basic checks passed"
+  },
+  "SetupTitle": {
+    "One": "Deployment checks"
+  },
+  "Severity": {
+    "One": "Severity"
+  },
+  "ShareRecord": {
+    "One": "Share Record"
+  },
+  "ShareRules": {
+    "One": "Share Rules"
+  },
+  "ShareTo": {
+    "One": "Share To"
+  },
+  "SharedBrandAssets": {
+    "One": "Shared brand assets"
+  },
+  "SharedGroup": {
+    "One": "Shared Group"
+  },
+  "SharedGroupNote": {
+    "One": "All users can see group members and their devices"
+  },
+  "ShowDetails": {
+    "One": "View details"
+  },
+  "SidebarUsesAdminIcon": {
+    "One": "The workspace and sign-in page use the logo for the current theme. Browser tabs use the icon."
+  },
+  "SignInToContinue": {
+    "One": "Sign in to open your management workspace."
+  },
+  "SignalHelp": {
+    "One": "Signaling for browsers and WSS desktop clients."
+  },
+  "SignalSettings": {
+    "One": "Connections and signaling"
+  },
+  "SignedIn": {
+    "One": "Signed in"
+  },
+  "Simple": {
+    "One": "Simple"
+  },
+  "Simulate": {
+    "One": "Preview route"
+  },
+  "SingleUpgrade": {
+    "One": "Drain the online node first and wait for zero sessions. After the upgrade, verify the version and resume admission."
+  },
+  "SiteLang": {
+    "One": "Default language"
+  },
+  "Size": {
+    "One": "Size"
+  },
+  "SizeUnknown": {
+    "One": "Size unknown"
+  },
+  "SourceDigest": {
+    "One": "Source digest"
+  },
+  "SourceDigestHelp": {
+    "One": "A SHA-256 fingerprint of the active YAML. Kessoku compares it with the file on disk to detect out-of-band edits and prevent overwriting an unseen change."
+  },
+  "SsoSwitch": {
+    "One": "Single sign-on for apps"
+  },
+  "StageTimeouts": {
+    "One": "Test timeouts"
+  },
+  "StageTimeoutsHelp": {
+    "One": "Test stages that reached their time limit without a usable result."
+  },
+  "Stale": {
+    "One": "Stale"
+  },
+  "StaleReading": {
+    "One": "Out of date"
+  },
+  "StarryProjectIntroduction": {
+    "One": "Starry extends RustDesk Server with relay routing, service management and WebSocket access."
+  },
+  "StarryRuntimeLevelUnavailable": {
+    "One": "Starry patch v1.2 does not expose a safe runtime log-level operation. Change RUST_LOG in deployment configuration and restart during a maintenance window."
+  },
+  "StarryVersionHelp": {
+    "One": "RustDesk Server Starry version reported by this managed instance."
+  },
+  "StartDate": {
+    "One": "Start date"
+  },
+  "State": {
+    "One": "State"
+  },
+  "StaticAddressError": {
+    "One": "Check the host and port, and remove duplicates."
+  },
+  "StaticDependency": {
+    "One": "This address is used for monitoring or routing. Update its references under Advanced first."
+  },
+  "StaticEntry": {
+    "One": "Route static relays by both cities, continents or providers."
+  },
+  "StaticHelp": {
+    "One": "Configured at the centre. View connection quality."
+  },
+  "StaticPool": {
+    "One": "Static relays"
+  },
+  "StaticQualityOff": {
+    "One": "Quality scoring is off for static relays. Regional routing for managed relays operates independently."
+  },
+  "StaticQualityScope": {
+    "One": "These counters cover static relay probes and fallbacks. See regional routing for managed relays."
+  },
+  "StaticRelay": {
+    "One": "Static relay"
+  },
+  "StaticScope": {
+    "One": "Static relays only. Configure managed nodes under regional routing. All conditions on each side must match. Blank fields match anything."
+  },
+  "Status": {
+    "One": "Status"
+  },
+  "StrategyHelp": {
+    "One": "How relay selection works"
+  },
+  "Submit": {
+    "One": "Submit"
+  },
+  "Subtitle": {
+    "One": "Subtitle"
+  },
+  "Success": {
+    "One": "Success"
+  },
+  "SuperAdministrator": {
+    "One": "Super administrator"
+  },
+  "Supported": {
+    "One": "Supported"
+  },
+  "SwapSides": {
+    "One": "Swap devices"
+  },
+  "System": {
+    "One": "System"
+  },
+  "SystemManagement": {
+    "One": "System management"
+  },
+  "SystemSettings": {
+    "One": "System settings"
+  },
+  "SystemSettingsDescription": {
+    "One": "Manage workspace announcements and deployment-wide operational data sources."
+  },
+  "SystemTitle": {
+    "One": "System title"
+  },
+  "TCPTunnel": {
+    "One": "TCP tunnel"
+  },
+  "Tags": {
+    "One": "Tags"
+  },
+  "TagsManage": {
+    "One": "Tags"
+  },
+  "TechDetails": {
+    "One": "Technical details"
+  },
+  "TelemetryFreshness": {
+    "One": "Report status"
+  },
+  "TemplateHint": {
+    "One": "You can download the template now. Set KESSOKU_URL in .env before starting."
+  },
+  "Terminal": {
+    "One": "Terminal"
+  },
+  "ThemeAdaptation": {
+    "One": "Theme adaptation"
+  },
+  "ThemeAdaptationDescription": {
+    "One": "Dedicated artwork is selected automatically for each interface theme."
+  },
+  "ThirdName": {
+    "One": "Third Name"
+  },
+  "Time": {
+    "One": "Time"
+  },
+  "Timeout": {
+    "One": "Timeout"
+  },
+  "To": {
+    "One": "to"
+  },
+  "ToBind": {
+    "One": "To Bind"
+  },
+  "ToLocal": {
+    "One": "To Local"
+  },
+  "ToLogin": {
+    "One": "To Login"
+  },
+  "ToRemote": {
+    "One": "To Remote"
+  },
+  "ToggleNavigation": {
+    "One": "Toggle navigation"
+  },
+  "Token": {
+    "One": "Token"
+  },
+  "TotalUsers": {
+    "One": "Users"
+  },
+  "TrafficScope": {
+    "One": "Managed relays · Received + sent"
+  },
+  "TransferDirection": {
+    "One": "Transfer direction"
+  },
+  "Transport": {
+    "One": "Transport"
+  },
+  "TransportEligibility": {
+    "One": "Can use this connection"
+  },
+  "TwoEndRule": {
+    "One": "Rules run from top to bottom. The first match for either end wins."
+  },
+  "TwoFactorAuthentication": {
+    "One": "Two-step verification"
+  },
+  "TwoFactorChangedRelogin": {
+    "One": "Security setting changed. Please sign in again."
+  },
+  "TwoFactorDisabledDescription": {
+    "One": "Add a TOTP authenticator to protect password sign-in."
+  },
+  "TwoFactorEnabledDescription": {
+    "One": "A TOTP authenticator is required for password sign-in."
+  },
+  "TwoFactorReauthentication": {
+    "One": "Confirm your current password before generating an authenticator secret. Passwordless identity-provider accounts may continue without entering one."
+  },
+  "TwoFactorRequired": {
+    "One": "Two-factor authentication is required"
+  },
+  "TwoFactorSetupNotice": {
+    "One": "Add this secret to your authenticator, then enter its current six-digit code. All sessions will be revoked after the change."
+  },
+  "Type": {
+    "One": "Type"
+  },
+  "TypedStarryControlAPI": {
+    "One": "Typed Starry Control API"
+  },
+  "TypedStarryControlDescription": {
+    "One": "Only versioned DTOs are sent to deployment-owned instances. Shell, arbitrary command, URL, path, and Docker-socket input are never accepted."
+  },
+  "UnBind": {
+    "One": "UnBind"
+  },
+  "UnifiedDeviceManagement": {
+    "One": "Unified device and address book management"
+  },
+  "UnitPackage": {
+    "One": "Use ./approved for direct launch. For systemd, use /opt/starry-relay/approved and allow the service account to read and execute."
+  },
+  "Unknown": {
+    "One": "unknown"
+  },
+  "UnknownType": {
+    "One": "Unknown type"
+  },
+  "Unsupported": {
+    "One": "Unsupported"
+  },
+  "Update": {
+    "One": "Update"
+  },
+  "UpdateNow": {
+    "One": "Update now"
+  },
+  "UpdatedAt": {
+    "One": "Updated At"
+  },
+  "UpgradeChoice": {
+    "One": "Leave remote upgrades unchecked for Watchtower image updates. Remote upgrades also enable draining and require packages staged on the server."
+  },
+  "UploadImage": {
+    "One": "Upload image"
+  },
+  "UploadLimit": {
+    "One": "File limit reached"
+  },
+  "UpstreamVersion": {
+    "One": "Upstream version"
+  },
+  "UseAutomatic": {
+    "One": "Automatic"
+  },
+  "UseDefault": {
+    "One": "Use default"
+  },
+  "UseNativeKey": {
+    "One": "Use app key"
+  },
+  "User": {
+    "One": "User"
+  },
+  "UserAdd": {
+    "One": "Add user"
+  },
+  "UserAddressBook": {
+    "One": "User Address Book"
+  },
+  "UserEdit": {
+    "One": "Edit user"
+  },
+  "UserManage": {
+    "One": "Users"
+  },
+  "UserTags": {
+    "One": "User Tags"
+  },
+  "UserToken": {
+    "One": "Sign-in sessions"
+  },
+  "UserTokenRetention": {
+    "One": "Session records"
+  },
+  "UserTokenRetentionHelp": {
+    "One": "Starts only after a session expires or is revoked; active sessions are never removed."
+  },
+  "Userinfo": {
+    "One": "User Info"
+  },
+  "Username": {
+    "One": "Username"
+  },
+  "UsernameRange": {
+    "One": "Use 2 to 32 characters for your username"
+  },
+  "UsersDN": {
+    "One": "User search base"
+  },
+  "Uuid": {
+    "One": "Uuid"
+  },
+  "Valid": {
+    "One": "valid"
+  },
+  "Validate": {
+    "One": "Validate"
+  },
+  "ValidateConfig": {
+    "One": "Validate settings"
+  },
+  "Validation": {
+    "One": "Validation"
+  },
+  "ValidationPassed": {
+    "One": "The center accepted the configuration check."
+  },
+  "Verifier": {
+    "One": "Verifier"
+  },
+  "VerifierHelp": {
+    "One": "Whether Starry successfully loaded the trusted Kessoku signing keys and can verify connection tokens. Healthy/online is required before switching to enforce mode."
+  },
+  "VerifyLogin": {
+    "One": "Keep at least one sign-in method available when saving."
+  },
+  "VerifyWrites": {
+    "One": "Restart Agent and Kessoku and check write access again. Validation and preview leave the draft unapplied."
+  },
+  "Version": {
+    "One": "Version"
+  },
+  "VersionNotReported": {
+    "One": "Not reported by this Relay"
+  },
+  "View": {
+    "One": "View"
+  },
+  "ViewCamera": {
+    "One": "View camera"
+  },
+  "ViewChecks": {
+    "One": "View checks"
+  },
+  "ViewDetails": {
+    "One": "View details"
+  },
+  "ViewRelayNodeStatus": {
+    "One": "View node status"
+  },
+  "WSSLatency": {
+    "One": "WSS latency (ms)"
+  },
+  "WaitingState": {
+    "One": "Pending"
+  },
+  "WarnState": {
+    "One": "Needs attention"
+  },
+  "WebChallenge": {
+    "One": "Image code for sign-in and registration"
+  },
+  "WebChallengeHint": {
+    "One": "Copy the digits for password sign-in and self-registration on the web. Failed sign-in limits stay active when this is off."
+  },
+  "WebClientBackground": {
+    "One": "Web Client background"
+  },
+  "WebClientBrand": {
+    "One": "Web client"
+  },
+  "WebClientIcon": {
+    "One": "Web Client icon"
+  },
+  "WebClientLogo": {
+    "One": "Web Client logo"
+  },
+  "WebEntry": {
+    "One": "Web"
+  },
+  "WebKey": {
+    "One": "Web client public key"
+  },
+  "WebLoginValidity": {
+    "One": "API web login"
+  },
+  "WebLoginValidityHelp": {
+    "One": "Applies to administration and WebClient standard sessions."
+  },
+  "WebOpenFailed": {
+    "One": "The web client window closed or did not respond. Open the web client separately to check that it loads, then try again."
+  },
+  "WebProbeSummary": {
+    "One": "WSS available / configured"
+  },
+  "Weeks": {
+    "One": "{param} Week",
+    "Other": "{param} Weeks"
+  },
+  "WeightHelp": {
+    "One": "Weighted routes only. Enter a whole number from 1 to 100. Default 1. Weight 2 gets about twice as many device pairs as 1. Traffic can vary."
+  },
+  "WelcomeBack": {
+    "One": "Welcome back"
+  },
+  "WelcomeToKessoku": {
+    "One": "Manage every remote connection with clarity"
+  },
+  "WorkQuick": {
+    "One": "Quick actions"
+  },
+  "WorkerApproved": {
+    "One": "Worker managed by Kessoku"
+  },
+  "WorkerExternal": {
+    "One": "Image managed externally"
+  },
+  "WorkerFiles": {
+    "One": "Stage the executable for each Linux node’s architecture and approved.json in approved/. Keep current and rollback versions. Use root or the service owner and deny group and other writes."
+  },
+  "WorkerLegacy": {
+    "One": "Legacy relay checks the package locally"
+  },
+  "WorkerMethod": {
+    "One": "Update method"
+  },
+  "WorkerPreflight": {
+    "One": "Rechecking the package on this relay"
+  },
+  "WorkerPrerequisites": {
+    "One": "What do I need before upgrading?"
+  },
+  "WorkerRecovery": {
+    "One": "Last recovery reason"
+  },
+  "WorkerRestored": {
+    "One": "Update failed. The previous version is accepting connections again. Remaining nodes were skipped."
+  },
+  "WorkerRollback": {
+    "One": "Verifying recovery of the previous version"
+  },
+  "WorkerRunning": {
+    "One": "Running hbbr"
+  },
+  "WorkerSupervisor": {
+    "One": "Supervisor version"
+  },
+  "WorkerUpgrade": {
+    "One": "Update hbbr workers one at a time"
+  },
+  "WorkerWatchtower": {
+    "One": "Kessoku switches to a locally approved hbbr executable. Update the image and supervisor separately. Generated upgrade configurations exclude Watchtower. Check labels on existing containers to avoid overlapping restarts."
+  },
+  "Workspace": {
+    "One": "Workspace"
+  },
+  "WriteControlEnabled": {
+    "One": "Write control enabled"
+  },
+  "YAMLEditor": {
+    "One": "YAML editor"
+  },
+  "YearsAgo": {
+    "One": "{param} Year Ago",
+    "Other": "{param} Years Ago"
   },
   "You can reference export file": {
     "One": "You can reference export file"
   },
-  "Remark": {
-    "One": "Remark"
+  "Your IdP Name": {
+    "One": "Identity provider name"
   },
-  "Workspace": { "One": "Workspace" },
-  "Administrator": { "One": "Administrator" },
-  "PersonalWorkspace": { "One": "Personal workspace" },
-  "SignedIn": { "One": "Signed in" },
-  "ToggleNavigation": { "One": "Toggle navigation" },
-  "Overview": { "One": "Overview" },
-  "Devices": { "One": "Devices" },
-  "More": { "One": "More" },
-  "LightMode": { "One": "Light mode" },
-  "DarkMode": { "One": "Dark mode" },
-  "SecureManagementConsole": { "One": "Secure management console" },
-  "WelcomeToKessoku": { "One": "Manage every remote connection with clarity" },
-  "AuthIntroduction": { "One": "Manage devices, users, address books and service health together, then start and audit secure RustDesk connections" },
-  "UnifiedDeviceManagement": { "One": "Unified device and address book management" },
-  "ServerHealthAtAGlance": { "One": "Server health and relay status at a glance" },
-  "ExistingPermissionModel": { "One": "Enterprise role tiers with isolated resource scopes" },
-  "WelcomeBack": { "One": "Welcome back" },
-  "ChooseIdentityProvider": { "One": "Choose your identity provider to continue." },
-  "SignInToContinue": { "One": "Sign in to open your management workspace." },
-  "EnterUsername": { "One": "Enter your username" },
-  "EnterPassword": { "One": "Enter your password" },
-  "EnterCaptcha": { "One": "Enter the verification code" },
-  "RefreshCaptcha": { "One": "Refresh verification code" },
-  "CreateAccount": { "One": "Create account" },
-  "CredentialsStayPrivate": { "One": "Credentials are sent only to your configured Kessoku server." },
-  "EnterCredentials": { "One": "Enter your username and password" },
-  "CreateAccountDescription": { "One": "Set up an account for this Kessoku workspace." },
-  "EnterEmail": { "One": "Enter your email address" },
-  "AlreadyHaveAccount": { "One": "Already have an account?" },
-  "HelloUser": { "One": "Hello, {name}" },
-  "OverviewDescription": { "One": "Your devices, recent activity and account security in one place." },
-  "EmailNotSet": { "One": "Email address not set" },
-  "AccountProtected": { "One": "Session protected by your configured server" },
-  "AccountAndSecurity": { "One": "Account & security" },
-  "ManageSignInMethods": { "One": "Manage your password and connected identity providers" },
-  "PasswordSecurityDescription": { "One": "Update the password used for this workspace" },
-  "Change": { "One": "Change" },
-  "IdentityProviderConnected": { "One": "Connected identity provider" },
-  "IdentityProviderNotConnected": { "One": "Not connected" },
-  "NoIdentityProviders": { "One": "No external identity providers are configured." },
-  "QuickAccess": { "One": "Quick access" },
-  "CommonTasksDescription": { "One": "Continue with common tasks" },
-  "ManageDevices": { "One": "Manage devices" },
-  "ManageDevicesDescription": { "One": "Review and connect to your devices" },
-  "OpenAddressBook": { "One": "Open address book" },
-  "OpenAddressBookDescription": { "One": "Organize saved connections" },
-  "ReviewLoginActivity": { "One": "Review login activity" },
-  "ReviewLoginActivityDescription": { "One": "Check recent account access" },
-  "Announcement": { "One": "Announcement" },
-  "FromAdministrator": { "One": "Message from your administrator" },
-  "ServerControlDescription": { "One": "Inspect runtime health and safely manage typed Starry configuration." },
-  "ReadOnlyMode": { "One": "Read-only" },
-  "ManagedInstance": { "One": "Managed instance" },
-  "SelectInstance": { "One": "Select an available instance" },
-  "AuthorizationRequest": { "One": "Authorization request" },
-  "AuthorizationCompleted": { "One": "Authorization completed" },
-  "BindingRequest": { "One": "Account binding" },
-  "BindingCompleted": { "One": "Account binding completed" },
-  "PageNotFound": { "One": "This page could not be found" },
-  "PageNotFoundDescription": { "One": "The address may have changed, or your account may not have access to it." },
-  "BackToWorkspace": { "One": "Back to workspace" },
-  "AdminOverviewDescription": { "One": "Monitor core resources and continue with common administration tasks." },
-  "AllDevicesDescription": { "One": "Review devices across all managed users" },
-  "AllUsersDescription": { "One": "Manage accounts, access and status" },
-  "Back": { "One": "Back" },
-  "Role": { "One": "Role" },
-  "OrdinaryUser": { "One": "User" },
-  "ScopedAdministrator": { "One": "Administrator" },
-  "SuperAdministrator": { "One": "Super administrator" },
-  "AccessScope": { "One": "Access scope" },
-  "RevokeSessions": { "One": "Revoke sessions" },
-  "AdminAccessScope": { "One": "Administrator scope" },
-  "AdminAccessScopeDescription": { "One": "Assign the users, groups, shared address books and ID devices this administrator can manage." },
-  "ManagedUserGroups": { "One": "Assigned user groups" },
-  "SearchUserGroups": { "One": "Search and select user groups" },
-  "ManagedUserGroupsNote": { "One": "The administrator can manage ordinary users in each group and the devices owned by those users." },
-  "ManagedUsers": { "One": "Assigned users" },
-  "SearchUsers": { "One": "Search and select ordinary users" },
-  "ManagedUsersNote": { "One": "The administrator can manage these users and their devices, but does not inherit their personal address books." },
-  "ManagedPublicAddressBooks": { "One": "Assigned shared address books" },
-  "SearchPublicAddressBooks": { "One": "Search and select shared address books" },
-  "ManagedPublicAddressBooksNote": { "One": "Entries, tags and sharing rules can be maintained; share targets are limited to managed users and groups." },
-  "ManagedIdDevices": { "One": "Assigned ID devices" },
-  "SearchIdDevices": { "One": "Search by ID, hostname or alias" },
-  "ManagedIdDevicesNote": { "One": "Use this to grant individual devices outside the assigned users or groups." },
-  "ScopeUnionNotice": { "One": "All four scope types are combined" },
-  "ScopeUnionDescription": { "One": "Groups and users include their devices. Shared address books and individual devices require explicit grants. An empty scope has no enterprise-resource access." },
-  "SaveAccessScope": { "One": "Save access scope" },
-  "CurrentGroupRetained": { "One": "Keep current group" },
-  "About": { "One": "About" },
-  "AboutDescription": { "One": "RustDesk API Kessoku manages users, devices, address books, auditing and deployment branding. RustDesk Server Starry adds secure control, intelligent relay selection and WebSocket connectivity to the official server." },
-  "ProjectIdentity": { "One": "Project identity" },
-  "ProjectIdentityDescription": { "One": "The application icon is paired with KESSOKU throughout the management interface." },
-  "ResponsiveInterface": { "One": "Responsive interface" },
-  "DesktopTabletMobile": { "One": "Desktop · tablet · mobile" },
-  "ResponsiveInterfaceDescription": { "One": "Core workflows adapt to the available space without changing the permission model." },
-  "ThemeAdaptation": { "One": "Theme adaptation" },
-  "LightAndDark": { "One": "Light · dark" },
-  "ThemeAdaptationDescription": { "One": "Dedicated artwork is selected automatically for each interface theme." },
-  "Branding": { "One": "Branding" },
-  "BrandingDescription": { "One": "Manage deployment identity for the sign-in page, administration console, and Web Client from one place." },
-  "SharedBrandAssets": { "One": "Shared brand assets" },
-  "AdminBrand": { "One": "Administration console" },
-  "WebClientBrand": { "One": "Web Client" },
-  "SystemTitle": { "One": "System title" },
-  "AdminLogo": { "One": "Shared logo" },
-  "AdminIcon": { "One": "Shared icon" },
-  "WebClientLogo": { "One": "Web Client logo" },
-  "WebClientIcon": { "One": "Web Client icon" },
-  "LoginExperience": { "One": "Sign-in experience" },
-  "LoginLogo": { "One": "Sign-in logo" },
-  "LoginBackground": { "One": "Sign-in background" },
-  "WebClientBackground": { "One": "Web Client background" },
-  "KickerText": { "One": "Login brand title" },
-  "HeadingText": { "One": "Heading" },
-  "BodyCopy": { "One": "Introduction" },
-  "FooterText": { "One": "Footer" },
-  "LoginBrandTitleHelp": { "One": "Use two lines: the primary title first and the lighter subtitle second." },
-  "FooterHTML": { "One": "Footer HTML" },
-  "FooterHTMLHelp": { "One": "Used on the sign-in page, administration console and Web Client. Safe links and simple inline text are supported; unsafe content is removed." },
-  "CustomHTML": { "One": "Custom HTML" },
-  "CustomCSS": { "One": "Custom CSS" },
-  "CustomHTMLSafety": { "One": "Rendered in an isolated, sanitized container; scripts, forms, media, and inline styles are removed." },
-  "CustomCSSSafety": { "One": "Scoped to the custom container. Remote URLs, imports, fixed positioning, and active CSS constructs are rejected." },
-  "UploadImage": { "One": "Upload image" },
-  "Saved": { "One": "Saved" },
-  "RestoreDefaults": { "One": "Restore default content" },
-  "DefaultAsset": { "One": "Default asset" },
-  "DefaultBackground": { "One": "Default gradient background" },
-  "ImageURL": { "One": "Image URL" },
-  "UseDefault": { "One": "Use default" },
-  "ImageUploaded": { "One": "Image uploaded; save the configuration to apply it" },
-  "AnnouncementContent": { "One": "Announcement content (Markdown)" },
-  "AnnouncementHelp": { "One": "Shown beside the user identity on Overview. Leave empty to use the deployment welcome message." },
-  "DefaultCustomHTML": { "One": "<p><strong>Centralized remote support</strong></p>\n<p>Manage devices, identities and connections in one workspace.</p>" },
-  "DefaultAnnouncementMarkdown": { "One": "### Welcome to RustDesk API Kessoku\n\nDeployment notices and remote-support updates from your administrator appear here." },
-  "EditPersonalInformation": { "One": "Edit personal information" },
-  "SaveProfile": { "One": "Save profile" },
-  "ProfileUpdated": { "One": "Profile updated" },
-  "PasswordLengthInvalid": { "One": "Password must be 12–128 characters" },
-  "AvatarCrop": { "One": "Crop avatar" },
-  "Zoom": { "One": "Zoom" },
-  "ApplyCrop": { "One": "Apply crop" },
-  "TypedStarryControlAPI": { "One": "Typed Starry Control API" },
-  "TypedStarryControlDescription": { "One": "Only versioned DTOs are sent to deployment-owned instances. Shell, arbitrary command, URL, path, and Docker-socket input are never accepted." },
-  "NoStarryInstance": { "One": "No available Starry instance is configured" },
-  "Runtime": { "One": "Runtime" }, "Ready": { "One": "Ready" }, "State": { "One": "State" }, "Generation": { "One": "Generation" }, "Schema": { "One": "Schema" },
-  "SourceDigest": { "One": "Source digest" }, "LastError": { "One": "Last error" }, "ContractAndAuthentication": { "One": "Contract and authentication" },
-  "Protocol": { "One": "Protocol" }, "ConfiguredAuth": { "One": "Configured auth" }, "EffectiveAuth": { "One": "Effective auth" }, "Verifier": { "One": "Verifier" }, "Keys": { "One": "Keys" },
-  "SchemaDigest": { "One": "Schema digest" }, "AuthenticationMetrics": { "One": "Authentication metrics" }, "RelaysAndSimulation": { "One": "Relays and simulation" },
-  "ReadyHelp": { "One": "Shows whether Kessoku can reach the Starry control agent, the agent can reach the local HBBS control port, and the active configuration loaded successfully. False means configuration changes should stop until the reported error is resolved." },
-  "RuntimeStateHelp": { "One": "The state of the configuration currently used by HBBS. Active means it loaded successfully; degraded means service is running with a warning; error means the latest configuration could not be activated." },
-  "GenerationHelp": { "One": "A revision number increased after every successful activation. Use it to confirm that the running service has acknowledged the change you applied." },
-  "SchemaHelp": { "One": "The format version of Starry's YAML. It determines which fields are understood and validated before activation." },
-  "SourceDigestHelp": { "One": "A SHA-256 fingerprint of the active YAML. Kessoku compares it with the file on disk to detect out-of-band edits and prevent overwriting an unseen change." },
-  "LastErrorHelp": { "One": "The latest load, validation, or activation error reported by Starry. A dash means no error has been reported since startup." },
-  "ProtocolHelp": { "One": "The API contract version spoken between Kessoku and this Starry control agent. Incompatible versions disable operations instead of guessing request fields." },
-  "StarryVersionHelp": { "One": "RustDesk Server Starry version reported by this managed instance." },
-  "ConfiguredAuthHelp": { "One": "The connection-authentication policy written in the Starry YAML: off, audit (observe only), or enforce (reject invalid connection tokens)." },
-  "EffectiveAuthHelp": { "One": "The policy actually enforced by the running HBBS. Compare it with Configured auth to confirm the last reload took effect." },
-  "VerifierHelp": { "One": "Whether Starry successfully loaded the trusted Kessoku signing keys and can verify connection tokens. Healthy/online is required before switching to enforce mode." },
-  "KeysHelp": { "One": "How many Kessoku public signing keys Starry currently trusts. More than one is normal during a planned key rotation." },
-  "SchemaDigestHelp": { "One": "Stable digest of the configuration JSON Schema used to keep UI and server contracts aligned." },
-  "AuthenticationMetricHelp": { "One": "Cumulative authentication counter for {name}, reported by the Starry control agent." },
-  "RelayInventory": { "One": "Relay inventory" }, "Relay": { "One": "Relay" }, "Order": { "One": "Order" }, "Native": { "One": "Native" }, "WSSLatency": { "One": "WSS latency (ms)" },
-  "EligibleFor": { "One": "Eligible for" }, "Rules": { "One": "Rules" }, "AllocationSimulation": { "One": "Side-effect-free allocation simulation" },
-  "RelayQualityControl": { "One": "Relay Quality Control" }, "Supported": { "One": "Supported" }, "Unsupported": { "One": "Unsupported" },
-  "RelayQualityUnsupported": { "One": "Relay Quality is not supported by this Starry instance" }, "RelayQualityUnsupportedHelp": { "One": "The instance did not negotiate the relay_quality capability. The patch-v1.2 Relay inventory remains available, while adaptive metrics and per-Relay quality state stay explicitly unsupported." },
-  "RelayTelemetryStaleAlert": { "One": "{count} Relay telemetry stream(s) are stale" }, "RelayTelemetryStaleAlertHelp": { "One": "Starry explicitly marked this telemetry stale. Inspect the per-Relay freshness state; stale Relays cannot be active quality candidates." },
-  "NoQualityCandidateAlert": { "One": "Relay Quality is enabled but no Relay is a quality candidate" }, "NoQualityCandidateAlertHelp": { "One": "Adaptive decisions may fall back. Check the probe/load capabilities, transport eligibility and telemetry freshness reported by Starry." },
-  "CurrentPolicy": { "One": "Current policy" }, "CurrentPolicyHelp": { "One": "The adaptive or eager policy reported by Starry's aggregate Relay Quality runtime state." }, "QualityProtocolVersion": { "One": "Quality protocol" }, "QualityProtocolVersionHelp": { "One": "The frozen Relay Quality protocol version reported by Starry; Kessoku never infers it from a binary version string." },
-  "PrimaryAcceptedRatio": { "One": "Primary accepted ratio" }, "PrimaryAcceptedRatioHelp": { "One": "Primary accepted divided by primary probes, using Starry's server-side aggregate counters. It is not a client quality score." }, "ExpansionTriggeredRatio": { "One": "Expansion triggered ratio" }, "ExpansionTriggeredRatioHelp": { "One": "Expansion triggered divided by primary probes. It shows how often adaptive processing continued beyond the primary stage." },
-  "P2PCancelled": { "One": "P2P cancelled" }, "P2PCancelledHelp": { "One": "Aggregate primary-stage cancellations after peer-to-peer connectivity succeeded; no allocation or session identifier is exposed." }, "EstimatedProbeAttemptsSaved": { "One": "Estimated probe attempts saved" }, "EstimatedProbeAttemptsSavedHelp": { "One": "Starry's aggregate estimate of probe attempts avoided by adaptive staging. It is an estimate, not measured client latency." },
-  "StageTimeouts": { "One": "Stage timeouts" }, "StageTimeoutsHelp": { "One": "Aggregate Relay Quality stages that reached their deadline before a usable result." }, "InvalidReports": { "One": "Invalid reports" }, "InvalidReportsHelp": { "One": "Aggregate reports rejected by Starry's validation; individual reports are never returned to Kessoku." }, "LateReports": { "One": "Late reports" }, "LateReportsHelp": { "One": "Aggregate reports received after the applicable stage deadline." },
-  "FallbackReasons": { "One": "Fallback reason aggregates" }, "LegacyFallback": { "One": "Legacy fallback" }, "ProbeFailure": { "One": "Probe failure" }, "ManualOverride": { "One": "Manual override" }, "InvalidReport": { "One": "Invalid report" }, "ReportLate": { "One": "Report late" },
-  "RelayCapability": { "One": "Relay capability" }, "TelemetryFreshness": { "One": "Telemetry freshness" }, "QualityCandidate": { "One": "Quality candidate" }, "ProbeProtocol": { "One": "probe" }, "LoadProtocol": { "One": "load" }, "Fresh": { "One": "Fresh" }, "Stale": { "One": "Stale" },
-  "ClientAIP": { "One": "Client A IP" }, "ClientBIP": { "One": "Client B IP" }, "Transport": { "One": "Transport" }, "Simulate": { "One": "Simulate" },
-  "OfficialFallback": { "One": "official fallback" }, "Selection": { "One": "Selection" }, "Candidate": { "One": "Candidate" }, "Eligible": { "One": "Eligible" }, "Priority": { "One": "Priority" }, "ExclusionReason": { "One": "Exclusion reason" },
-  "NonBindingSimulation": { "One": "Non-binding simulation" }, "NonBindingSimulationHelp": { "One": "This trace uses GEO rules, configured order and transport eligibility only. It has no real client probe data and does not produce a final quality score or predicted client RTT." }, "GEORule": { "One": "GEO rule" }, "GEOPrimary": { "One": "GEO primary" }, "PossibleAdaptiveFlow": { "One": "Possible adaptive flow" },
-  "CandidateOrder": { "One": "Candidate order" }, "TransportEligibility": { "One": "Transport eligibility" }, "AdaptiveRole": { "One": "Possible quality role" }, "RunSimulationForAdaptiveFlow": { "One": "Run the simulation to inspect a non-binding candidate flow." }, "RelayQualityDisabledFlow": { "One": "Relay Quality is disabled; Starry would use its ordinary fallback behavior." },
-  "EagerSimulationFlow": { "One": "Eager may probe all currently eligible quality candidates ({candidates}) in one stage. This is only a possible flow, not a final selection." }, "AdaptiveSimulationFlow": { "One": "Adaptive may try GEO primary {primary} first, then expand to eligible quality candidates {expansion} if the primary does not pass Starry's configured gates. P2P may cancel the stage during its grace window. This is non-binding." },
-  "None": { "One": "none" }, "Excluded": { "One": "Excluded" }, "NotQualityCandidate": { "One": "Not a quality candidate" }, "EagerCandidate": { "One": "Possible eager candidate" }, "PossibleExpansionCandidate": { "One": "Possible expansion candidate" },
-  "RelayQualityStrategyHelp": { "One": "Adaptive probes the GEO primary first and expands only when Starry's accept score or loss gate is not met; eager considers all eligible quality candidates in one stage. Starry remains the authoritative validator." }, "RelayQualityPrimarySamplesHelp": { "One": "Number of active-probe samples requested for the adaptive primary stage before Starry decides whether expansion may be needed." },
-  "RelayQualityAcceptScoreHelp": { "One": "Minimum aggregate primary score accepted without expansion. The score is expressed in basis points; Kessoku does not reproduce Starry's scoring formula." }, "RelayQualityLossGateHelp": { "One": "Maximum primary packet-loss rate, in basis points, allowed for primary acceptance. Exceeding it can trigger expansion even when the aggregate score passes." }, "RelayQualityP2PGraceHelp": { "One": "Time reserved before primary probing so successful peer-to-peer connectivity can cancel unnecessary Relay probes. It applies to the adaptive primary stage." },
-  "Configuration": { "One": "Configuration" }, "ConfigDriftDetected": { "One": "Disk/runtime drift detected. Reconcile before applying another change." },
-  "InstanceReadOnlyNotice": { "One": "This instance is read-only. Validation and planning remain available; mutations are disabled." },
-  "ManagedYAML": { "One": "Managed YAML" }, "DiscardAndReload": { "One": "Discard edits / reload" }, "Validate": { "One": "Validate" }, "CreateReviewPlan": { "One": "Create review plan" }, "ReloadRuntime": { "One": "Reload runtime" },
-  "YAMLEditor": { "One": "YAML editor" }, "SchemaForm": { "One": "Schema form" }, "Validation": { "One": "Validation" }, "Valid": { "One": "valid" }, "Invalid": { "One": "invalid" },
-  "Severity": { "One": "Severity" }, "Code": { "One": "Code" }, "Pointer": { "One": "Pointer" }, "Message": { "One": "Message" },
-  "ExplicitApplyPlan": { "One": "Explicit apply plan" }, "Risk": { "One": "risk" }, "Unknown": { "One": "unknown" }, "PlanID": { "One": "Plan ID" }, "Expires": { "One": "Expires" },
-  "BaseGeneration": { "One": "Base generation" }, "RestartRequired": { "One": "Restart required" }, "CandidateDigest": { "One": "Candidate digest" }, "Change": { "One": "Change" }, "Details": { "One": "Details" },
-  "OperatorContextPlaceholder": { "One": "Operator context is recommended" }, "ApplyExactPlan": { "One": "Apply exact reviewed plan" }, "Operation": { "One": "Operation" }, "Kind": { "One": "Kind" },
-  "Error": { "One": "Error" }, "RevisionHistory": { "One": "Revision history" }, "Created": { "One": "Created" }, "Actor": { "One": "Actor" }, "Comment": { "One": "Comment" }, "Result": { "One": "Result" },
-  "Action": { "One": "Action" }, "Rollback": { "One": "Rollback" }, "Audit": { "One": "Audit" }, "ControlPlaneAudit": { "One": "Redacted control-plane audit" }, "Time": { "One": "Time" }, "Instance": { "One": "Instance" }, "RequestID": { "One": "Request ID" },
-  "ConfigurationRootMapping": { "One": "Configuration root must be a mapping" }, "CannotOpenSchemaForm": { "One": "Cannot open schema form: {message}" }, "ValidationPassed": { "One": "Agent-authoritative validation passed" },
-  "FixValidationBeforePlanning": { "One": "Fix validation diagnostics before planning" }, "PlanMissingOrExpired": { "One": "The plan is missing or expired; create a new plan" },
-  "HighRiskPrefix": { "One": "HIGH-RISK CHANGE. " }, "ConfirmApplyPlan": { "One": "{risk}Apply plan {id} with {count} reviewed changes?" }, "ConfirmExactPlanApply": { "One": "Confirm exact plan apply" },
-  "ConfirmRollbackRevision": { "One": "Rollback to revision {id} (generation {generation})? This authorizes an exact high-risk rollback and may re-enable FastMedia or other previously active settings." }, "ConfirmGuardedRollback": { "One": "Confirm high-risk guarded rollback" }, "RollbackToGeneration": { "One": "Rollback to generation {generation}" },
-  "OperationSucceededAcknowledged": { "One": "Operation succeeded and runtime acknowledgement was received" }, "OperationNonTerminal": { "One": "Operation remains non-terminal; use its ID to continue investigation" },
-  "ConfirmRuntimeReload": { "One": "Reload runtime only if disk source digest is still {digest}?" }, "ConfirmAuditedRuntimeReload": { "One": "Confirm audited runtime reload" },
-  "RuntimeGenerationAcknowledged": { "One": "Runtime generation {generation} acknowledged" }, "BothClientIPsRequired": { "One": "Both client IP addresses are required" }, "OperationFailed": { "One": "Operation failed" },
-  "KessokuProjectIntroduction": { "One": "The account, device, address-book, audit, branding, and access-management plane for a self-hosted RustDesk deployment." },
-  "StarryProjectIntroduction": { "One": "A deployment-focused RustDesk Server overlay that adds managed routing, secure control, and WebSocket signalling while preserving the official Relay." },
-  "DeploymentVersions": { "One": "Deployment and node versions" }, "DeploymentVersionsDescription": { "One": "Live versions reported by each configured center and Relay inventory." },
-  "NoVisibleStarryInstances": { "One": "No Starry instance details are available for this account" }, "UpstreamVersion": { "One": "Upstream version" }, "ControlProtocol": { "One": "Control protocol" },
-  "VersionNotReported": { "One": "Not reported by this Relay" }, "Version": { "One": "Version" },
-  "AuthenticatorCode": { "One": "Authenticator code" }, "EnterAuthenticatorCode": { "One": "Enter the six-digit authenticator code" }, "TwoFactorRequired": { "One": "Two-factor authentication is required" },
-  "TwoFactorAuthentication": { "One": "Two-factor authentication" }, "TwoFactorEnabledDescription": { "One": "A TOTP authenticator is required for password sign-in." }, "TwoFactorDisabledDescription": { "One": "Add a TOTP authenticator to protect password sign-in." },
-  "EnableTwoFactor": { "One": "Enable two-factor authentication" }, "DisableTwoFactor": { "One": "Disable two-factor authentication" }, "TwoFactorSetupNotice": { "One": "Add this secret to your authenticator, then enter its current six-digit code. All sessions will be revoked after the change." },
-  "AuthenticatorSecret": { "One": "Authenticator secret" }, "OTPAuthURI": { "One": "OTPAuth URI" }, "Copied": { "One": "Copied" }, "TwoFactorChangedRelogin": { "One": "Security setting changed. Please sign in again." }, "AvatarUpdated": { "One": "Avatar updated" },
-  "TwoFactorReauthentication": { "One": "Confirm your current password before generating an authenticator secret. Passwordless identity-provider accounts may continue without entering one." },
-  "Enable": { "One": "Enable" }, "Disable": { "One": "Disable" },
-  "MainTitle": { "One": "Main title" }, "Subtitle": { "One": "Subtitle" }, "SidebarUsesAdminIcon": { "One": "The shared icon is used in navigation and browser tabs; the themed logo is used across sign-in, Overview, About and Web Client." },
-  "ConnectionManagement": { "One": "Connection management" }, "SystemManagement": { "One": "System management" }, "AnnouncementSettings": { "One": "Announcement settings" }, "AnnouncementSettingsDescription": { "One": "Publish the administrator message shown prominently on every user's Overview." },
-  "SystemSettings": { "One": "System settings" }, "SystemSettingsDescription": { "One": "Manage workspace announcements and deployment-wide operational data sources." }, "MarkdownSupported": { "One": "Markdown is supported. Unsafe HTML is removed before display." },
-  "IPGeolocation": { "One": "IP geolocation" }, "GeoIPSettingsDescription": { "One": "Manage the country, city and network databases used by IP hover cards across the console." }, "IPGeolocationDescription": { "One": "Show Country, City and ASN in a quick hover card wherever an IP address appears." }, "CityDatabaseURL": { "One": "GeoLite2 City MMDB URL" }, "CountryDatabaseURL": { "One": "GeoLite2 Country MMDB URL" }, "CountryDatabaseHelp": { "One": "The City database normally includes country data. The separate, smaller Country database is retained as an independent fallback when City data is missing or temporarily unavailable." }, "ASNDatabaseURL": { "One": "GeoLite2 ASN MMDB URL" }, "AutomaticUpdateInterval": { "One": "Automatic update interval" }, "HourUnit": { "One": "hours" }, "UpdateNow": { "One": "Update now" }, "DatabaseNotDownloaded": { "One": "Database has not been downloaded yet" }, "LastUpdatedAt": { "One": "Last updated {time}" }, "GeoIPUpdateStarted": { "One": "MMDB update started; completion will be reported automatically" }, "GeoIPUpdateInProgress": { "One": "An MMDB update is already running; completion will be reported automatically" }, "GeoIPUpdateSucceeded": { "One": "MMDB databases updated successfully" }, "GeoIPUpdateFailed": { "One": "MMDB update failed: {message}" }, "GeoIPUpdateStatusTimeout": { "One": "The MMDB update is still running in the background. Check its status again later." }, "GeoIPUpdateNotStarted": { "One": "The MMDB update could not be started" },
-  "Country": { "One": "Country" }, "City": { "One": "City" }, "NetworkProvider": { "One": "Network / provider" }, "PrivateNetwork": { "One": "Private network" }, "LookingUpIP": { "One": "Looking up IP address…" }, "IPDatabaseUnavailable": { "One": "IP database is not available yet" },
-  "SessionIdentifier": { "One": "Session ID" }, "ClientType": { "One": "Client type" }, "CreatedIP": { "One": "Created IP" }, "IssuedAt": { "One": "Issued at" }, "Active": { "One": "Active" }, "Revoked": { "One": "Revoked" }, "Expired": { "One": "Expired" },
-  "CurrentSessionActive": { "One": "Current session is active" }, "NoAnnouncements": { "One": "No announcement has been published." }, "AvatarUploadFailed": { "One": "Avatar upload failed. Please select a PNG, JPEG or WebP image under the configured size limit." },
-  "ControlModeReadOnlyTitle": { "One": "This Starry agent is in read-only control mode" }, "ControlModeReadOnlyDescription": { "One": "Status, Relay inventory, YAML viewing and validation remain available. Review plans, apply, rollback and runtime reload require explicitly enabling both the Agent and Kessoku write gates." }, "ControlModeGuide": { "One": "How to enable controlled writes safely" }, "WriteControlEnabled": { "One": "Write control enabled" },
-  "ControlModeStepOne": { "One": "Back up the active Starry YAML and its signing/TLS material, then test apply and rollback in a staging instance." }, "ControlModeStepTwo": { "One": "Give the Starry control agent exclusive read/write ownership of the managed YAML and a private 0700 history directory; mount that YAML read-only into HBBS." }, "ControlModeStepThree": { "One": "Set config.write_enabled: true in control-agent.yaml and server-control.read-only: false in Kessoku, while keeping mutual TLS, service JWT and the local control token enabled." }, "ControlModeStepFour": { "One": "Restart only the control agent and Kessoku, confirm config_transaction and config_rollback capabilities, then create and inspect a review plan before applying." }, "ControlModeRiskTitle": { "One": "Write mode can interrupt remote access" }, "ControlModeRiskDescription": { "One": "An invalid routing, authentication or listener change can disconnect clients or lock out operators. Keep out-of-band access, tested rollback history and a recovery copy of the YAML before enabling writes." },
-  "AuthMetricAttemptsHelp": { "One": "Attempts is the total number of connection-auth decisions Starry has evaluated since this process started (or its counters were reset). It includes accepted, rejected and audit-only decisions—not login retries by one user." }, "AuthMetricAllowedHelp": { "One": "Connections that passed token verification and were allowed. In audit mode, traffic that would fail may still be included separately under Audit would deny." }, "AuthMetricDeniedHelp": { "One": "Connections blocked in enforce mode because a token was missing, invalid, expired, signed by an unknown key, or lacked the required authority." }, "AuthMetricAuditWouldDenyHelp": { "One": "Connections allowed only because auth is in audit mode, but which would be blocked in enforce mode. Bring this near zero before enabling enforcement." }, "AuthMetricCacheHitsHelp": { "One": "Verification results served from Starry's local cache without contacting Kessoku again. A hit reduces latency; it is not an authentication bypass." }, "AuthMetricIntrospectionRequestsHelp": { "One": "Requests Starry sent to Kessoku's protected internal introspection endpoint to confirm token and session state." }, "AuthMetricIntrospectionFailuresHelp": { "One": "Introspection calls that timed out, failed TLS/authentication, or returned an unusable response. Repeated failures indicate an internal network or trust configuration problem." },
-  "Logs": { "One": "Logs" }, "DiagnosticLogs": { "One": "Kessoku, Starry and Relay diagnostic logs" }, "SelectLogSource": { "One": "Select a log source" }, "Lines": { "One": "lines" }, "FilterLogs": { "One": "Filter visible logs" }, "NoLogsAvailable": { "One": "No log lines are available for this source" }, "LogsTruncated": { "One": "Only the newest bounded log window is shown. Export the current window or inspect the deployment log system for older entries." }, "LogLevelUpdated": { "One": "Kessoku log level updated for this process" }, "DeploymentManagedLevel": { "One": "Deployment-managed level" }, "StarryRuntimeLevelUnavailable": { "One": "Starry patch v1.2 does not expose a safe runtime log-level operation. Change RUST_LOG in deployment configuration and restart during a maintenance window." },
-  "AddItem": { "One": "Add {item}" }, "Item": { "One": "item" }, "Remove": { "One": "Remove" }, "Copy": { "One": "Copy" }, "Email": { "One": "Email" }, "Size": { "One": "Size" }, "View": { "One": "View" }, "Information": { "One": "Information" }, "Import": { "One": "Import" }, "ParamsError": { "One": "Invalid parameters" },
-  "Bind": { "One": "Bind" }, "Id": { "One": "ID" }, "IdP": { "One": "Identity provider" }, "InvalidParam": { "One": "Invalid parameter" }, "Op": { "One": "Provider code" }, "PkceEnable": { "One": "Enable PKCE" }, "PkceMethod": { "One": "PKCE method" }, "Success": { "One": "Success" }, "Your IdP Name": { "One": "Identity provider name" },
-  "or login in with": { "One": "or sign in with" }, "Optional, default is": { "One": "Optional; the default is" }, "Check your IdP docs, without": { "One": "Use the issuer from your IdP documentation, without" }, "For OIDC login without a password, enter any 4-20 letters": { "One": "For an OIDC account without a local password, enter any 4–20 characters" },
-  "MyPeer": { "One": "My devices" }, "OauthLogin": { "One": "OAuth sign-in" }, "OauthBind": { "One": "Connect OAuth" }, "首页": { "One": "Home" },
-  "AboutService": { "One": "About this service" }, "ConnectionServerInformation": { "One": "ID and relay servers" }, "ConnectionServerInformationDescription": { "One": "Network endpoints and public key required by an official RustDesk client to use this service." }, "OfficialClientConfiguration": { "One": "Official client setup" },
-  "IDServer": { "One": "ID server" }, "RelayServer": { "One": "Relay server" }, "APIServer": { "One": "API server" }, "NotConfigured": { "One": "Not configured" }, "AutomaticRelay": { "One": "Blank (automatic)" }, "AvailableRelayNodes": { "One": "Available relay nodes" }, "NoRelayNodesConfigured": { "One": "This deployment does not publish a dedicated relay node" }, "RelaySelectionHelp": { "One": "Normally leave Relay server blank for automatic selection. If you specify one manually, both devices in the connection must use the same Relay node." },
-  "ConfigurationString": { "One": "One-click configuration string" }, "ConfigurationStringDescription": { "One": "Contains the ID server, API server and key; relay remains automatic" }, "ClientConfigurationIncomplete": { "One": "Service connection details are incomplete" }, "ScanToConfigure": { "One": "Scan to add the server" }, "ScanToConfigureDescription": { "One": "Use a RustDesk client that supports scanning server configuration" },
-  "ClientConfigurationStepOne": { "One": "Open RustDesk settings and go to Network or ID/Relay server settings." }, "ClientConfigurationStepTwo": { "One": "Scan the QR code, paste the configuration string, or enter ID, API and Key individually." }, "ClientConfigurationStepThree": { "One": "Save and confirm that both devices use this service; select the same Relay manually only when needed." }, "OfficialClientConfigurationRequired": { "One": "The original RustDesk client must be configured first" }, "OfficialClientConfigurationRequiredDescription": { "One": "Without the ID server, API server and Key, an original RustDesk client cannot sign in to this Kessoku service or participate in reliable device discovery and auditing." },
-  "LogSourcesNotConfigured": { "One": "No readable deployment logs are configured" }, "LogSourcesNotConfiguredDescription": { "One": "Kessoku exposes its own file log automatically. Starry, Relay and control-agent logs must be mounted as read-only files and explicitly allowlisted under server-control.log-sources." }, "LogSourcesUnavailable": { "One": "Some log sources cannot be read" }, "LogSourcesUnavailableDescription": { "One": "Check the read-only mounts, file permissions and allowlisted filenames for: {sources}" },
-  "ServiceInformation": { "One": "Service information" }, "ViewDetails": { "One": "View details" }, "LeaveBlankRecommended": { "One": "Leave blank (recommended)" }, "RelayLeaveBlankHelp": { "One": "The ID server will automatically select a compatible relay transport." }, "RelayNodeStatus": { "One": "Relay nodes and protocols" }, "RelayNodeStatusHelp": { "One": "Review Native, WSS and version status below; no port needs to be entered manually." }, "ViewRelayNodeStatus": { "One": "View node status" },
-  "ServerInstanceNames": { "One": "Server-control instance names" }, "ServerInstanceNamesHelp": { "One": "Changes display labels only; instance IDs, endpoints and credentials remain deployment-owned." }, "NoServerInstancesConfigured": { "One": "No server-control instances are configured" }, "ServerInstanceNameFallback": { "One": "Leave blank to use the deployment name: {name}" },
-  "PlatformSettings": { "One": "Platform settings" }, "PlatformSettingsDescription": { "One": "Manage Kessoku session lifetimes and database retention policies in one place." }, "LoginValidity": { "One": "Login validity" }, "LoginValidityDescription": { "One": "Web and native clients can differ; the deployment limit is {hours} hours." }, "WebLoginValidity": { "One": "API web login" }, "WebLoginValidityHelp": { "One": "Applies to administration and WebClient standard sessions." }, "ClientLoginValidity": { "One": "RustDesk client login" }, "ClientLoginValidityHelp": { "One": "Applies to official desktop and mobile clients." }, "LoginValidityMaximumHelp": { "One": "The hard limit comes from auth.maximum-token-ttl and is currently {hours} hours; this page cannot exceed it." },
-  "DataRetention": { "One": "Log and record retention" }, "DataRetentionDescription": { "One": "Expired records are removed periodically in bounded batches to control database growth." }, "UserTokenRetention": { "One": "User tokens" }, "UserTokenRetentionHelp": { "One": "Starts only after a session expires or is revoked; active sessions are never removed." }, "LoginLogRetention": { "One": "Login logs" }, "LoginLogRetentionHelp": { "One": "Retains account, OAuth and grant login events." }, "ConnectionLogRetention": { "One": "Connection logs" }, "ConnectionLogRetentionHelp": { "One": "Retains desktop, file, tunnel, camera and terminal sessions." }, "FileLogRetention": { "One": "File logs" }, "FileLogRetentionHelp": { "One": "Retains transfer direction, endpoints and file details." }, "ControlAuditRetention": { "One": "Server-control audit" }, "ControlAuditRetentionHelp": { "One": "Removes only audit events associated with Starry instances." }, "RetentionCleanupHelp": { "One": "Cleanup cannot be undone. Choose periods that meet your compliance needs and back up the database regularly." }, "DayUnit": { "One": "days" },
-  "DateRange": { "One": "Date range" }, "To": { "One": "to" }, "StartDate": { "One": "Start date" }, "EndDate": { "One": "End date" }, "ControllerID": { "One": "Controller ID" }, "ControlledID": { "One": "Controlled ID" }, "Controller": { "One": "Controller" }, "ControlledDevice": { "One": "Controlled device" }, "IPUnavailable": { "One": "IP unavailable" },
-  "ConnectionTypeHelp": { "One": "0 Remote desktop; 1 File transfer; 2 TCP tunnel/port forwarding; 3 View camera; 4 Terminal." }, "RemoteDesktop": { "One": "Remote desktop" }, "FileTransfer": { "One": "File transfer" }, "TCPTunnel": { "One": "TCP tunnel" }, "ViewCamera": { "One": "View camera" }, "Terminal": { "One": "Terminal" }, "UnknownType": { "One": "Unknown type" },
-  "FileAuditTypeHelp": { "One": "0 means controlled device to controller; 1 means controller to controlled device." }, "ControllerToControlled": { "One": "Controller → Controlled" }, "ControlledToController": { "One": "Controlled → Controller" }, "FileCount": { "One": "{count} files" }, "SizeUnknown": { "One": "Size unknown" }, "LoginClientHelp": { "One": "webadmin: admin panel; webclient: WebClient; client: current official client; app: legacy client value." }, "LoginTypeHelp": { "One": "account: password login; oauth: OAuth login; grant: an existing session grants WebClient connection access." },
-  "NeverCleanup": { "One": "Never clean" }, "RetentionZeroHelp": { "One": "Set a value to 0 to retain records indefinitely and disable automatic cleanup." }, "ControlledFullPath": { "One": "Full controlled-device path" },
-  "LegacyShareRecordsTitle": { "One": "Historical temporary-share records" }, "LegacyShareRecordsDescription": { "One": "This list preserves audits from legacy WebClient guest shares. v3 no longer creates unauthenticated temporary public links, so there is no new-share entry point. Address-book sharing rules are a separate feature." },
-  "RelayFastMode": { "One": "Relay FastCompat / FastMediaV1" }, "FastRelayUnsupported": { "One": "This Starry does not support Relay fast authorization" }, "FastRelayUnsupportedHelp": { "One": "The capability is absent, so Kessoku reports Unsupported—not Disabled. Ordinary Relay and Relay Quality controls remain available." },
-  "ServerCountersOnly": { "One": "Aggregate server events only" }, "ServerCountersOnlyHelp": { "One": "These counters show Starry or Relay events. They do not prove that a particular client entered FastMedia, and no client report, client/allocation/session UUID, address, token, nonce or grant is exposed." }, "RelayUDPCountersHelp": { "One": "Expanded values are redacted Relay aggregates. They contain no per-client or per-session record." },
-  "FastRelayProtocol": { "One": "Authorization protocol" }, "FastRelayProtocolHelp": { "One": "Explicit fast_relay_authorization capability and runtime protocol; it is never inferred from the Starry version string." }, "FastCompatStateHelp": { "One": "FastCompat and FastMedia are independent configuration switches. Active authorization is a server event, not client-path proof." }, "FastMediaStateHelp": { "One": "FastMedia additionally requires telemetry schema 2, AKR1 capability, a fresh healthy Relay, and matching configured/reported UDP ports." },
-  "ConfigurationDisabled": { "One": "Configuration disabled" }, "DependencyUnmet": { "One": "Dependency unmet" }, "EnabledNoHealthyCandidate": { "One": "Enabled, but no healthy candidate" }, "AuthorizedServerEvent": { "One": "Authorized (server event)" }, "UDPActivityUnknown": { "One": "UDP activity unknown" }, "CurrentlyAuthorizable": { "One": "Currently authorizable" }, "ReliableFallback": { "One": "Reliable fallback observed" },
-  "ActiveAuthorizations": { "One": "Active authorizations" }, "ActiveAuthorizationsHelp": { "One": "Unexpired server-side authorizations across FastCompat and FastMedia." }, "ActiveFastMediaAuthorizations": { "One": "Active FastMedia authorizations" }, "ActiveFastMediaAuthorizationsHelp": { "One": "Unexpired grants that passed server-side FastMedia gates; this is not proof of UDP media activity." }, "FastMediaUnavailable": { "One": "FastMedia unavailable" }, "FastMediaUnavailableHelp": { "One": "Authorization attempts that could not satisfy FastMedia capability, freshness, endpoint, health, or selection gates." }, "ReliableFallbacks": { "One": "Reliable fallbacks" }, "ReliableFallbacksHelp": { "One": "Server events that retained or returned to the reliable Relay path." }, "ResponseMisses": { "One": "Response misses" }, "ResponseMissesHelp": { "One": "Authorized response delivery opportunities that were no longer available." },
-  "FastMediaUDPEndpoint": { "One": "FastMedia UDP endpoint" }, "CurrentAuthorizability": { "One": "Current authorizability" }, "RedactedPort": { "One": "Configured port" }, "ReportedPort": { "One": "Reported port" },
-  "FastCompatConfigHelp": { "One": "Enables short-lived, server-selected FastCompat authorization. This switch is independent from FastMedia and is off by default." }, "FastMediaConfigHelp": { "One": "Enables AKR1 UDP authorization only when every Relay capability, authenticated telemetry freshness, endpoint and health gate passes. It is off by default." }, "AuthorizationTTLHelp": { "One": "Lifetime of a short-lived Relay authorization, from 30 to 300 seconds." }, "MaxBitrateHelp": { "One": "Per-authorization FastMedia ceiling, from 1,000 to 200,000 kbps. Changing it is high risk." }, "RelayMaxDatagramHelp": { "One": "Maximum complete UDP datagram including the 32-byte AKR1 Relay header, from 608 to 1,400 bytes. Changing it is high risk." },
-  "SP1PairingBroker": { "One": "SP1 pairing broker" }, "PairingDisabled": { "One": "SP1 pairing is disabled" }, "PairingDisabledHelp": { "One": "Existing static mTLS/JWT control remains available. Enable pairing only after configuring the exact HTTPS broker origin, SPKI pin, and Agent origin allowlist." }, "RegistryInitializationRequired": { "One": "Registry initialization required" }, "RegistryInitializationHelp": { "One": "No existing registry identity was found at the configured data path. Startup and status checks will never create a replacement. Verify KESSOKU_DATA_DIR and backups first; only a confirmed new pair action may initialize a genuinely new registry." },
-  "RegistryGeneration": { "One": "Registry generation" }, "InstallationID": { "One": "Installation ID" }, "BrokerTLSPin": { "One": "Broker TLS SPKI pin" }, "PairingSecurityTitle": { "One": "One-time identity bootstrap" }, "PairingSecurityHelp": { "One": "Kessoku stores only the secret digest and binds the first claim to one CSR public key. Choose a deployment allowlist entry; this form cannot submit an arbitrary Agent URL or callback." },
-  "ManagedID": { "One": "Managed ID" }, "ApprovedAgentOrigin": { "One": "Approved Agent origin" }, "PairingAction": { "One": "Pairing action" }, "TargetInstanceID": { "One": "Target instance UUID" }, "CreateOneTimeCode": { "One": "Create one-time code" }, "OneTimeCodeTitle": { "One": "Copy this sensitive code now" }, "OneTimeCodeHelp": { "One": "It expires at {expires} and is held only in this page's memory. Paste it through the Starry tool's interactive stdin; never place it in arguments, environment variables, logs, or tickets." }, "ClearCode": { "One": "Clear code" }, "RevokeUnclaimedCode": { "One": "Revoke unclaimed code" }, "ConfirmPairingCodeRevoke": { "One": "Revoke unclaimed pairing enrollment {id}? The original code will stop working immediately and is never sent back." },
-  "EnableManagedWrites": { "One": "Enable managed writes" }, "ReturnToReadOnly": { "One": "Return to read-only" }, "ConfirmControlPairing": { "One": "Create a {action} code for managed instance {id}? The exact allowlisted origin and new per-instance credentials will be bound." }, "HighRiskConfirmation": { "One": "High-risk confirmation" }, "ConfirmEnableManagedWrites": { "One": "Enable Kessoku writes for {id}? Starry's independent write_enabled gate must also be deliberately enabled." }, "ConfirmReturnReadOnly": { "One": "Return managed instance {id} to Kessoku read-only mode?" },
-  "RelayEnrollment": { "One": "Relay enrollment" }, "RelayEnrollmentUnsupported": { "One": "This Starry does not support Relay enrollment" }, "RelayEnrollmentUnsupportedHelp": { "One": "The exact relay_enrollment and relay_enrollment_write capabilities are absent. Ordinary Relay inventory remains available." }, "RelayEnrollmentAuthorityTitle": { "One": "The authenticated Starry Agent is authoritative" }, "RelayEnrollmentAuthorityHelp": { "One": "The Agent approves endpoint, pool, profile, capacity and configuration digest before Kessoku emits a code. Kessoku never receives a Relay private key and does not retain the returned telemetry secret." },
-  "RelayNodeID": { "One": "Relay node ID" }, "PublicEndpoint": { "One": "Public endpoint" }, "RelayPool": { "One": "Relay pool" }, "Profile": { "One": "Profile" }, "FastMediaUDPPort": { "One": "FastMedia UDP port" }, "MaxSessions": { "One": "Maximum sessions" }, "CapacityBandwidthBPS": { "One": "Capacity (bits/s)" }, "Draining": { "One": "Draining" }, "ActivateAfterHealth": { "One": "Immutable activate-after-health pre-authorization" },
-  "ConfirmAutoRelayEnrollment": { "One": "Create an immutable high-risk activate-after-health enrollment for {node}? Activation still requires an exact successful generation and health snapshot." }, "ConfirmRelayEnrollment": { "One": "Ask Starry to prepare the exact pending Relay enrollment for {node}?" }, "Actions": { "One": "Actions" }, "Activate": { "One": "Activate" }, "Revoke": { "One": "Revoke" }, "ActivateRelayEnrollment": { "One": "Activate Relay enrollment" }, "ActivationEvidenceTitle": { "One": "Exact Agent evidence required" }, "ActivationEvidenceHelp": { "One": "Submit only the operation ID, resulting generation and health snapshot from the completed validate → plan → apply → activation ACK flow. DNS, firewall or health assumptions are never treated as success." }, "OperationID": { "One": "Operation ID" }, "HealthSnapshotID": { "One": "Health snapshot ID" }, "ConfirmRelayActivationEvidence": { "One": "Submit this exact operation/generation/health evidence for Agent-authoritative activation?" }, "ConfirmRelayRevoke": { "One": "Revoke Relay enrollment {node}?" }
+  "Zoom": {
+    "One": "Zoom"
+  },
+  "or login in with": {
+    "One": "Or sign in with"
+  },
+  "首页": {
+    "One": "Home"
+  },
+  "BrowserClient": {
+    "One": "Web client"
+  },
+  "BrowserClientHint": {
+    "One": "Control a remote device in your browser without installing an app."
+  },
+  "WebTarget": {
+    "One": "Remote device ID"
+  },
+  "WebInputHint": {
+    "One": "A new tab will open. Enter the remote device password there."
+  },
+  "WebStandalone": {
+    "One": "Open web client separately"
+  },
+  "WebSwitch": {
+    "One": "Go to the HTTPS workspace"
+  },
+  "WebSwitchHint": {
+    "One": "This address cannot authorize the web client. Sign in at the HTTPS address below, then choose a device or enter its ID."
+  },
+  "WebDisabled": {
+    "One": "The web client is disabled on this site."
+  },
+  "WebOriginInvalid": {
+    "One": "Ask your administrator to check the HTTPS addresses for the workspace and web client."
+  },
+  "WebConfigReadFailed": {
+    "One": "Could not load web client settings. Refresh the page and try again."
+  },
+  "WebGrantFailed": {
+    "One": "Could not authorize this connection. Try again or ask your administrator to check web client access."
+  },
+  "WebSignInAgain": {
+    "One": "Your session has expired. Sign in again to connect."
+  }
 }

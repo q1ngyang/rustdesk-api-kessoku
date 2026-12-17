@@ -9,8 +9,8 @@ Kessoku 镜像发布于
 ## 拉取镜像
 
 ```sh
-docker pull ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.0.7
-docker image inspect ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.0.7 \
+docker pull ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.1.0
+docker image inspect ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.1.0 \
   --format '{{json .RepoDigests}}'
 ```
 

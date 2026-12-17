@@ -14,7 +14,7 @@ import { readSharedPreference, setDeploymentFavicon, syncThemeAssets, writeShare
 
 const langs = {
   'zh-CN': { name: '简体中文', value: zhCn, sideBarWidth: '210px' },
-  'zh-TW': { name: '繁体中文', value: zhTw, sideBarWidth: '210px' },
+  'zh-TW': { name: '繁體中文', value: zhTw, sideBarWidth: '210px' },
   'en': { name: 'English', value: en, sideBarWidth: '230px' },
   'ja': { name: '日本語', value: ja, sideBarWidth: '240px' },
   'ko': { name: '한국어', value: ko, sideBarWidth: '230px' },
@@ -34,7 +34,7 @@ export const useAppStore = defineStore({
     setting: {
       productName: 'RustDesk API Kessoku',
       title: 'RustDesk API Kessoku',
-      hello: '',
+      hello: '', teamHello: '',
 	  branding: {
 		admin_title: '', admin_subtitle: '', brand_logo_light_url: '', brand_logo_dark_url: '', brand_icon_light_url: '', brand_icon_dark_url: '',
 		login_background_light_url: '', login_background_dark_url: '', web_client_background_light_url: '', web_client_background_dark_url: '',
@@ -49,10 +49,14 @@ export const useAppStore = defineStore({
       appConfig: {
         web_client_mode: 'disabled',
         web_client_public_origin: '',
+        web_client_api_origin: '',
       },
     },
   }),
 
+  getters: {
+    webClientEnabled: state => state.setting.appConfig?.web_client_mode === 'builtin',
+  },
   actions: {
     sideCollapse () {
       this.setting.sideIsCollapse = !this.setting.sideIsCollapse
@@ -93,15 +97,21 @@ export const useAppStore = defineStore({
       this.getAppConfig()
       this.getAdminConfig()
     },
-    getAppConfig () {
-      return app().then(res => {
+    getAppConfig (options) {
+      return app(options).then(res => {
         this.setting.appConfig = res.data
+        return res.data
       })
     },
     getAdminConfig () {
       return admin().then(res => {
+        if (!storedLanguage && !localStorage.getItem('lang') && langs[res.data.language]) {
+          this.setting.lang = res.data.language
+          this.setting.locale = langs[res.data.language]
+        }
         this.replaceAdminTitle(res.data.title)
-        this.setting.hello = res.data.hello
+        this.setting.hello = res.data.hello || ''
+        this.setting.teamHello = res.data.team_hello || ''
 		this.setting.branding = { ...this.setting.branding, ...(res.data.branding || {}) }
 		this.applyBrandingDocument()
       })

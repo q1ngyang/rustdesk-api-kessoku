@@ -11,6 +11,53 @@ from pathlib import Path
 from check_docs import ROOT, current_release_tag
 
 
+def validate_migration(tag, before, after, previous, errors):
+    release_dir = ROOT / "docs/releases" / tag
+    version = tag.removeprefix("v")
+    migration = release_dir / "migration.yaml"
+    if not migration.is_file():
+        errors.append(f"missing release metadata: docs/releases/{tag}/migration.yaml")
+    else:
+        body = migration.read_text(encoding="utf-8")
+        required_metadata = (
+            "schema: 1\n",
+            "component: kessoku\n",
+            f"version: {version}\n",
+            f"  from: [{before}]\n",
+            f"  to: {after}\n",
+            f"  - {previous}\n",
+            f"  to: {previous}\n",
+            "  mode: restore-only\n",
+            '  starry: ">=1.1.16-patch-v1.2.2"\n',
+            "  starry_peer_registry_capability: 1\n",
+            '  starry: ">=1.1.16-patch-v1.3.0"\n',
+            "  starry_peer_registry_capability: 2\n",
+        )
+        for required in required_metadata:
+            if required not in body:
+                errors.append(
+                    f"docs/releases/{tag}/migration.yaml is missing {required.strip()!r}"
+                )
+        capabilities = {
+            line.removeprefix("  - ")
+            for line in body.splitlines()
+            if line.startswith("  - ")
+        }
+        expected_capabilities = {
+            "version-json",
+            "config-validate",
+            "database-status",
+            "database-migrate",
+            "recover-admin",
+            "reset-two-factor",
+            "presence-lease-v2",
+        }
+        if not expected_capabilities.issubset(capabilities):
+            errors.append(
+                f"docs/releases/{tag}/migration.yaml capabilities are incomplete"
+            )
+
+
 def main() -> int:
     errors: list[str] = []
     try:
@@ -53,6 +100,17 @@ def main() -> int:
         if tag not in path.read_text(encoding="utf-8"):
             errors.append(f"{path.relative_to(ROOT)} does not name {tag}")
 
+    validate_migration("v3.0.7", 312, 313, "3.0.6", errors)
+    if tag != "v3.1.0":
+        errors.append("expected maintenance candidate v3.1.0")
+    validate_migration(tag, 313, 327, "3.0.7", errors)
+    for name in ("package.json", "package-lock.json"):
+        data = json.loads((ROOT / "web-client" / name).read_text())
+        if data["version"] != version or ("lock" in name and data["packages"][""]["version"] != version):
+            errors.append(f"web-client/{name} must name {version}")
+    info = (ROOT / "internal/buildinfo/info.go").read_text()
+    if not re.search(r'Version\s*=\s*"3\.1\.0"', info) or "uint(327)" not in info:
+        errors.append("buildinfo must identify 3.1.0 and database 327")
     release_dir = ROOT / "docs/releases" / tag
     for name in (
         f"RELEASE-NOTES-{tag}.md",
@@ -62,61 +120,6 @@ def main() -> int:
     ):
         if not (release_dir / name).is_file():
             errors.append(f"missing release document: docs/releases/{tag}/{name}")
-
-    migration = release_dir / "migration.yaml"
-    if not migration.is_file():
-        errors.append(f"missing release metadata: docs/releases/{tag}/migration.yaml")
-    else:
-        body = migration.read_text(encoding="utf-8")
-        required_metadata = (
-            "schema: 1\n",
-            "component: kessoku\n",
-            f"version: {version}\n",
-            "  from: [313]\n",
-            "  to: 313\n",
-            "  - 3.0.7\n",
-            "  to: 3.0.7\n",
-            "  mode: in-place-compatible\n",
-            '  starry: ">=1.1.16-patch-v1.2.2"\n',
-            "  starry_peer_registry_capability: 1\n",
-            '  starry: ">=1.1.16-patch-v1.3.0"\n',
-            "  starry_peer_registry_capability: 2\n",
-            '    starry: "1.1.16-patch-v1.3.1"\n',
-            "  starry_contract_commit: 6f5a31008ab7761d8557c8cf9fefcb5be11c49e6\n",
-            "  starry_runtime_source_commit: 1b8080bf074e3236cf9a3c0dfae2bdf16832249e\n",
-            "  starry_release_channel: preview\n",
-            "  starry_release_summary_sha256: fedeb47ff77bdbc594ddd3ba5b54238a469b02416cfb3410dbd535eff9c7e0ef\n",
-            "  config_schema: 5\n",
-            "  registry_schema: 1\n",
-        )
-        for required in required_metadata:
-            if required not in body:
-                errors.append(
-                    f"docs/releases/{tag}/migration.yaml is missing {required.strip()!r}"
-                )
-        capabilities = {
-            line.removeprefix("  - ")
-            for line in body.splitlines()
-            if line.startswith("  - ")
-        }
-        expected_capabilities = {
-            "version-json",
-            "config-validate",
-            "database-status",
-            "database-migrate",
-            "recover-admin",
-            "reset-two-factor",
-            "presence-lease-v2",
-            "server-control-sp1-v1",
-            "relay-fast-compat-v1",
-            "relay-fast-media-v1-observation",
-            "relay-enrollment-v1",
-            "static-control-export-v1",
-        }
-        if not expected_capabilities.issubset(capabilities):
-            errors.append(
-                f"docs/releases/{tag}/migration.yaml capabilities are incomplete"
-            )
 
     for path in (
         ROOT / "CHANGELOG.md",

@@ -39,7 +39,7 @@
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-            <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+            <el-button type="primary" @click="toAdd">{{ T('Add') }}</el-button>
           </el-form-item>
         </el-form>
       </el-card>
@@ -67,7 +67,7 @@
           <el-table-column prop="hash" :label="T('Hash')" align="center" width="150" show-overflow-tooltip/>
           <el-table-column :label="T('Actions')" align="center" class-name="table-actions" width="230" fixed="right">
             <template #default="{row}">
-              <el-button type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
+              <el-button v-if="appStore.webClientEnabled" type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
               <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
               <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
             </template>
@@ -157,6 +157,7 @@
 </template>
 
 <script setup>
+  import { useAppStore } from '@/store/app'
   import { onActivated, onMounted, ref, watch } from 'vue'
   import { list as fetchTagList } from '@/api/tag'
   import { useRepositories } from '@/views/address_book'
@@ -166,6 +167,7 @@
   import { connectByClient } from '@/utils/peer'
   import { handleClipboard } from '@/utils/clipboard'
   import { CopyDocument } from '@element-plus/icons-vue'
+  const appStore = useAppStore()
 
   const tagList = ref([])
   const fetchTagListData = async () => {

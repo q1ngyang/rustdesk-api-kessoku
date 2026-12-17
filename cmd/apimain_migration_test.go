@@ -105,7 +105,7 @@ func TestMigrateRejectsDuplicateOauthIdentityBindingsBeforeAddingIndexes(t *test
 	if err := database.AutoMigrate(&model.Version{}, &legacyOauthBinding{}); err != nil {
 		t.Fatal(err)
 	}
-	if err := database.Create(&model.Version{Version: DatabaseVersion - 1}).Error; err != nil {
+	if err := database.Create(&model.Version{Version: 313}).Error; err != nil {
 		t.Fatal(err)
 	}
 	bindings := []legacyOauthBinding{
@@ -248,7 +248,7 @@ func TestMigrateRecoversLegacyAdminAfterPartialRoleColumnAddition(t *testing.T) 
 	if err := database.AutoMigrate(&model.Version{}, &legacyMigrationUser{}); err != nil {
 		t.Fatal(err)
 	}
-	if err := database.Create(&model.Version{Version: DatabaseVersion - 1}).Error; err != nil {
+	if err := database.Create(&model.Version{Version: 313}).Error; err != nil {
 		t.Fatal(err)
 	}
 	legacyAdmin := &legacyMigrationUser{Username: "partial-admin", IsAdmin: true}
@@ -412,7 +412,7 @@ func testMigrationFixture(t *testing.T, database *gorm.DB) {
 	); err != nil {
 		t.Fatal(err)
 	}
-	if err := database.Create(&model.Version{Version: DatabaseVersion - 1}).Error; err != nil {
+	if err := database.Create(&model.Version{Version: 313}).Error; err != nil {
 		t.Fatal(err)
 	}
 	user := legacyMigrationUser{Username: "legacy-admin", IsAdmin: true}
@@ -480,5 +480,31 @@ func testMigrationFixture(t *testing.T, database *gorm.DB) {
 		!database.Migrator().HasColumn(&model.PeerPresenceLease{}, "lease_id") ||
 		!database.Migrator().HasIndex(&model.Peer{}, "uidx_peers_id_v313") {
 		t.Fatal("migration fixture is missing schema 313 presence objects")
+	}
+}
+
+func TestStable313AddsOnlyNativeReceiptStorageAndKeepsAudits(t *testing.T) {
+	db, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "stable.db")), &gorm.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := db.AutoMigrate(&model.Version{}, &model.AuditConn{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Create(&model.Version{Version: 313}).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Create(&model.AuditConn{PeerId: "ordinary", ConnId: 11, SessionId: "18446744073709551615"}).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := MigrateDatabase(db, DatabaseVersion); err != nil {
+		t.Fatal(err)
+	}
+	if !db.Migrator().HasTable(&model.NativeAuditReceipt{}) {
+		t.Fatal("audit receipt migration missing")
+	}
+	var row model.AuditConn
+	if err := db.First(&row).Error; err != nil || row.PeerId != "ordinary" || row.SessionId != "18446744073709551615" {
+		t.Fatalf("existing audit changed: %v", err)
 	}
 }

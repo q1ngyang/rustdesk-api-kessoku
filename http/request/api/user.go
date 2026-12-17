@@ -42,15 +42,19 @@ type LoginForm struct {
 }
 
 type UserListQuery struct {
-	Page       uint   `json:"page" form:"page" validate:"required" label:"页码"`
+	Page       uint   `json:"page" form:"page" label:"页码"`
+	Current    uint   `json:"current" form:"current"`
 	PageSize   uint   `json:"pageSize" form:"pageSize" binding:"omitempty,lte=1000" validate:"required" label:"每页数量"`
 	Status     int    `json:"status" form:"status" label:"状态"`
 	Accessible string `json:"accessible" form:"accessible"`
 }
 
-type PeerListQuery struct {
-	Page       uint   `json:"page" form:"page" validate:"required" label:"页码"`
-	PageSize   uint   `json:"pageSize" form:"pageSize" binding:"omitempty,lte=1000" validate:"required" label:"每页数量"`
-	Status     int    `json:"status" form:"status" label:"状态"`
-	Accessible string `json:"accessible" form:"accessible"`
+type PeerListQuery = UserListQuery
+
+// Official clients send current. Keep page precedence for existing API callers.
+func (q UserListQuery) PageNumber() uint {
+	if q.Page != 0 {
+		return q.Page
+	}
+	return q.Current
 }

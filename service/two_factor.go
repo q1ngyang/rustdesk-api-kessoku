@@ -48,6 +48,7 @@ func NewTwoFactorService(cfg config.TwoFactor) *TwoFactorService {
 }
 
 func (s *TwoFactorService) Init() error {
+	s.aead = nil
 	if !s.config.Enabled {
 		return nil
 	}
@@ -55,6 +56,7 @@ func (s *TwoFactorService) Init() error {
 	if err != nil {
 		return err
 	}
+	defer clear(key)
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		return err
@@ -64,11 +66,42 @@ func (s *TwoFactorService) Init() error {
 }
 
 func loadOrCreateTwoFactorKey(path string) ([]byte, error) {
-	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
-		return nil, fmt.Errorf("create two-factor key directory: %w", err)
-	}
+	return storageKey(path, true)
+}
+
+func storageKey(path string, create bool) ([]byte, error) {
 	info, err := os.Lstat(path)
-	if errors.Is(err, os.ErrNotExist) {
+	if create && errors.Is(err, os.ErrNotExist) {
+		if DB == nil {
+			return nil, errors.New("two-factor recovery database is unavailable")
+		}
+		var retained int64
+		if err := DB.Model(&model.UserTwoFactor{}).
+			Where("enabled = ? OR secret_ciphertext <> ? OR pending_secret_ciphertext <> ?", true, "", "").
+			Count(&retained).Error; err != nil {
+			return nil, fmt.Errorf("check retained two-factor state: %w", err)
+		}
+		if retained == 0 && DB.Migrator().HasTable(&model.SystemSetting{}) {
+			var rows []model.SystemSetting
+			if err := DB.Find(&rows).Error; err != nil {
+				return nil, err
+			}
+			for i := range rows {
+				h, err := serviceHistory(&rows[i])
+				if err != nil {
+					return nil, err
+				}
+				if h.Current.BindCipher != "" || h.Current.HookCipher != "" || (h.Previous != nil && (h.Previous.BindCipher != "" || h.Previous.HookCipher != "")) {
+					return nil, errors.New("linked settings require the matching storage key from backup")
+				}
+			}
+		}
+		if retained != 0 {
+			return nil, errors.New("two-factor key is missing for retained encrypted state, restore the matching backup key")
+		}
+		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+			return nil, fmt.Errorf("create two-factor key directory: %w", err)
+		}
 		key := make([]byte, 32)
 		if _, err := rand.Read(key); err != nil {
 			return nil, err
@@ -107,7 +140,19 @@ func loadOrCreateTwoFactorKey(path string) ([]byte, error) {
 	return key, nil
 }
 
-func (s *TwoFactorService) Available() bool { return s != nil && s.config.Enabled && s.aead != nil }
+func (s *TwoFactorService) effective() config.TwoFactor {
+	t := s.config
+	if AllService != nil && AllService.TwoFactorService == s && AllService.SystemSettingService != nil && AllService.SystemSettingService.state.Load() != nil {
+		p := CurrentPolicy(Config)
+		t.Enabled = p.Factor
+		t.Issuer = p.Issuer
+		t.ChallengeTTL = time.Duration(p.Challenge) * time.Second
+	}
+	return t
+}
+func (s *TwoFactorService) Available() bool {
+	return s != nil && s.aead != nil && s.effective().Enabled
+}
 
 func (s *TwoFactorService) EnabledForUser(userID uint) bool {
 	if !s.Available() || userID == 0 {
@@ -146,10 +191,10 @@ func (s *TwoFactorService) BeginSetup(user *model.User) (string, string, error) 
 	if err := DB.Model(record).Updates(map[string]interface{}{"pending_secret_ciphertext": ciphertext, "pending_expires_at": time.Now().Add(10 * time.Minute).Unix()}).Error; err != nil {
 		return "", "", err
 	}
-	uri := url.URL{Scheme: "otpauth", Host: "totp", Path: "/" + s.config.Issuer + ":" + user.Username}
+	uri := url.URL{Scheme: "otpauth", Host: "totp", Path: "/" + s.effective().Issuer + ":" + user.Username}
 	query := uri.Query()
 	query.Set("secret", secret)
-	query.Set("issuer", s.config.Issuer)
+	query.Set("issuer", s.effective().Issuer)
 	query.Set("algorithm", "SHA1")
 	query.Set("digits", "6")
 	query.Set("period", "30")
@@ -254,7 +299,7 @@ func (s *TwoFactorService) CreateLoginChallenge(user *model.User, binding TwoFac
 	}
 	token := base64.RawURLEncoding.EncodeToString(random)
 	digest := sha256.Sum256([]byte(token))
-	record := &model.TwoFactorLoginChallenge{TokenHash: fmt.Sprintf("%x", digest[:]), UserID: user.Id, Username: user.Username, Client: binding.Client, DeviceID: binding.DeviceID, UUID: binding.UUID, Platform: binding.Platform, ExpiresAt: now.Add(s.config.EffectiveChallengeTTL()).Unix()}
+	record := &model.TwoFactorLoginChallenge{TokenHash: fmt.Sprintf("%x", digest[:]), UserID: user.Id, Username: user.Username, Client: binding.Client, DeviceID: binding.DeviceID, UUID: binding.UUID, Platform: binding.Platform, ExpiresAt: now.Add(s.effective().EffectiveChallengeTTL()).Unix()}
 	if err := DB.Create(record).Error; err != nil {
 		return "", err
 	}

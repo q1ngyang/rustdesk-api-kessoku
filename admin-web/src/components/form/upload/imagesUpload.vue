@@ -58,6 +58,7 @@
   </div>
 </template>
 <script>
+import {T} from '@/utils/i18n'
   import { defineComponent, ref, computed, reactive, unref, readonly, toRefs } from 'vue'
   import { Plus, ZoomIn, Delete, ArrowLeft, ArrowRight, Check } from '@element-plus/icons-vue'
   import { useOss } from '@/components/form/upload/oss'
@@ -173,7 +174,7 @@
       }
 
       function onExceed () {
-        ElMessage.error('超出数量限制')
+        ElMessage.error(T('UploadLimit'))
       }
 
       return {

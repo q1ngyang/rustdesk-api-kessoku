@@ -38,6 +38,10 @@ func TestPasswordFromFileRejectsUnsafeInputs(t *testing.T) {
 			if err := os.WriteFile(path, []byte(tc.value), tc.mode); err != nil {
 				t.Fatal(err)
 			}
+			// A restrictive umask would otherwise remove the group read bit.
+			if err := os.Chmod(path, tc.mode); err != nil {
+				t.Fatal(err)
+			}
 			_, err := passwordFromFile(path)
 			if err == nil || !strings.Contains(err.Error(), tc.contains) {
 				t.Fatalf("error = %v, want substring %q", err, tc.contains)

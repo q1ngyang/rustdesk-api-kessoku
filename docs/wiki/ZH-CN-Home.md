@@ -1,5 +1,7 @@
 # rustdesk-api-kessoku 中文文档
 
+Kessoku **3.1.0** · Starry **1.4.0** · 官方 RustDesk 桌面端最低 **1.5.5**。新服务器请用[安装向导](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.zh-CN.md)，已有站点先读[升级与回退](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.zh-CN.md)。
+
 [English](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Home) | **简体中文**
 
 Kessoku 是非官方 RustDesk 账户与管理服务，提供客户端登录接口、用户和设备管理、个人及
@@ -56,6 +58,5 @@ HBBS/HBBR 使用；为了获得安全 TCP、按地理位置选择中继服务器
 
 ## 版本与项目关系
 
-本文档随 Kessoku `v3.0.7` 维护，联合部署示例固定 Starry
-`1.1.16-patch-v1.2.2`。示例中的域名、路径和密钥都必须替换后才能使用。Kessoku 与
+当前配套版本为 Kessoku v3.1.0 和 Starry 1.1.16-patch-v1.4.0。示例中的域名、路径和密钥都必须替换后才能使用。Kessoku 与
 RustDesk 官方项目没有隶属关系，项目按 MIT 许可证发布。

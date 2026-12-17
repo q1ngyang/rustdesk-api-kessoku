@@ -1,44 +1,58 @@
 <template>
-  <div class="settings-page page-stack">
-    <section class="page-hero">
-      <div><h2>{{ T('IPGeolocation') }}</h2><p>{{ T('GeoIPSettingsDescription') }}</p></div>
-    </section>
-    <div class="settings-actions"><el-button type="primary" :loading="saving" @click="save">{{ T('Save') }}</el-button></div>
-
+  <SettingsLoader :load="loadGeo"><div :inert="saving" class="geo-settings">
     <el-card shadow="never">
-      <template #header><div class="setting-heading"><span class="setting-heading__icon"><el-icon><Location/></el-icon></span><div><strong>{{ T('IPGeolocation') }}</strong><small>{{ T('IPGeolocationDescription') }}</small></div><el-switch v-model="form.geoip_enabled"/></div></template>
-      <el-alert class="country-note" :title="T('CountryDatabaseHelp')" type="info" :closable="false" show-icon/>
-      <el-form label-position="top" :disabled="!form.geoip_enabled">
+      <template #header><div class="setting-heading"><span class="setting-heading__icon"><el-icon><Location/></el-icon></span><div><strong>{{ T('IPGeolocation') }}</strong><small>{{ T('IPGeolocationDescription') }}</small></div><el-switch :aria-label="T('IPGeolocation')" v-model="form.geoip_enabled"/></div></template>
+
+      <el-form label-position="top">
+        <el-form-item :label="T('AutomaticUpdateInterval')">
+          <el-input-number v-model="form.geoip_update_hours" :precision="0" :aria-label="T('AutomaticUpdateInterval')" :min="1" :max="2160"/>
+          <span class="unit">{{ T('HourUnit') }}</span>
+        </el-form-item>
+
+        <details><summary>{{T('DatabaseSource')}}</summary>
+          <el-alert class="country-note" :title="T('CountryDatabaseHelp')" type="info" :closable="false" show-icon/>
         <el-form-item :label="T('CityDatabaseURL')"><el-input v-model.trim="form.geoip_city_url" placeholder="https://…/GeoLite2-City.mmdb"/></el-form-item>
         <el-form-item :label="T('CountryDatabaseURL')"><el-input v-model.trim="form.geoip_country_url" placeholder="https://…/GeoLite2-Country.mmdb"/></el-form-item>
         <el-form-item :label="T('ASNDatabaseURL')"><el-input v-model.trim="form.geoip_asn_url" placeholder="https://…/GeoLite2-ASN.mmdb"/></el-form-item>
-        <el-form-item :label="T('AutomaticUpdateInterval')">
-          <el-input-number v-model="form.geoip_update_hours" :min="1" :max="2160"/>
-          <span class="unit">{{ T('HourUnit') }}</span>
-        </el-form-item>
+        </details>
       </el-form>
-      <div class="database-status">
-        <StatusValue :value="form.geoip_last_error ? 'degraded' : form.geoip_last_updated_at ? 'healthy' : 'pending'"/>
-        <span>{{ form.geoip_last_updated_at ? T('LastUpdatedAt', { time: formatTime(form.geoip_last_updated_at) }) : T('DatabaseNotDownloaded') }}</span>
-        <small v-if="form.geoip_last_error">{{ form.geoip_last_error }}</small>
-        <el-button size="small" :loading="form.geoip_updating" :disabled="!form.geoip_enabled" @click="updateDatabase">{{ T('UpdateNow') }}</el-button>
-      </div>
+      <footer>
+        <router-link to="/system/server-control?view=geo">{{T('Nav32')}} ›</router-link>
+        <el-button type="primary" :loading="saving" :disabled="!changed || !form.geoip_update_hours || form.geoip_updating" @click="save">{{T('Save')}}</el-button>
+      </footer>
     </el-card>
-  </div>
+    <el-card shadow="never">
+      <template #header><strong>{{T('CurrentStatus')}}</strong></template>
+      <el-tag :type="!form.geoip_enabled?'info':form.geoip_last_error?'warning':form.geoip_last_updated_at?'success':'info'">
+        {{T(!form.geoip_enabled?'OffState':form.geoip_last_error?'NeedsAttention':form.geoip_last_updated_at?'Available':'DatabaseNotDownloaded')}}
+      </el-tag>
+      <p v-if="form.geoip_last_updated_at">{{T('LastUpdatedAt',{time:formatTime(form.geoip_last_updated_at)})}}</p>
+      <div v-if="form.geoip_last_error && form.geoip_enabled">
+        <el-alert :title="T('IPRefreshFailed')" type="warning" :closable="false"/>
+        <details><summary>{{T('Details')}}</summary><code>{{T('GeoIPUpdateFailed',{message:form.geoip_last_error})}}</code></details>
+      </div>
+      <p v-if="changed">{{T('PendingSection')}}</p>
+      <el-button type="primary" plain :loading="form.geoip_updating" :disabled="changed || !form.geoip_enabled || form.revision==null" @click="updateDatabase">{{T('UpdateNow')}}</el-button>
+    </el-card>
+  </div></SettingsLoader>
 </template>
-
 <script setup>
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import SettingsLoader from './SettingsLoader.vue'
+import { onBeforeUnmount, reactive, ref } from 'vue'
 import { Location } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
-import StatusValue from '@/components/common/StatusValue.vue'
+import {computed} from 'vue'
+import {systemSettings} from '@/api/config'
 import { updateGeoIPDatabase } from '@/api/config'
 import { T } from '@/utils/i18n'
 import { loadSystemSettingForm, saveSystemSettingForm, systemSettingDefaults } from './shared'
 
 const form = reactive({ ...systemSettingDefaults })
 const saving = ref(false)
-const load = () => loadSystemSettingForm(form)
+const snapshot=()=>JSON.stringify([form.geoip_enabled,form.geoip_city_url,form.geoip_country_url,form.geoip_asn_url,form.geoip_update_hours])
+const baseline=ref('')
+const changed=computed(()=>form.revision!=null&&snapshot()!==baseline.value)
+const load = async () => {await loadSystemSettingForm(form);baseline.value=snapshot()}
 let updatePollTimer = 0
 let updatePollDeadline = 0
 let updatePollNotifies = false
@@ -51,12 +65,14 @@ const stopUpdatePolling = () => {
 const pollUpdateStatus = async () => {
   updatePollTimer = 0
   try {
-    await load()
+    const {data}=await systemSettings()
+    for(const k of ['geoip_last_updated_at','geoip_last_error','geoip_updating'])form[k]=data[k]
   } catch {
     form.geoip_updating = false
     stopUpdatePolling()
     return
   }
+  if(disposed)return
   if (form.geoip_updating) {
     if (Date.now() >= updatePollDeadline) {
       if (updatePollNotifies) ElMessage.warning(T('GeoIPUpdateStatusTimeout'))
@@ -67,7 +83,7 @@ const pollUpdateStatus = async () => {
     return
   }
   if (updatePollNotifies) {
-    if (form.geoip_last_error) ElMessage.error(T('GeoIPUpdateFailed', { message: form.geoip_last_error }))
+    if (form.geoip_last_error) ElMessage.error(T('IPRefreshFailed'))
     else ElMessage.success(T('GeoIPUpdateSucceeded'))
   }
   stopUpdatePolling()
@@ -90,6 +106,7 @@ const save = async () => {
 }
 const formatTime = value => new Date(value * 1000).toLocaleString()
 const updateDatabase = async () => {
+  if(changed.value||form.geoip_updating)return
   form.geoip_updating = true
   try {
     const result = await updateGeoIPDatabase()
@@ -102,11 +119,12 @@ const updateDatabase = async () => {
     }
   } catch { form.geoip_updating = false }
 }
-onMounted(async () => {
+let disposed=false
+const loadGeo=async () => {
   await load()
-  if (form.geoip_updating) monitorUpdate(false)
-})
-onBeforeUnmount(stopUpdatePolling)
+  if(!disposed && form.geoip_updating)monitorUpdate(false)
+}
+onBeforeUnmount(()=>{disposed=true;stopUpdatePolling()})
 </script>
 
 <style scoped lang="scss">
@@ -119,7 +137,12 @@ onBeforeUnmount(stopUpdatePolling)
 .setting-heading__icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: var(--primary-soft); color: var(--primary); font-size: 17px; }
 .country-note { margin-bottom: 20px; }
 .unit { margin-left: 9px; color: var(--text-tertiary); font-size: 12px; }
-.database-status { display: flex; min-width: 0; align-items: center; gap: 9px; padding: 13px 14px; border-radius: 13px; background: var(--surface-2); color: var(--text-secondary); font-size: 12px; }
-.database-status small { min-width: 0; margin-left: auto; overflow: hidden; color: var(--danger); text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 600px) { .settings-actions { margin-top: -4px; }.settings-actions .el-button { width: 100%; }.database-status { align-items: flex-start; flex-wrap: wrap; }.database-status small { width: 100%; margin: 0; white-space: normal; }.database-status .el-button { margin-left: auto; } }
+.geo-settings{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:start;gap:18px;font-size:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:550;margin:18px 0}
+code{font-size:12px;white-space:pre-wrap}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border-subtle);padding-top:15px}
+footer a{color:var(--primary);text-decoration:none}
+p{color:var(--text-secondary);font-size:14px}
+.el-tag,.el-alert{margin-bottom:16px}
+@media(max-width:940px){.geo-settings{grid-template-columns:minmax(0,1fr)}}
 </style>

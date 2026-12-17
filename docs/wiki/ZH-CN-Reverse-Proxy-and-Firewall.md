@@ -1,5 +1,7 @@
 # 反向代理与防火墙
 
+Kessoku **3.1.0** · Starry **1.4.0** · 官方 RustDesk 桌面端最低 **1.5.5**。新服务器请用[安装向导](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.zh-CN.md)，已有站点先读[升级与回退](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.zh-CN.md)。
+
 本页集中说明 Kessoku、HBBS/HBBR 和 Starry 联合部署时的公网入口。第一次部署请先按
 [单独部署教程](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Getting-Started)或
 [Kessoku + Starry 完整教程](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Complete-Deployment)操作。
@@ -47,7 +49,7 @@ rustdesk.example.com  HBBS/HBBR 原生地址及 /ws/id、/ws/relay
 | --- | --- |
 | [`examples/nginx/kessoku-bootstrap.conf.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/master/examples/nginx/kessoku-bootstrap.conf.example) | Kessoku 两个域名首次申请证书 |
 | [`examples/nginx/kessoku.example.conf`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/master/examples/nginx/kessoku.example.conf) | 仅 Kessoku API 与浏览器客户端 |
-| [`examples/combined/nginx-bootstrap.conf.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/master/examples/combined/nginx-bootstrap.conf.example) | 联合部署三个域名首次申请证书 |
+| [`examples/combined/nginx-bootstrap.conf.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/master/examples/combined/nginx-bootstrap.conf.example) | 联合部署两个基础域名首次申请证书 |
 | [`examples/combined/nginx.conf.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/master/examples/combined/nginx.conf.example) | Kessoku + Starry 完整反向代理 |
 | [`examples/relay/nginx-bootstrap.conf.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/master/examples/relay/nginx-bootstrap.conf.example) | 纯中继节点首次申请证书 |
 | [`examples/relay/nginx.conf.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/master/examples/relay/nginx.conf.example) | 纯中继节点 `/ws/relay` |

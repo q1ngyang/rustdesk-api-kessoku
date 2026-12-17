@@ -15,6 +15,7 @@ import (
 	internalAuth "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/auth"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/buildinfo"
 	databaseSchema "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/database"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/fleet"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/lib/cache"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/lib/lock"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/lib/logger"
@@ -38,9 +39,8 @@ const DatabaseVersion = buildinfo.DatabaseSchema
 // @in header
 // @name Authorization
 
-var rootCmd = newRootCommand()
-
 func main() {
+	rootCmd := newRootCommand()
 	if err := rootCmd.Execute(); err != nil {
 		if !commandErrorReported(err) {
 			_, _ = fmt.Fprintln(os.Stderr, err)
@@ -157,6 +157,24 @@ func InitGlobal() {
 		BanDuration:      30 * time.Minute,
 	})
 	global.LoginLimiter.RegisterProvider(utils.B64StringCaptchaProvider{})
+	settings := service.AllService.SystemSettingService
+	settings.OnChange = func(p service.WorkspacePolicy) {
+		global.SetSiteLanguage(p.Language)
+		global.LoginLimiter.UpdatePolicy(utils.SecurityPolicy{CaptchaThreshold: p.Captcha, BanThreshold: p.Ban, AttemptsWindow: time.Duration(p.Window) * time.Second, BanDuration: time.Duration(p.Duration) * time.Second})
+		logger.Apply(logger.Config{Path: global.Config.Logger.Path, Level: p.LogLevel, ReportCaller: p.LogCaller, MaxSizeMB: p.LogSize, MaxBackups: p.LogCount, MaxAgeDays: p.LogDays, Compress: p.LogCompress, LocalTime: p.LogLocal})
+	}
+	if err := settings.Refresh(); err != nil {
+		global.Logger.Fatalf("load workspace settings: %v", err)
+	}
+	go func() {
+		ticker := time.NewTicker(10 * time.Second)
+		defer ticker.Stop()
+		for range ticker.C {
+			if err := settings.Refresh(); err != nil {
+				global.Logger.Warn("workspace settings refresh failed")
+			}
+		}
+	}()
 	service.AllService.DataRetentionService.Start()
 	if err := service.AllService.GeoIPService.Init(); err != nil {
 		global.Logger.Warnf("initialize GeoIP lookup: %v", err)
@@ -243,6 +261,7 @@ func migrateUsingGlobals(version uint) error {
 		&model.ShareRecord{},
 		&model.AuditConn{},
 		&model.AuditFile{},
+		&model.NativeAuditReceipt{},
 		&model.AddressBookCollection{},
 		&model.AddressBookCollectionRule{},
 		&model.ServerCmd{},
@@ -259,6 +278,11 @@ func migrateUsingGlobals(version uint) error {
 	)
 	if err != nil {
 		return fmt.Errorf("schema migration: %w", err)
+	}
+	if version >= 323 {
+		if e := fleet.Migrate(global.DB); e != nil {
+			return fmt.Errorf("fleet migration: %w", e)
+		}
 	}
 	if global.Logger != nil {
 		global.Logger.Infof("database migration step=schema target=%d complete", version)
@@ -293,6 +317,13 @@ func migrateUsingGlobals(version uint) error {
 				setting = &model.SystemSetting{IdModel: model.IdModel{Id: 1}, Announcement: legacy.Announcement, GeoIPEnabled: true, GeoIPCityURL: service.DefaultGeoIPCityURL, GeoIPCountryURL: service.DefaultGeoIPCountryURL, GeoIPASNURL: service.DefaultGeoIPASNURL, GeoIPUpdateHours: 168}
 				if err := tx.Create(setting).Error; err != nil {
 					return err
+				}
+				// GeoIP downloads are opt-in on new installations. Preserve
+				// existing settings and the historical database default.
+				if legacyVersion == 0 {
+					if err := tx.Model(setting).UpdateColumn("geo_ip_enabled", false).Error; err != nil {
+						return err
+					}
 				}
 			} else if err != nil {
 				return err
@@ -434,6 +465,13 @@ func migrateUsingGlobals(version uint) error {
 		}
 		if err := backfillActiveNativePeers(); err != nil {
 			return fmt.Errorf("migrate v312 active native devices: %w", err)
+		}
+	}
+	// A pre-327 row may have followed a cloned UUID to a different device ID.
+	// Ask those clients for fresh metadata, without clearing the inventory.
+	if version >= 327 && legacyVersion > 0 && legacyVersion < 327 {
+		if err := global.DB.Model(&model.Peer{}).Where("identity_source = ? AND last_sysinfo_time > 0", model.PeerIdentitySourceStarry).UpdateColumn("last_sysinfo_time", 0).Error; err != nil {
+			return err
 		}
 	}
 	if err := global.DB.FirstOrCreate(&model.SecurityInvariantLock{Name: "enabled-admin"}).Error; err != nil {
@@ -610,38 +648,23 @@ func bindMigratedNativePeer(tx *gorm.DB, deviceID, deviceUUID string, userID uin
 	if err := tx.Where("id = ?", deviceID).Limit(2).Find(&byIDs).Error; err != nil {
 		return err
 	}
-	var byUUIDs []model.Peer
-	if err := tx.Where("uuid = ?", deviceUUID).Limit(2).Find(&byUUIDs).Error; err != nil {
-		return err
-	}
-	if len(byIDs) > 1 || len(byUUIDs) > 1 {
+	if len(byIDs) > 1 {
 		return service.ErrPeerIdentityConflict
 	}
-	var byID, byUUID *model.Peer
+	var byID *model.Peer
 	if len(byIDs) == 1 {
 		byID = &byIDs[0]
-	}
-	if len(byUUIDs) == 1 {
-		byUUID = &byUUIDs[0]
 	}
 	updates := map[string]interface{}{
 		"identity_source": model.PeerIdentitySourceLogin, "identity_verified_at": verifiedAt,
 	}
 	if byID != nil {
-		if byID.Uuid != "" && byID.Uuid != deviceUUID || byID.UserId != 0 && byID.UserId != userID || byUUID != nil && byUUID.RowId != byID.RowId {
+		if byID.Uuid != "" && byID.Uuid != deviceUUID || byID.UserId != 0 && byID.UserId != userID {
 			return service.ErrPeerIdentityConflict
 		}
 		updates["uuid"] = deviceUUID
 		updates["user_id"] = userID
 		return tx.Model(byID).Updates(updates).Error
-	}
-	if byUUID != nil {
-		if byUUID.UserId != 0 && byUUID.UserId != userID {
-			return service.ErrPeerIdentityConflict
-		}
-		updates["id"] = deviceID
-		updates["user_id"] = userID
-		return tx.Model(byUUID).Updates(updates).Error
 	}
 	return tx.Create(&model.Peer{
 		Id: deviceID, Uuid: deviceUUID, UserId: userID,

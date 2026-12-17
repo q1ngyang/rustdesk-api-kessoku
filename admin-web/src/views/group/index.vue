@@ -1,45 +1,29 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="80px">
-        <!--        <el-form-item label="名称">
-                  <el-input v-model="listQuery.name"></el-input>
-                </el-form-item>-->
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button v-if="isSuperAdmin" type="danger" @click="toAdd">{{ T('Add') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"></el-table-column>
-        <el-table-column prop="name" :label="T('Name')" align="center"/>
+    <RecordPanel :result="listRes" :query="listQuery" caption="GroupManage" @search="handlerQuery">
+      <template #primary>
+        <el-button v-if="isSuperAdmin" type="primary" :icon="AddIcon" @click="toAdd">{{T('Add')}}</el-button>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading">
+        <el-table-column width="70" prop="id" label="ID" align="center"></el-table-column>
+        <el-table-column prop="name" :label="T('Name')" min-width="175"><template #default="{row}"><div class="row-identity"><el-icon><GroupIcon/></el-icon><strong>{{row.name}}</strong></div></template></el-table-column>
         <el-table-column prop="type" :label="T('Type')" align="center">
           <template #default="{row}">
             <span v-if="row.type === 1">{{ T('CommonGroup') }}</span>
             <span v-else>{{ T('SharedGroup') }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center"/>
+        <el-table-column min-width="155" prop="created_at" :label="T('CreatedAt')" align="center"/>
+        <el-table-column min-width="155" prop="updated_at" :label="T('UpdatedAt')" align="center"/>
         <el-table-column :label="T('Actions')" align="center">
           <template #default="{row}">
+            <router-link :to="{path:'/user/index',query:{group:row.id}}">{{ T('UserManage') }} →</router-link>
             <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
             <el-button v-if="isSuperAdmin" type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+    </RecordPanel>
     <el-dialog v-model="formVisible" :title="!formData.id?T('Create'):T('Update')" width="800">
       <el-form class="dialog-form" ref="form" :model="formData" label-width="120px">
         <el-form-item :label="T('Name')" prop="name" required>
@@ -63,6 +47,8 @@
 </template>
 
 <script setup>
+import {Collection as GroupIcon, Plus as AddIcon} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
   import { computed, onMounted, reactive, watch, ref, onActivated } from 'vue'
   import { list, create, update, detail, remove } from '@/api/group'
   import { ElMessage, ElMessageBox } from 'element-plus'

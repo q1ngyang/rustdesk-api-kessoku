@@ -1,23 +1,26 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="80px">
+    <RecordPanel :result="listRes" :query="listQuery" caption="UserManage" @search="handlerQuery" :search="T('SearchUser')" :filters="['username', 'group_id']" columns v-model:technical="technical">
+      <template #primary>
+        <el-button type="primary" :icon="AddIcon" @click="toAdd">{{T('UserAdd')}}</el-button>
+      </template>
+      <template #actions>
+        <el-button :icon="DownloadFile" @click="toExport">{{ T('Export') }}</el-button>
+      </template>
+      <template #filters>
         <el-form-item :label="T('Username')">
           <el-input v-model="listQuery.username"></el-input>
         </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
-          <el-button type="success" @click="toExport">{{ T('Export') }}</el-button>
+        <el-form-item :label="T('Group')">
+          <el-select v-model="listQuery.group_id" clearable filterable><el-option v-for="g in listRes.groups" :key="g.id" :label="g.name" :value="g.id"/></el-select>
         </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center" width="72"/>
-        <el-table-column prop="username" :label="T('Username')" align="center" width="132" show-overflow-tooltip/>
-        <el-table-column prop="nickname" :label="T('Nickname')" align="center" width="132" show-overflow-tooltip/>
-        <el-table-column prop="email" :label="T('Email')" align="center" min-width="190" show-overflow-tooltip/>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading">
+        <el-table-column v-if="technical" prop="id" label="ID" align="center" width="72"/>
+        <el-table-column prop="username" :label="T('Username')" min-width="170"><template #default="{row}">
+          <div class="row-identity"><UserAvatar :user="row"/><span><strong>{{row.nickname || row.username}}</strong><small v-if="row.nickname">{{row.username}}</small></span></div>
+        </template></el-table-column>
+        <el-table-column v-if="technical" prop="email" :label="T('Email')" align="center" min-width="190" show-overflow-tooltip/>
         <el-table-column prop="role" :label="T('Role')" align="center" width="140">
           <template #default="{row}"><el-tag :type="roleType(row.role)" effect="light">{{ T(roleLabel(row.role)) }}</el-tag></template>
         </el-table-column>
@@ -29,16 +32,16 @@
         </el-table-column>
         <el-table-column :label="T('Status')" align="center" width="88">
           <template #default="{row}">
-            <el-switch v-model="row.status"
+            <el-switch :model-value="row.status" :aria-label="row.username"
                        :active-value="ENABLE_STATUS"
                        :inactive-value="DISABLE_STATUS"
-                       @change="changeStatus(row)"
+                       @change="value=>changeStatus(row,value)"
             ></el-switch>
           </template>
         </el-table-column>
-        <el-table-column prop="remark" :label="T('Remark')" align="center" min-width="160" show-overflow-tooltip/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="154"/>
-        <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center" width="154"/>
+        <el-table-column v-if="technical" prop="remark" :label="T('Remark')" align="center" min-width="160" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="created_at" :label="T('CreatedAt')" align="center" width="154"/>
+        <el-table-column v-if="technical" prop="updated_at" :label="T('UpdatedAt')" align="center" width="154"/>
         <el-table-column :label="T('Actions')" align="center" width="176" class-name="table-actions" fixed="right">
           <template #default="{row}">
             <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
@@ -56,20 +59,18 @@
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+    </RecordPanel>
   </div>
 </template>
 
 <script setup>
+import UserAvatar from '@/components/avatar/UserAvatar.vue'
+import {Download as DownloadFile, Plus as AddIcon} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import {useRoute as useListRoute} from 'vue-router'
+const listRoute=useListRoute()
+import {ref as makeFlag} from 'vue'
+const technical=makeFlag(false)
   import { useRepositories, useDel, useToEditOrAdd, useChangePwd } from '@/views/user/composables'
   import { T } from '@/utils/i18n'
   import { DISABLE_STATUS, ENABLE_STATUS } from '@/utils/common_options'
@@ -88,6 +89,8 @@
     toExport,
   } = useRepositories()
 
+  listQuery.group_id=Number(listRoute.query.group)||null
+  watch(()=>listRoute.query.group,v=>{listQuery.group_id=Number(v)||null;handlerQuery()})
   onMounted(getGroups)
 
   onMounted(getList)
@@ -99,7 +102,7 @@
   const userStore = useUserStore()
   const isSuperAdmin = computed(() => userStore.role === 'super_admin')
   const roleLabel = role => ({ user: 'OrdinaryUser', admin: 'ScopedAdministrator', super_admin: 'SuperAdministrator' }[role] || 'OrdinaryUser')
-  const roleType = role => ({ user: 'info', admin: 'warning', super_admin: 'danger' }[role] || 'info')
+  const roleType = role => ({ user: 'info', admin: 'primary', super_admin: 'primary' }[role] || 'info')
 
   const { changePass } = useChangePwd()
 
@@ -112,18 +115,15 @@
     }
   }
 
-  const changeStatus = async (row) => {
-    /*const confirm = await ElMessageBox.confirm(T('Confirm?', { param: T('Update') }), {
-      confirmButtonText: T('Confirm'),
-      cancelButtonText: T('Cancel'),
-    }).catch(_ => false)
-    if (!confirm) {
-      return false
-    }*/
-    const res = await update(row).catch(_ => false)
-    if (res) {
-      ElMessage.success(T('OperationSuccess'))
-      getList(listQuery)
+  const changeStatus = async (row,status) => {
+    const action=T(status===ENABLE_STATUS?'Enable':'Disable')
+    const ok=await ElMessageBox.confirm(T('Confirm?',{param:action+' · '+row.username}),{
+      confirmButtonText:action,cancelButtonText:T('Cancel')
+    }).then(()=>true,()=>false)
+    if(!ok)return
+    if(await update({...row,status}).catch(()=>false)){
+      ElMessage.success(T('Saved'))
+      await getList(listQuery)
     }
   }
 

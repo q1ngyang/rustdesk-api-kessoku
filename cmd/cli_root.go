@@ -18,6 +18,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var addSetup = func(*cobra.Command) {}
+
 func newRootCommand() *cobra.Command {
 	configPath := config.DefaultConfig
 	root := &cobra.Command{
@@ -42,12 +44,12 @@ func newRootCommand() *cobra.Command {
 		newVersionCommand(),
 		newConfigCommand(&configPath),
 		newDatabaseCommand(&configPath),
+		newFleetCommand(&configPath),
 		newMaintenanceCommand(&configPath),
-		newServerControlCommand(&configPath),
-		newRelayCommand(&configPath),
 		newResetAdminPasswordCommand(&configPath),
 		newResetUserPasswordCommand(&configPath),
 	)
+	addSetup(root)
 	return root
 }
 

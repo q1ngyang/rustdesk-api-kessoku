@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/global"
@@ -69,13 +70,15 @@ func (form *brandingForm) model() *model.BrandingSetting {
 func (co *Config) AppConfig(c *gin.Context) {
 	c.Header("Cache-Control", "no-store")
 	c.Header("Pragma", "no-cache")
-	publicOrigin := ""
-	if global.Config.WebClient.Enabled() {
-		publicOrigin = global.Config.WebClient.PublicOrigin
+	web := service.RuntimeConfig(&global.Config).WebClient
+	publicOrigin, apiOrigin := "", ""
+	if web.Enabled() {
+		publicOrigin, apiOrigin = web.PublicOrigin, web.APIOrigin
 	}
 	response.Success(c, &gin.H{
-		"web_client_mode":          global.Config.WebClient.EffectiveMode(),
+		"web_client_mode":          web.EffectiveMode(),
 		"web_client_public_origin": publicOrigin,
+		"web_client_api_origin":    apiOrigin,
 	})
 }
 
@@ -103,33 +106,43 @@ func (co *Config) AdminConfig(c *gin.Context) {
 	if u.Id == 0 {
 		branding := service.AllService.BrandingService.Public()
 		response.Success(c, &gin.H{
+			"language": service.CurrentPolicy(&global.Config).Language,
 			"title":    branding.AdminTitle,
 			"branding": branding,
 		})
 		return
 	}
 
-	hello := global.Config.Admin.Hello
+	hello := defaultAnnouncement()
 	branding := service.AllService.BrandingService.Public()
-	if system, err := service.AllService.SystemSettingService.Get(); err == nil && system.Announcement != "" {
-		hello = system.Announcement
-	}
-	if hello == "" {
-		helloFile := global.Config.Admin.HelloFile
-		if helloFile != "" {
-			b, err := os.ReadFile(helloFile)
-			if err == nil && len(b) > 0 {
-				hello = string(b)
+	teamHello := ""
+	hide := false
+	if system, err := service.AllService.SystemSettingService.Get(); err == nil {
+		hide = system.AnnouncementMode == "hidden"
+		if hide {
+			hello = ""
+		} else if system.AnnouncementMode != "default" && system.Announcement != "" {
+			hello = system.Announcement
+		}
+		// Team content is never included in a personal account response.
+		if role := u.EffectiveRole(); role == model.UserRoleAdmin || role == model.UserRoleSuperAdmin {
+			switch system.TeamAnnouncementMode {
+			case "hidden":
+			case "custom":
+				teamHello = system.TeamAnnouncement
+			default:
+				teamHello = hello
 			}
 		}
 	}
-
 	//replace {{username}} to username
 	hello = strings.Replace(hello, "{{username}}", u.Username, -1)
 	response.Success(c, &gin.H{
-		"title":    branding.AdminTitle,
-		"hello":    hello,
-		"branding": branding,
+		"language":   service.CurrentPolicy(&global.Config).Language,
+		"title":      branding.AdminTitle,
+		"hello":      hello,
+		"team_hello": strings.ReplaceAll(teamHello, "{{username}}", u.Username),
+		"branding":   branding,
 	})
 }
 
@@ -152,19 +165,24 @@ func (co *Config) UpdateBranding(c *gin.Context) {
 }
 
 type systemSettingForm struct {
-	Announcement              *string `json:"announcement"`
-	GeoIPEnabled              *bool   `json:"geoip_enabled"`
-	GeoIPCityURL              *string `json:"geoip_city_url"`
-	GeoIPCountryURL           *string `json:"geoip_country_url"`
-	GeoIPASNURL               *string `json:"geoip_asn_url"`
-	GeoIPUpdateHours          *uint   `json:"geoip_update_hours"`
-	WebLoginHours             *uint   `json:"web_login_hours"`
-	ClientLoginHours          *uint   `json:"client_login_hours"`
-	UserTokenRetentionDays    *uint   `json:"user_token_retention_days"`
-	LoginLogRetentionDays     *uint   `json:"login_log_retention_days"`
-	AuditConnRetentionDays    *uint   `json:"audit_conn_retention_days"`
-	AuditFileRetentionDays    *uint   `json:"audit_file_retention_days"`
-	ControlAuditRetentionDays *uint   `json:"control_audit_retention_days"`
+	TeamAnnouncement          *string                    `json:"team_announcement"`
+	TeamAnnouncementMode      *string                    `json:"team_announcement_mode"`
+	Revision                  *uint64                    `json:"revision"`
+	Workspace                 map[string]json.RawMessage `json:"workspace"`
+	AnnouncementMode          *string                    `json:"announcement_mode"`
+	Announcement              *string                    `json:"announcement"`
+	GeoIPEnabled              *bool                      `json:"geoip_enabled"`
+	GeoIPCityURL              *string                    `json:"geoip_city_url"`
+	GeoIPCountryURL           *string                    `json:"geoip_country_url"`
+	GeoIPASNURL               *string                    `json:"geoip_asn_url"`
+	GeoIPUpdateHours          *uint                      `json:"geoip_update_hours"`
+	WebLoginHours             *uint                      `json:"web_login_hours"`
+	ClientLoginHours          *uint                      `json:"client_login_hours"`
+	UserTokenRetentionDays    *uint                      `json:"user_token_retention_days"`
+	LoginLogRetentionDays     *uint                      `json:"login_log_retention_days"`
+	AuditConnRetentionDays    *uint                      `json:"audit_conn_retention_days"`
+	AuditFileRetentionDays    *uint                      `json:"audit_file_retention_days"`
+	ControlAuditRetentionDays *uint                      `json:"control_audit_retention_days"`
 }
 
 func (co *Config) SystemSettings(c *gin.Context) {
@@ -174,7 +192,22 @@ func (co *Config) SystemSettings(c *gin.Context) {
 		return
 	}
 	setting.GeoIPUpdating = service.AllService.GeoIPService.IsUpdating()
-	response.Success(c, setting)
+	policy, err := service.WorkspaceFor(setting)
+	if err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
+		return
+	}
+	response.Success(c, struct {
+		*model.SystemSetting
+		Deployment          service.DeploymentSummary `json:"deployment"`
+		Workspace           service.WorkspacePolicy   `json:"workspace"`
+		Defaults            service.WorkspacePolicy   `json:"defaults"`
+		WebEnabled          bool                      `json:"web_enabled"`
+		FileLogs            bool                      `json:"file_logs"`
+		Address             string                    `json:"address"`
+		WebAddress          string                    `json:"web_address"`
+		DefaultAnnouncement string                    `json:"default_announcement"`
+	}{setting, service.WorkspaceDeployment(), policy, service.WorkspaceDefaults(), service.RuntimeConfig(&global.Config).WebClient.Enabled(), global.Config.Logger.Path != "", policy.ClientID, service.RuntimeConfig(&global.Config).WebClient.PublicOrigin, defaultAnnouncement()})
 }
 
 func (co *Config) UpdateSystemSettings(c *gin.Context) {
@@ -188,6 +221,41 @@ func (co *Config) UpdateSystemSettings(c *gin.Context) {
 	if err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
 		return
+	}
+	if form.Revision != nil && *form.Revision != next.Revision {
+		response.Fail(c, 409, "settings_revision_conflict")
+		return
+	}
+	if form.TeamAnnouncementMode != nil {
+		next.TeamAnnouncementMode = *form.TeamAnnouncementMode
+	}
+	if form.TeamAnnouncement != nil {
+		next.TeamAnnouncement = *form.TeamAnnouncement
+	}
+	if form.AnnouncementMode != nil {
+		next.AnnouncementMode = *form.AnnouncementMode
+	}
+	if len(form.Workspace) > 0 && (form.Revision == nil || form.WebLoginHours != nil || form.ClientLoginHours != nil) {
+		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	if next.WorkspaceJSON != "" && (form.WebLoginHours != nil || form.ClientLoginHours != nil) {
+		form.Workspace = map[string]json.RawMessage{}
+		for k, n := range map[string]*uint{"Web": form.WebLoginHours, "Client": form.ClientLoginHours} {
+			if n != nil {
+				if *n > 2562047 {
+					response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+					return
+				}
+				form.Workspace[k], _ = json.Marshal(*n * 3600)
+			}
+		}
+	}
+	if len(form.Workspace) > 0 {
+		if err := service.PatchWorkspace(next, form.Workspace, actor.Id); err != nil {
+			response.Fail(c, 101, err.Error())
+			return
+		}
 	}
 	previousGeoEnabled, previousCityURL, previousCountryURL, previousASNURL := next.GeoIPEnabled, next.GeoIPCityURL, next.GeoIPCountryURL, next.GeoIPASNURL
 	if form.Announcement != nil {
@@ -230,7 +298,11 @@ func (co *Config) UpdateSystemSettings(c *gin.Context) {
 		next.ControlAuditRetentionDays = *form.ControlAuditRetentionDays
 	}
 	if err := service.AllService.SystemSettingService.UpdateContext(c.Request.Context(), actor.Id, controlRequestID(c), next); err != nil {
-		response.Fail(c, 101, err.Error())
+		if err == service.ErrPolicyConflict {
+			response.Fail(c, 409, "settings_revision_conflict")
+			return
+		}
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
 		return
 	}
 	if next.GeoIPEnabled && (!previousGeoEnabled || next.GeoIPCityURL != previousCityURL || next.GeoIPCountryURL != previousCountryURL || next.GeoIPASNURL != previousASNURL) {
@@ -274,10 +346,12 @@ func (co *Config) UploadBrandAsset(c *gin.Context) {
 }
 
 type aboutRelay struct {
-	ID      string `json:"id"`
-	Version string `json:"version"`
-	Native  string `json:"native_state"`
-	WSS     string `json:"wss_state"`
+	Name     string     `json:"name,omitempty"`
+	LastSeen *time.Time `json:"last_seen,omitempty"`
+	ID       string     `json:"id"`
+	Version  string     `json:"version"`
+	Native   string     `json:"native_state"`
+	WSS      string     `json:"wss_state"`
 }
 
 type aboutInstance struct {
@@ -291,6 +365,18 @@ type aboutInstance struct {
 	Error           string       `json:"error,omitempty"`
 }
 
+func defaultAnnouncement() string {
+	if hello := global.Config.Admin.Hello; hello != "" {
+		return hello
+	}
+	if path := global.Config.Admin.HelloFile; path != "" {
+		if b, err := os.ReadFile(path); err == nil {
+			return string(b)
+		}
+	}
+	return ""
+}
+
 func (co *Config) About(c *gin.Context) {
 	result := gin.H{
 		"kessoku":           gin.H{"version": service.AllService.AppService.GetAppVersion(), "github": "https://github.com/q1ngyang/rustdesk-api-kessoku"},
@@ -298,6 +384,16 @@ func (co *Config) About(c *gin.Context) {
 		"client_connection": service.RustDeskClientConfigurationFor(&global.Config),
 		"instances":         []aboutInstance{},
 	}
+	// Only the explicitly selected public override belongs in manual setup.
+	// The portable configuration always uses automatic relay selection.
+	if relay := service.RuntimeConfig(&global.Config).Rustdesk.RelayServer; relay != "" && relay != global.Config.Rustdesk.RelayServer {
+		result["manual_relay"] = relay
+	}
+	if c.Query("connection_only") == "1" {
+		response.Success(c, result)
+		return
+	}
+	adminDetails := service.AllService.UserService.IsSuperAdmin(service.AllService.UserService.CurUser(c))
 	instances := service.AllService.StarryControlService.Instances()
 	details := make([]aboutInstance, 0, len(instances))
 	ctx := controlContext(c)
@@ -312,7 +408,7 @@ func (co *Config) About(c *gin.Context) {
 				detail.UpstreamVersion = capabilities.Instance.UpstreamVersion
 				detail.ProtocolVersion = capabilities.Protocol.Version
 			}
-			relays, err := service.AllService.StarryControlService.Relays(ctx, instance.ID)
+			relays, err := service.AllService.StarryControlService.RelayReport(ctx, instance.ID, "")
 			if err != nil {
 				if detail.Error == "" {
 					detail.Error = "relay_inventory_unavailable"
@@ -323,7 +419,12 @@ func (co *Config) About(c *gin.Context) {
 					if version == "" {
 						version = "not_reported"
 					}
-					detail.Relays = append(detail.Relays, aboutRelay{ID: publicRelayHost(relay.ID), Version: version, Native: relay.Native.State, WSS: relay.WebSocket.State})
+					item := aboutRelay{ID: publicRelayHost(relay.ID), Version: version, Native: relay.Native.State, WSS: relay.WebSocket.State}
+					if adminDetails {
+						item.Name = relays.Managed[relay.ID].Name
+						item.LastSeen = relays.Managed[relay.ID].LastSeen
+					}
+					detail.Relays = append(detail.Relays, item)
 				}
 			}
 		}

@@ -106,6 +106,10 @@ export function groupUsers (data) {
   })
 }
 
+export function registrationCaptcha () {
+  return request({url:'/user/register/captcha',method:'get'})
+}
+
 export function register (data) {
   return request({
     url: '/user/register',

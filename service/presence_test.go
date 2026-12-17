@@ -8,6 +8,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/config"
 	servicelock "github.com/q1ngyang/rustdesk-api-kessoku/v3/lib/lock"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/model"
 	"gorm.io/driver/sqlite"
@@ -445,4 +446,24 @@ func presenceTestDatabase(t *testing.T) (*gorm.DB, *model.Peer) {
 
 func presenceActivationID(value byte) string {
 	return base64.StdEncoding.EncodeToString(make([]byte, 15))[:20] + base64.StdEncoding.EncodeToString([]byte{value})
+}
+
+func TestLegacyOnlineWindowDoesNotExtendLeases(t *testing.T) {
+	previous := Config
+	t.Cleanup(func() { Config = previous })
+	Config = &config.Config{}
+	service := &PeerService{}
+	peer := &model.Peer{LastOnlineTime: 1000}
+	if !service.IsOnlineAt(peer, 1059) || service.IsOnlineAt(peer, 1060) {
+		t.Fatal("default online interval changed")
+	}
+	Config.Rustdesk.LegacyOnlineTimeoutSeconds = 345
+	if !service.IsOnlineAt(peer, 1300) || service.IsOnlineAt(peer, 1345) {
+		t.Fatal("long idle heartbeat window ignored")
+	}
+	peer.PresenceV2SeenAt = 1000
+	peer.PresenceOnlineUntil = 1045
+	if service.IsOnlineAt(peer, 1045) || service.IsOnlineAt(peer, 1100) {
+		t.Fatal("expired presence lease extended through polling window")
+	}
 }

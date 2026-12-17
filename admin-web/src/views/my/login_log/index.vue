@@ -1,28 +1,25 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="80px">
+    <RecordPanel :result="listRes" :query="listQuery" caption="LoginLog" @search="handlerQuery" :search="T('SearchLogin')" :filters="['date_range']" columns v-model:technical="technical" :selected="multipleSelection.length">
+      <template #filters>
         <el-form-item :label="T('DateRange')"><DateRangeFilter v-model="listQuery.date_range"/></el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
+      </template>
+      <template #bulk>
+        <el-button type="danger" plain @click="toBatchDelete">{{T('BatchDelete')}}</el-button>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
         <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="id" :label="T('IndexNum')" align="center" width="86"/>
-        <el-table-column prop="client" align="center" width="142"><template #header><InfoLabel compact :label="T('ClientType')" :help="T('LoginClientHelp')"/></template></el-table-column>
+        <template v-if="technical"><el-table-column prop="id" :label="T('IndexNum')" align="center" width="86"/></template>
+        <el-table-column prop="client" align="center" min-width="154"><template #default="{row}"><strong>{{clientName(row.client)}}</strong><small v-if="!technical && row.platform" class="platform-line">{{row.platform}}</small></template><template #header><InfoLabel compact :label="T('ClientType')" :help="T('LoginClientHelp')"/></template></el-table-column>
         <el-table-column prop="device_id" :label="T('Device')" align="center" min-width="170">
           <template #default="{row}">
             {{ row.device_id || '-' }}
           </template>
         </el-table-column>
-        <el-table-column prop="uuid" label="UUID" align="center" min-width="250"><template #default="{row}">{{ row.uuid || '-' }}</template></el-table-column>
+        <el-table-column v-if="technical" prop="uuid" label="UUID" align="center" min-width="250"><template #default="{row}">{{ row.uuid || '-' }}</template></el-table-column>
         <el-table-column prop="ip" label="IP" align="center" width="170"><template #default="{row}"><IpAddress :value="row.ip"/></template></el-table-column>
-        <el-table-column prop="type" align="center" width="126"><template #header><InfoLabel compact :label="T('Type')" :help="T('LoginTypeHelp')"/></template></el-table-column>
-        <el-table-column prop="platform" label="Platform/UA" align="center" width="120" show-overflow-tooltip/>
+        <el-table-column prop="type" align="center" min-width="130"><template #default="{row}"><el-tag type="info">{{signInMethod(row.type)}}</el-tag></template><template #header><InfoLabel compact :label="T('Type')" :help="T('LoginTypeHelp')"/></template></el-table-column>
+        <el-table-column v-if="technical" prop="platform" :label="T('Platform')"  align="center" width="120" show-overflow-tooltip/>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="168"><template #default="{row}"><DateTimeCell :value="row.created_at"/></template></el-table-column>
         <el-table-column :label="T('Actions')" align="center" width="110" fixed="right">
           <template #default="{row}">
@@ -30,20 +27,15 @@
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+    </RecordPanel>
   </div>
 </template>
 
 <script setup>
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import {ref as makeFlag} from 'vue'
+const technical=makeFlag(false)
+import {clientName,signInMethod} from '@/utils/sessionLabels'
   import { onActivated, onMounted, ref, watch } from 'vue'
   import { useRepositories } from '@/views/login/log.js'
   import { T } from '@/utils/i18n'

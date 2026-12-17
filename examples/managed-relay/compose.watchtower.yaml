@@ -1,0 +1,11 @@
+# For a coordinated, one-shot Watchtower run only. Do not run a second
+# scheduler against this scope. Keep the same project name and data mount.
+services:
+  hbbr:
+    environment:
+      STARRY_FLEET_UPGRADE_BACKEND: external_image
+      STARRY_FLEET_ALLOW: ${STARRY_EXTERNAL_ALLOW:-drain}
+    labels:
+      io.starrydesk.fleet.node: ${STARRY_NODE_ID:?set the paired relay UUID}
+      com.centurylinklabs.watchtower.enable: "true"
+      com.centurylinklabs.watchtower.scope: kessoku-${STARRY_NODE_ID}

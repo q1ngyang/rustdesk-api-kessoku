@@ -1,12 +1,13 @@
 <template>
-  <el-dialog v-model="v" width="min(420px, calc(100vw - 28px))" :title="T('ChangePassword')" :close-on-click-modal="false" append-to-body destroy-on-close @closed="resetForm">
-    <p class="change-password-note">{{ T('PasswordSecurityDescription') }}</p>
-    <el-form ref="cpwd" class="dialog-form" :model="changePwdForm" :rules="chagePwdRules" label-position="top">
-      <el-form-item :label="T('OldPassword')" prop="old_password">
-        <el-input v-model="changePwdForm.old_password" type="password" autocomplete="current-password" :placeholder="T('For OIDC login without a password, enter any 4-20 letters')" show-password></el-input>
+  <el-dialog v-model="v" width="min(420px, calc(100vw - 28px))" :title="T(userStore.has_password?'ChangePassword':'FirstPassword')" :close-on-click-modal="false" append-to-body destroy-on-close @closed="resetForm">
+    <p class="change-password-note">{{ T('PasswordChangeNote') }}</p>
+    <el-form ref="cpwd" class="dialog-form" :model="changePwdForm" :rules="changePwdRules" label-position="top">
+      <el-form-item v-if="userStore.has_password" :label="T('OldPassword')" prop="old_password">
+        <el-input v-model="changePwdForm.old_password" type="password" autocomplete="current-password" show-password></el-input>
       </el-form-item>
       <el-form-item :label="T('NewPassword')" prop="new_password">
-        <el-input v-model="changePwdForm.new_password" type="password" autocomplete="new-password" show-password></el-input>
+        <el-input aria-describedby="new-password-guidance" v-model="changePwdForm.new_password" type="password" autocomplete="new-password" show-password></el-input>
+        <small id="new-password-guidance">{{ T('PasswordLengthInvalid') }}</small>
       </el-form-item>
       <el-form-item :label="T('ConfirmPassword')" prop="confirmPwd">
         <el-input v-model="changePwdForm.confirmPwd" type="password" autocomplete="new-password" show-password></el-input>
@@ -18,6 +19,7 @@
 
 <script setup>
 
+  import { passwordRule } from '@/utils/passwordRule'
   import { computed, reactive, ref } from 'vue'
   import { ElMessage } from 'element-plus'
   import { changeCurPwd } from '@/api/user'
@@ -35,19 +37,15 @@
   })
   const emit = defineEmits(['update:visible'])
 
-  // Watch for changes to the prop and emit an event if necessary
-  // watch(() => props.visible, (newVal) => {
-  //   emit('update:visible', newVal);
-  // });
   const changePwdForm = reactive({
     old_password: '',
     new_password: '',
     confirmPwd: '',
   })
-  const chagePwdRules = computed(_ => ({
+  const changePwdRules = computed(_ => ({
     old_password: [{ required: true, message: T('ParamRequired', { param: T('OldPassword') }), trigger: 'blur' }],
     new_password: [
-      { required: true, message: T('ParamRequired', { param: T('NewPassword') }), trigger: 'blur' },
+      passwordRule,
       {
         validator: (rule, value, callback) => {
           if (value === changePwdForm.old_password) {
@@ -93,7 +91,8 @@
     }
     saving.value = true
     try {
-      const res = await changeCurPwd(changePwdForm).catch(_ => false)
+      const { old_password, new_password } = changePwdForm
+      const res = await changeCurPwd({ old_password, new_password }).catch(_ => false)
       if (!res) return
       ElMessage.success(T('OperationSuccess'))
       emit('update:visible', false)
@@ -104,7 +103,10 @@
 </script>
 
 <style scoped lang="scss">
-.change-password-note { margin: -4px 0 18px; color: var(--text-tertiary); font-size: 12px; line-height: 1.6; }
+.change-password-note { margin: -4px 0 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
 .change-password-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 @media (max-width: 520px) { .change-password-actions .el-button { flex: 1; margin: 0; } }
+#new-password-guidance { color:var(--text-secondary); line-height:1.5; margin-top:6px }
+.dialog-form :deep(.el-form-item.is-error #new-password-guidance){display:none}
+.dialog-form :deep(.el-form-item__error){position:static;line-height:1.5;overflow-wrap:anywhere}
 </style>

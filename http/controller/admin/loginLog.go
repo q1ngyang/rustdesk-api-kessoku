@@ -62,6 +62,10 @@ func (ct *LoginLog) List(c *gin.Context) {
 		return
 	}
 	res := service.AllService.LoginLogService.List(query.Page, query.PageSize, func(tx *gorm.DB) *gorm.DB {
+		if query.Search != "" {
+			pattern := "%" + query.Search + "%"
+			tx = tx.Where("(device_id LIKE ? OR ip LIKE ? OR platform LIKE ? OR client LIKE ?)", pattern, pattern, pattern, pattern)
+		}
 		tx = dateRange.Apply(tx)
 		if query.UserId > 0 {
 			tx = tx.Where("user_id = ?", query.UserId)

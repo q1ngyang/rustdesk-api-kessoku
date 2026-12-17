@@ -1,165 +1,399 @@
 {
-  "Login": {
-    "One": "Iniciar sesión"
+  "APIOriginLabel": {
+    "One": "Confirmar la URL de Kessoku"
   },
-  "Logout": {
-    "One": "Cerrar sesión"
+  "APIServer": {
+    "One": "Servidor API"
   },
-  "Register": {
-    "One": "Registrar"
+  "ASNDatabaseURL": {
+    "One": "GeoLite2 ASN MMDB URL"
   },
-  "Confirm": {
-    "One": "Confirmar"
+  "ASNHelp": {
+    "One": "Introduzca un ASN de 1 a 4294967295. AS es opcional."
   },
-  "Username": {
-    "One": "Nombre de usuario"
+  "About": {
+    "One": "Acerca de"
   },
-  "Password": {
-    "One": "Contraseña"
+  "AboutDescription": {
+    "One": "Kessoku gestiona usuarios, dispositivos, libretas de direcciones, registros de auditoría y la apariencia del sitio. Starry se encarga de las conexiones, la selección de relés y el acceso WebSocket."
   },
-  "LoginSuccess": {
-    "One": "Inicio de sesión exitoso"
+  "AboutService": {
+    "One": "Acerca del servicio"
   },
-  "ForgotPassword": {
-    "One": "Olvidó su contraseña"
+  "AccessAbsent": {
+    "One": "Dispositivo sin registrar aquí"
   },
-  "ResetPassword": {
-    "One": "Restablecer contraseña"
+  "AccessAllow": {
+    "One": "Desbloquear dispositivo"
   },
-  "ChangePassword": {
-    "One": "Cambiar contraseña"
+  "AccessAllowed": {
+    "One": "Acceso permitido"
   },
-  "Userinfo": {
-    "One": "Información del usuario"
+  "AccessBlock": {
+    "One": "Bloquear dispositivo"
   },
-  "ParamRequired": {
-    "One": "{param} es requerido"
+  "AccessBlocked": {
+    "One": "Acceso bloqueado"
   },
-  "HasBind": {
-    "One": "Está vinculado"
+  "AccessBoundary": {
+    "One": "En modo compatible, el bloqueo impide el registro y las conexiones entrantes. El dispositivo aún podría iniciar sesiones o transferencias y mantener las sesiones abiertas."
   },
-  "NoBind": {
-    "One": "No está vinculado"
+  "AccessDisabled": {
+    "One": "Servidor desactivado"
   },
-  "UnBind": {
-    "One": "Desvincular"
+  "AccessEnable": {
+    "One": "Comprueba la conexión y activa peer_access_enabled en una versión compatible de Starry Agent."
   },
-  "ToBind": {
-    "One": "Vincular"
+  "AccessFound": {
+    "One": "Verificado por el servidor"
   },
-  "Confirm?": {
-    "One": "¿Confirmar {param}?"
+  "AccessGuest": {
+    "One": "Sin sesión iniciada"
   },
-  "Cancel": {
-    "One": "Cancelar"
+  "AccessIncomplete": {
+    "One": "Cambio pendiente. Comprueba los servidores e inténtalo de nuevo."
   },
-  "Platform": {
-    "One": "Plataforma"
+  "AccessInspect": {
+    "One": "Consultar acceso"
   },
-  "Status": {
-    "One": "Estado"
+  "AccessManual": {
+    "One": "Esperando al dispositivo"
+  },
+  "AccessNoRead": {
+    "One": "Estado no disponible"
+  },
+  "AccessPaths": {
+    "One": "Tipo de conexión"
+  },
+  "AccessPending": {
+    "One": "Pendiente"
+  },
+  "AccessReadHelp": {
+    "One": "Comprueba que Starry y su agente admitan consultas de estado y activa el control de acceso."
+  },
+  "AccessReady": {
+    "One": "Puede recibir conexiones"
+  },
+  "AccessReadyHint": {
+    "One": "Estado actual de la señalización. Al desbloquear el dispositivo, espera a que vuelva a registrarse."
+  },
+  "AccessRestored": {
+    "One": "Acceso restablecido. Espera a que el cliente vuelva a registrarse antes de conectar."
+  },
+  "AccessRetry": {
+    "One": "Reintentar el cambio"
+  },
+  "AccessScope": {
+    "One": "Alcance de acceso"
+  },
+  "AccessSigned": {
+    "One": "Con sesión iniciada"
+  },
+  "AccessStrict": {
+    "One": "Este servidor verifica el origen. El cliente oficial podría no poder iniciar conexiones."
+  },
+  "AccessTimeout": {
+    "One": "Sin confirmación"
+  },
+  "AccessUnsupported": {
+    "One": "Gestión de acceso desactivada"
+  },
+  "AccessWaiting": {
+    "One": "Esperando un nuevo registro"
+  },
+  "Account": {
+    "One": "Cuenta"
+  },
+  "AccountAndSecurity": {
+    "One": "Cuenta y seguridad"
+  },
+  "AccountGrant": {
+    "One": "Autorización de conexión web"
+  },
+  "AccountLink": {
+    "One": "Vincular cuenta externa"
+  },
+  "AccountProtected": {
+    "One": "Sesión protegida por su servidor configurado"
+  },
+  "Action": {
+    "One": "Acción"
   },
   "Actions": {
     "One": "Acciones"
   },
-  "Filter": {
-    "One": "Filtrar"
+  "Active": {
+    "One": "Activo"
+  },
+  "ActiveCount": {
+    "One": "Sesiones sin caducar ni revocar"
+  },
+  "Actor": {
+    "One": "Responsable"
+  },
+  "AdaptiveRole": {
+    "One": "Plan de pruebas"
+  },
+  "AdaptiveSimulationFlow": {
+    "One": "Primero se prueba {primary}. Si la calidad es baja, se prueba también {expansion}."
   },
   "Add": {
     "One": "Agregar"
   },
-  "Hostname": {
-    "One": "Nombre del host"
+  "AddBook": {
+    "One": "Nueva libreta"
+  },
+  "AddException": {
+    "One": "Desviar excepciones"
+  },
+  "AddItem": {
+    "One": "Añadir {item}"
+  },
+  "AddRelayHere": {
+    "One": "Añadir o vincular un servidor en Nodos de relé"
+  },
+  "AddRule": {
+    "One": "Agregar regla"
+  },
+  "AddToAddressBook": {
+    "One": "Agregar a la libreta de direcciones"
+  },
+  "AddToConfig": {
+    "One": "Añadir al borrador"
+  },
+  "AddressBook": {
+    "One": "Libreta de direcciones"
+  },
+  "AddressBookCollection": {
+    "One": "Libreta de direcciones"
+  },
+  "AddressBookManage": {
+    "One": "Libretas de direcciones"
+  },
+  "AddressBookName": {
+    "One": "Nombre de la libreta"
+  },
+  "AddressBookNameManage": {
+    "One": "Nombre de la libreta"
+  },
+  "AddressBooks": {
+    "One": "Libretas de direcciones"
+  },
+  "AdminAccessScope": {
+    "One": "Ámbito de administración"
+  },
+  "AdminAccessScopeDescription": {
+    "One": "Asignar a los usuarios, grupos, libros de direcciones compartidos y dispositivos de identificación que este administrador puede gestionar."
+  },
+  "AdminBrand": {
+    "One": "Consola de administración"
+  },
+  "AdminGroupDN": {
+    "One": "DN del grupo de administradores"
+  },
+  "AdminIcon": {
+    "One": "Icono compartido"
+  },
+  "AdminLogo": {
+    "One": "Logo compartido"
+  },
+  "AdminOverviewDescription": {
+    "One": "Consulta los miembros y dispositivos del equipo y gestiona el acceso."
+  },
+  "AdminScopeHint": {
+    "One": "Sólo se muestran los usuarios y dispositivos en su alcance."
+  },
+  "Administrator": {
+    "One": "Administrador"
+  },
+  "AdmissionUnavailable": {
+    "One": "El centro no pudo confirmar la admisión. Se detuvo el lote. Revise la versión del agente, los permisos de lectura y la conexión del relé."
+  },
+  "Advanced": {
+    "One": "Avanzado"
+  },
+  "AlertWebhook": {
+    "One": "Webhook de alertas"
   },
   "Alias": {
     "One": "Alias"
   },
-  "Hash": {
-    "One": "Hash"
+  "AllDevicesDescription": {
+    "One": "Repasar dispositivos a través de todos los usuarios gestionados"
   },
-  "Tags": {
-    "One": "Etiquetas"
+  "AllItems": {
+    "One": "Ver todo"
   },
-  "Edit": {
-    "One": "Editar"
+  "AllUsersDescription": {
+    "One": "Gestionar cuentas, acceso y estado"
   },
-  "Delete": {
-    "One": "Eliminar"
+  "AllocationSimulation": {
+    "One": "Vista previa por IP"
   },
-  "Create": {
-    "One": "Crear"
+  "AllowGroupDN": {
+    "One": "DN del grupo permitido"
   },
-  "Update": {
-    "One": "Actualizar"
+  "AllowPopups": {
+    "One": "Permite las ventanas emergentes para este sitio e inténtalo de nuevo."
   },
-  "LoginName": {
-    "One": "Nombre de inicio de sesión"
+  "AllowScope": {
+    "One": "El cliente se registrará de nuevo automáticamente. Si sigue sin conexión, inténtalo más tarde o reinicia RustDesk en ese dispositivo."
   },
-  "Submit": {
-    "One": "Enviar"
+  "AlreadyHaveAccount": {
+    "One": "¿Ya tienes una cuenta?"
   },
-  "OperationSuccess": {
-    "One": "Operación exitosa"
+  "AlwaysCaptcha": {
+    "One": "Cada señal-en"
   },
-  "Owner": {
-    "One": "Propietario"
+  "Announcement": {
+    "One": "Anuncio"
   },
-  "Name": {
-    "One": "Nombre"
+  "AnnouncementContent": {
+    "One": "Contenido de anuncio (Markdown)"
   },
-  "Color": {
-    "One": "Color"
+  "AnnouncementHelp": {
+    "One": "Configure avisos para los resúmenes personal y de equipo."
   },
-  "CreatedAt": {
-    "One": "Creado en"
+  "AnnouncementSettings": {
+    "One": "Ajustes de anuncio"
   },
-  "UpdatedAt": {
-    "One": "Actualizado en"
+  "AnnouncementSettingsDescription": {
+    "One": "Publique el mensaje de administrador mostrado prominentemente en la descripción de cada usuario."
   },
-  "Memory": {
-    "One": "Memoria"
+  "AppID": {
+    "One": "ID de cliente"
   },
-  "Os": {
-    "One": "Sistema operativo"
+  "AppSecret": {
+    "One": "Secreto de cliente"
   },
-  "Uuid": {
-    "One": "Uuid"
+  "ApplyConfigAction": {
+    "One": "Aplicar configuración"
   },
-  "Version": {
-    "One": "Versión"
+  "ApplyCrop": {
+    "One": "Cultivo aplicado"
   },
-  "Type": {
-    "One": "Tipo"
+  "ApplyExactPlan": {
+    "One": "Aplicar el plan revisado exacto"
   },
-  "Group": {
-    "One": "Grupo"
+  "ApplyLinks": {
+    "One": "Aplicar y recargar"
   },
-  "CommonGroup": {
-    "One": "Grupo común"
+  "ApprovedManifest": {
+    "One": "Asocie cada versión completa con su SHA-256 verificado (64 caracteres hexadecimales en minúsculas). Docker monta /approved en modo de solo lectura."
   },
-  "CommonGroupNote": {
-    "One": "Solo los administradores pueden ver a los miembros del grupo y sus dispositivos"
+  "AreaNameAF": {
+    "One": "África"
   },
-  "SharedGroup": {
-    "One": "Grupo compartido"
+  "AreaNameAN": {
+    "One": "Antártida"
   },
-  "SharedGroupNote": {
-    "One": "Todos los usuarios pueden ver a los miembros del grupo y sus dispositivos"
+  "AreaNameAS": {
+    "One": "Asia"
   },
-  "Nickname": {
-    "One": "Apodo"
+  "AreaNameEU": {
+    "One": "Europa"
   },
-  "UserTags": {
-    "One": "Etiquetas de usuario"
+  "AreaNameNA": {
+    "One": "América del Norte"
   },
-  "UserAddressBook": {
-    "One": "Libreta de direcciones de usuario"
+  "AreaNameOC": {
+    "One": "Oceanía"
   },
-  "IsAdmin": {
-    "One": "Es administrador"
+  "AreaNameSA": {
+    "One": "América del Sur"
   },
-  "PleaseInputNewPassword": {
-    "One": "Por favor, introduzca una nueva contraseña"
+  "AttemptWindow": {
+    "One": "Intervalo de intentos fallidos"
+  },
+  "Audit": {
+    "One": "Auditoría"
+  },
+  "AuditConnLog": {
+    "One": "Registro de conexiones"
+  },
+  "AuditFileLog": {
+    "One": "Registro de archivos"
+  },
+  "AuditLocalAddress": {
+    "One": "Solo se recibió la dirección local de bucle invertido"
+  },
+  "AuditReportedName": {
+    "One": "Nombre del cliente"
+  },
+  "AuditRequested": {
+    "One": "Solicitud enviada"
+  },
+  "AuditScope": {
+    "One": "Solicitudes y respuestas por componente. Para ver la salida del proceso, consulte"
+  },
+  "AuthIntroduction": {
+    "One": "Gestionar dispositivos, usuarios, abordar libros y salud de servicios juntos, luego iniciar y auditar conexiones seguras RustDesk"
+  },
+  "AuthMetricAllowed": {
+    "One": "Aprobadas"
+  },
+  "AuthMetricAllowedHelp": {
+    "One": "Conexiones con un token válido. Las permitidas solo en modo de auditoría se cuentan aparte."
+  },
+  "AuthMetricAttempts": {
+    "One": "Verificaciones"
+  },
+  "AuthMetricAttemptsHelp": {
+    "One": "Conexiones verificadas desde el inicio de Starry o el reinicio de los contadores, incluidas las de auditoría."
+  },
+  "AuthMetricAuditWouldDeny": {
+    "One": "Permitidas solo en auditoría"
+  },
+  "AuthMetricAuditWouldDenyHelp": {
+    "One": "Estas conexiones se permitieron en modo de auditoría y se bloquearían en modo estricto."
+  },
+  "AuthMetricCacheHits": {
+    "One": "Resultados en caché"
+  },
+  "AuthMetricCacheHitsHelp": {
+    "One": "Veces que Starry usó un resultado en caché sin volver a consultar Kessoku."
+  },
+  "AuthMetricDenied": {
+    "One": "Bloqueadas"
+  },
+  "AuthMetricDeniedHelp": {
+    "One": "Conexiones bloqueadas en modo estricto por falta de token, token no válido o permisos insuficientes."
+  },
+  "AuthMetricIntrospectionFailures": {
+    "One": "Errores de verificación en línea"
+  },
+  "AuthMetricIntrospectionFailuresHelp": {
+    "One": "Tiempos de espera agotados, fallos de autenticación o respuestas no válidas. Si aumentan, revisa la red y los certificados."
+  },
+  "AuthMetricIntrospectionRequests": {
+    "One": "Verificaciones en línea"
+  },
+  "AuthMetricIntrospectionRequestsHelp": {
+    "One": "Consultas de Starry a Kessoku para verificar tokens y sesiones."
+  },
+  "AuthTotals": {
+    "One": "Los contadores se reinician al reiniciar hbbs. Las conexiones permitidas pueden aumentar incluso sin verificación."
+  },
+  "AuthenticationMetricHelp": {
+    "One": "Total de «{name}» indicado por Starry."
+  },
+  "AuthenticationMetrics": {
+    "One": "Metrices de autenticación"
+  },
+  "AuthenticatorCode": {
+    "One": "Código del autenticador"
+  },
+  "AuthenticatorName": {
+    "One": "Nombre de servicio en el autenticador"
+  },
+  "AuthenticatorSecret": {
+    "One": "Secreto del autenticador"
+  },
+  "AuthorizationCompleted": {
+    "One": "Autorización completa"
+  },
+  "AuthorizationRequest": {
+    "One": "Solicitud de autorización"
   },
   "AutoRegister": {
     "One": "Registro automático"
@@ -167,127 +401,929 @@
   "AutoRegisterNote": {
     "One": "Si está habilitado, se registrará automáticamente una cuenta cuando un usuario inicie sesión con OAuth sin vincular una cuenta existente"
   },
-  "ThirdName": {
-    "One": "Nombre tercero"
+  "AutoRouteHelp": {
+    "One": "Conserva las reglas y completa por país, continente y otros nodos. Entre países distintos se usa la primera coincidencia."
   },
-  "Close": {
-    "One": "Cerrar"
+  "AutomaticRelay": {
+    "One": "Vacío (automático)"
   },
-  "OauthBinding": {
-    "One": "Está autorizando la vinculación"
+  "AutomaticUpdateInterval": {
+    "One": "Intervamento de actualización automático"
   },
-  "OauthLogining": {
-    "One": "Está autorizando el inicio de sesión"
+  "Available": {
+    "One": "Disponible"
   },
-  "OauthCloseNote": {
-    "One": "Si no fue autorizado por usted, cierre directamente la página"
+  "AvailableRelayNodes": {
+    "One": "Nodos de retransmisión disponibles"
   },
-  "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "Operación exitosa, cierre después de 3 segundos"
+  "AvatarCrop": {
+    "One": "Recortar avatar"
   },
-  "ConfirmOauth": {
-    "One": "Confirmar OAuth"
+  "AvatarUpdated": {
+    "One": "Avatar actualizado"
   },
-  "Device": {
-    "One": "Dispositivo"
+  "AvatarUploadFailed": {
+    "One": "Error de carga de Avatar. Seleccione una imagen PNG, JPEG o WebP bajo el límite de tamaño configurado."
+  },
+  "Back": {
+    "One": "Atrás."
+  },
+  "BackLoginAction": {
+    "One": "Volver al inicio de sesión"
+  },
+  "BackToUsers": {
+    "One": "Volver a los usuarios"
+  },
+  "BackToWorkspace": {
+    "One": "Volver al espacio de trabajo"
+  },
+  "BackupCopy": {
+    "One": "Cifre una copia del directorio completo, .env, plantillas, versiones de imágenes y data de cada relé. Conserve permisos y propietarios. Guarde copias coherentes de las bases externas."
+  },
+  "BackupRestore": {
+    "One": "Restaure la misma copia en una carpeta vacía y las bases externas. Inicie las mismas imágenes en la ruta nueva. Revise usuarios, dispositivos, huellas y relés."
+  },
+  "BackupRollback": {
+    "One": "Evite escrituras simultáneas. Para volver, pare el nuevo servicio, conserve sus datos, restaure toda la copia anterior y compruebe los nodos revocados."
+  },
+  "BackupStart": {
+    "One": "Tras una copia reinicie aquí. Para migrar, mantenga detenido el sitio anterior."
+  },
+  "BackupStop": {
+    "One": "Durante el mantenimiento detenga las escrituras y pare los servicios en la carpeta Compose."
+  },
+  "BadPeer": {
+    "One": "Comprueba el ID del dispositivo"
+  },
+  "BanHint": {
+    "One": "Por IP, incluidos los errores de código visual. 10 de forma predeterminada."
+  },
+  "BanLimit": {
+    "One": "Intentos fallidos antes de bloquear temporalmente el acceso"
+  },
+  "BaseDN": {
+    "One": "DN base de búsqueda"
+  },
+  "BaseGeneration": {
+    "One": "Generación de bases"
+  },
+  "BasicSignIn": {
+    "One": "Métodos de registro"
+  },
+  "BatchAddToAB": {
+    "One": "Agregar en bloque a la libreta de direcciones"
+  },
+  "BatchDelete": {
+    "One": "Eliminar por lotes"
+  },
+  "BatchEditTags": {
+    "One": "Editar etiquetas en bloque"
+  },
+  "BatchPreflight": {
+    "One": "Verificando paquetes de actualización y recuperación en todos los nodos"
+  },
+  "BinaryFresh": {
+    "One": "Para una instalación nueva ejecute como root o elija el inicio temporal de abajo."
+  },
+  "Bind": {
+    "One": "Vincular"
+  },
+  "BindDN": {
+    "One": "DN de enlace"
+  },
+  "BindPassword": {
+    "One": "Contraseña de enlace"
+  },
+  "BindingCompleted": {
+    "One": "Completo de contabilidad"
+  },
+  "BindingRequest": {
+    "One": "Cuenta vinculante"
+  },
+  "BlockScope": {
+    "One": "En modo compatible, el bloqueo impide el registro y las conexiones entrantes. El dispositivo aún podría iniciar sesiones o transferencias y mantener las sesiones abiertas."
+  },
+  "BlockWindow": {
+    "One": "Duración del bloqueo"
+  },
+  "BodyCopy": {
+    "One": "Introducción"
+  },
+  "BookHint": {
+    "One": "Los clientes antiguos usan /ab/personal. Al desactivar se omite el ID y se conservan dispositivos y contactos."
+  },
+  "BothClientIPsRequired": {
+    "One": "Ambas direcciones IP cliente son necesarias"
+  },
+  "Branding": {
+    "One": "Marcas"
+  },
+  "BrandingDescription": {
+    "One": "Gestione la identidad de implementación para la página de inicio, consola de administración y cliente Web desde un solo lugar."
+  },
+  "BriefView": {
+    "One": "Resumen"
+  },
+  "BrowserSetup": {
+    "One": "URL del cliente web"
+  },
+  "Cancel": {
+    "One": "Cancelar"
+  },
+  "Candidate": {
+    "One": "Nodo candidato"
+  },
+  "CandidateDigest": {
+    "One": "Candidato digesto"
+  },
+  "CandidateOrder": {
+    "One": "Orden de prueba"
+  },
+  "CannotOpenSchemaForm": {
+    "One": "Compruebe el YAML antes de abrir el editor visual. {message}"
+  },
+  "Captcha": {
+    "One": "Captcha"
+  },
+  "CaptchaHint": {
+    "One": "Al alcanzar el límite por IP, el cliente debe esperar a que caduquen los fallos. −1 aplica solo el bloqueo temporal. 0 impide el acceso por contraseña en el cliente."
+  },
+  "CaptchaLimit": {
+    "One": "Límite de fallos del cliente"
+  },
+  "CenterHelp": {
+    "One": "Activa un centro para ver su estado. La gestión de nodos sincroniza la configuración y recibe informes."
+  },
+  "CenterLinksHint": {
+    "One": "Acceso, gestión de nodos y alertas"
+  },
+  "CenterPurpose": {
+    "One": "Este archivo pertenece al centro Starry seleccionado. El servicio hbbs conecta los equipos y usa el archivo para la autenticación, los relés estáticos y las rutas predeterminadas."
+  },
+  "CentersImpact": {
+    "One": "Al desactivar la gestión se detiene la sincronización. Los nodos dejarán de aceptar conexiones al vencer sus concesiones."
+  },
+  "CentreCombined": {
+    "One": "Si live contiene manifest.json, se verifican los archivos al arrancar. Guarde todo el directorio, pruebe otra instalación y cambie a ella. Conserve los originales y el manifiesto para revertir."
+  },
+  "CentreEdit": {
+    "One": "Guarde una copia del archivo activo y compárelo con el borrador validado. Aplique solo los cambios revisados y conserve propietario y permisos. Comparta el archivo en privado."
+  },
+  "CentreLatency": {
+    "One": "Latencia desde el centro"
+  },
+  "CentreLocate": {
+    "One": "Despliegue conjunto · Archivo activo"
+  },
+  "CentreManual": {
+    "One": "¿Cómo actualizo el centro en modo de solo lectura?"
+  },
+  "CentreOther": {
+    "One": "Instalación independiente · Verifique que hbbs y el agente lean el mismo archivo"
+  },
+  "CentreReload": {
+    "One": "Reinicie hbbs durante el mantenimiento. Las conexiones nuevas pueden interrumpirse. Para un servicio Compose llamado hbbs, ejecute en el directorio de instalación"
+  },
+  "CentreVerify": {
+    "One": "Actualice y compruebe el archivo y el estado del servicio. Si no arranca, restaure la copia y reinicie."
+  },
+  "CentreWriteSteps": {
+    "One": "Valide el borrador, cree un plan y revise el impacto y la reversión antes de aplicar. Recargar lee el archivo del disco sin guardar el borrador."
+  },
+  "CertScope": {
+    "One": "Se muestran las CA y los certificados de Kessoku. La herramienta conjunta también revisa el de Agent. El proxy renueva el HTTPS público."
+  },
+  "Change": {
+    "One": "Cambiar"
   },
   "ChangeLang": {
     "One": "Cambiar idioma"
   },
-  "My": {
-    "One": "Mi"
+  "ChangeLogLevel": {
+    "One": "Cambiar nivel de registro"
   },
-  "Info": {
-    "One": "Información"
+  "ChangePassword": {
+    "One": "Cambiar contraseña"
   },
-  "AddressBooks": {
-    "One": "Libretas de direcciones"
+  "Check your IdP docs, without": {
+    "One": "Utilice el emisor de su documentación IdP, sin"
   },
-  "System": {
-    "One": "Sistema"
+  "CheckGeneration": {
+    "One": "Generación activa o digestión no coincide. Revise la operación antes de reintentar."
   },
-  "PeerManage": {
-    "One": "Pares"
+  "CheckLinks": {
+    "One": "Comprobar y revisar"
   },
-  "AddressBookManage": {
-    "One": "Libretas de direcciones"
+  "CheckNodeHost": {
+    "One": "Introduzca un nombre de host o una IP con puerto opcional, por ejemplo, relay.example.com:21117."
   },
-  "GroupManage": {
-    "One": "Grupos"
+  "CheckNodeWSS": {
+    "One": "Use el formato wss://host/ws/relay."
   },
-  "UserManage": {
-    "One": "Usuarios"
+  "CheckPackageHint": {
+    "One": "Compruebe la lista de paquetes aprobados, el archivo de destino y la versión anterior antes de reintentar."
   },
-  "UserAdd": {
-    "One": "Agregar usuario"
+  "ChooseAlternative": {
+    "One": "Elige otros nodos u otro orden para las excepciones."
   },
-  "UserEdit": {
-    "One": "Editar usuario"
+  "ChooseColor": {
+    "One": "Elige un color"
   },
-  "TagsManage": {
-    "One": "Etiquetas"
+  "ChooseEndpoints": {
+    "One": "Indique al menos una condición."
   },
-  "OauthManage": {
-    "One": "OAuth"
+  "ChooseIdentityProvider": {
+    "One": "Elija a su proveedor de identidad para continuar."
   },
-  "LoginLog": {
-    "One": "Registro de inicio de sesión"
+  "City": {
+    "One": "Ciudad"
   },
-  "LastOnlineTime": {
-    "One": "Última vez en línea"
+  "CityDatabaseURL": {
+    "One": "GeoLite2 City MMDB URL"
   },
-  "JustNow": {
-    "One": "Justo ahora"
+  "ClearSearchFilters": {
+    "One": "Borrar búsqueda y filtros"
   },
-  "MinutesAgo": {
-    "One": "Hace {param} minuto",
-    "Other": "Hace {param} minutos"
+  "ClientAIP": {
+    "One": "Cliente A IP"
   },
-  "HoursAgo": {
-    "One": "Hace {param} hora",
-    "Other": "Hace {param} horas"
+  "ClientAPIHelp": {
+    "One": "Dirección HTTPS, por ejemplo https://api.example.com"
+  },
+  "ClientBIP": {
+    "One": "Cliente B IP"
+  },
+  "ClientConfigurationIncomplete": {
+    "One": "Los datos de conexión están incompletos"
+  },
+  "ClientConfigurationStepOne": {
+    "One": "Abra los ajustes de RustDesk y vaya a Red o a los ajustes del servidor ID/Relay."
+  },
+  "ClientConfigurationStepThree": {
+    "One": "Guarda y verifica que ambos dispositivos usen el mismo servicio. Normalmente puedes dejar el servidor de retransmisión en blanco."
+  },
+  "ClientConfigurationStepTwo": {
+    "One": "Escanee el QR, pegue la cadena o introduzca ID, API y Key por separado."
+  },
+  "ClientDefault": {
+    "One": "Duración predeterminada de la sesión"
+  },
+  "ClientDesktop": {
+    "One": "Aplicación"
+  },
+  "ClientExportHelp": {
+    "One": "Verifica las direcciones. Aparecerán en Acerca de y en el código QR. Los clientes actuales deben volver a importarlas. Las del navegador y OAuth no cambian."
+  },
+  "ClientIDHelp": {
+    "One": "Servidor y puerto, por ejemplo id.example.com:21116"
+  },
+  "ClientImpact": {
+    "One": "Las páginas y exportaciones nuevas usarán estas direcciones. Revisa también el proxy inverso."
+  },
+  "ClientLinksHint": {
+    "One": "Retransmisión fija y acceso web"
+  },
+  "ClientLoginValidity": {
+    "One": "Inicio de cliente RustDesk"
+  },
+  "ClientLoginValidityHelp": {
+    "One": "Se aplica a clientes oficiales de escritorio y móvil."
+  },
+  "ClientRelayHint": {
+    "One": "Este nodo solo da servicio a las aplicaciones cliente. Las conexiones web están desactivadas."
+  },
+  "ClientRelayOnly": {
+    "One": "Solo clientes"
+  },
+  "ClientType": {
+    "One": "Tipo de cliente"
+  },
+  "Close": {
+    "One": "Cerrar"
+  },
+  "CloseTime": {
+    "One": "Hora de cierre"
+  },
+  "Code": {
+    "One": "Código"
+  },
+  "CodeIssued": {
+    "One": "Código de vinculación generado"
+  },
+  "Color": {
+    "One": "Color"
+  },
+  "Columns": {
+    "One": "Columnas"
+  },
+  "Comment": {
+    "One": "Comentario"
+  },
+  "Common": {
+    "One": "Común"
+  },
+  "CommonGroup": {
+    "One": "Grupo común"
+  },
+  "CommonGroupNote": {
+    "One": "Solo los administradores pueden ver a los miembros del grupo y sus dispositivos"
+  },
+  "CommonTasksDescription": {
+    "One": "Continuar con tareas comunes"
+  },
+  "CompareHint": {
+    "One": "Introduzca los dos tiempos de ida y vuelta, también para terceros países. La puntuación orientativa es la suma más un cuarto de la diferencia. Se omiten filas incompletas."
+  },
+  "CompareHops": {
+    "One": "Comparar rutas entre regiones"
+  },
+  "Compatibility": {
+    "One": "Compatibilidad del cliente"
+  },
+  "ConfigDriftDetected": {
+    "One": "Disk/runtime drift detectado. Reconcile antes de aplicar otro cambio."
+  },
+  "ConfigReload": {
+    "One": "Requerimientos de reinicio"
+  },
+  "Configuration": {
+    "One": "Configuración"
+  },
+  "ConfigurationRootMapping": {
+    "One": "La raíz de configuración debe ser un mapeo"
+  },
+  "ConfigurationString": {
+    "One": "Cadena de configuración rápida"
+  },
+  "ConfigurationStringDescription": {
+    "One": "Incluye servidor de ID, servidor API y clave; el Relay queda automático"
+  },
+  "ConfigureLinks": {
+    "One": "Ver y configurar"
+  },
+  "ConfiguredAuth": {
+    "One": "Modo configurado"
+  },
+  "ConfiguredAuthHelp": {
+    "One": "Desactivado omite la verificación. Auditoría registra los fallos. El modo estricto bloquea esas conexiones."
+  },
+  "Confirm": {
+    "One": "Confirmar"
+  },
+  "Confirm?": {
+    "One": "¿Confirmar {param}?"
+  },
+  "ConfirmApplyPlan": {
+    "One": "{risk}Plan de aplicación {id} con {count} ¿Cambios revisados?"
+  },
+  "ConfirmAuditedRuntimeReload": {
+    "One": "Confirmación de la recarga auditada del tiempo de ejecución"
+  },
+  "ConfirmExactPlanApply": {
+    "One": "Se aplica el plan exacto de confirmación"
+  },
+  "ConfirmGuardedRollback": {
+    "One": "Confirmado retroceso vigilado"
+  },
+  "ConfirmOauth": {
+    "One": "Confirmar OAuth"
+  },
+  "ConfirmPassword": {
+    "One": "Confirmar contraseña"
+  },
+  "ConfirmRollbackRevision": {
+    "One": "Regreso a la revisión {id} (generación) {generation})?"
+  },
+  "ConfirmRuntimeReload": {
+    "One": "Recarga el tiempo de ejecución sólo si la fuente del disco digest sigue siendo {digest}?"
+  },
+  "ConnectionLogRetention": {
+    "One": "Registros de conexión"
+  },
+  "ConnectionLogRetentionHelp": {
+    "One": "Conserva escritorio, archivos, túnel, cámara y terminal."
+  },
+  "ConnectionManagement": {
+    "One": "Gestión de conexiones"
+  },
+  "ConnectionServerInformation": {
+    "One": "Servidores de ID y retransmisión"
+  },
+  "ConnectionServerInformationDescription": {
+    "One": "Extremos de red y clave pública necesarios para usar este servicio con el cliente oficial de RustDesk."
+  },
+  "ConnectionTypeHelp": {
+    "One": "0 Escritorio remoto; 1 Archivos; 2 Túnel TCP; 3 Cámara; 4 Terminal."
+  },
+  "Continent": {
+    "One": "Continente"
+  },
+  "ContractAndAuthentication": {
+    "One": "Contrato y autenticación"
+  },
+  "ControlAuditRetention": {
+    "One": "Auditoría de control"
+  },
+  "ControlAuditRetentionHelp": {
+    "One": "Elimina solo auditorías de instancias Starry."
+  },
+  "ControlMax": {
+    "One": "Respuesta máxima del centro (bytes)"
+  },
+  "ControlModeGuide": {
+    "One": "Cómo permitir cambios"
+  },
+  "ControlModeReadOnlyDescription": {
+    "One": "En modo de solo lectura puede editar y validar un borrador temporal. Descárguelo para el administrador antes de actualizar o salir."
+  },
+  "ControlModeReadOnlyTitle": {
+    "One": "Este agente Starry está en modo de control solo lectura"
+  },
+  "ControlModeRiskDescription": {
+    "One": "Un cambio inválido de enrutamiento, autenticación o escucha puede desconectar a los clientes o bloquear a los operadores. Mantenga el acceso fuera de banda, historial de retroceso probado y una copia de recuperación de la YAML antes de habilitar escritos."
+  },
+  "ControlModeRiskTitle": {
+    "One": "El modo de escritura puede interrumpir el acceso remoto"
+  },
+  "ControlModeStepFour": {
+    "One": "Actualice el estado del centro. Compruebe que admite cambios y reversiones antes de crear y revisar el plan."
+  },
+  "ControlModeStepOne": {
+    "One": "Retrocede el activo Starry YAML y su material de firma / TLS, a continuación, se aplica la prueba y revolver en una instancia de estadificación."
+  },
+  "ControlModeStepThree": {
+    "One": "Pida al administrador que permita cambios en Agent y Kessoku. Después, desactive el modo de solo lectura en los ajustes de despliegue de la plataforma."
+  },
+  "ControlModeStepTwo": {
+    "One": "Dar al agente de control Starry propiedad exclusiva de lectura/escritura del YAML gestionado y un directorio privado de historia 0700; montar que YAML sólo leer en HBBS."
+  },
+  "ControlOnly": {
+    "One": "Configuración central de solo lectura"
+  },
+  "ControlPace": {
+    "One": "El centro está ocupado. Actualice dentro de un minuto."
+  },
+  "ControlPlaneAudit": {
+    "One": "Registro de operaciones"
+  },
+  "ControlProtocol": {
+    "One": "Protocolo de control"
+  },
+  "ControlSide": {
+    "One": "Dispositivo de control"
+  },
+  "ControlUnavailable": {
+    "One": "No se puede acceder al centro. Compruebe el estado del servicio."
+  },
+  "ControlWait": {
+    "One": "Tiempo de espera del centro (ms)"
+  },
+  "ControlledDevice": {
+    "One": "Dispositivo controlado"
+  },
+  "ControlledFullPath": {
+    "One": "Ruta completa del dispositivo controlado"
+  },
+  "ControlledID": {
+    "One": "ID controlado"
+  },
+  "ControlledToController": {
+    "One": "Controlado → Controlador"
+  },
+  "Controller": {
+    "One": "Dispositivo de control"
+  },
+  "ControllerID": {
+    "One": "ID controlador"
+  },
+  "ControllerToControlled": {
+    "One": "Controlador → Controlado"
+  },
+  "Copied": {
+    "One": "Copiado"
+  },
+  "Copy": {
+    "One": "Copiar"
+  },
+  "CopyConfig": {
+    "One": "Copiar configuración"
+  },
+  "CopyFailed": {
+    "One": "Copia fallida"
+  },
+  "CopySuccess": {
+    "One": "Copia exitosa"
+  },
+  "Country": {
+    "One": "País"
+  },
+  "CountryDatabaseHelp": {
+    "One": "La base de datos City normalmente incluye datos de los países. La base de datos separada y más pequeña del país se mantiene como un retroceso independiente cuando los datos de la ciudad faltan o no están disponibles temporalmente."
+  },
+  "CountryDatabaseURL": {
+    "One": "GeoLite2 País MMDB URL"
+  },
+  "Create": {
+    "One": "Crear"
+  },
+  "CreateAccount": {
+    "One": "Crear cuenta"
+  },
+  "CreateAccountDescription": {
+    "One": "Establece una cuenta para este espacio de trabajo Kessoku."
+  },
+  "CreateReviewPlan": {
+    "One": "Crear plan de revisión"
+  },
+  "Created": {
+    "One": "Fecha de creación"
+  },
+  "CreatedAt": {
+    "One": "Creado en"
+  },
+  "CreatedIP": {
+    "One": "Creado IP"
+  },
+  "CredentialsStayPrivate": {
+    "One": "Las credenciales se envían sólo a su servidor Kessoku configurado."
+  },
+  "CurrentAccount": {
+    "One": "Cuenta actual"
+  },
+  "CurrentGroupRetained": {
+    "One": "Mantenga el grupo actual"
+  },
+  "CurrentPolicy": {
+    "One": "Política actual"
+  },
+  "CurrentPolicyHelp": {
+    "One": "El modo adaptativo prueba primero el relé preferido. El modo paralelo prueba varios a la vez."
+  },
+  "CurrentSessionActive": {
+    "One": "El período de sesiones en curso está activo"
+  },
+  "CurrentStatus": {
+    "One": "Estado actual"
+  },
+  "CustomCSS": {
+    "One": "CSS personalizado"
+  },
+  "CustomCSSSafety": {
+    "One": "Escondido al contenedor personalizado. Se rechazan URLs remotas, importaciones, posicionamiento fijo y construcciones CSS activas."
+  },
+  "CustomHTML": {
+    "One": "HTML personalizado"
+  },
+  "CustomHTMLSafety": {
+    "One": "Rendered en un contenedor aislado y sanitario; scripts, formas, medios de comunicación y estilos inline son eliminados."
+  },
+  "CustomNotice": {
+    "One": "Anuncio personalizado"
+  },
+  "DarkMode": {
+    "One": "Modo oscuro"
+  },
+  "DataGuide": {
+    "One": "Copia de seguridad, restauración y migración"
+  },
+  "DataHome": {
+    "One": "La instalación conjunta guarda datos y ajustes en deployment dentro de Compose. Consulte STARRYDESK_HOME en .env para rutas personalizadas."
+  },
+  "DataRetention": {
+    "One": "Retención de registros"
+  },
+  "DataRetentionDescription": {
+    "One": "Los registros vencidos se eliminan periódicamente por lotes."
+  },
+  "DatabaseNotDownloaded": {
+    "One": "Aún no se ha descargado la base de datos"
+  },
+  "DatabaseSource": {
+    "One": "URL de descarga de las bases"
+  },
+  "DateRange": {
+    "One": "Rango de fechas"
+  },
+  "DayUnit": {
+    "One": "días"
+  },
+  "Days": {
+    "One": "{param} día",
+    "Other": "{param} días"
   },
   "DaysAgo": {
     "One": "Hace {param} día",
     "Other": "Hace {param} días"
   },
-  "MonthsAgo": {
-    "One": "Hace {param} mes",
-    "Other": "Hace {param} meses"
-  },
-  "YearsAgo": {
-    "One": "Hace {param} año",
-    "Other": "Hace {param} años"
-  },
-  "MinutesLess": {
-    "One": "Menos de {param} minuto",
-    "Other": "Menos de {param} minutos"
-  },
-  "HoursLess": {
-    "One": "Menos de {param} hora",
-    "Other": "Menos de {param} horas"
-  },
   "DaysLess": {
     "One": "Menos de {param} día",
     "Other": "Menos de {param} días"
   },
+  "DefaultAnnouncementMarkdown": {
+    "One": "## Bienvenido a RustDesk API Kessoku Avisos de implementación y actualizaciones de soporte remoto de su administrador aparecen aquí."
+  },
+  "DefaultAsset": {
+    "One": "Activo predeterminado"
+  },
+  "DefaultBackground": {
+    "One": "Antecedentes gradientes por defecto"
+  },
+  "DefaultCustomHTML": {
+    "One": "&gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; Manual de dispositivos, identidades y conexiones en un solo espacio de trabajo."
+  },
+  "DefaultSetting": {
+    "One": "Uso predeterminado"
+  },
+  "Delete": {
+    "One": "Eliminar"
+  },
+  "DeploymentManagedLevel": {
+    "One": "Nivel gestionado por el despliegue"
+  },
+  "DeploymentOnly": {
+    "One": "Suministrado por despliegue"
+  },
+  "DeploymentVersions": {
+    "One": "Distribución y versiones de nodos"
+  },
+  "DeploymentVersionsDescription": {
+    "One": "Últimas versiones comunicadas por los centros y los relés."
+  },
+  "DesktopTabletMobile": {
+    "One": "Escritorio · tablet · móvil"
+  },
+  "Details": {
+    "One": "Detalles"
+  },
+  "Device": {
+    "One": "Dispositivo"
+  },
+  "DeviceAccess": {
+    "One": "Cuenta y acceso"
+  },
+  "DeviceEntry": {
+    "One": "Dispositivos"
+  },
+  "DeviceGroupManage": {
+    "One": "Grupo de dispositivos Gestionar"
+  },
+  "Devices": {
+    "One": "Dispositivos"
+  },
+  "DiagnosticLogs": {
+    "One": "Registros de diagnóstico Kessoku, Starry y Relay"
+  },
+  "DigitPrompt": {
+    "One": "Escriba los 4 dígitos"
+  },
+  "DirectoryHelp": {
+    "One": "Usa una cuenta de solo lectura. Si cambias la dirección o la cuenta, vuelve a introducir la contraseña."
+  },
+  "DirectoryImpact": {
+    "One": "Las reglas se aplicarán al iniciar sesión de nuevo."
+  },
+  "DirectoryMap": {
+    "One": "Atributos y grupos"
+  },
+  "DirectorySync": {
+    "One": "Sincronizar perfiles al iniciar sesión"
+  },
+  "DirectoryTest": {
+    "One": "Consultar un usuario de prueba (opcional)"
+  },
+  "DirectoryURL": {
+    "One": "URL del directorio"
+  },
+  "Disable": {
+    "One": "Desactivar"
+  },
+  "DisableTwoFactor": {
+    "One": "Deshabilitación de autenticación de dos factores"
+  },
+  "DiscardAndReload": {
+    "One": "Descartar y volver a cargar"
+  },
+  "DiscardDraft": {
+    "One": "¿Descartar los cambios sin guardar?"
+  },
+  "DiscardSettings": {
+    "One": "¿Descartar los cambios sin guardar?"
+  },
+  "DisconnectHint": {
+    "One": "Este dispositivo tendrá que iniciar sesión de nuevo."
+  },
+  "DownloadDraft": {
+    "One": "Descargar borrador validado"
+  },
+  "DraftDirty": {
+    "One": "Sin guardar"
+  },
+  "DraftOnly": {
+    "One": "Las reglas se añaden al principio y activan GEO en el borrador. Revise orden, bases y relés antes de validar y aplicar."
+  },
+  "DraftPreview": {
+    "One": "Probar con dos regiones"
+  },
+  "Drop file here or click to upload": {
+    "One": "Suelte el archivo aquí o haga clic para cargar"
+  },
+  "EagerCandidate": {
+    "One": "Prueba en paralelo"
+  },
+  "EagerSimulationFlow": {
+    "One": "El cliente compara estos relés en paralelo y elige uno. {candidates}"
+  },
+  "Edit": {
+    "One": "Editar"
+  },
+  "EditPersonalInformation": {
+    "One": "Editar información personal"
+  },
+  "EditSite": {
+    "One": "Editar apariencia"
+  },
+  "EffectiveAuth": {
+    "One": "Modo activo"
+  },
+  "EffectiveAuthHelp": {
+    "One": "Modo actual de hbbs. Compáralo con el modo configurado tras volver a cargar los ajustes."
+  },
+  "EffectiveNow": {
+    "One": "Ajustes actuales"
+  },
+  "EitherSide": {
+    "One": "Cualquiera de los dos"
+  },
+  "Eligible": {
+    "One": "Apto"
+  },
+  "EligibleFor": {
+    "One": "Disponible para"
+  },
+  "Email": {
+    "One": "Correo electrónico"
+  },
+  "EmailNotSet": {
+    "One": "Dirección de correo electrónico no establecida"
+  },
+  "EmptyList": {
+    "One": "No hay registros"
+  },
+  "EmptyNotice": {
+    "One": "No hay ningún anuncio predeterminado"
+  },
+  "Enable": {
+    "One": "Activar"
+  },
+  "EnableTwoFactor": {
+    "One": "Activar la autenticación de dos factores"
+  },
+  "EnabledAttr": {
+    "One": "Atributo de estado"
+  },
+  "EnabledValue": {
+    "One": "Valor de cuenta activa"
+  },
+  "EndDate": {
+    "One": "Fin"
+  },
+  "EndSession": {
+    "One": "Cerrar esta sesión"
+  },
+  "EnterAuthenticatorCode": {
+    "One": "Introduzca el código de autenticador de seis dígitos"
+  },
+  "EnterCaptcha": {
+    "One": "Introduzca el código de verificación"
+  },
+  "EnterCredentials": {
+    "One": "Introduzca su nombre de usuario y contraseña"
+  },
+  "EnterEmail": {
+    "One": "Introduzca su dirección de correo electrónico"
+  },
+  "EnterPassword": {
+    "One": "Introduzca su contraseña"
+  },
+  "EnterUsername": {
+    "One": "Introduzca su nombre de usuario"
+  },
+  "Error": {
+    "One": "Error"
+  },
+  "EstimatedProbeAttemptsSaved": {
+    "One": "Pruebas evitadas (estimación)"
+  },
+  "EstimatedProbeAttemptsSavedHelp": {
+    "One": "Estimación de las pruebas que se evitaron al comprobar los relés por etapas."
+  },
+  "EventFeed": {
+    "One": "Eventos recientes"
+  },
+  "EventRecorded": {
+    "One": "Registrado"
+  },
+  "EventWarning": {
+    "One": "Revisar"
+  },
+  "EventsTab": {
+    "One": "Eventos y alertas"
+  },
+  "EveryInstance": {
+    "One": "Todas las instancias"
+  },
+  "EverySource": {
+    "One": "Todos los componentes"
+  },
+  "ExceptionHint": {
+    "One": "Primero se evalúan las excepciones. Elija un relé alternativo."
+  },
+  "Exclude": {
+    "One": "Excluir"
+  },
+  "Excluded": {
+    "One": "Excluido"
+  },
+  "ExclusionReason": {
+    "One": "Motivo de exclusión"
+  },
+  "ExistingPermissionModel": {
+    "One": "Titulares de función empresarial con alcances aislados de recursos"
+  },
+  "ExpansionTriggeredRatio": {
+    "One": "Pruebas adicionales"
+  },
+  "ExpansionTriggeredRatioHelp": {
+    "One": "Porcentaje de decisiones que probaron más relés entre las selecciones directas y las pruebas ampliadas."
+  },
+  "ExpireTime": {
+    "One": "Tiempo de expiración"
+  },
+  "Expired": {
+    "One": "Caducado"
+  },
+  "Expires": {
+    "One": "Gastos"
+  },
+  "ExpiresLabel": {
+    "One": "Caduca el"
+  },
+  "ExplicitApplyPlan": {
+    "One": "Plan de aplicación de los gastos"
+  },
   "Export": {
     "One": "Exportar"
   },
-  "AddToAddressBook": {
-    "One": "Agregar a la libreta de direcciones"
+  "FactorWindow": {
+    "One": "Límite de tiempo de verificación"
   },
-  "BatchDelete": {
-    "One": "Eliminar por lotes"
+  "FallbackReasons": {
+    "One": "Motivos de la ruta alternativa"
   },
-  "PleaseSelectData": {
-    "One": "Por favor, seleccione datos"
+  "FamilyName": {
+    "One": "Apellido"
   },
-  "PasswordType": {
-    "One": "Tipo de contraseña"
+  "File": {
+    "One": "Archivo"
   },
-  "OncePassword": {
-    "One": "Contraseña de un solo uso"
+  "FileAuditTypeHelp": {
+    "One": "0: controlado a controlador; 1: controlador a controlado."
+  },
+  "FileCount": {
+    "One": "{count} archivos"
+  },
+  "FileInfo": {
+    "One": "Información del archivo"
+  },
+  "FileLogRetention": {
+    "One": "Registros de archivos"
+  },
+  "FileLogRetentionHelp": {
+    "One": "Conserva dirección, extremos e información de archivos."
+  },
+  "FileName": {
+    "One": "Nombre del archivo"
+  },
+  "FileTransfer": {
+    "One": "Transferencia"
+  },
+  "Filter": {
+    "One": "Filtrar"
+  },
+  "FilterLogs": {
+    "One": "Filtrar registros visibles"
+  },
+  "FindOperation": {
+    "One": "Identificación de operación"
+  },
+  "FirstPassword": {
+    "One": "Crear una contraseña"
+  },
+  "FirstReading": {
+    "One": "La gráfica aparecerá cuando haya lecturas consecutivas."
+  },
+  "FixValidationBeforePlanning": {
+    "One": "Diagnóstico de validación fijo antes de la planificación"
   },
   "FixedPassword": {
     "One": "Contraseña fija"
@@ -295,40 +1331,1511 @@
   "FixedPasswordWarning": {
     "One": "Las contraseñas fijas pueden ser filtradas, por favor úselas con precaución. Se recomienda usar contraseñas de un solo uso."
   },
-  "ExpireTime": {
-    "One": "Tiempo de expiración"
+  "FleetActivateAtLeastOnePairedNodeFirst": {
+    "One": "Activar por lo menos un nodo pare primero"
   },
-  "Minutes": {
-    "One": "{param} minuto",
-    "Other": "{param} minutos"
+  "FleetAddARelayThenGiveHBBRThe": {
+    "One": "Añade un relé e introduce la URL del panel y el código de emparejamiento en ese servidor."
+  },
+  "FleetAddRegion": {
+    "One": "Añadir región"
+  },
+  "FleetAdmission": {
+    "One": "Nuevas sesiones"
+  },
+  "FleetAfterActivationAndIdentityPersistenceEmptyThe": {
+    "One": "Después de la persistencia de activación e identidad, vacíe el archivo de código, déjelo en su lugar y compruebe el nodo después de reiniciar."
+  },
+  "FleetAgentIdentityAndCapabilities": {
+    "One": "Identidad y capacidades de los agentes"
+  },
+  "FleetAllPaths": {
+    "One": "Todos los tipos"
+  },
+  "FleetAllRegions": {
+    "One": "Todas las regiones"
+  },
+  "FleetAllRegistered": {
+    "One": "Todos los nodos"
+  },
+  "FleetAllStates": {
+    "One": "Todos los estados"
+  },
+  "FleetAllowClipboardAccess": {
+    "One": "Permitir acceso a portapapeles"
+  },
+  "FleetAlreadyIssuedCommandsMayStillRunCheck": {
+    "One": "Los comandos ya emitidos pueden ejecutarse. Compruebe los nodos afectados y reanudar manualmente después de la cancelación."
+  },
+  "FleetAvailability": {
+    "One": "Disponibilidad"
+  },
+  "FleetAvailabilityOnlyCoversObservedTimeLightBars": {
+    "One": "La disponibilidad sólo cubre el tiempo observado. Las barras de luz indican lagunas o estimaciones."
+  },
+  "FleetAwaitingCentre": {
+    "One": "Pendiente de confirmación"
+  },
+  "FleetAwaitingCentreAcknowledgementCheckRoutingAgainLater": {
+    "One": "A la espera de reconocimiento del centro. Revise el enrutamiento otra vez más tarde."
+  },
+  "FleetBack": {
+    "One": "Atrás"
+  },
+  "FleetBandwidthCapacity": {
+    "One": "Capacidad de ancho de banda"
+  },
+  "FleetBillingTimeZone": {
+    "One": "Zona horaria de facturación"
+  },
+  "FleetBinary": {
+    "One": "Binario"
+  },
+  "FleetCalendarMonth": {
+    "One": "Mes natural"
+  },
+  "FleetCancelRemainingSteps": {
+    "One": "Cancela los pasos restantes"
+  },
+  "FleetCancelled": {
+    "One": "Cancelado"
+  },
+  "FleetCentreConfirmed": {
+    "One": "Sincronizado"
+  },
+  "FleetCheckAgentAndSampleTime": {
+    "One": "Compruebe el tiempo del agente y la muestra"
+  },
+  "FleetCheckClientConfigurationAndHTTPS": {
+    "One": "Compruebe la configuración del cliente y HTTPS"
+  },
+  "FleetCheckHBBRAndPorts": {
+    "One": "Comprueba hbbr y los puertos"
+  },
+  "FleetCheckPublicKey": {
+    "One": "Comprobación de clave pública"
+  },
+  "FleetCheckRequired": {
+    "One": "Comprobación necesaria"
+  },
+  "FleetCheckServiceAndHeartbeat": {
+    "One": "Servicio de comprobación y latidos cardíacos"
+  },
+  "FleetCheckTelemetryEndpointAndVersion": {
+    "One": "Compruebe el punto final de telemetría y la versión"
+  },
+  "FleetCheckTheRelayAddressAndAPIOrigin": {
+    "One": "Comprueba la dirección del relé y la URL del panel"
+  },
+  "FleetCheckTheWSSProxyAndNativePort": {
+    "One": "Revise el Proxy WSS y el puerto nativo"
+  },
+  "FleetChecking": {
+    "One": "Verificando"
+  },
+  "FleetChooseANodeAndRemoveUnavailableReferences": {
+    "One": "Elija un nodo y elimine las referencias no disponibles"
+  },
+  "FleetChooseOnlineActiveNodesWithDrainAnd": {
+    "One": "Elija nodos en línea, activos con drenaje y actualización activado y sin acción pendiente. El servidor sigue el pedido de selección, drenando cada nodo, esperando cero sesiones, actualizando y resumiéndolo. Cualquier falla para la puesta en marcha."
+  },
+  "FleetClear": {
+    "One": "Borrar selección"
+  },
+  "FleetClearDraft": {
+    "One": "Borrar borrador"
+  },
+  "FleetClosed": {
+    "One": "Cerrado"
+  },
+  "FleetCodeExpiredOrUsedPairAgainIf": {
+    "One": "Código caducado o usado. Pare de nuevo si es necesario."
+  },
+  "FleetCodeExpiredPairAgain": {
+    "One": "El código caducó."
+  },
+  "FleetCodeExpires": {
+    "One": "El código expira"
+  },
+  "FleetComplete": {
+    "One": "Finalizado"
+  },
+  "FleetCompleted": {
+    "One": "Finalizado"
+  },
+  "FleetConfigureWSS": {
+    "One": "Configurar WSS"
+  },
+  "FleetConfirmCancellation": {
+    "One": "Confirmación de cancelación"
+  },
+  "FleetConfirmRollingUpgrade": {
+    "One": "Confirmación de actualización"
+  },
+  "FleetCopied": {
+    "One": "Copiado"
+  },
+  "FleetCopyClientSettings": {
+    "One": "Copiar configuración"
+  },
+  "FleetCopyCode": {
+    "One": "Copiar código"
+  },
+  "FleetCopyLaunchCommand": {
+    "One": "Copiar comando"
+  },
+  "FleetCopyTheCodeManually": {
+    "One": "Copiar manualmente el código"
+  },
+  "FleetCopyTheCommandManually": {
+    "One": "Copiar el comando manualmente"
+  },
+  "FleetCouldNotFetchStatisticsRetry": {
+    "One": "No pude buscar estadísticas."
+  },
+  "FleetCountriesOrRegions": {
+    "One": "Países o regiones"
+  },
+  "FleetCoverage": {
+    "One": "Cobertura"
+  },
+  "FleetCoverage215": {
+    "One": "Cobertura"
+  },
+  "FleetCreateCode": {
+    "One": "Crear código"
+  },
+  "FleetCurrentCycle": {
+    "One": "Ciclo actual"
+  },
+  "FleetCurrentStateUnconfirmedShowingLastReadings": {
+    "One": "Estado actual sin confirmar. Mostrando últimas lecturas."
+  },
+  "FleetCycleUsage": {
+    "One": "Uso del ciclo"
+  },
+  "FleetDefault": {
+    "One": "Ruta predeterminada"
+  },
+  "FleetDegraded": {
+    "One": "Conexión inestable"
+  },
+  "FleetDeleteRevoke": {
+    "One": "Eliminar y revocar"
+  },
+  "FleetDetailsControls": {
+    "One": "Ver detalles"
+  },
+  "FleetDisk": {
+    "One": "Disco"
+  },
+  "FleetDown": {
+    "One": "Bajar"
+  },
+  "FleetDownload": {
+    "One": "Descargar"
+  },
+  "FleetDownloadDeploymentFilesAndLaunchCommands": {
+    "One": "Descarga archivos de implementación y comandos de lanzamiento"
+  },
+  "FleetDrain": {
+    "One": "Pausar sesiones nuevas"
+  },
+  "FleetDrainResume": {
+    "One": "Pausar o reanudar conexiones"
+  },
+  "FleetDraining": {
+    "One": "Esperando al cierre de sesiones"
+  },
+  "FleetDraining122": {
+    "One": "Esperando al cierre de sesiones"
+  },
+  "FleetDraining174": {
+    "One": "Esperando al cierre de sesiones"
+  },
+  "FleetEarlier": {
+    "One": "Subir"
+  },
+  "FleetEnabledFeaturesEachMustPass": {
+    "One": "Características habilitadas (cada debe pasar)"
+  },
+  "FleetEnterADistinctNonEmptyName": {
+    "One": "Ingrese un nombre distinto y no vacío"
+  },
+  "FleetEnterTheHTTPSOriginWithoutDashQuery": {
+    "One": "Introduzca el origen HTTPS sin /dash/, consulta o camino."
+  },
+  "FleetEstimatesOrGaps": {
+    "One": "Datos estimados o incompletos"
+  },
+  "FleetEventsAlerts": {
+    "One": "Eventos &amp; alertas"
+  },
+  "FleetExpires": {
+    "One": "Caduca el"
+  },
+  "FleetExportRedactedChecks": {
+    "One": "Exportar cheques redactados"
+  },
+  "FleetFailed": {
+    "One": "Verificación fallida"
+  },
+  "FleetFailed74": {
+    "One": "Error"
+  },
+  "FleetFailed88": {
+    "One": "Error"
+  },
+  "FleetFallbackIncludingUnknownLocations": {
+    "One": "Fallback incluyendo lugares desconocidos"
+  },
+  "FleetFindARelayOrGEORule": {
+    "One": "Buscar relé o regla regional"
+  },
+  "FleetFindByNameAddressOrRegion": {
+    "One": "Encontrar por nombre, dirección o región"
+  },
+  "FleetFindEventsNodesOrErrorCodes": {
+    "One": "Encontrar eventos, nodos o códigos de error"
+  },
+  "FleetForDirectLaunchPlaceHbbrAndPrivate": {
+    "One": "Para lanzamiento directo, lugar hbbr y par privado.code en el directorio actual. Para conjunto sistematizado KESSOKU_URL en /etc/starry-relay/relay.env y par de tienda.código a su lado."
+  },
+  "FleetFull": {
+    "One": "Límite alcanzado"
+  },
+  "FleetGEORouting": {
+    "One": "Enrutamiento por región"
+  },
+  "FleetGap": {
+    "One": "Faltan muestras desde la lectura anterior"
+  },
+  "FleetGaps": {
+    "One": "Periodos sin muestras"
+  },
+  "FleetGenerateFromRegions": {
+    "One": "Generar reglas por región"
+  },
+  "FleetHBBRHostnameOrIPDefaultPort21117": {
+    "One": "HBBR nombre de host o IP, puerto predeterminado 21117"
+  },
+  "FleetHealthy": {
+    "One": "Normal"
+  },
+  "FleetHide": {
+    "One": "Contraer"
+  },
+  "FleetHighestLoad": {
+    "One": "Mayor carga primero"
+  },
+  "FleetHighestProbeLatency": {
+    "One": "Mayor latencia primero"
+  },
+  "FleetHistory": {
+    "One": "Historial"
+  },
+  "FleetHostMetrics": {
+    "One": "Recursos del sistema"
+  },
+  "FleetInspectTheLastNodeSVersionDrain": {
+    "One": "Inspeccione la versión del último nodo, el estado de drenaje y el reconocimiento."
+  },
+  "FleetInstallPair": {
+    "One": "Instalar y vincular"
+  },
+  "FleetInstallTheLocationInTheExistingHTTPS": {
+    "One": "Instala la ubicación en el sitio HTTPS existente. Nginx administra TLS y proxies al puerto local 21119."
+  },
+  "FleetInstallationChecks": {
+    "One": "Comprobar despliegue"
+  },
+  "FleetInvalidCodeOrAlreadyUsedInAnother": {
+    "One": "Código inválido o ya utilizado en otra regla"
+  },
+  "FleetInventoryChangedCloseAndCheckTheLatest": {
+    "One": "El inventario cambió. Cierre y compruebe el último estado."
+  },
+  "FleetInventoryOrNodeStateChangedReviewAgain": {
+    "One": "Inventario o estado de nodo cambió. Revise nuevamente."
+  },
+  "FleetInventoryUnavailable": {
+    "One": "Lista de relés no disponible"
+  },
+  "FleetInvited": {
+    "One": "Pendiente de vinculación"
+  },
+  "FleetIssues": {
+    "One": "Problemas"
+  },
+  "FleetIssuesFirst": {
+    "One": "Problemas primero"
+  },
+  "FleetKeepAnotherOnlineRelayAvailableToAccept": {
+    "One": "Mantenga otro relé en línea disponible para aceptar el tráfico."
+  },
+  "FleetLastAction": {
+    "One": "Última acción"
+  },
+  "FleetLastHealthySample": {
+    "One": "Última lectura normal"
+  },
+  "FleetLastIssueSample": {
+    "One": "Última incidencia"
+  },
+  "FleetLastSeen": {
+    "One": "Último contacto"
+  },
+  "FleetLastSync": {
+    "One": "Última sincronización"
+  },
+  "FleetLater": {
+    "One": "Bajar"
+  },
+  "FleetLifetime": {
+    "One": "Acumulado"
+  },
+  "FleetMaintenance": {
+    "One": "Mantenimiento"
+  },
+  "FleetMaintenanceUntil": {
+    "One": "Mantenimiento hasta"
+  },
+  "FleetMapTheAdvertisedPortToLocalTCP": {
+    "One": "Mapa el puerto anunciado a TCP 21117 local."
+  },
+  "FleetMatchEitherEndpointFromTopToBottom": {
+    "One": "Se aplica la primera regla que coincida con cualquiera de los dos extremos. El resto usa la última regla. El centro identifica las regiones con MMDB."
+  },
+  "FleetMemory": {
+    "One": "Memoria"
+  },
+  "FleetMetric": {
+    "One": "Métrica"
+  },
+  "FleetMixedReady": {
+    "One": "Conexión mixta disponible"
+  },
+  "FleetMixedVersions": {
+    "One": "Versiones mixtas"
+  },
+  "FleetMonthlyResetDay": {
+    "One": "Día de restablecimiento mensual"
+  },
+  "FleetName": {
+    "One": "Nombre del relé"
+  },
+  "FleetNativePathProbe": {
+    "One": "Conexión del cliente"
+  },
+  "FleetNativeRelay": {
+    "One": "Relé de aplicaciones"
+  },
+  "FleetNewNode": {
+    "One": "Nuevo nodo"
+  },
+  "FleetNewRejections": {
+    "One": "Nuevos rechazos"
+  },
+  "FleetNextReset": {
+    "One": "Siguiente reajuste"
+  },
+  "FleetNo": {
+    "One": "No"
+  },
+  "FleetNoEligibleNodes": {
+    "One": "No hay nodos elegibles."
+  },
+  "FleetNoMatchingNodes": {
+    "One": "No hay nodos que coincidan"
+  },
+  "FleetNoReadingsInThisRange": {
+    "One": "Sin datos en este periodo"
+  },
+  "FleetNoRecentEvents": {
+    "One": "Sin eventos recientes"
+  },
+  "FleetNoSamples": {
+    "One": "No hay muestras"
+  },
+  "FleetNoSnapshotRequestFreshLogsAndWait": {
+    "One": "No hay registros disponibles. Solicita los últimos registros y espera la respuesta del nodo."
+  },
+  "FleetNoTelemetry": {
+    "One": "Sin datos recibidos"
+  },
+  "FleetNodePairingIsOffForThisCentre": {
+    "One": "El emparejamiento de nodos está apagado para este centro"
+  },
+  "FleetNodeState": {
+    "One": "Estado del nodo"
+  },
+  "FleetNodeTraffic": {
+    "One": "Tráfico de nodos"
+  },
+  "FleetNotConfigured": {
+    "One": "No configurado"
+  },
+  "FleetNotProvided": {
+    "One": "No se proporcionó"
+  },
+  "FleetOfficialClientSettingsForThisAPI": {
+    "One": "Ajustes oficiales del cliente para esta API"
+  },
+  "FleetOffline": {
+    "One": "Sin conexión"
+  },
+  "FleetOnline": {
+    "One": "En línea"
+  },
+  "FleetOnlyTheFinalRuleMustOmitCountries": {
+    "One": "Sólo la regla final debe omitir a los países"
+  },
+  "FleetPairAgain": {
+    "One": "Volver a vincular"
+  },
+  "FleetPairingRequiresStarry140And": {
+    "One": "La vinculación requiere Starry 1.4.0 y soporte de la central. Consulta la calidad de conexión."
+  },
+  "FleetPassed": {
+    "One": "Correcto"
+  },
+  "FleetPathProbe": {
+    "One": "Prueba de conexión"
+  },
+  "FleetPause": {
+    "One": "Pausar"
+  },
+  "FleetPeakBandwidth": {
+    "One": "Ancho de banda de pico"
+  },
+  "FleetPeakSessions": {
+    "One": "Sesiones de pico"
+  },
+  "FleetPending": {
+    "One": "Pendiente de vinculación"
+  },
+  "FleetPending106": {
+    "One": "Pendiente de verificación"
+  },
+  "FleetPerSessionMbitS": {
+    "One": "Mbit/s por sesión"
+  },
+  "FleetPointTheDomainAtThisNodeAnd": {
+    "One": "Apunte el dominio en este nodo y los puertos de reserva 80 y 443. Mantenga Caddyfile junto a compose.yaml."
+  },
+  "FleetPreviousCycle": {
+    "One": "Ciclo anterior"
+  },
+  "FleetPriority": {
+    "One": "Por orden"
+  },
+  "FleetPriorityTriesNodesInOrderWeightedUses": {
+    "One": "Prioridad intenta los nodos en orden. Peso utiliza pesos de nodo. Selección de delegados de calidad a HBBS. Limpiar todas las reglas para eliminar el enrutamiento personalizado."
+  },
+  "FleetProbe": {
+    "One": "Prueba de conexión"
+  },
+  "FleetProxyWsRelayToLocal21119And": {
+    "One": "Proxy /ws/relay a local 21119 y sólo permite que el proxy llegue al backend."
+  },
+  "FleetQuality": {
+    "One": "Por calidad"
+  },
+  "FleetQuotaGB0ForNone": {
+    "One": "Quota (GB, 0 para ninguno)"
+  },
+  "FleetReadLogSnapshot": {
+    "One": "Ver registros recientes"
+  },
+  "FleetReadLogs": {
+    "One": "Consultar registros"
+  },
+  "FleetReceived": {
+    "One": "Recibido"
+  },
+  "FleetRegion": {
+    "One": "Región"
+  },
+  "FleetRegionTwoLetterCode": {
+    "One": "Región (código de dos letras)"
+  },
+  "FleetRejected": {
+    "One": "Rechazos acumulados"
+  },
+  "FleetRelayProbeResults": {
+    "One": "Resultado de la prueba del relé"
+  },
+  "FleetRelays": {
+    "One": "Relés"
+  },
+  "FleetReload": {
+    "One": "Recarga"
+  },
+  "FleetRemainingSessions": {
+    "One": "Períodos de sesiones restantes"
+  },
+  "FleetRemoteUpgrades": {
+    "One": "Mejoras remotas"
+  },
+  "FleetRemove": {
+    "One": "Retirar"
+  },
+  "FleetRequestFreshLogs": {
+    "One": "Solicitar registros actuales"
+  },
+  "FleetRequestRecordedCheckTheNodeAcknowledgementAnd": {
+    "One": "Solicitud grabada. Compruebe el reconocimiento del nodo y la sincronización central."
+  },
+  "FleetReset": {
+    "One": "Restablecer"
+  },
+  "FleetResetDayDefaultCalendarMonth": {
+    "One": "Día de descanso (mes del calendario predeterminado)"
+  },
+  "FleetRestart": {
+    "One": "Reiniciar"
+  },
+  "FleetRestarts": {
+    "One": "Restauraciones"
+  },
+  "FleetResume": {
+    "One": "Reanudar conexiones"
+  },
+  "FleetResume204": {
+    "One": "Continuar"
+  },
+  "FleetResuming": {
+    "One": "Reanudar conexiones"
+  },
+  "FleetReviewFailedChecksAndPairAgain": {
+    "One": "Revisar cheques fallidos y par de nuevo."
+  },
+  "FleetReviewRollout": {
+    "One": "Revisar actualización"
+  },
+  "FleetRevocationAwaitingSync": {
+    "One": "Revocación pendiente de sincronización"
+  },
+  "FleetRevokeThisPairingGEOReferencesWillBe": {
+    "One": "El centro dejará de asignar conexiones al nodo y lo quitará de las reglas regionales. Para volver a usarlo, espera la confirmación y vincúlalo de nuevo."
+  },
+  "FleetRevoked": {
+    "One": "Revocado"
+  },
+  "FleetRollingUpgrade": {
+    "One": "Mejora de la marcha"
+  },
+  "FleetRouteByRegion": {
+    "One": "Ruta por región"
+  },
+  "FleetRoutingWeight": {
+    "One": "Peso de enrutamiento"
+  },
+  "FleetRuleName": {
+    "One": "Nombre de la regla"
+  },
+  "FleetRunning": {
+    "One": "En ejecución"
+  },
+  "FleetRuntimeReady": {
+    "One": "Servicio listo"
+  },
+  "FleetSampleAge": {
+    "One": "Última muestra"
+  },
+  "FleetSaveGEORouting": {
+    "One": "Guardar enrutamiento GEO"
+  },
+  "FleetSaveOrReloadYourGEODraftBefore": {
+    "One": "Guardar o recargar el borrador de GEO antes de cambiar los nodos"
+  },
+  "FleetSaveRouting": {
+    "One": "Guardar el enrutamiento"
+  },
+  "FleetSaveTheFilesInADedicatedFolder": {
+    "One": "Use una carpeta vacía. Renombre env.example a .env y defina STARRY_IMAGE con la imagen Starry 1.4.0 cargada. Conserve data."
+  },
+  "FleetSavedCheckCentreSync": {
+    "One": "Guardado. Sincronización del centro de control."
+  },
+  "FleetSearchByNameOrCode": {
+    "One": "Búsqueda por nombre o código"
+  },
+  "FleetSelectAStrategy": {
+    "One": "Seleccione una estrategia"
+  },
+  "FleetSelectNodesInOrder": {
+    "One": "Seleccione nodos en orden"
+  },
+  "FleetSelectRolloutTargets": {
+    "One": "Seleccionar objetivos de despliegue"
+  },
+  "FleetSent": {
+    "One": "Datos enviados"
+  },
+  "FleetServiceControl": {
+    "One": "Control de los servicios"
+  },
+  "FleetServiceMayBeInterruptedConfirmSpareCapacity": {
+    "One": "Compruebe que hay un relé de reserva disponible y conserve la versión anterior en cada nodo. Si algo falla, el lote se detiene. Revise la recuperación antes de reintentar."
+  },
+  "FleetSessionLimit": {
+    "One": "Límite de sesiones"
+  },
+  "FleetSessionTrend": {
+    "One": "Tendencia de sesiones"
+  },
+  "FleetSessions": {
+    "One": "Sesiones"
+  },
+  "FleetSessions27": {
+    "One": "Sesiones"
+  },
+  "FleetSessionsLimit": {
+    "One": "Sesiones / límite"
+  },
+  "FleetSessionsLimit29": {
+    "One": "Límite de sesiones"
+  },
+  "FleetSessionsOverTheLastHourSamplesReset": {
+    "One": "La gráfica muestra las sesiones registradas en la última hora. Al pausar la actualización o cerrar la página pueden faltar muestras. Los puntos separados por más de 30 segundos no se unen. El historial se reinicia al reiniciar Kessoku."
+  },
+  "FleetSettings": {
+    "One": "Ajustes"
+  },
+  "FleetShortMonthsUseTheFinalDayChanging": {
+    "One": "Los meses cortos usan el día final. Cambiar el ciclo preserva la historia."
+  },
+  "FleetShownOnceSaveToAPrivateFile": {
+    "One": "Mostrar una vez. Guardar a un archivo privado en el nodo. Mantener fuera de URLs y registros."
+  },
+  "FleetSort": {
+    "One": "Ordenar"
+  },
+  "FleetStale": {
+    "One": "Datos desactualizados"
+  },
+  "FleetStart": {
+    "One": "Iniciar"
+  },
+  "FleetStartHBBROnTheRelayHost": {
+    "One": "Comience HBBR en el host de relé"
+  },
+  "FleetStartRollingUpgrade": {
+    "One": "Inicio de actualización"
+  },
+  "FleetStatus": {
+    "One": "Estado"
+  },
+  "FleetStop": {
+    "One": "Detener"
+  },
+  "FleetStopAdmittingNewConnectionsWaitForExisting": {
+    "One": "Deje de admitir nuevas conexiones. Espere a las sesiones existentes antes de apagarse."
+  },
+  "FleetStrategy": {
+    "One": "Estrategia"
+  },
+  "FleetSyncedCurrentRevision": {
+    "One": "Revisión sincronizada / actual"
+  },
+  "FleetTargetVersion": {
+    "One": "Versión de destino"
+  },
+  "FleetTheInventoryChangedReloadBeforeEditing": {
+    "One": "El inventario cambió. Recarga antes de la edición."
+  },
+  "FleetThisCanInterruptLiveSessionsDrainFirst": {
+    "One": "Esto puede interrumpir sesiones en vivo. Dibuja primero y confirma el nodo."
+  },
+  "FleetThisMonth": {
+    "One": "Este mes"
+  },
+  "FleetThisNodeIsInARolloutRevoking": {
+    "One": "Este nodo está en una salida. Revocando que cancela pasos futuros para el lote. Acciones emitidas todavía pueden ejecutarse."
+  },
+  "FleetThisReplacesPreviousCodesAndCredentialsRepeat": {
+    "One": "Esto reemplaza códigos y credenciales anteriores. Repita todos los cheques del nodo."
+  },
+  "FleetThisSubmitsRoutingToTheCentreAnd": {
+    "One": "Al guardar, se envían las reglas al centro y puede cambiar el relé de las conexiones nuevas."
+  },
+  "FleetToday": {
+    "One": "Hoy"
+  },
+  "FleetTotal": {
+    "One": "Total"
+  },
+  "FleetTotalMbitS": {
+    "One": "Total Mbit/s"
+  },
+  "FleetTotalSingleBandwidth": {
+    "One": "Total / ancho de banda único"
+  },
+  "FleetTotalsAddReceivedAndSentInDecimal": {
+    "One": "Totales añadir ↓ recibido y ↑ enviado, en decimal GB. Su proveedor VPS puede contar el tráfico de manera diferente."
+  },
+  "FleetTrafficSessions": {
+    "One": "Tráfico y sesiones"
+  },
+  "FleetTransport": {
+    "One": "Tipo de conexión"
+  },
+  "FleetUnassigned": {
+    "One": "Sin región"
+  },
+  "FleetUnavailable": {
+    "One": "No disponible"
+  },
+  "FleetUntilBrowserTimeZone": {
+    "One": "Hasta (zona temporal de crecimiento)"
+  },
+  "FleetUp": {
+    "One": "Subir"
+  },
+  "FleetUpTo128Rules": {
+    "One": "Hasta 128 reglas"
+  },
+  "FleetUpgrading": {
+    "One": "Actualizando"
+  },
+  "FleetVerifyDNSAndTLSProxyWsId": {
+    "One": "Revisa el DNS y el certificado TLS. Reenvía /ws/id al puerto 21118 del centro y /ws/relay al puerto 21119 del relé correspondiente."
+  },
+  "FleetVerifyThatHBBRCanReachThisAPI": {
+    "One": "Verifique que HBBR puede alcanzar este origen de API. Requiere Starry 1.4.0 con soporte para pareados."
+  },
+  "FleetVerifying": {
+    "One": "Verificando"
+  },
+  "FleetViewNode": {
+    "One": "Ver relé"
+  },
+  "FleetWSSRelay": {
+    "One": "Relé web (WSS)"
+  },
+  "FleetWSSRelayURL": {
+    "One": "URL de relé WSS"
+  },
+  "FleetWaitForActiveSessionsToFinish": {
+    "One": "Esperar sesiones activas para terminar"
+  },
+  "FleetWaiting": {
+    "One": "En espera"
+  },
+  "FleetWaiting200": {
+    "One": "En espera"
+  },
+  "FleetWaitingForZeroSessions": {
+    "One": "Esperando cero sesiones"
+  },
+  "FleetWeighted": {
+    "One": "Por peso"
+  },
+  "FleetYes": {
+    "One": "Sí"
+  },
+  "FollowPersonal": {
+    "One": "Usar el aviso personal"
+  },
+  "FooterHTML": {
+    "One": "HTML del pie de página"
+  },
+  "FooterHTMLHelp": {
+    "One": "Utilizado en la página de inicio de sesión, consola de administración y cliente web. Se admiten enlaces seguros y texto simple en línea; se elimina el contenido inseguro."
+  },
+  "FooterText": {
+    "One": "Texto del pie de página"
+  },
+  "Forever": {
+    "One": "Para siempre"
+  },
+  "ForgotPassword": {
+    "One": "Olvidó su contraseña"
+  },
+  "Fresh": {
+    "One": "Fresco"
+  },
+  "FromAdministrator": {
+    "One": "Mensaje de su administrador"
+  },
+  "FromDeployment": {
+    "One": "Valor predeterminado"
+  },
+  "FromName": {
+    "One": "Desde el nombre"
+  },
+  "FromPeer": {
+    "One": "Desde el par"
+  },
+  "FromSite": {
+    "One": "Ajuste del sitio"
+  },
+  "FullControl": {
+    "One": "Control total"
+  },
+  "FullView": {
+    "One": "Detalles"
+  },
+  "GEOPrimary": {
+    "One": "Relé preferido de la región"
+  },
+  "GEORule": {
+    "One": "Regla GEO"
+  },
+  "Generation": {
+    "One": "Versión de la configuración"
+  },
+  "GenerationHelp": {
+    "One": "Un número de revisión aumentó después de cada activación exitosa. Úsalo para confirmar que el servicio de funcionamiento ha reconocido el cambio que aplicó."
+  },
+  "GeoActive": {
+    "One": "En uso"
+  },
+  "GeoActiveDraft": {
+    "One": "Borrador"
+  },
+  "GeoAddNetwork": {
+    "One": "Añadir grupo"
+  },
+  "GeoAny": {
+    "One": "Cualquiera"
+  },
+  "GeoApply": {
+    "One": "Aplicar al centro"
+  },
+  "GeoAutoHint": {
+    "One": "Se prioriza la ciudad, el país y el continente. Entre países puede ganar un tercero si hay datos suficientes de ambos extremos y es claramente más rápido."
+  },
+  "GeoBackup": {
+    "One": "Grupo de respaldo"
+  },
+  "GeoBoth": {
+    "One": "Ambos sentidos"
+  },
+  "GeoBridge": {
+    "One": "Rutas preferidas entre países"
+  },
+  "GeoBridgeHelp": {
+    "One": "Elige ambos países y los relés, incluidos los de tránsito. Se compara la calidad en ambos sentidos. Si ninguno está disponible se usa la alternativa."
+  },
+  "GeoCheck": {
+    "One": "Revise las condiciones y los relés"
+  },
+  "GeoChecked": {
+    "One": "Validación correcta"
+  },
+  "GeoCityFiles": {
+    "One": "Importar ciudades"
+  },
+  "GeoCityHint": {
+    "One": "Ciudad o ID de GeoNames"
+  },
+  "GeoCommitHint": {
+    "One": "Solo cambiarán las conexiones nuevas. Se desactivará la edición por país. ¿Aplicar?"
+  },
+  "GeoConvert": {
+    "One": "Copiar reglas al borrador"
+  },
+  "GeoCost": {
+    "One": "Coste de ruta"
+  },
+  "GeoCovered": {
+    "One": "Repite una regla anterior"
+  },
+  "GeoDecisionID": {
+    "One": "ID de asignación"
+  },
+  "GeoDefault": {
+    "One": "Si no coincide ninguna regla"
+  },
+  "GeoDirection": {
+    "One": "Dirección"
+  },
+  "GeoDisabled": {
+    "One": "Sincronización desactivada"
+  },
+  "GeoDraftChanged": {
+    "One": "Borrador basado en otra revisión. Revise los nodos y las condiciones antes de aplicarlo."
+  },
+  "GeoDraftPreview": {
+    "One": "Ver borrador"
+  },
+  "GeoDraftSaved": {
+    "One": "Borrador de rutas guardado"
+  },
+  "GeoEmpty": {
+    "One": "Si no hay grupos disponibles"
+  },
+  "GeoFilesHint": {
+    "One": "Archivo TXT de GeoNames de hasta 32 MB. Solo se lee en esta página."
+  },
+  "GeoForbidHint": {
+    "One": "Se excluyen de las reglas gestionadas, el respaldo y la selección automática. Los bloqueos por zona excluyen también los relés sin etiquetas suficientes."
+  },
+  "GeoForbidden": {
+    "One": "Relés bloqueados"
+  },
+  "GeoForward": {
+    "One": "Solo ida"
+  },
+  "GeoGeneration": {
+    "One": "Versión de la configuración estática"
+  },
+  "GeoHealthSnap": {
+    "One": "Estado de los nodos"
+  },
+  "GeoIPSettingsDescription": {
+    "One": "Gestione las bases de datos del país, la ciudad y la red utilizadas por tarjetas IP hover en toda la consola."
+  },
+  "GeoIPUpdateFailed": {
+    "One": "Error al actualizar MMDB: {message}"
+  },
+  "GeoIPUpdateInProgress": {
+    "One": "Ya hay una actualización de MMDB en curso; se avisará al finalizar"
+  },
+  "GeoIPUpdateNotStarted": {
+    "One": "No se pudo iniciar la actualización de MMDB"
+  },
+  "GeoIPUpdateStarted": {
+    "One": "La actualización de MMDB ha comenzado; se avisará al finalizar"
+  },
+  "GeoIPUpdateStatusTimeout": {
+    "One": "La actualización de MMDB continúa en segundo plano. Compruebe el estado más tarde."
+  },
+  "GeoIPUpdateSucceeded": {
+    "One": "Las bases MMDB se actualizaron correctamente"
+  },
+  "GeoImpossible": {
+    "One": "Todos los valores elegidos están excluidos"
+  },
+  "GeoInclude": {
+    "One": "Condiciones de inclusión"
+  },
+  "GeoJitter": {
+    "One": "Variación"
+  },
+  "GeoLegacy": {
+    "One": "Volver a las reglas por país"
+  },
+  "GeoLegacyOnly": {
+    "One": "Este centro solo ofrece reglas por país o tiene desactivadas las reglas por extremos."
+  },
+  "GeoLegacyPreview": {
+    "One": "Vista clásica de rutas"
+  },
+  "GeoLookup": {
+    "One": "Buscar por ID"
+  },
+  "GeoLoss": {
+    "One": "Pérdida"
+  },
+  "GeoLost": {
+    "One": "Las rutas entre dos extremos no están disponibles. Conserve la política y revise la versión y los permisos del centro."
+  },
+  "GeoManaged": {
+    "One": "Relés gestionados"
+  },
+  "GeoMatchHint": {
+    "One": "Basta un valor por campo, pero deben coincidir todos los campos. Una exclusión o un dato desconocido omite esta regla."
+  },
+  "GeoMigration": {
+    "One": "Se conserva el orden de los países. Vuelva a configurar el último grupo antes de aplicar."
+  },
+  "GeoMissing": {
+    "One": "Indica la región de los nodos para generar reglas o añade una región a mano."
+  },
+  "GeoNear": {
+    "One": "Preferir relés locales"
+  },
+  "GeoNetworkHint": {
+    "One": "Use letras A–Z, cifras, - o _. Pulse Intro tras cada ASN. Un grupo por ASN."
+  },
+  "GeoNoDatabase": {
+    "One": "Falta la base geográfica"
+  },
+  "GeoNoHistory": {
+    "One": "Sin asignaciones recientes"
+  },
+  "GeoOrderHint": {
+    "One": "Se aplica la primera coincidencia. Se prueban sus grupos de respaldo en orden y después su acción alternativa."
+  },
+  "GeoOrg": {
+    "One": "Organización de red"
+  },
+  "GeoPending": {
+    "One": "Cambios enviados, pendientes de confirmación"
+  },
+  "GeoPerm": {
+    "One": "El centro no autoriza esta operación"
+  },
+  "GeoPreview": {
+    "One": "Vista de ruta"
+  },
+  "GeoPreviewActive": {
+    "One": "Probar política activa"
+  },
+  "GeoPrevious": {
+    "One": "Política anterior"
+  },
+  "GeoPrimary": {
+    "One": "Grupo principal"
+  },
+  "GeoProvider": {
+    "One": "Grupo de operadores"
+  },
+  "GeoQualitySnap": {
+    "One": "Mediciones de calidad"
+  },
+  "GeoReady": {
+    "One": "Genera reglas con estas ubicaciones. Elige la región de cada extremo para ver la ruta antes de guardar."
+  },
+  "GeoRecent": {
+    "One": "Asignaciones recientes"
+  },
+  "GeoRecentHint": {
+    "One": "El centro guarda las decisiones hasta 15 minutos. La asignación identifica el relé elegido. El tráfico observado confirma la transferencia."
+  },
+  "GeoRefreshHours": {
+    "One": "Intervalo (horas)"
+  },
+  "GeoRegionSnap": {
+    "One": "Datos geográficos"
+  },
+  "GeoRelations": {
+    "One": "Ambos extremos deben compartir"
+  },
+  "GeoRemoveRule": {
+    "One": "¿Eliminar esta regla?"
+  },
+  "GeoRestore": {
+    "One": "Cargar borrador"
+  },
+  "GeoRevision": {
+    "One": "Revisión de la política"
+  },
+  "GeoRuleIdentity": {
+    "One": "ID de regla"
+  },
+  "GeoSamples": {
+    "One": "Muestras"
+  },
+  "GeoSaveDraft": {
+    "One": "Guardar borrador"
+  },
+  "GeoScenario": {
+    "One": "Región y red"
+  },
+  "GeoSelectNodes": {
+    "One": "Elegir relés"
+  },
+  "GeoSiteHint": {
+    "One": "Revise el país o región, la ciudad y los ASN. Deje en blanco las ubicaciones desconocidas. El código regional permite rellenar datos."
+  },
+  "GeoSites": {
+    "One": "Ubicación y redes"
+  },
+  "GeoSkipRule": {
+    "One": "Omitir esta regla si coincide"
+  },
+  "GeoSources": {
+    "One": "Datos de calidad"
+  },
+  "GeoSourcesTitle": {
+    "One": "Bases de geolocalización del centro"
+  },
+  "GeoTierContinent": {
+    "One": "Continente de uno de los extremos"
+  },
+  "GeoTierCountry": {
+    "One": "País de uno de los extremos"
+  },
+  "GeoTrace": {
+    "One": "Coincidencias e instantáneas"
+  },
+  "GeoTry": {
+    "One": "Configurar rutas"
+  },
+  "GeoTwoEnds": {
+    "One": "Rutas por extremos"
+  },
+  "GeoUpgrade": {
+    "One": "Configure cada extremo. Las reglas por país se mantienen hasta aplicar los cambios."
+  },
+  "GeoUseDefault": {
+    "One": "Usar alternativa recomendada"
+  },
+  "GeoWeb": {
+    "One": "Solo WSS estático"
+  },
+  "GeoWeightHelp": {
+    "One": "En cada zona se prioriza la red, luego el estado y el peso. Indica país, ciudad y ASN de cada nodo."
+  },
+  "GeoWeights": {
+    "One": "Edite los pesos en Relés"
+  },
+  "GeoWhy_admission_closed": {
+    "One": "No acepta conexiones"
+  },
+  "GeoWhy_affinity_unknown": {
+    "One": "Estimación por peso. Indique las IP para ver el relé."
+  },
+  "GeoWhy_assigned": {
+    "One": "Asignado"
+  },
+  "GeoWhy_better_path": {
+    "One": "Ruta conjunta más rápida"
+  },
+  "GeoWhy_client_probe": {
+    "One": "Medición del cliente"
+  },
+  "GeoWhy_cohort": {
+    "One": "Estimación histórica de red"
+  },
+  "GeoWhy_cold_start": {
+    "One": "Todavía sin muestras"
+  },
+  "GeoWhy_comparable": {
+    "One": "Comparable"
+  },
+  "GeoWhy_estimated": {
+    "One": "Estimación"
+  },
+  "GeoWhy_excluded": {
+    "One": "Excluido"
+  },
+  "GeoWhy_forbidden": {
+    "One": "Bloqueado por la política"
+  },
+  "GeoWhy_full": {
+    "One": "Capacidad agotada"
+  },
+  "GeoWhy_group_empty": {
+    "One": "Grupo vacío. Añada relés."
+  },
+  "GeoWhy_insufficient_samples": {
+    "One": "Muestras insuficientes"
+  },
+  "GeoWhy_lease_expired": {
+    "One": "Concesión caducada"
+  },
+  "GeoWhy_lookup": {
+    "One": "Consulta IP"
+  },
+  "GeoWhy_match": {
+    "One": "Coincide"
+  },
+  "GeoWhy_miss": {
+    "One": "No coincide"
+  },
+  "GeoWhy_no_eligible": {
+    "One": "Sin relés disponibles"
+  },
+  "GeoWhy_no_wss": {
+    "One": "WSS sin configurar"
+  },
+  "GeoWhy_offered": {
+    "One": "Propuesto"
+  },
+  "GeoWhy_one_sided": {
+    "One": "Faltan datos de un extremo"
+  },
+  "GeoWhy_outside_group": {
+    "One": "Fuera del grupo"
+  },
+  "GeoWhy_private_address": {
+    "One": "Dirección privada"
+  },
+  "GeoWhy_probe_missing": {
+    "One": "Comprobación pendiente"
+  },
+  "GeoWhy_probe_stale": {
+    "One": "Comprobación caducada"
+  },
+  "GeoWhy_proxy_only": {
+    "One": "Solo hasta el proxy"
+  },
+  "GeoWhy_relaying": {
+    "One": "Tráfico observado"
+  },
+  "GeoWhy_server_health": {
+    "One": "Estado según el centro"
+  },
+  "GeoWhy_stale": {
+    "One": "Muestras caducadas"
+  },
+  "GeoWhy_sticky": {
+    "One": "Ruta conservada"
+  },
+  "GeoWhy_unknown_exclusion": {
+    "One": "Regla omitida por falta de datos para comprobar la exclusión"
+  },
+  "GeoWorld": {
+    "One": "Otras regiones"
+  },
+  "Geo_auto": {
+    "One": "Relé gestionado automático"
+  },
+  "Geo_auto_static": {
+    "One": "Automático y luego estático"
+  },
+  "Geo_same_asn": {
+    "One": "Mismo ASN"
+  },
+  "Geo_same_city": {
+    "One": "Misma ciudad"
+  },
+  "Geo_same_continent": {
+    "One": "Mismo continente"
+  },
+  "Geo_same_country": {
+    "One": "Mismo país o región"
+  },
+  "Geo_same_provider": {
+    "One": "Mismo grupo de operadores"
+  },
+  "Geo_static": {
+    "One": "Solo relés estáticos"
+  },
+  "Geo_stop": {
+    "One": "No asignar relé"
+  },
+  "GivenName": {
+    "One": "Nombre"
+  },
+  "Group": {
+    "One": "Grupo"
+  },
+  "GroupCodes": {
+    "One": "Añada países libres por continente. Excluir los quita de esta regla."
+  },
+  "GroupManage": {
+    "One": "Grupos de usuarios"
+  },
+  "GuardedImage": {
+    "One": "Cambiar la imagen desconecta las sesiones activas. La herramienta opcional permite restaurar la imagen anterior si falla la actualización. Pause antes las demás actualizaciones."
+  },
+  "GuideSteps": {
+    "One": "Instrucciones de configuración"
+  },
+  "GuidedCert": {
+    "One": "Al iniciar, si la CA interna vence en menos de 90 días se renuevan ambos certificados y se mantiene la clave pública del servidor."
+  },
+  "GuidedData": {
+    "One": "Los datos se guardan en deployment/live, en un volumen con nombre en Docker. Planifica una pausa para la copia de seguridad."
+  },
+  "GuidedHelp": {
+    "One": "Modifica el archivo del centro en el directorio persistente y reinicia el servicio."
+  },
+  "GuidedMode": {
+    "One": "Instalación guiada"
+  },
+  "GuidedTools": {
+    "One": "Copias, migración y actualización"
+  },
+  "HandshakeLimit": {
+    "One": "Tiempo de negociación"
+  },
+  "HasBind": {
+    "One": "Está vinculado"
+  },
+  "Hash": {
+    "One": "Hash"
+  },
+  "HbbsAuth": {
+    "One": "Autenticación de conexiones · hbbs"
+  },
+  "HbbsAuthOff": {
+    "One": "El centro no verifica los tokens de conexión. El inicio de sesión web y la vinculación de relés tienen sus propios ajustes."
+  },
+  "HbbsAuthScope": {
+    "One": "El centro comprueba los tokens de conexión. Si aumentan los rechazos, revise la configuración del cliente y del centro."
+  },
+  "HeadingText": {
+    "One": "Título"
+  },
+  "HeartbeatEvery": {
+    "One": "Intervalo de actividad"
+  },
+  "HelloUser": {
+    "One": "Hola. {name}"
+  },
+  "HideNotice": {
+    "One": "Ocultar el anuncio"
+  },
+  "HighRiskPrefix": {
+    "One": "Esta acción puede interrumpir el servicio. "
+  },
+  "HistoryAll": {
+    "One": "Todo"
+  },
+  "HistoryCoverage": {
+    "One": "Se muestran las sesiones de escritorio remoto que RustDesk registró mientras tenías la sesión iniciada."
+  },
+  "HistoryDirection": {
+    "One": "Dirección"
+  },
+  "HistoryDuration": {
+    "One": "Duración"
+  },
+  "HistoryEmpty": {
+    "One": "No hay conexiones que coincidan"
+  },
+  "HistoryReceived": {
+    "One": "Entrantes"
+  },
+  "HistorySent": {
+    "One": "Salientes"
+  },
+  "HistoryUnclosed": {
+    "One": "Sin hora de fin"
+  },
+  "Hostname": {
+    "One": "Nombre del host"
+  },
+  "HourSessions": {
+    "One": "Sesiones · Última hora"
+  },
+  "HourUnit": {
+    "One": "horas"
   },
   "Hours": {
     "One": "{param} hora",
     "Other": "{param} horas"
   },
-  "Days": {
-    "One": "{param} día",
-    "Other": "{param} días"
+  "HoursAgo": {
+    "One": "Hace {param} hora",
+    "Other": "Hace {param} horas"
   },
-  "Weeks": {
-    "One": "{param} semana",
-    "Other": "{param} semanas"
-  },
-  "Months": {
-    "One": "{param} mes",
-    "Other": "{param} meses"
-  },
-  "Forever": {
-    "One": "Para siempre"
-  },
-  "Error": {
-    "One": "Error"
+  "HoursLess": {
+    "One": "Menos de {param} hora",
+    "Other": "Menos de {param} horas"
   },
   "IDNotExist": {
     "One": "El ID no existe"
   },
-  "RemoteDesktopOffline": {
-    "One": "El escritorio remoto está fuera de línea"
+  "IDServer": {
+    "One": "Servidor de ID"
+  },
+  "IPDatabaseUnavailable": {
+    "One": "La base de datos IP aún no está disponible"
+  },
+  "IPGeolocation": {
+    "One": "Geolocalización IP"
+  },
+  "IPGeolocationDescription": {
+    "One": "Mostrar País, Ciudad y ASN en una tarjeta de hover rápida donde aparezca una dirección IP."
+  },
+  "IPRefreshFailed": {
+    "One": "Error en la última actualización. Comprueba las URL de descarga y la conexión de red."
+  },
+  "IPUnavailable": {
+    "One": "IP no disponible"
+  },
+  "ISPName": {
+    "One": "Nombre del operador"
+  },
+  "Id": {
+    "One": "ID"
+  },
+  "IdP": {
+    "One": "Identidad del proveedor"
+  },
+  "IdWSS": {
+    "One": "Servidor de ID · WSS"
+  },
+  "IdentityProviderConnected": {
+    "One": "Servicio de identidad conectado"
+  },
+  "IdentityProviderNotConnected": {
+    "One": "No conectado"
+  },
+  "IdleTimeout": {
+    "One": "Tiempo de inactividad"
+  },
+  "ImageLimit": {
+    "One": "Límite de carga de imagen (KiB)"
+  },
+  "ImageURL": {
+    "One": "URL de imagen"
+  },
+  "ImageUpdates": {
+    "One": "Conserve el montaje data con Watchtower. Pause las admisiones y espere el fin de las sesiones. Tras recrear, revise versión y señal antes de reanudar."
+  },
+  "ImageUploaded": {
+    "One": "Imagen subida; guardar la configuración para aplicarla"
+  },
+  "Import": {
+    "One": "Importar"
+  },
+  "IndexNum": {
+    "One": "Número de índice"
+  },
+  "Info": {
+    "One": "Información"
+  },
+  "Information": {
+    "One": "Información"
+  },
+  "Initiator": {
+    "One": "Dispositivo de origen"
+  },
+  "InstallFiles": {
+    "One": "Preparar los archivos en el servidor de retransmisión"
+  },
+  "Instance": {
+    "One": "Instancia"
+  },
+  "InstanceReadOnlyNotice": {
+    "One": "Esta instancia es sólo de lectura. La validación y la planificación permanecen disponibles; las mutaciones están minusválidas."
+  },
+  "Invalid": {
+    "One": "No válido"
+  },
+  "InvalidEmail": {
+    "One": "Introduce una dirección de correo válida"
+  },
+  "InvalidParam": {
+    "One": "Parámetro inválido"
+  },
+  "InvalidReport": {
+    "One": "Informe no válido"
+  },
+  "InvalidReports": {
+    "One": "Informes no válidos"
+  },
+  "InvalidReportsHelp": {
+    "One": "Informes que no pasaron la validación de Starry."
+  },
+  "Ip": {
+    "One": "IP"
+  },
+  "IsAdmin": {
+    "One": "Es administrador"
+  },
+  "IssuedAt": {
+    "One": "Publicado en"
+  },
+  "Item": {
+    "One": "Elemento"
+  },
+  "JustNow": {
+    "One": "Justo ahora"
+  },
+  "KeepFactor": {
+    "One": "Hay cuentas que aún usan la verificación en dos pasos."
+  },
+  "KeepSecret": {
+    "One": "Dejar en blanco para conservar el valor"
+  },
+  "KeepSignIn": {
+    "One": "Vincula primero una cuenta externa al administrador."
+  },
+  "KessokuProjectIntroduction": {
+    "One": "La cuenta, el dispositivo, el directorio-book, la auditoría, la marca y el plano de gestión del acceso para un despliegue de RustDesk autoanfitriona."
+  },
+  "Key": {
+    "One": "Clave pública"
   },
   "KeyMismatch": {
     "One": "La clave no coincide"
@@ -336,171 +2843,1892 @@
   "KeyOveruse": {
     "One": "Uso excesivo de la clave"
   },
+  "Keys": {
+    "One": "Llaves"
+  },
+  "KeysHelp": {
+    "One": "Cuantas teclas de firma pública Kessoku Starry confía actualmente. Más de una es normal durante una rotación clave planeada."
+  },
+  "KickerText": {
+    "One": "Título de la marca Login"
+  },
+  "Kind": {
+    "One": "Tipo"
+  },
+  "LastError": {
+    "One": "Último error"
+  },
+  "LastErrorHelp": {
+    "One": "El último error de carga, validación o activación reportado por Starry. Un dash significa que no se ha reportado ningún error desde el inicio."
+  },
+  "LastOnlineIp": {
+    "One": "Última IP en línea"
+  },
+  "LastOnlineTime": {
+    "One": "Última vez en línea"
+  },
+  "LastSample": {
+    "One": "Última actualización"
+  },
+  "LastSnapshot": {
+    "One": "Registro del relé de las últimas 24 h"
+  },
+  "LastUpdatedAt": {
+    "One": "Última actualización {time}"
+  },
+  "LateReports": {
+    "One": "Informes tardíos"
+  },
+  "LateReportsHelp": {
+    "One": "Informes recibidos después del plazo de la prueba."
+  },
+  "LatestChanges": {
+    "One": "Eventos recientes"
+  },
+  "LeaveBlankRecommended": {
+    "One": "Dejar vacío (recomendado)"
+  },
+  "LegacyBook": {
+    "One": "Ofrecer la libreta personal a clientes antiguos"
+  },
+  "LegacyDefault": {
+    "One": "Utilice 0 para el predeterminado o introduzca 60 a 360 segundos."
+  },
+  "LegacyFallback": {
+    "One": "Enrutamiento anterior"
+  },
+  "LegacyOnline": {
+    "One": "Tiempo de espera para dispositivos antiguos (s)"
+  },
+  "LegacyShareRecordsDescription": {
+    "One": "Esta lista conserva auditorías de las antiguas comparticiones de invitados de WebClient. v3 ya no crea enlaces públicos temporales sin autenticación, por lo que no hay una entrada para crear nuevos. Las reglas de la libreta de direcciones son independientes."
+  },
+  "LegacyShareRecordsTitle": {
+    "One": "Historial de comparticiones temporales"
+  },
+  "LightAndDark": {
+    "One": "Luz · oscuro"
+  },
+  "LightMode": {
+    "One": "Modo de luz"
+  },
+  "LimitHint": {
+    "One": "Plazo para iniciar la conexión remota. Máximo una hora."
+  },
+  "Lines": {
+    "One": "Líneas"
+  },
   "Link": {
-    "One": "Enlace"
+    "One": "Conectar"
   },
-  "CopySuccess": {
-    "One": "Copia exitosa"
+  "LinkBind": {
+    "One": "No se pudo conectar. Revisa la URL, el certificado, el DN y la contraseña."
   },
-  "CopyFailed": {
-    "One": "Copia fallida"
+  "LinkCenter": {
+    "One": "Revisa la identidad del centro, los certificados y el agente."
   },
-  "Timeout": {
-    "One": "Tiempo de espera agotado"
+  "LinkHook": {
+    "One": "Introduce la URL HTTPS completa del webhook."
   },
-  "AuditConnLog": {
-    "One": "Registro de conexiones"
+  "LinkInvalid": {
+    "One": "Revisa el formato, los campos obligatorios y los duplicados."
+  },
+  "LinkKey": {
+    "One": "Introduce la clave pública Ed25519 del servidor."
+  },
+  "LinkListen": {
+    "One": "No se puede iniciar el servicio web. Revisa el puerto y los archivos."
+  },
+  "LinkMismatch": {
+    "One": "Usa la misma clave de servidor para la web y las aplicaciones."
+  },
+  "LinkRelay": {
+    "One": "Indica el servidor y puerto del nodo."
+  },
+  "LinkReview": {
+    "One": "La vista previa caducó o hubo cambios. Vuelve a comprobar."
+  },
+  "LinkSearch": {
+    "One": "Se esperaba un resultado. Revisa las bases de búsqueda, los filtros y los grupos."
+  },
+  "LinkStorage": {
+    "One": "Revisa la clave de cifrado local y los permisos."
+  },
+  "LinkTTL": {
+    "One": "Autorización de conexión web"
+  },
+  "LinkTooLarge": {
+    "One": "Hay demasiados datos. Reduce las asignaciones."
+  },
+  "LinkWeb": {
+    "One": "Revisa el dominio, el protocolo, la ruta y la duración del permiso."
+  },
+  "LinkedServices": {
+    "One": "Conexiones de servicios"
+  },
+  "LinksApplied": {
+    "One": "Cambios aplicados"
+  },
+  "LinksCenters": {
+    "One": "Centros y nodos"
+  },
+  "LinksClient": {
+    "One": "Direcciones y claves públicas"
+  },
+  "LinksDirectory": {
+    "One": "Directorio LDAP"
+  },
+  "LinuxHelp": {
+    "One": "Comprueba los argumentos y el directorio de trabajo. Sustituye hbbs por tu unidad de systemd."
+  },
+  "LinuxMode": {
+    "One": "Binario Linux"
+  },
+  "LiveRelays": {
+    "One": "Relés en línea"
+  },
+  "LoadProblem": {
+    "One": "No podía cargar datos, intenta de nuevo."
+  },
+  "LoadProtocol": {
+    "One": "Carga"
+  },
+  "LockedControl": {
+    "One": "Esta instalación solo permite la lectura."
+  },
+  "LogCaller": {
+    "One": "Incluir la ubicación en el código fuente"
+  },
+  "LogCompress": {
+    "One": "Comprimir registros antiguos"
+  },
+  "LogCount": {
+    "One": "Número de copias de seguridad"
+  },
+  "LogDays": {
+    "One": "Conservar registros (días)"
+  },
+  "LogDefault": {
+    "One": "Nivel de registro predeterminado"
+  },
+  "LogLevelUpdated": {
+    "One": "Nivel de registro Kessoku actualizado para este proceso"
+  },
+  "LogLocal": {
+    "One": "Usar la hora local en los nombres de archivo"
+  },
+  "LogRotation": {
+    "One": "Rotación de los registros"
+  },
+  "LogSize": {
+    "One": "Tamaño del archivo de registro (MB)"
+  },
+  "LogSourcesNotConfigured": {
+    "One": "No hay registros de despliegue legibles configurados"
+  },
+  "LogSourcesNotConfiguredDescription": {
+    "One": "Kessoku muestra automáticamente su propio registro de archivo. Los registros de Starry, Relay y Control Agent deben montarse como archivos de solo lectura y autorizarse en server-control.log-sources."
+  },
+  "LogSourcesUnavailable": {
+    "One": "No se pueden leer algunas fuentes de registro"
+  },
+  "LogSourcesUnavailableDescription": {
+    "One": "Compruebe los montajes de solo lectura, permisos y nombres autorizados de: {sources}"
+  },
+  "Login": {
+    "One": "Iniciar sesión"
+  },
+  "Login30": {
+    "One": "Fijar el límite y las sesiones de aplicaciones en 30 días"
+  },
+  "LoginApp": {
+    "One": "Aplicaciones de escritorio y móviles"
+  },
+  "LoginBackground": {
+    "One": "Antecedentes de firma"
+  },
+  "LoginBrandTitleHelp": {
+    "One": "Texto opcional sobre el título. Deja el título y la descripción en blanco para usar el idioma del visitante."
+  },
+  "LoginCap": {
+    "One": "Duración máxima de sesión"
+  },
+  "LoginCapHint": {
+    "One": "Las sesiones web y app no pueden exceder este límite."
+  },
+  "LoginClientHelp": {
+    "One": "webadmin: panel; webclient: WebClient; client: cliente oficial; app: valor heredado."
+  },
+  "LoginConflict": {
+    "One": "Acorta estas sesiones o aumenta el límite."
+  },
+  "LoginExperience": {
+    "One": "Experiencia de inicio"
+  },
+  "LoginImpact": {
+    "One": "Los cambios se aplican al próximo inicio de sesión. Las sesiones actuales conservan su fecha de caducidad."
+  },
+  "LoginLog": {
+    "One": "Historial de inicios de sesión"
+  },
+  "LoginLogRetention": {
+    "One": "Registros de inicio"
+  },
+  "LoginLogRetentionHelp": {
+    "One": "Conserva inicios de cuenta, OAuth y grant."
+  },
+  "LoginLogo": {
+    "One": "Logo Sign-in"
+  },
+  "LoginName": {
+    "One": "Nombre de inicio de sesión"
+  },
+  "LoginPreview": {
+    "One": "Vista previa del acceso"
+  },
+  "LoginProtection": {
+    "One": "Protección de acceso"
+  },
+  "LoginSuccess": {
+    "One": "Inicio de sesión exitoso"
+  },
+  "LoginTypeHelp": {
+    "One": "El acceso con cuenta usa un nombre de usuario y una contraseña. OAuth usa una cuenta externa. Una sesión iniciada también puede autorizar una conexión web."
+  },
+  "LoginValidity": {
+    "One": "Validez de inicio de sesión"
+  },
+  "LoginValidityDescription": {
+    "One": "Web y cliente se configuran por separado; límite: {hours} horas."
+  },
+  "LoginValidityMaximumHelp": {
+    "One": "Las sesiones web y app no pueden exceder este límite."
+  },
+  "LoginWeb": {
+    "One": "Navegador"
+  },
+  "Logout": {
+    "One": "Cerrar sesión"
+  },
+  "Logs": {
+    "One": "Registros"
+  },
+  "LogsTruncated": {
+    "One": "Sólo se muestra la nueva ventana de registro atada. Exportar la ventana actual o inspeccionar el sistema de registro de implementación para entradas más antiguas."
+  },
+  "LookingUpIP": {
+    "One": "Mirando la dirección IP..."
+  },
+  "MMDBHint": {
+    "One": "Usa URL de MMDB autorizadas o deja en blanco para usar archivos locales. Sin la base correspondiente se desconoce el país, ciudad o red."
+  },
+  "MainTitle": {
+    "One": "Título principal"
+  },
+  "ManageDevices": {
+    "One": "Administrar dispositivos"
+  },
+  "ManageDevicesDescription": {
+    "One": "Revise y conéctese a sus dispositivos"
+  },
+  "ManageItems": {
+    "One": "Gestionar"
+  },
+  "ManageNode": {
+    "One": "Gestionar nodo"
+  },
+  "ManageSignInMethods": {
+    "One": "Administrar su contraseña y proveedores de identidad conectados"
+  },
+  "ManagedIdDevices": {
+    "One": "Dispositivos de identificación asignados"
+  },
+  "ManagedIdDevicesNote": {
+    "One": "Utilice esto para otorgar dispositivos individuales fuera de los usuarios o grupos asignados."
+  },
+  "ManagedInstance": {
+    "One": "Caso manejado"
+  },
+  "ManagedLive": {
+    "One": "Nodos gestionados en línea"
+  },
+  "ManagedNode": {
+    "One": "Relé gestionado"
+  },
+  "ManagedPublicAddressBooks": {
+    "One": "Libros de direcciones compartidos asignados"
+  },
+  "ManagedPublicAddressBooksNote": {
+    "One": "Se pueden mantener entradas, etiquetas y reglas para compartir; los objetivos de acciones se limitan a usuarios y grupos gestionados."
+  },
+  "ManagedUserGroups": {
+    "One": "Grupos de usuarios asignados"
+  },
+  "ManagedUserGroupsNote": {
+    "One": "El administrador puede gestionar usuarios comunes en cada grupo y los dispositivos de propiedad de esos usuarios."
+  },
+  "ManagedUsers": {
+    "One": "Usuarios asignados"
+  },
+  "ManagedUsersNote": {
+    "One": "El administrador puede gestionar estos usuarios y sus dispositivos, pero no hereda sus libros de direcciones personales."
+  },
+  "ManagedYAML": {
+    "One": "Configuración del centro · YAML"
+  },
+  "ManualFields": {
+    "One": "Configuración manual"
+  },
+  "ManualOverride": {
+    "One": "Selección manual"
+  },
+  "ManualSetup": {
+    "One": "Introducir la clave manualmente"
+  },
+  "MarkdownSupported": {
+    "One": "El marcador es compatible. HTML inseguro se elimina antes de la visualización."
+  },
+  "MatchLimit": {
+    "One": "Reducir todas las sesiones más largas a"
+  },
+  "MatchReverse": {
+    "One": "Aplicar en ambos sentidos"
+  },
+  "MeasuredOrder": {
+    "One": "Orden sugerido (menor es mejor)"
+  },
+  "Memory": {
+    "One": "Memoria"
+  },
+  "Message": {
+    "One": "Mensaje"
+  },
+  "MinuteUnit": {
+    "One": "min"
+  },
+  "Minutes": {
+    "One": "{param} minuto",
+    "Other": "{param} minutos"
+  },
+  "MinutesAgo": {
+    "One": "Hace {param} minuto",
+    "Other": "Hace {param} minutos"
+  },
+  "MinutesLess": {
+    "One": "Menos de {param} minuto",
+    "Other": "Menos de {param} minutos"
+  },
+  "MixedConnection": {
+    "One": "Mixta"
+  },
+  "MonthlyDay": {
+    "One": "Se reinicia el día {day} de cada mes"
+  },
+  "Months": {
+    "One": "{param} mes",
+    "Other": "{param} meses"
+  },
+  "MonthsAgo": {
+    "One": "Hace {param} mes",
+    "Other": "Hace {param} meses"
+  },
+  "More": {
+    "One": "Más"
+  },
+  "MoreActions": {
+    "One": "Más"
+  },
+  "MoreEvents": {
+    "One": "Ver más eventos"
+  },
+  "MoreFields": {
+    "One": "Mostrar más columnas"
+  },
+  "MoveDown": {
+    "One": "Bajar"
+  },
+  "MoveUp": {
+    "One": "Subir"
+  },
+  "My": {
+    "One": "Mi"
+  },
+  "MyAddressBook": {
+    "One": "Mi libreta de direcciones"
+  },
+  "MyAddressBookTips": {
+    "One": "La libreta predeterminada no se puede renombrar ni eliminar."
+  },
+  "MyPeer": {
+    "One": "Mis dispositivos"
+  },
+  "MySide": {
+    "One": "Mi dispositivo"
+  },
+  "Name": {
+    "One": "Nombre"
+  },
+  "Native": {
+    "One": "Nativo"
+  },
+  "Nav0": {
+    "One": "Espacio de trabajo"
+  },
+  "Nav1": {
+    "One": "Todas las funciones"
+  },
+  "Nav10": {
+    "One": "Libretas de direcciones"
+  },
+  "Nav11": {
+    "One": "Entradas, etiquetas y uso compartido"
+  },
+  "Nav12": {
+    "One": "Mi actividad"
+  },
+  "Nav13": {
+    "One": "Conexiones remotas e inicios de sesión"
+  },
+  "Nav14": {
+    "One": "Acerca del servicio"
+  },
+  "Nav15": {
+    "One": "Configuración de acceso y versiones"
+  },
+  "Nav16": {
+    "One": "Gestión del equipo"
+  },
+  "Nav17": {
+    "One": "Resumen de gestión"
+  },
+  "Nav18": {
+    "One": "Equipo y tareas pendientes"
+  },
+  "Nav19": {
+    "One": "Usuarios y grupos"
+  },
+  "Nav2": {
+    "One": "Superadministrador"
+  },
+  "Nav20": {
+    "One": "Miembros, grupos y ámbito de gestión"
+  },
+  "Nav21": {
+    "One": "Dispositivos gestionados"
+  },
+  "Nav22": {
+    "One": "Propietarios y grupos de dispositivos"
+  },
+  "Nav23": {
+    "One": "Libretas compartidas"
+  },
+  "Nav24": {
+    "One": "Propietarios, entradas y permisos"
+  },
+  "Nav25": {
+    "One": "Registros de auditoría"
+  },
+  "Nav26": {
+    "One": "Inicios de sesión, conexiones y transferencias"
+  },
+  "Nav27": {
+    "One": "Gestión de servicios"
+  },
+  "Nav28": {
+    "One": "Estado de servicios"
+  },
+  "Nav29": {
+    "One": "Estado y comprobaciones del despliegue"
+  },
+  "Nav3": {
+    "One": "Superadministrador · 22 funciones"
+  },
+  "Nav30": {
+    "One": "Relés"
+  },
+  "Nav31": {
+    "One": "Vinculación, tráfico y actualizaciones graduales"
+  },
+  "Nav32": {
+    "One": "Rutas por región"
+  },
+  "Nav33": {
+    "One": "Reglas y vista previa de rutas"
+  },
+  "Nav34": {
+    "One": "Registro de operaciones"
+  },
+  "Nav35": {
+    "One": "Alertas, registros y acciones"
+  },
+  "Nav36": {
+    "One": "Ajustes del centro"
+  },
+  "Nav37": {
+    "One": "Comprobaciones, cambios e historial"
+  },
+  "Nav38": {
+    "One": "Ajustes de plataforma"
+  },
+  "Nav39": {
+    "One": "Inicio de sesión y registro"
+  },
+  "Nav4": {
+    "One": "Cuenta y seguridad"
+  },
+  "Nav40": {
+    "One": "Métodos de acceso y políticas de cuenta"
+  },
+  "Nav41": {
+    "One": "Duración de las sesiones"
+  },
+  "Nav42": {
+    "One": "Duración máxima y por cliente"
+  },
+  "Nav43": {
+    "One": "Historial y registros"
+  },
+  "Nav44": {
+    "One": "Conservación y rotación de registros"
+  },
+  "Nav45": {
+    "One": "Acceso de clientes"
+  },
+  "Nav46": {
+    "One": "Direcciones, puertos y acceso web"
+  },
+  "Nav47": {
+    "One": "Contenido del sitio"
+  },
+  "Nav48": {
+    "One": "Marca, avisos e idioma predeterminado"
+  },
+  "Nav49": {
+    "One": "Geolocalización de IP"
+  },
+  "Nav5": {
+    "One": "Mi espacio"
+  },
+  "Nav50": {
+    "One": "Bases de datos y actualización programada"
+  },
+  "Nav51": {
+    "One": "Despliegue y servicios"
+  },
+  "Nav52": {
+    "One": "Activación de servicios y estado de los ajustes"
+  },
+  "Nav53": {
+    "One": "Gestión"
+  },
+  "Nav54": {
+    "One": "Equipos"
+  },
+  "Nav55": {
+    "One": "Relés"
+  },
+  "Nav56": {
+    "One": "Más"
+  },
+  "Nav57": {
+    "One": "Perfil"
+  },
+  "Nav58": {
+    "One": "Cambiar tema"
+  },
+  "Nav59": {
+    "One": "Cerrar sesión"
+  },
+  "Nav6": {
+    "One": "Mi resumen"
+  },
+  "Nav7": {
+    "One": "Dispositivos habituales y actividad reciente"
+  },
+  "Nav8": {
+    "One": "Mis dispositivos"
+  },
+  "Nav9": {
+    "One": "Ver dispositivos y conectarse"
+  },
+  "NavShortBooks": {
+    "One": "Libretas"
+  },
+  "NavShortHome": {
+    "One": "Inicio"
+  },
+  "NavShortManaged": {
+    "One": "Equipos"
+  },
+  "NavShortPeople": {
+    "One": "Usuarios"
+  },
+  "NeedsAttention": {
+    "One": "Requiere atención"
+  },
+  "NetworkFailure": {
+    "One": "No se pudo conectar al servidor. Compruebe la red y vuelva a intentarlo."
+  },
+  "NetworkProvider": {
+    "One": "Red / proveedor"
+  },
+  "NeverCleanup": {
+    "One": "No limpiar"
+  },
+  "NewNode": {
+    "One": "Añadir relé"
+  },
+  "NewPassword": {
+    "One": "Nueva contraseña"
+  },
+  "NewPasswordEqualOldPassword": {
+    "One": "La nueva contraseña no puede ser igual a la antigua"
+  },
+  "NewerValue": {
+    "One": "La configuración ha cambiado. Revisa los valores actuales antes de guardar."
+  },
+  "NextStep": {
+    "One": "Siguiente"
+  },
+  "Nickname": {
+    "One": "Apodo"
+  },
+  "NoAnnouncements": {
+    "One": "No se ha publicado ningún anuncio."
+  },
+  "NoBind": {
+    "One": "No está vinculado"
+  },
+  "NoDataSource": {
+    "One": "Sin conexión"
+  },
+  "NoDevicesYet": {
+    "One": "Aún no hay dispositivos."
+  },
+  "NoIdentityProviders": {
+    "One": "No se configuran proveedores externos de identidad."
+  },
+  "NoIssues": {
+    "One": "No hay problemas pendientes"
+  },
+  "NoLinkChanges": {
+    "One": "Comprobación correcta. Sin cambios."
+  },
+  "NoLinkedDevices": {
+    "One": "Inicia sesión en el cliente con esta cuenta para ver tus dispositivos aquí."
+  },
+  "NoLogsAvailable": {
+    "One": "No hay líneas de registro disponibles para esta fuente"
+  },
+  "NoProbeHistory": {
+    "One": "No se han registrado sondeos de relés estáticos desde el inicio."
+  },
+  "NoQualityCandidateAlert": {
+    "One": "No hay relés para seleccionar por calidad"
+  },
+  "NoQualityCandidateAlertHelp": {
+    "One": "Se pueden aplicar reglas alternativas. Revisa los modos de conexión, las pruebas y la última carga comunicada por cada relé."
+  },
+  "NoRelayNodesConfigured": {
+    "One": "Este despliegue no publica un nodo de retransmisión dedicado"
+  },
+  "NoServerInstancesConfigured": {
+    "One": "No hay instancias del servidor configuradas"
+  },
+  "NoSpareHint": {
+    "One": "Mantenga otro repetidor disponible con capacidad libre para esta ruta."
+  },
+  "NoStarryInstance": {
+    "One": "No hay instancia Starry disponible está configurada"
+  },
+  "NoStaticNodes": {
+    "One": "Añada un relé estático en relay_servers."
+  },
+  "NoVisibleStarryInstances": {
+    "One": "No hay detalles de instancia Starry disponibles para esta cuenta"
+  },
+  "NodeActivated": {
+    "One": "Verificación correcta, relé activo"
+  },
+  "NodeHeartbeat": {
+    "One": "Señal del nodo"
+  },
+  "NodeHint": {
+    "One": "Indica la IP pública o el dominio del relé. Durante la instalación en ese servidor, introduce la URL del panel y el código de emparejamiento."
+  },
+  "NodeHint2": {
+    "One": "El relé de escritorio y las métricas de tráfico ya están incluidos. Para los navegadores, activa la conexión web e introduce la dirección WSS. Las demás funciones son opcionales."
+  },
+  "NodeHint3": {
+    "One": "El código es válido durante 15 minutos. Termina la instalación en el servidor de retransmisión y vuelve aquí para ver los resultados."
+  },
+  "NodeIdentifier": {
+    "One": "ID del nodo"
+  },
+  "NodeLiveRate": {
+    "One": "Ancho de banda actual"
+  },
+  "NodeManagement": {
+    "One": "Gestionar nodo"
+  },
+  "NodePaired": {
+    "One": "Vinculado, comprobando funciones"
+  },
+  "NodePairing": {
+    "One": "Vinculación del nodo"
+  },
+  "NodeStep1": {
+    "One": "Introducir dirección"
+  },
+  "NodeStep2": {
+    "One": "Elegir funciones"
+  },
+  "NodeStep3": {
+    "One": "Confirmar y vincular"
+  },
+  "NonBindingSimulation": {
+    "One": "Vista previa de la ruta"
+  },
+  "NonBindingSimulationHelp": {
+    "One": "La vista previa usa los ajustes actuales. El relé elegido puede variar según la carga y la disponibilidad."
+  },
+  "None": {
+    "One": "Ninguno"
+  },
+  "NotAvailable": {
+    "One": "No disponible"
+  },
+  "NotConfigured": {
+    "One": "Sin configurar"
+  },
+  "NotQualityCandidate": {
+    "One": "Sin evaluar"
+  },
+  "NoticePreview": {
+    "One": "Vista previa del anuncio"
+  },
+  "Num": {
+    "One": "Número"
+  },
+  "OIDCIssuer": {
+    "One": "URL del emisor"
+  },
+  "OIDCScopes": {
+    "One": "Permisos"
+  },
+  "OTPAuthURI": {
+    "One": "OTPAuth URI"
+  },
+  "OauthBind": {
+    "One": "Conectar OAuth"
+  },
+  "OauthBinding": {
+    "One": "¿Vincular esta cuenta?"
+  },
+  "OauthCloseNote": {
+    "One": "Si no fue autorizado por usted, cierre directamente la página"
+  },
+  "OauthLogin": {
+    "One": "Iniciar sesión con OAuth"
+  },
+  "OauthLogining": {
+    "One": "¿Permitir que este dispositivo inicie sesión?"
+  },
+  "OauthManage": {
+    "One": "Acceso externo"
+  },
+  "OffState": {
+    "One": "Desactivado"
+  },
+  "OfficialClientConfiguration": {
+    "One": "Configuración del cliente oficial"
+  },
+  "OfficialClientConfigurationRequired": {
+    "One": "El cliente original de RustDesk debe configurarse primero"
+  },
+  "OfficialClientConfigurationRequiredDescription": {
+    "One": "En el cliente estándar de RustDesk, introduce el servidor ID, el servidor API y la clave pública antes de iniciar sesión."
+  },
+  "OfficialFallback": {
+    "One": "derrocamiento oficial"
+  },
+  "OldPassword": {
+    "One": "Contraseña antigua"
+  },
+  "OnState": {
+    "One": "Activado"
+  },
+  "OncePassword": {
+    "One": "Contraseña de un solo uso"
+  },
+  "Op": {
+    "One": "Código del proveedor"
+  },
+  "OpenAddressBook": {
+    "One": "Libro de la dirección abierta"
+  },
+  "OpenAddressBookDescription": {
+    "One": "Organizar conexiones guardadas"
+  },
+  "OpenLogin": {
+    "One": "Accede a tu espacio"
+  },
+  "Operation": {
+    "One": "Operación"
+  },
+  "OperationConfirmed": {
+    "One": "El relé confirmó la acción"
+  },
+  "OperationFailed": {
+    "One": "La operación falló"
+  },
+  "OperationNonTerminal": {
+    "One": "La operación sigue siendo no definitiva; utilice su ID para continuar la investigación"
+  },
+  "OperationSucceededAcknowledged": {
+    "One": "La operación tuvo éxito y se recibió el reconocimiento por horas de ejecución"
+  },
+  "OperationSuccess": {
+    "One": "Operación exitosa"
+  },
+  "OperationSuccessAndCloseAfter3Seconds": {
+    "One": "Operación exitosa, cierre después de 3 segundos"
+  },
+  "OperatorContextPlaceholder": {
+    "One": "Se recomienda el contexto del operador"
+  },
+  "Optional, default is": {
+    "One": "Opcional; el defecto es"
+  },
+  "OptionalField": {
+    "One": "Opcional"
+  },
+  "Order": {
+    "One": "Orden"
+  },
+  "OrderRules": {
+    "One": "Orden de reglas"
+  },
+  "OrdinaryUser": {
+    "One": "Usuario"
+  },
+  "OriginsHelp": {
+    "One": "Usa orígenes HTTPS distintos para el cliente web y la API. Asocia cada nodo a su URL WSS."
+  },
+  "Os": {
+    "One": "Sistema operativo"
+  },
+  "OtherLogs": {
+    "One": "Monte los registros y configure log-sources. Para relés remotos, autorice la lectura y solicite los registros en la ficha del nodo."
+  },
+  "OtherRegions": {
+    "One": "Otras regiones"
+  },
+  "OtherSide": {
+    "One": "Otro dispositivo"
+  },
+  "OtherTargets": {
+    "One": "Relés para excepciones"
+  },
+  "Overview": {
+    "One": "Sinopsis"
+  },
+  "OverviewDescription": {
+    "One": "Consulta tus dispositivos, los últimos accesos y la seguridad de tu cuenta."
+  },
+  "Owner": {
+    "One": "Propietario"
+  },
+  "P2PCancelled": {
+    "One": "Pruebas canceladas tras la conexión directa"
+  },
+  "P2PCancelledHelp": {
+    "One": "Veces que se detuvo la prueba del relé preferido al establecer una conexión directa."
+  },
+  "PageNotFound": {
+    "One": "Esta página no se pudo encontrar"
+  },
+  "PageNotFoundDescription": {
+    "One": "La dirección puede haber cambiado, o su cuenta puede no tener acceso a ella."
+  },
+  "PageSize": {
+    "One": "Filas por página"
+  },
+  "PageUnit": {
+    "One": "página"
+  },
+  "PairInventory": {
+    "One": "Relés vinculados"
+  },
+  "PairShell": {
+    "One": "Ejecute cada bloque en Bash desde la carpeta del relé. Al ver pair.code, pegue el código y pulse Intro. La entrada queda oculta."
+  },
+  "ParamRequired": {
+    "One": "Completa el campo «{param}»"
+  },
+  "ParamsError": {
+    "One": "Parámetros inválidos"
+  },
+  "Password": {
+    "One": "Contraseña"
+  },
+  "PasswordByteLimit": {
+    "One": "Acorta la contraseña a un máximo de 128 bytes."
+  },
+  "PasswordChangeNote": {
+    "One": "Vuelve a iniciar sesión después de guardar."
+  },
+  "PasswordLengthInvalid": {
+    "One": "Usa de 12 a 128 caracteres"
+  },
+  "PasswordNotMatchConfirmPassword": {
+    "One": "La contraseña no coincide con la contraseña de confirmación"
+  },
+  "PasswordSecurityDescription": {
+    "One": "Actualizar la contraseña utilizada para este espacio de trabajo"
+  },
+  "PasswordType": {
+    "One": "Tipo de contraseña"
+  },
+  "PastAccount": {
+    "One": "Usuario eliminado"
+  },
+  "Path": {
+    "One": "Ruta"
+  },
+  "PathAdmission": {
+    "One": "Conexiones y admisión"
+  },
+  "PathDesktopDown": {
+    "One": "Relé nativo no disponible"
+  },
+  "PathWebDown": {
+    "One": "Relé web no disponible"
+  },
+  "PathWebMissing": {
+    "One": "Relé web sin configurar"
+  },
+  "PauseAssignments": {
+    "One": "Pausar nuevas sesiones"
   },
   "Peer": {
     "One": "Par",
     "Other": "Pares"
   },
-  "FromPeer": {
-    "One": "Desde el par"
+  "PeerManage": {
+    "One": "Dispositivos"
   },
-  "FromName": {
-    "One": "Desde el nombre"
+  "PendingFields": {
+    "One": "Cambios pendientes · {n}"
   },
-  "CloseTime": {
-    "One": "Hora de cierre"
+  "PendingSection": {
+    "One": "Guarda o descarta los cambios primero."
   },
-  "AuditFileLog": {
-    "One": "Registro de archivos"
+  "PeriodVolume": {
+    "One": "Tráfico del ciclo"
   },
-  "Common": {
-    "One": "Común"
+  "PersonalWorkspace": {
+    "One": "Mi espacio"
   },
-  "File": {
-    "One": "Archivo"
+  "PkceEnable": {
+    "One": "Habilitar PKCE"
   },
-  "Num": {
-    "One": "Número"
+  "PkceMethod": {
+    "One": "Método PKCE"
   },
-  "Ip": {
-    "One": "Ip"
+  "PlanID": {
+    "One": "ID del plan"
   },
-  "FileName": {
-    "One": "Nombre del archivo"
+  "PlanMissingOrExpired": {
+    "One": "El plan falta o expira; crear un nuevo plan"
   },
-  "FileInfo": {
-    "One": "Información del archivo"
+  "Platform": {
+    "One": "Plataforma"
   },
-  "Path": {
-    "One": "Ruta"
+  "PlatformIntro": {
+    "One": "Ajustes en todo el sitio. Guarde cada sección por separado."
   },
-  "IndexNum": {
-    "One": "Número de índice"
+  "PlatformSettings": {
+    "One": "Ajustes de plataforma"
   },
-  "ToRemote": {
-    "One": "A remoto"
+  "PlatformSettingsDescription": {
+    "One": "Gestione la duración de sesiones Kessoku y la retención de datos."
   },
-  "ToLocal": {
-    "One": "A local"
+  "Please upload csv file": {
+    "One": "Por favor, suba un archivo csv"
   },
-  "AddressBookName": {
-    "One": "Nombre de la libreta"
+  "PleaseInputNewPassword": {
+    "One": "Por favor, introduzca una nueva contraseña"
   },
-  "AddRule": {
-    "One": "Agregar regla"
+  "PleaseSelectData": {
+    "One": "Por favor, seleccione datos"
   },
-  "ShareRules": {
-    "One": "Reglas de compartición"
+  "Pointer": {
+    "One": "Ruta del parámetro"
   },
-  "Rule": {
-    "One": "Regla"
+  "PoolHint": {
+    "One": "Indica el servidor y el puerto. Vincula los nodos gestionados en Relés."
+  },
+  "PossibleAdaptiveFlow": {
+    "One": "Orden de las pruebas"
+  },
+  "PossibleExpansionCandidate": {
+    "One": "Relé alternativo"
+  },
+  "PreviewRoute": {
+    "One": "Vista previa de ruta"
+  },
+  "PreviousStep": {
+    "One": "Atrás."
+  },
+  "PrimaryAcceptedRatio": {
+    "One": "Uso del relé preferido"
+  },
+  "PrimaryAcceptedRatioHelp": {
+    "One": "Porcentaje de decisiones que usaron el relé preferido entre las selecciones directas y las pruebas ampliadas."
+  },
+  "Priority": {
+    "One": "Prioridad"
+  },
+  "PrivateNetwork": {
+    "One": "Red privada"
+  },
+  "ProbeDomain": {
+    "One": "WSS requiere un dominio del relé. Ajusta las URL de prueba en Avanzado."
+  },
+  "ProbeFailure": {
+    "One": "Prueba fallida"
+  },
+  "ProbeHint": {
+    "One": "Conectividad de los relés"
+  },
+  "ProbeProtocol": {
+    "One": "Sondeo"
+  },
+  "ProfileUpdated": {
+    "One": "Perfil actualizado"
+  },
+  "ProjectIdentity": {
+    "One": "Identidad del proyecto"
+  },
+  "ProjectIdentityDescription": {
+    "One": "El icono de aplicación se combina con KESSOKU a lo largo de la interfaz de gestión."
+  },
+  "Protocol": {
+    "One": "Protocolo"
+  },
+  "ProtocolHelp": {
+    "One": "Versión de la API entre Kessoku y el agente de Starry. Si no es compatible, se desactivan las acciones afectadas."
+  },
+  "PwdSwitch": {
+    "One": "Permitir inicio de sesión de contraseña"
+  },
+  "QualityAdaptive": {
+    "One": "Adaptativa"
+  },
+  "QualityCandidate": {
+    "One": "Incluido en la evaluación"
+  },
+  "QualityEager": {
+    "One": "Pruebas en paralelo"
+  },
+  "QualityProtocolVersion": {
+    "One": "Protocolo de prueba"
+  },
+  "QualityProtocolVersionHelp": {
+    "One": "Versión del protocolo que usa Starry para evaluar los relés."
+  },
+  "QuickAccess": {
+    "One": "Acceso rápido"
+  },
+  "QuickSetup": {
+    "One": "Configuración rápida"
+  },
+  "QuotaReached": {
+    "One": "Se alcanzó la cuota de tráfico"
   },
   "Read": {
     "One": "Leer"
   },
+  "ReadAudit": {
+    "One": "Ver registros de auditoría"
+  },
+  "ReadCapabilities": {
+    "One": "Ver funciones del Agent"
+  },
+  "ReadConfig": {
+    "One": "Ver configuración del centro"
+  },
+  "ReadFailed": {
+    "One": "No se pudieron cargar los datos. Inténtalo de nuevo."
+  },
+  "ReadHealth": {
+    "One": "Ver estado del servicio"
+  },
+  "ReadHistory": {
+    "One": "Ver historial de configuración"
+  },
+  "ReadInstances": {
+    "One": "Ver instancias"
+  },
+  "ReadLogs": {
+    "One": "Leer registros"
+  },
+  "ReadOnlyMode": {
+    "One": "Solo lectura"
+  },
+  "ReadOperation": {
+    "One": "Ver progreso de la operación"
+  },
+  "ReadRelays": {
+    "One": "Ver repetidores"
+  },
+  "ReadSchema": {
+    "One": "Ver definiciones de ajustes"
+  },
+  "ReadSources": {
+    "One": "Ver fuentes de registros"
+  },
   "ReadWrite": {
     "One": "Leer y escribir"
   },
-  "FullControl": {
-    "One": "Control total"
+  "Ready": {
+    "One": "Listo"
   },
-  "ShareTo": {
-    "One": "Compartir con"
+  "ReadyCheck": {
+    "One": "Listo"
   },
-  "MyAddressBook": {
-    "One": "Mi libreta de direcciones"
+  "ReadyHelp": {
+    "One": "Muestra si Kessoku puede llegar al agente de control Starry, el agente puede llegar al puerto local de control HBBS y la configuración activa cargada con éxito. Los cambios falsos medios de configuración deben detenerse hasta que se resuelva el error reportado."
   },
-  "AddressBook": {
-    "One": "Libreta de direcciones"
+  "Receiver": {
+    "One": "Dispositivo de destino"
   },
-  "AddressBookNameManage": {
-    "One": "Nombre de la libreta"
+  "RecentBook": {
+    "One": "Conexiones recientes"
   },
-  "MyAddressBookTips": {
-    "One": "\"Mi libreta de direcciones\" es la predeterminada del sistema, no puede ser modificada ni eliminada."
+  "RecentDevices": {
+    "One": "Dispositivos recientes"
   },
-  "LastOnlineIp": {
-    "One": "Última IP en línea"
+  "RecentExplain": {
+    "One": "RustDesk muestra los últimos 50 dispositivos a los que te conectaste en una libreta de solo lectura. Solo sincroniza los ID y tus alias. Si desactivas esta opción, la libreta desaparece al actualizar y se conserva el historial aquí."
   },
-  "OldPassword": {
-    "One": "Contraseña antigua"
+  "RecentSignIns": {
+    "One": "Inicios de sesión recientes"
   },
-  "NewPasswordEqualOldPassword": {
-    "One": "La nueva contraseña no puede ser igual a la antigua"
+  "RecentSync": {
+    "One": "Sincronizar conexiones recientes entre dispositivos"
   },
-  "NewPassword": {
-    "One": "Nueva contraseña"
+  "RecentVolume": {
+    "One": "Tráfico total de los últimos 30 días"
   },
-  "ConfirmPassword": {
-    "One": "Confirmar contraseña"
+  "Recheck": {
+    "One": "Mira otra vez."
   },
-  "PasswordNotMatchConfirmPassword": {
-    "One": "La contraseña no coincide con la contraseña de confirmación"
-  },
-  "ToLogin": {
-    "One": "Iniciar sesión"
-  },
-  "UserToken": {
-    "One": "Token del usuario"
-  },
-  "MyPeer": {
-    "One": "Mis pares"
-  },
-  "BatchAddToAB": {
-    "One": "Agregar en bloque a la libreta de direcciones"
-  },
-  "BatchEditTags": {
-    "One": "Editar etiquetas en bloque"
-  },
-  "User": {
-    "One": "Usuario"
-  },
-  "ShareRecord": {
-    "One": "Registro de compartición"
-  },
-  "Second": {
-    "One": "Segundo"
-  },
-  "Captcha": {
-    "One": "Captcha"
-  },
-  "ServerControl": {
-    "One": "Control del servidor"
-  },
-  "Simple": {
-    "One": "Simple"
-  },
-  "Advanced": {
-    "One": "Avanzado"
-  },
-  "Available": {
-    "One": "Disponible"
-  },
-  "NotAvailable": {
-    "One": "No disponible"
+  "RedirectUrl": {
+    "One": "URL de retorno"
   },
   "Refresh": {
     "One": "Actualizar"
   },
+  "RefreshCaptcha": {
+    "One": "Código de verificación de referencia"
+  },
+  "RefreshOnStart": {
+    "One": "Actualizar al iniciar"
+  },
+  "RegApproval": {
+    "One": "Exigir aprobación para las cuentas nuevas"
+  },
+  "RegChallenge": {
+    "One": "El registro requiere una dirección de correo."
+  },
+  "RegOpen": {
+    "One": "Permitir el registro"
+  },
+  "RegUnavailable": {
+    "One": "El registro está cerrado"
+  },
+  "Register": {
+    "One": "Registrarse"
+  },
+  "Relay": {
+    "One": "Relé"
+  },
+  "RelayAutomatic": {
+    "One": "El código QR mantiene la selección automática. Usa el nodo fijo solo en dispositivos que lo requieran."
+  },
+  "RelayCapability": {
+    "One": "Funciones del relé"
+  },
+  "RelayCount": {
+    "One": "Relés"
+  },
+  "RelayInventory": {
+    "One": "Lista de relés"
+  },
+  "RelayLeaveBlankHelp": {
+    "One": "El servidor ID elegirá automáticamente un transporte Relay compatible."
+  },
+  "RelayNodeStatus": {
+    "One": "Nodos Relay y protocolos"
+  },
+  "RelayNodeStatusHelp": {
+    "One": "Consulte Native, WSS y versiones abajo sin introducir puertos."
+  },
+  "RelayQualityAcceptScoreHelp": {
+    "One": "Se elige el relé preferido si alcanza esta puntuación y cumple el límite de pérdida de paquetes."
+  },
+  "RelayQualityControl": {
+    "One": "Calidad de conexión de los relés"
+  },
+  "RelayQualityDisabledFlow": {
+    "One": "La puntuación de relés está desactivada. Se aplican las reglas de reserva."
+  },
+  "RelayQualityLossGateHelp": {
+    "One": "La tasa máxima de pérdida de paquetes primarios, en los puntos base, permite la aceptación primaria. Excediendo puede desencadenar la expansión incluso cuando la puntuación agregada pasa."
+  },
+  "RelayQualityP2PGraceHelp": {
+    "One": "Si la conexión directa se establece en este plazo, el modo adaptativo omite las pruebas de relés."
+  },
+  "RelayQualityPrimarySamplesHelp": {
+    "One": "En modo adaptativo se prueba primero el relé preferido. El resultado determina si se prueban otros."
+  },
+  "RelayQualityStrategyHelp": {
+    "One": "El modo adaptativo prueba primero el relé preferido y luego otros si es necesario. El modo paralelo prueba todos los candidatos a la vez."
+  },
+  "RelayQualityUnsupported": {
+    "One": "Este centro no puede medir la calidad de los relés"
+  },
+  "RelayQualityUnsupportedHelp": {
+    "One": "Puedes consultar la lista de relés. Las puntuaciones y los resultados de las pruebas no están disponibles."
+  },
+  "RelaySelectionHelp": {
+    "One": "Normalmente deje vacío el servidor de retransmisión. Si lo indica manualmente, ambos dispositivos deben usar el mismo nodo Relay."
+  },
+  "RelayServer": {
+    "One": "Servidor de retransmisión"
+  },
+  "RelayTelemetryStaleAlert": {
+    "One": "Relés con datos desactualizados: {count}"
+  },
+  "RelayTelemetryStaleAlertHelp": {
+    "One": "Comprueba cuándo informó cada relé por última vez. Se volverá a evaluar al recibir datos nuevos."
+  },
+  "RelayWSS": {
+    "One": "Nodos y direcciones WSS"
+  },
+  "RelaysAndSimulation": {
+    "One": "Calidad de conexión"
+  },
+  "ReloadRuntime": {
+    "One": "Recargar el tiempo de ejecución"
+  },
+  "Remark": {
+    "One": "Observación"
+  },
+  "RemoteDesktop": {
+    "One": "Escritorio remoto"
+  },
+  "RemoteDesktopOffline": {
+    "One": "El escritorio remoto está fuera de línea"
+  },
+  "RemoteHistory": {
+    "One": "Conexiones remotas"
+  },
+  "RemoteSide": {
+    "One": "Dispositivo remoto"
+  },
+  "Remove": {
+    "One": "Quitar"
+  },
+  "RenewBack": {
+    "One": "Revise centro y nodos. Revierta solo si falló la renovación y los certificados anteriores siguen vigentes."
+  },
+  "RenewImpact": {
+    "One": "La rotación de la CA y ambos certificados reinicia Agent y API. El acceso y la gestión se pausan. hbbs y hbbr siguen activos. Los clientes conservan sus ajustes."
+  },
+  "RenewPlan": {
+    "One": "Programe la tarea semanal en la carpeta Compose del host. Se renueva al quedar 90 días. Para certificados propios consulte al emisor."
+  },
+  "Renewal": {
+    "One": "Renovación de certificados internos"
+  },
+  "RepairInstall": {
+    "One": "Conserve el directorio de datos y arranque con el código nuevo. Tras vincular, vacíe el archivo y retire STARRY_FLEET_REPAIR."
+  },
+  "ReportLate": {
+    "One": "Informe tardío"
+  },
+  "RequestAccount": {
+    "One": "Para solicitar una cuenta, contacta con el administrador del sitio."
+  },
+  "RequestID": {
+    "One": "Solicitud de identificación"
+  },
+  "RequestUnavailable": {
+    "One": "Solicitud no disponible. Vuelve a intentarlo desde el dispositivo original."
+  },
+  "RequiredFeature": {
+    "One": "Obligatorio"
+  },
+  "ResetPassword": {
+    "One": "Restablecer contraseña"
+  },
+  "ResponsiveInterface": {
+    "One": "Interfaz responsable"
+  },
+  "ResponsiveInterfaceDescription": {
+    "One": "Los flujos de trabajo básicos se adaptan al espacio disponible sin cambiar el modelo de permiso."
+  },
+  "RestartRequired": {
+    "One": "Requerimientos de reinicio"
+  },
+  "RestoreAssignments": {
+    "One": "Reanudar nuevas sesiones"
+  },
+  "RestoreDefault": {
+    "One": "Restaurar los valores de despliegue"
+  },
+  "RestoreDefaults": {
+    "One": "Restaurar el contenido predeterminado"
+  },
+  "RestorePrevious": {
+    "One": "Restaurar versión anterior"
+  },
+  "RestoreValue": {
+    "One": "Descartar cambios"
+  },
+  "Result": {
+    "One": "Resultado"
+  },
+  "ResultsCount": {
+    "One": "Resultados: {n}"
+  },
+  "RetentionCleanupHelp": {
+    "One": "La limpieza es irreversible. Cumpla sus requisitos y haga copias de la base."
+  },
+  "RetentionZeroHelp": {
+    "One": "Use 0 para conservar los registros indefinidamente sin limpieza automática."
+  },
+  "ReviewLoginActivity": {
+    "One": "Revisar la actividad de inicio de sesión"
+  },
+  "ReviewLoginActivityDescription": {
+    "One": "Consultar el acceso a la cuenta reciente"
+  },
+  "ReviewUpdate": {
+    "One": "Revisar cambios"
+  },
+  "RevisionHistory": {
+    "One": "Historia de revisión"
+  },
+  "RevisionLabel": {
+    "One": "Versión"
+  },
+  "RevokeSessions": {
+    "One": "Sesiones de revocación"
+  },
+  "Revoked": {
+    "One": "Revocado"
+  },
+  "Risk": {
+    "One": "Riesgo"
+  },
+  "Role": {
+    "One": "Rol"
+  },
+  "RoleChange": {
+    "One": "¿Cambiar el papel de este usuario?"
+  },
+  "RollBusy": {
+    "One": "En mantenimiento o con una tarea pendiente"
+  },
+  "RollNotReady": {
+    "One": "Sin conexión, en drenaje o sin estado reciente"
+  },
+  "RollPermissions": {
+    "One": "Activa el drenaje de conexiones y las actualizaciones"
+  },
+  "Rollback": {
+    "One": "Revertir"
+  },
+  "RollbackToGeneration": {
+    "One": "Regreso a la generación {generation}"
+  },
+  "RolloutTab": {
+    "One": "Actualizaciones graduales"
+  },
+  "RouteBuilder": {
+    "One": "Asistente de reglas estáticas"
+  },
+  "RouteLeaseExpired": {
+    "One": "Autorización del nodo caducada"
+  },
+  "RouteMismatch": {
+    "One": "Conexión no disponible"
+  },
+  "RouteOnly": {
+    "One": "Único relé disponible"
+  },
+  "RouteRotation": {
+    "One": "Por turnos"
+  },
+  "RouteSaved": {
+    "One": "Enrutamiento actualizado"
+  },
+  "RouteTargets": {
+    "One": "Relés candidatos"
+  },
+  "RoutineActions": {
+    "One": "Acciones frecuentes"
+  },
+  "Rule": {
+    "One": "Regla"
+  },
+  "RulePreview": {
+    "One": "Vista previa de reglas"
+  },
+  "Rules": {
+    "One": "Reglas"
+  },
+  "RunRelay": {
+    "One": "Introducir el código e iniciar"
+  },
+  "RunSimulationForAdaptiveFlow": {
+    "One": "Introduce ambas IP para ver los relés posibles."
+  },
+  "Runtime": {
+    "One": "Hora de correr"
+  },
+  "RuntimeGenerationAcknowledged": {
+    "One": "Generación del tiempo de ejecución {generation} reconocida"
+  },
+  "RuntimeStateHelp": {
+    "One": "El estado de la configuración utilizada actualmente por HBBS. Active significa que se carga con éxito; el servicio degradado significa que está funcionando con una advertencia; error significa que la última configuración no puede ser activada."
+  },
+  "SameArea": {
+    "One": "Copiar A en B"
+  },
+  "SampleSource": {
+    "One": "Fuente de datos"
+  },
   "Save": {
     "One": "Guardar"
   },
-  "SendCustom": {
-    "One": "Enviar personalizado"
+  "SaveAccessScope": {
+    "One": "Guardar el alcance del acceso"
+  },
+  "SaveProfile": {
+    "One": "Guardar perfil"
+  },
+  "Saved": {
+    "One": "Guardado"
+  },
+  "SavedValues": {
+    "One": "Ajustes guardados"
+  },
+  "ScanToConfigure": {
+    "One": "Escanee para añadir el servidor"
+  },
+  "ScanToConfigureDescription": {
+    "One": "Use un cliente RustDesk compatible con el escaneo de configuración"
+  },
+  "Schema": {
+    "One": "Versión de formato"
+  },
+  "SchemaAuthHint": {
+    "One": "Si el despliegue exige iniciar sesión, mantenga la verificación obligatoria."
+  },
+  "SchemaDigest": {
+    "One": "Huella del esquema"
+  },
+  "SchemaDigestHelp": {
+    "One": "Digestión estable de la configuración JSON Schema utilizado para mantener los contratos UI y servidor alineados."
+  },
+  "SchemaFallbackHint": {
+    "One": "Estos relés solo se usan como reserva y no cuentan para el límite de candidatos."
+  },
+  "SchemaFastHint": {
+    "One": "El permiso temporal se emite tras autenticar la señalización segura y elegir un relé."
+  },
+  "SchemaFileHint": {
+    "One": "Ruta de solo lectura al último conjunto de claves válido."
+  },
+  "SchemaForm": {
+    "One": "Editor visual"
+  },
+  "SchemaHelp": {
+    "One": "La versión de formato del YAML de Starry. Determina qué campos se entienden y validan antes de la activación."
+  },
+  "SchemaKey_allocation_ttl_seconds": {
+    "One": "Vigencia de la asignación (s)"
+  },
+  "SchemaKey_allowed_origins": {
+    "One": "Orígenes permitidos"
+  },
+  "SchemaKey_asn": {
+    "One": "Red (ASN)"
+  },
+  "SchemaKey_audience": {
+    "One": "Destinatario"
+  },
+  "SchemaKey_authorization_ttl_seconds": {
+    "One": "Duración de la autorización (s)"
+  },
+  "SchemaKey_ca_file": {
+    "One": "Archivo del certificado CA"
+  },
+  "SchemaKey_cache_ttl_seconds": {
+    "One": "Duración de la caché (s)"
+  },
+  "SchemaKey_cert_file": {
+    "One": "Archivo del certificado"
+  },
+  "SchemaKey_city": {
+    "One": "Ciudad"
+  },
+  "SchemaKey_client_a": {
+    "One": "Dispositivo A"
+  },
+  "SchemaKey_client_b": {
+    "One": "Dispositivo B"
+  },
+  "SchemaKey_clock_skew_seconds": {
+    "One": "Desfase de reloj permitido (s)"
+  },
+  "SchemaKey_connection_auth": {
+    "One": "Autenticación de conexiones"
+  },
+  "SchemaKey_country": {
+    "One": "País o región"
+  },
+  "SchemaKey_download_timeout_seconds": {
+    "One": "Tiempo de espera de descarga (s)"
+  },
+  "SchemaKey_enabled": {
+    "One": "Activar"
+  },
+  "SchemaKey_endpoints": {
+    "One": "Direcciones que comprobar"
+  },
+  "SchemaKey_failure_threshold": {
+    "One": "Fallos seguidos para detectar un problema"
+  },
+  "SchemaKey_fast_compat_enabled": {
+    "One": "Activar FastCompat"
+  },
+  "SchemaKey_fast_mode": {
+    "One": "Modo rápido"
+  },
+  "SchemaKey_file": {
+    "One": "Archivo"
+  },
+  "SchemaKey_force_update": {
+    "One": "Forzar actualización"
+  },
+  "SchemaKey_geo": {
+    "One": "Enrutamiento regional"
+  },
+  "SchemaKey_handshake_timeout_ms": {
+    "One": "Tiempo de espera de negociación (ms)"
+  },
+  "SchemaKey_hysteresis_basis_points": {
+    "One": "Mejora mínima para cambiar (× 0.01%)"
+  },
+  "SchemaKey_idle_timeout_ms": {
+    "One": "Tiempo de inactividad (ms)"
+  },
+  "SchemaKey_interval_seconds": {
+    "One": "Intervalo de comprobación (s)"
+  },
+  "SchemaKey_introspection": {
+    "One": "Validación de tokens en línea"
+  },
+  "SchemaKey_issuer": {
+    "One": "Emisor"
+  },
+  "SchemaKey_jitter": {
+    "One": "Variación de latencia"
+  },
+  "SchemaKey_jitter_bad_ms": {
+    "One": "Umbral de fluctuación alta (ms)"
+  },
+  "SchemaKey_jwks": {
+    "One": "Claves de verificación (JWKS)"
+  },
+  "SchemaKey_keepalive_interval_ms": {
+    "One": "Intervalo de mantenimiento de conexión (ms)"
+  },
+  "SchemaKey_key_file": {
+    "One": "Archivo de clave privada"
+  },
+  "SchemaKey_legacy_fallback_relays": {
+    "One": "Relés de reserva"
+  },
+  "SchemaKey_load": {
+    "One": "Carga"
+  },
+  "SchemaKey_loss": {
+    "One": "Pérdida de paquetes"
+  },
+  "SchemaKey_match": {
+    "One": "Condiciones"
+  },
+  "SchemaKey_max_allocations": {
+    "One": "Límite de asignaciones"
+  },
+  "SchemaKey_max_bitrate_kbps": {
+    "One": "Tasa de bits máxima (kbit/s)"
+  },
+  "SchemaKey_max_cache_entries": {
+    "One": "Máximo de entradas en caché"
+  },
+  "SchemaKey_max_candidates": {
+    "One": "Límite de candidatos"
+  },
+  "SchemaKey_max_frame_bytes": {
+    "One": "Tamaño máximo de trama (B)"
+  },
+  "SchemaKey_max_sessions": {
+    "One": "Límite de sesiones"
+  },
+  "SchemaKey_max_sessions_per_effective_ip": {
+    "One": "Sesiones por IP de origen"
+  },
+  "SchemaKey_max_stale_seconds": {
+    "One": "Antigüedad máxima de datos caducados (s)"
+  },
+  "SchemaKey_max_telemetry_age_seconds": {
+    "One": "Vigencia de mediciones (s)"
+  },
+  "SchemaKey_max_token_bytes": {
+    "One": "Tamaño máximo del token (B)"
+  },
+  "SchemaKey_minimum_bytes": {
+    "One": "Tamaño mínimo del archivo (B)"
+  },
+  "SchemaKey_missing_report_penalty_basis_points": {
+    "One": "Penalización por informe ausente (× 0.01%)"
+  },
+  "SchemaKey_mmdb": {
+    "One": "Bases de geolocalización IP"
+  },
+  "SchemaKey_mode": {
+    "One": "Modo"
+  },
+  "SchemaKey_name": {
+    "One": "Nombre"
+  },
+  "SchemaKey_negative_cache_seconds": {
+    "One": "Caché de denegaciones (s)"
+  },
+  "SchemaKey_outbound_queue_capacity": {
+    "One": "Capacidad de la cola de envío"
+  },
+  "SchemaKey_p2p_probe_grace_ms": {
+    "One": "Espera de conexión directa (ms)"
+  },
+  "SchemaKey_path": {
+    "One": "Ruta del archivo"
+  },
+  "SchemaKey_positive_cache_seconds": {
+    "One": "Caché de autorizaciones (s)"
+  },
+  "SchemaKey_primary_accept_score": {
+    "One": "Puntuación mínima del nodo preferido (× 0.01%)"
+  },
+  "SchemaKey_primary_max_loss_basis_points": {
+    "One": "Pérdida máxima del nodo preferido (× 0.01%)"
+  },
+  "SchemaKey_primary_probe_samples": {
+    "One": "Pruebas del nodo preferido"
+  },
+  "SchemaKey_probe_interval_ms": {
+    "One": "Intervalo de pruebas (ms)"
+  },
+  "SchemaKey_probe_samples": {
+    "One": "Muestras por prueba"
+  },
+  "SchemaKey_probe_timeout_ms": {
+    "One": "Tiempo de espera de prueba (ms)"
+  },
+  "SchemaKey_refresh_interval_seconds": {
+    "One": "Intervalo de actualización (s)"
+  },
+  "SchemaKey_registration_rate_per_minute": {
+    "One": "Registros por minuto"
+  },
+  "SchemaKey_registration_timeout_ms": {
+    "One": "Tiempo de espera de registro (ms)"
+  },
+  "SchemaKey_relay": {
+    "One": "Relé"
+  },
+  "SchemaKey_relay_health": {
+    "One": "Comprobaciones de estado de relés"
+  },
+  "SchemaKey_relay_quality": {
+    "One": "Calidad y selección de relés"
+  },
+  "SchemaKey_relay_servers": {
+    "One": "Servidores de retransmisión"
+  },
+  "SchemaKey_relays": {
+    "One": "Relés candidatos"
+  },
+  "SchemaKey_report_timeout_ms": {
+    "One": "Tiempo de espera de informe (ms)"
+  },
+  "SchemaKey_required": {
+    "One": "Exigir verificación"
+  },
+  "SchemaKey_required_scope": {
+    "One": "Ámbito necesario"
+  },
+  "SchemaKey_rtt": {
+    "One": "Tiempo de ida y vuelta"
+  },
+  "SchemaKey_rtt_bad_ms": {
+    "One": "Umbral de latencia alta (ms)"
+  },
+  "SchemaKey_rules": {
+    "One": "Reglas de enrutamiento"
+  },
+  "SchemaKey_secure_tcp": {
+    "One": "TCP seguro"
+  },
+  "SchemaKey_server_name": {
+    "One": "Nombre del servidor"
+  },
+  "SchemaKey_strategy": {
+    "One": "Estrategia de selección"
+  },
+  "SchemaKey_success_threshold": {
+    "One": "Aciertos seguidos para recuperar"
+  },
+  "SchemaKey_symmetric": {
+    "One": "Coincidencia bidireccional"
+  },
+  "SchemaKey_telemetry_secret_file": {
+    "One": "Archivo de clave de telemetría"
+  },
+  "SchemaKey_timeout_ms": {
+    "One": "Tiempo de espera (ms)"
+  },
+  "SchemaKey_token_use": {
+    "One": "Uso del token"
+  },
+  "SchemaKey_trusted_proxies": {
+    "One": "Proxies de confianza"
+  },
+  "SchemaKey_update_interval_hours": {
+    "One": "Intervalo de actualización (h)"
+  },
+  "SchemaKey_update_on_start": {
+    "One": "Actualizar al iniciar"
+  },
+  "SchemaKey_url": {
+    "One": "URL"
+  },
+  "SchemaKey_version": {
+    "One": "Versión de configuración"
+  },
+  "SchemaKey_websocket_signal": {
+    "One": "Señalización WebSocket"
+  },
+  "SchemaKey_weights": {
+    "One": "Pesos de puntuación"
+  },
+  "SchemaOptadaptive": {
+    "One": "Adaptativo"
+  },
+  "SchemaOptaudit": {
+    "One": "Solo registro"
+  },
+  "SchemaOptauto": {
+    "One": "Automático"
+  },
+  "SchemaOpteager": {
+    "One": "Pruebas en paralelo"
+  },
+  "SchemaOptenforce": {
+    "One": "Verificación obligatoria"
+  },
+  "SchemaOptoff": {
+    "One": "Desactivado"
+  },
+  "SchemaPickSection": {
+    "One": "Grupo de ajustes"
+  },
+  "SchemaWeightHint": {
+    "One": "Los cuatro pesos deben sumar 10 000. Cada 100 puntos equivalen al 1 %."
+  },
+  "ScopeUnionDescription": {
+    "One": "Cada selección amplía el acceso. Los usuarios y grupos incluyen sus dispositivos. Selecciona aparte las libretas compartidas y otros dispositivos. Si dejas todo vacío, no habrá acceso al equipo."
+  },
+  "ScopeUnionNotice": {
+    "One": "¿Qué puede ver este administrador?"
+  },
+  "ScopedAdministrator": {
+    "One": "Administrador"
+  },
+  "SearchDevice": {
+    "One": "Nombre, alias o ID de dispositivo"
+  },
+  "SearchIdDevices": {
+    "One": "Búsqueda por ID, nombre de host o alias"
+  },
+  "SearchLogin": {
+    "One": "Dispositivo, plataforma o IP"
+  },
+  "SearchNow": {
+    "One": "Buscar"
+  },
+  "SearchPeers": {
+    "One": "ID de cualquiera de los equipos"
+  },
+  "SearchPublicAddressBooks": {
+    "One": "Buscar y seleccionar libros de direcciones compartidos"
+  },
+  "SearchSessions": {
+    "One": "ID del dispositivo o cliente"
+  },
+  "SearchUser": {
+    "One": "Usuario, nombre o correo"
+  },
+  "SearchUserGroups": {
+    "One": "Buscar y seleccionar grupos de usuarios"
+  },
+  "SearchUsers": {
+    "One": "Buscar y seleccionar usuarios comunes"
+  },
+  "Second": {
+    "One": "Segundo"
+  },
+  "SecondUnit": {
+    "One": "s"
+  },
+  "SecureAuto": {
+    "One": "Negociar TCP seguro"
+  },
+  "SecureHelp": {
+    "One": "Prefiere el cifrado cuando sea compatible. Mantiene TCP estándar."
+  },
+  "SecureManagementConsole": {
+    "One": "Consola de gestión segura"
+  },
+  "SelectInstance": {
+    "One": "Seleccione una instancia disponible"
+  },
+  "SelectLogSource": {
+    "One": "Seleccione una fuente de registro"
+  },
+  "SelectedCount": {
+    "One": "Selección: {n}"
+  },
+  "Selection": {
+    "One": "Ruta elegida"
   },
   "Send": {
     "One": "Enviar"
@@ -508,39 +4736,621 @@
   "SendCmd": {
     "One": "Enviar comando"
   },
-  "Result": {
-    "One": "Resultado"
+  "SendCustom": {
+    "One": "Enviar personalizado"
   },
-  "Drop file here or click to upload": {
-    "One": "Suelte el archivo aquí o haga clic para cargar"
+  "SeparateInstall": {
+    "One": "El despliegue integrado usa un manifiesto gestionado. Pruebe cambios de ruta o escritura en una copia y guarde el original."
   },
-  "Please upload csv file": {
-    "One": "Por favor, suba un archivo csv"
+  "ServerControl": {
+    "One": "Gestión de servicios"
   },
-  "Columns": {
-    "One": "Columnas"
+  "ServerControlDescription": {
+    "One": "Inspeccione la salud del tiempo de ejecución y gestiona con seguridad la configuración Starry tipod."
+  },
+  "ServerHealthAtAGlance": {
+    "One": "Salud del servidor y estado de relé a un vistazo"
+  },
+  "ServerInstanceNameFallback": {
+    "One": "Deje vacío para usar: {name}"
+  },
+  "ServerInstanceNames": {
+    "One": "Nombres de instancias del servidor"
+  },
+  "ServerInstanceNamesHelp": {
+    "One": "Solo cambia la etiqueta; ID, direcciones y autenticación permanecen iguales."
+  },
+  "ServerTime": {
+    "One": "Hora del servidor"
+  },
+  "ServiceActions": {
+    "One": "Mantenimiento del servicio"
+  },
+  "ServiceInformation": {
+    "One": "Información del servicio"
+  },
+  "ServiceTotals": {
+    "One": "Centros {centers} · Repetidores {relays}"
+  },
+  "SessionIdentifier": {
+    "One": "ID de sesión"
+  },
+  "SetupChecks": {
+    "One": "Comprobaciones del despliegue"
+  },
+  "SetupComplete": {
+    "One": "Controles básicos pasados"
+  },
+  "SetupTitle": {
+    "One": "Comprobaciones del despliegue"
+  },
+  "Severity": {
+    "One": "Gravedad"
+  },
+  "ShareRecord": {
+    "One": "Registro de compartición"
+  },
+  "ShareRules": {
+    "One": "Reglas de compartición"
+  },
+  "ShareTo": {
+    "One": "Compartir con"
+  },
+  "SharedBrandAssets": {
+    "One": "Activos de marca compartidos"
+  },
+  "SharedGroup": {
+    "One": "Grupo compartido"
+  },
+  "SharedGroupNote": {
+    "One": "Todos los usuarios pueden ver a los miembros del grupo y sus dispositivos"
+  },
+  "ShowDetails": {
+    "One": "Ver detalles"
+  },
+  "SidebarUsesAdminIcon": {
+    "One": "El espacio de trabajo y el inicio de sesión usan el logotipo del tema activo. Las pestañas del navegador usan el icono."
+  },
+  "SignInToContinue": {
+    "One": "Inicie sesión para abrir su espacio de trabajo de gestión."
+  },
+  "SignalHelp": {
+    "One": "Señalización para navegadores y clientes WSS."
+  },
+  "SignalSettings": {
+    "One": "Conexiones y señalización"
+  },
+  "SignedIn": {
+    "One": "Firmada"
+  },
+  "Simple": {
+    "One": "Simple"
+  },
+  "Simulate": {
+    "One": "Vista previa de la ruta"
+  },
+  "SingleUpgrade": {
+    "One": "Pause las admisiones y espere a que el nodo en línea no tenga sesiones. Tras actualizar, verifique la versión y reanude las admisiones."
+  },
+  "SiteLang": {
+    "One": "Idioma predeterminado"
+  },
+  "Size": {
+    "One": "Tamaño"
+  },
+  "SizeUnknown": {
+    "One": "Tamaño desconocido"
+  },
+  "SourceDigest": {
+    "One": "Fuente digest"
+  },
+  "SourceDigestHelp": {
+    "One": "Una huella SHA-256 del activo YAML. Kessoku la compara con el archivo en disco para detectar ediciones fuera de banda y evitar sobreescribir un cambio invisible."
+  },
+  "SsoSwitch": {
+    "One": "Inicio de sesión único en aplicaciones"
+  },
+  "StageTimeouts": {
+    "One": "Pruebas fuera de plazo"
+  },
+  "StageTimeoutsHelp": {
+    "One": "Fases de prueba que agotaron el tiempo sin obtener un resultado útil."
+  },
+  "Stale": {
+    "One": "Desactualizado"
+  },
+  "StaleReading": {
+    "One": "Datos obsoletos"
+  },
+  "StarryProjectIntroduction": {
+    "One": "Starry amplía RustDesk Server con selección de relés, gestión de servicios y acceso WebSocket."
+  },
+  "StarryRuntimeLevelUnavailable": {
+    "One": "Starry patch v1.2 no expone una operación segura de nivel de registro. Cambie RUST_LOG en configuración de implementación y reinicie durante una ventana de mantenimiento."
+  },
+  "StarryVersionHelp": {
+    "One": "Versión Starry del servidor de RustDesk reportada por esta instancia administrada."
+  },
+  "StartDate": {
+    "One": "Inicio"
+  },
+  "State": {
+    "One": "Estado"
+  },
+  "StaticAddressError": {
+    "One": "Comprueba el servidor, el puerto y los duplicados."
+  },
+  "StaticDependency": {
+    "One": "Esta dirección se usa para supervisión o rutas. Actualiza las referencias en Avanzado."
+  },
+  "StaticEntry": {
+    "One": "Asigne relés estáticos según las ciudades, continentes u operadores de ambos extremos."
+  },
+  "StaticHelp": {
+    "One": "Configurado en la central. Ver calidad de conexión."
+  },
+  "StaticPool": {
+    "One": "Relés fijos"
+  },
+  "StaticQualityOff": {
+    "One": "La evaluación de relés estáticos está desactivada. El enrutamiento regional de los gestionados es independiente."
+  },
+  "StaticQualityScope": {
+    "One": "Los contadores miden las sondas y alternativas de relés estáticos. Consulte el enrutamiento regional para los gestionados."
+  },
+  "StaticRelay": {
+    "One": "Relé estático"
+  },
+  "StaticScope": {
+    "One": "Solo relés fijos. Configura los nodos gestionados en rutas regionales. Cada extremo debe cumplir todas sus condiciones. Los campos vacíos no restringen."
+  },
+  "Status": {
+    "One": "Estado"
+  },
+  "StrategyHelp": {
+    "One": "Cómo se elige un nodo"
+  },
+  "Submit": {
+    "One": "Enviar"
+  },
+  "Subtitle": {
+    "One": "Subtítulo"
+  },
+  "Success": {
+    "One": "Éxito"
+  },
+  "SuperAdministrator": {
+    "One": "Super administrador"
+  },
+  "Supported": {
+    "One": "Compatible"
+  },
+  "SwapSides": {
+    "One": "Intercambiar dispositivos"
+  },
+  "System": {
+    "One": "Sistema"
+  },
+  "SystemManagement": {
+    "One": "Gestión de sistemas"
+  },
+  "SystemSettings": {
+    "One": "Ajustes del sistema"
+  },
+  "SystemSettingsDescription": {
+    "One": "Gestionar los anuncios del espacio de trabajo y las fuentes de datos operacionales para todo el despliegue."
+  },
+  "SystemTitle": {
+    "One": "Título del sistema"
+  },
+  "TCPTunnel": {
+    "One": "Túnel TCP"
+  },
+  "Tags": {
+    "One": "Etiquetas"
+  },
+  "TagsManage": {
+    "One": "Etiquetas"
+  },
+  "TechDetails": {
+    "One": "Detalles técnicos"
+  },
+  "TelemetryFreshness": {
+    "One": "Estado de los datos"
+  },
+  "TemplateHint": {
+    "One": "Descargue la plantilla y defina KESSOKU_URL en .env antes de iniciar."
+  },
+  "Terminal": {
+    "One": "Terminal"
+  },
+  "ThemeAdaptation": {
+    "One": "Adaptación al tema"
+  },
+  "ThemeAdaptationDescription": {
+    "One": "El arte dedicado se selecciona automáticamente para cada tema de interfaz."
+  },
+  "ThirdName": {
+    "One": "Nombre tercero"
+  },
+  "Time": {
+    "One": "Hora"
+  },
+  "Timeout": {
+    "One": "Tiempo de espera agotado"
+  },
+  "To": {
+    "One": "a"
+  },
+  "ToBind": {
+    "One": "Vincular"
+  },
+  "ToLocal": {
+    "One": "A local"
+  },
+  "ToLogin": {
+    "One": "Iniciar sesión"
+  },
+  "ToRemote": {
+    "One": "A remoto"
+  },
+  "ToggleNavigation": {
+    "One": "Mostrar u ocultar el menú"
+  },
+  "Token": {
+    "One": "Token"
+  },
+  "TotalUsers": {
+    "One": "Usuarios"
+  },
+  "TrafficScope": {
+    "One": "Relés gestionados · Enviado y recibido"
+  },
+  "TransferDirection": {
+    "One": "Dirección de transferencia"
+  },
+  "Transport": {
+    "One": "Transporte"
+  },
+  "TransportEligibility": {
+    "One": "Conexión admitida"
+  },
+  "TwoEndRule": {
+    "One": "Se aplica la primera regla que coincida con cualquiera de las dos regiones."
+  },
+  "TwoFactorAuthentication": {
+    "One": "Verificación en dos pasos"
+  },
+  "TwoFactorChangedRelogin": {
+    "One": "Cambio de configuración de seguridad, por favor ingrese de nuevo."
+  },
+  "TwoFactorDisabledDescription": {
+    "One": "Agregue un autenticador TOTP para proteger el registro de contraseña."
+  },
+  "TwoFactorEnabledDescription": {
+    "One": "Se requiere un autenticador TOTP para el registro de contraseñas."
+  },
+  "TwoFactorReauthentication": {
+    "One": "Confirme su contraseña actual antes de generar un secreto autenticador. Las cuentas sin contraseña del proveedor de identidad pueden continuar sin entrar en una."
+  },
+  "TwoFactorRequired": {
+    "One": "Se requiere autenticación de dos factores"
+  },
+  "TwoFactorSetupNotice": {
+    "One": "Agregue este secreto a su autenticador, luego introduzca su código actual de seis dígitos. Todas las sesiones serán revocadas después del cambio."
+  },
+  "Type": {
+    "One": "Tipo"
+  },
+  "TypedStarryControlAPI": {
+    "One": "API de control Starry Tipod"
+  },
+  "TypedStarryControlDescription": {
+    "One": "Sólo los DTOs versionados son enviados a instancias de propiedad del despliegue. Relleno, comando arbitrario, URL, ruta y la entrada Docker-socket nunca se aceptan."
+  },
+  "UnBind": {
+    "One": "Desvincular"
+  },
+  "UnifiedDeviceManagement": {
+    "One": "Gestión unificada del dispositivo y el libro de direcciones"
+  },
+  "UnitPackage": {
+    "One": "Para el inicio directo use ./approved. Con systemd, permita al servicio leer y ejecutar en /opt/starry-relay/approved."
+  },
+  "Unknown": {
+    "One": "Desconocido"
+  },
+  "UnknownType": {
+    "One": "Tipo desconocido"
+  },
+  "Unsupported": {
+    "One": "No compatible"
+  },
+  "Update": {
+    "One": "Actualizar"
+  },
+  "UpdateNow": {
+    "One": "Actualizar ahora"
+  },
+  "UpdatedAt": {
+    "One": "Actualizado en"
+  },
+  "UpgradeChoice": {
+    "One": "Si Watchtower actualiza la imagen, deje sin marcar la actualización remota. Activarla permite pausar admisiones y exige preparar paquetes en el servidor."
+  },
+  "UploadImage": {
+    "One": "Subir la imagen"
+  },
+  "UploadLimit": {
+    "One": "Se alcanzó el límite de archivos"
+  },
+  "UpstreamVersion": {
+    "One": "Versión de actualización"
+  },
+  "UseAutomatic": {
+    "One": "Automático"
+  },
+  "UseDefault": {
+    "One": "Uso predeterminado"
+  },
+  "UseNativeKey": {
+    "One": "Usar la clave de la app"
+  },
+  "User": {
+    "One": "Usuario"
+  },
+  "UserAdd": {
+    "One": "Añadir usuario"
+  },
+  "UserAddressBook": {
+    "One": "Libreta de direcciones de usuario"
+  },
+  "UserEdit": {
+    "One": "Editar usuario"
+  },
+  "UserManage": {
+    "One": "Usuarios"
+  },
+  "UserTags": {
+    "One": "Etiquetas de usuario"
+  },
+  "UserToken": {
+    "One": "Sesiones de inicio de sesión"
+  },
+  "UserTokenRetention": {
+    "One": "Historial de sesiones"
+  },
+  "UserTokenRetentionHelp": {
+    "One": "Cuenta tras vencer o revocar; nunca elimina sesiones activas."
+  },
+  "Userinfo": {
+    "One": "Información del usuario"
+  },
+  "Username": {
+    "One": "Nombre de usuario"
+  },
+  "UsernameRange": {
+    "One": "El nombre debe tener de 2 a 32 caracteres"
+  },
+  "UsersDN": {
+    "One": "Base de búsqueda de usuarios"
+  },
+  "Uuid": {
+    "One": "UUID"
+  },
+  "Valid": {
+    "One": "Válido"
+  },
+  "Validate": {
+    "One": "Validar"
+  },
+  "ValidateConfig": {
+    "One": "Validar configuración"
+  },
+  "Validation": {
+    "One": "Resultado de la validación"
+  },
+  "ValidationPassed": {
+    "One": "El centro ha validado la configuración."
+  },
+  "Verifier": {
+    "One": "Verificador"
+  },
+  "VerifierHelp": {
+    "One": "Si Starry carga con éxito las claves de firma de Kessoku confiables y puede verificar los tokens de conexión. Se requiere salud/online antes de cambiar para hacer cumplir el modo."
+  },
+  "VerifyLogin": {
+    "One": "Mantén disponible al menos un método de acceso."
+  },
+  "VerifyWrites": {
+    "One": "Reinicie Agent y Kessoku y compruebe los permisos. Validar y previsualizar no aplica el borrador."
+  },
+  "Version": {
+    "One": "Versión"
+  },
+  "VersionNotReported": {
+    "One": "No not reported by this Relay"
+  },
+  "View": {
+    "One": "Ver"
+  },
+  "ViewCamera": {
+    "One": "Ver cámara"
+  },
+  "ViewChecks": {
+    "One": "Ver comprobaciones"
+  },
+  "ViewDetails": {
+    "One": "Ver detalles"
+  },
+  "ViewRelayNodeStatus": {
+    "One": "Ver nodos"
+  },
+  "WSSLatency": {
+    "One": "Latencia WSS (ms)"
+  },
+  "WaitingState": {
+    "One": "Pendiente"
+  },
+  "WarnState": {
+    "One": "Requiere atención"
+  },
+  "WebChallenge": {
+    "One": "Código visual al iniciar sesión y registrarse"
+  },
+  "WebChallengeHint": {
+    "One": "Se piden los dígitos al entrar por contraseña y registrarse en la web. El límite de intentos fallidos sigue activo al desactivar esta opción."
+  },
+  "WebClientBackground": {
+    "One": "Fondo del cliente web"
+  },
+  "WebClientBrand": {
+    "One": "Cliente web"
+  },
+  "WebClientIcon": {
+    "One": "Icono de cliente web"
+  },
+  "WebClientLogo": {
+    "One": "Logotipo del cliente web"
+  },
+  "WebEntry": {
+    "One": "Web"
+  },
+  "WebKey": {
+    "One": "Clave pública del cliente web"
+  },
+  "WebLoginValidity": {
+    "One": "Inicio web API"
+  },
+  "WebLoginValidityHelp": {
+    "One": "Se aplica al panel y a sesiones WebClient."
+  },
+  "WebOpenFailed": {
+    "One": "La ventana del cliente web se ha cerrado o no responde. Abre el cliente web por separado y comprueba que se carga antes de volver a intentarlo."
+  },
+  "WebProbeSummary": {
+    "One": "WSS disponibles / configurados"
+  },
+  "Weeks": {
+    "One": "{param} semana",
+    "Other": "{param} semanas"
+  },
+  "WeightHelp": {
+    "One": "Solo para reparto ponderado. Entero de 1 a 100, por defecto 1. El peso 2 recibe el doble de pares que el 1, aproximadamente. El tráfico varía."
+  },
+  "WelcomeBack": {
+    "One": "Bienvenido de nuevo"
+  },
+  "WelcomeToKessoku": {
+    "One": "Gestione cada conexión remota con claridad"
+  },
+  "WorkQuick": {
+    "One": "Medidas rápidas"
+  },
+  "WorkerApproved": {
+    "One": "Proceso gestionado por Kessoku"
+  },
+  "WorkerExternal": {
+    "One": "Imagen gestionada externamente"
+  },
+  "WorkerFiles": {
+    "One": "En cada nodo Linux, coloque el ejecutable compatible y approved.json en approved/. Conserve las versiones actual y de recuperación. Solo root o el usuario del servicio debe poder escribir."
+  },
+  "WorkerLegacy": {
+    "One": "El repetidor anterior comprueba el paquete localmente"
+  },
+  "WorkerMethod": {
+    "One": "Método de actualización"
+  },
+  "WorkerPreflight": {
+    "One": "Verificando de nuevo el paquete de este repetidor"
+  },
+  "WorkerPrerequisites": {
+    "One": "¿Qué debo preparar para actualizar?"
+  },
+  "WorkerRecovery": {
+    "One": "Motivo de la última recuperación"
+  },
+  "WorkerRestored": {
+    "One": "Falló la actualización. La versión anterior vuelve a aceptar conexiones. Se omitieron los demás nodos."
+  },
+  "WorkerRollback": {
+    "One": "Comprobando la recuperación de la versión anterior"
+  },
+  "WorkerRunning": {
+    "One": "Versión activa de hbbr"
+  },
+  "WorkerSupervisor": {
+    "One": "Versión del supervisor"
+  },
+  "WorkerUpgrade": {
+    "One": "Actualizar los procesos hbbr uno a uno"
+  },
+  "WorkerWatchtower": {
+    "One": "Kessoku cambia al ejecutable hbbr aprobado localmente. Actualice la imagen y el supervisor por separado. La configuración generada excluye Watchtower. Revise las etiquetas existentes para evitar reinicios simultáneos."
+  },
+  "Workspace": {
+    "One": "Espacio de trabajo"
+  },
+  "WriteControlEnabled": {
+    "One": "Control de escritura habilitado"
+  },
+  "YAMLEditor": {
+    "One": "Editor YAML"
+  },
+  "YearsAgo": {
+    "One": "Hace {param} año",
+    "Other": "Hace {param} años"
   },
   "You can reference export file": {
     "One": "Puede hacer referencia al archivo de exportación"
   },
-  "GeoIPUpdateStarted": { "One": "La actualización de MMDB ha comenzado; se avisará al finalizar" },
-  "GeoIPUpdateInProgress": { "One": "Ya hay una actualización de MMDB en curso; se avisará al finalizar" },
-  "GeoIPUpdateSucceeded": { "One": "Las bases MMDB se actualizaron correctamente" },
-  "GeoIPUpdateFailed": { "One": "Error al actualizar MMDB: {message}" },
-  "GeoIPUpdateStatusTimeout": { "One": "La actualización de MMDB continúa en segundo plano. Compruebe el estado más tarde." },
-  "GeoIPUpdateNotStarted": { "One": "No se pudo iniciar la actualización de MMDB" },
-  "Remark": { "One": "Observación" },
-  "AboutService": { "One": "Acerca del servicio" }, "ConnectionServerInformation": { "One": "Servidores de ID y retransmisión" }, "ConnectionServerInformationDescription": { "One": "Extremos de red y clave pública necesarios para usar este servicio con el cliente oficial de RustDesk." }, "OfficialClientConfiguration": { "One": "Configuración del cliente oficial" },
-  "IDServer": { "One": "Servidor de ID" }, "RelayServer": { "One": "Servidor de retransmisión" }, "APIServer": { "One": "Servidor API" }, "NotConfigured": { "One": "Sin configurar" }, "AutomaticRelay": { "One": "Vacío (automático)" }, "AvailableRelayNodes": { "One": "Nodos de retransmisión disponibles" }, "NoRelayNodesConfigured": { "One": "Este despliegue no publica un nodo de retransmisión dedicado" }, "RelaySelectionHelp": { "One": "Normalmente deje vacío el servidor de retransmisión. Si lo indica manualmente, ambos dispositivos deben usar el mismo nodo Relay." },
-  "ConfigurationString": { "One": "Cadena de configuración rápida" }, "ConfigurationStringDescription": { "One": "Incluye servidor de ID, servidor API y clave; el Relay queda automático" }, "ClientConfigurationIncomplete": { "One": "Los datos de conexión están incompletos" }, "ScanToConfigure": { "One": "Escanee para añadir el servidor" }, "ScanToConfigureDescription": { "One": "Use un cliente RustDesk compatible con el escaneo de configuración" },
-  "ClientConfigurationStepOne": { "One": "Abra los ajustes de RustDesk y vaya a Red o a los ajustes del servidor ID/Relay." }, "ClientConfigurationStepTwo": { "One": "Escanee el QR, pegue la cadena o introduzca ID, API y Key por separado." }, "ClientConfigurationStepThree": { "One": "Guarde y confirme que ambos dispositivos usan este servicio; seleccione manualmente el mismo Relay solo si es necesario." }, "OfficialClientConfigurationRequired": { "One": "El cliente original de RustDesk debe configurarse primero" }, "OfficialClientConfigurationRequiredDescription": { "One": "Sin servidor de ID, servidor API y Key, el cliente oficial no puede iniciar sesión en Kessoku ni participar correctamente en el descubrimiento y la auditoría de dispositivos." },
-  "LogSourcesNotConfigured": { "One": "No hay registros de despliegue legibles configurados" }, "LogSourcesNotConfiguredDescription": { "One": "Kessoku muestra automáticamente su propio registro de archivo. Los registros de Starry, Relay y Control Agent deben montarse como archivos de solo lectura y autorizarse en server-control.log-sources." }, "LogSourcesUnavailable": { "One": "No se pueden leer algunas fuentes de registro" }, "LogSourcesUnavailableDescription": { "One": "Compruebe los montajes de solo lectura, permisos y nombres autorizados de: {sources}" },
-  "ServiceInformation": { "One": "Información del servicio" }, "ViewDetails": { "One": "Ver detalles" }, "LeaveBlankRecommended": { "One": "Dejar vacío (recomendado)" }, "RelayLeaveBlankHelp": { "One": "El servidor ID elegirá automáticamente un transporte Relay compatible." }, "RelayNodeStatus": { "One": "Nodos Relay y protocolos" }, "RelayNodeStatusHelp": { "One": "Consulte Native, WSS y versiones abajo sin introducir puertos." }, "ViewRelayNodeStatus": { "One": "Ver nodos" },
-  "ServerInstanceNames": { "One": "Nombres de instancias del servidor" }, "ServerInstanceNamesHelp": { "One": "Solo cambia la etiqueta; ID, direcciones y autenticación permanecen iguales." }, "NoServerInstancesConfigured": { "One": "No hay instancias del servidor configuradas" }, "ServerInstanceNameFallback": { "One": "Deje vacío para usar: {name}" },
-  "PlatformSettings": { "One": "Ajustes de plataforma" }, "PlatformSettingsDescription": { "One": "Gestione la duración de sesiones Kessoku y la retención de datos." }, "LoginValidity": { "One": "Validez de inicio de sesión" }, "LoginValidityDescription": { "One": "Web y cliente se configuran por separado; límite: {hours} horas." }, "WebLoginValidity": { "One": "Inicio web API" }, "WebLoginValidityHelp": { "One": "Se aplica al panel y a sesiones WebClient." }, "ClientLoginValidity": { "One": "Inicio de cliente RustDesk" }, "ClientLoginValidityHelp": { "One": "Se aplica a clientes oficiales de escritorio y móvil." }, "LoginValidityMaximumHelp": { "One": "El límite auth.maximum-token-ttl es actualmente {hours} horas." },
-  "DataRetention": { "One": "Retención de registros" }, "DataRetentionDescription": { "One": "Los registros vencidos se eliminan periódicamente por lotes." }, "UserTokenRetention": { "One": "Tokens de usuario" }, "UserTokenRetentionHelp": { "One": "Cuenta tras vencer o revocar; nunca elimina sesiones activas." }, "LoginLogRetention": { "One": "Registros de inicio" }, "LoginLogRetentionHelp": { "One": "Conserva inicios de cuenta, OAuth y grant." }, "ConnectionLogRetention": { "One": "Registros de conexión" }, "ConnectionLogRetentionHelp": { "One": "Conserva escritorio, archivos, túnel, cámara y terminal." }, "FileLogRetention": { "One": "Registros de archivos" }, "FileLogRetentionHelp": { "One": "Conserva dirección, extremos e información de archivos." }, "ControlAuditRetention": { "One": "Auditoría de control" }, "ControlAuditRetentionHelp": { "One": "Elimina solo auditorías de instancias Starry." }, "RetentionCleanupHelp": { "One": "La limpieza es irreversible. Cumpla sus requisitos y haga copias de la base." }, "DayUnit": { "One": "días" },
-  "DateRange": { "One": "Rango de fechas" }, "To": { "One": "a" }, "StartDate": { "One": "Inicio" }, "EndDate": { "One": "Fin" }, "ControllerID": { "One": "ID controlador" }, "ControlledID": { "One": "ID controlado" }, "Controller": { "One": "Controlador" }, "ControlledDevice": { "One": "Dispositivo controlado" }, "IPUnavailable": { "One": "IP no disponible" }, "ConnectionTypeHelp": { "One": "0 Escritorio remoto; 1 Archivos; 2 Túnel TCP; 3 Cámara; 4 Terminal." }, "RemoteDesktop": { "One": "Escritorio remoto" }, "FileTransfer": { "One": "Transferencia" }, "TCPTunnel": { "One": "Túnel TCP" }, "ViewCamera": { "One": "Ver cámara" }, "Terminal": { "One": "Terminal" }, "UnknownType": { "One": "Tipo desconocido" },
-  "FileAuditTypeHelp": { "One": "0: controlado a controlador; 1: controlador a controlado." }, "ControllerToControlled": { "One": "Controlador → Controlado" }, "ControlledToController": { "One": "Controlado → Controlador" }, "FileCount": { "One": "{count} archivos" }, "SizeUnknown": { "One": "Tamaño desconocido" }, "LoginClientHelp": { "One": "webadmin: panel; webclient: WebClient; client: cliente oficial; app: valor heredado." }, "LoginTypeHelp": { "One": "account: contraseña; oauth: OAuth; grant: una sesión existente autoriza WebClient." },
-  "NeverCleanup": { "One": "No limpiar" }, "RetentionZeroHelp": { "One": "Use 0 para conservar los registros indefinidamente sin limpieza automática." }, "ControlledFullPath": { "One": "Ruta completa del dispositivo controlado" },
-  "LegacyShareRecordsTitle": { "One": "Historial de comparticiones temporales" }, "LegacyShareRecordsDescription": { "One": "Esta lista conserva auditorías de las antiguas comparticiones de invitados de WebClient. v3 ya no crea enlaces públicos temporales sin autenticación, por lo que no hay una entrada para crear nuevos. Las reglas de la libreta de direcciones son independientes." }
+  "Your IdP Name": {
+    "One": "Nombre del proveedor de identidad"
+  },
+  "Zoom": {
+    "One": "Zoom"
+  },
+  "or login in with": {
+    "One": "O inicia sesión con"
+  },
+  "首页": {
+    "One": "Inicio"
+  },
+  "BrowserClient": {
+    "One": "Cliente web"
+  },
+  "BrowserClientHint": {
+    "One": "Controla un dispositivo desde el navegador sin instalar aplicaciones."
+  },
+  "WebTarget": {
+    "One": "ID del dispositivo remoto"
+  },
+  "WebInputHint": {
+    "One": "Se abrirá otra pestaña. Introduce allí la contraseña del dispositivo remoto."
+  },
+  "WebStandalone": {
+    "One": "Abrir el cliente web por separado"
+  },
+  "WebSwitch": {
+    "One": "Ir al espacio de trabajo HTTPS"
+  },
+  "WebSwitchHint": {
+    "One": "Esta dirección no permite autorizar el cliente web. Inicia sesión en la dirección HTTPS de abajo y selecciona un dispositivo o escribe su ID."
+  },
+  "WebDisabled": {
+    "One": "El cliente web está desactivado en este sitio."
+  },
+  "WebOriginInvalid": {
+    "One": "Pide al administrador que revise las direcciones HTTPS del espacio de trabajo y del cliente web."
+  },
+  "WebConfigReadFailed": {
+    "One": "No se ha podido cargar la configuración del cliente web. Actualiza la página y vuelve a intentarlo."
+  },
+  "WebGrantFailed": {
+    "One": "No se ha podido autorizar la conexión. Inténtalo de nuevo o pide al administrador que revise el acceso al cliente web."
+  },
+  "WebSignInAgain": {
+    "One": "La sesión ha caducado. Vuelve a iniciar sesión para conectarte."
+  }
 }

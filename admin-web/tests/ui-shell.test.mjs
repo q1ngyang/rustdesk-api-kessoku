@@ -179,7 +179,7 @@ test('language and display preferences synchronize through the signed-in account
 
 test('language menus use human names in a stable common-use order', async () => {
   const appStore = await source('src/store/app.js')
-  const labels = ['简体中文', '繁体中文', 'English', '日本語', '한국어', 'Français', 'Español', 'Русский']
+  const labels = ['简体中文', '繁體中文', 'English', '日本語', '한국어', 'Français', 'Español', 'Русский']
   let previous = -1
   for (const label of labels) {
     const current = appStore.indexOf(`name: '${label}'`)

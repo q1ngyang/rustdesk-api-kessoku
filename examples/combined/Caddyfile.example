@@ -1,0 +1,27 @@
+api.example.com {
+	reverse_proxy 127.0.0.1:21114
+}
+
+desk.example.com {
+	handle /ws/id {
+		reverse_proxy 127.0.0.1:21118
+	}
+	handle /ws/relay {
+		reverse_proxy 127.0.0.1:21119
+	}
+	@center {
+		path /ws/telemetry
+		remote_ip 127.0.0.1 ::1
+	}
+	handle @center {
+		reverse_proxy 127.0.0.1:21119
+	}
+	handle {
+		respond 404
+	}
+}
+
+# Optional independent WebClient origin
+# client.example.com {
+#  reverse_proxy 127.0.0.1:21122
+# }

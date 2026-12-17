@@ -1,7 +1,10 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="150px">
+    <RecordPanel :result="listRes" :query="listQuery" caption="Nav9" @search="handlerQuery" :search="T('SearchDevice')" :filters="['id', 'hostname', 'time_ago']" columns v-model:technical="technical" :selected="multipleSelection.length">
+      <template #actions>
+        <el-button :icon="DownloadFile" @click="toExport">{{ T('Export') }}</el-button>
+      </template>
+      <template #filters>
         <el-form-item label="ID">
           <el-input v-model="listQuery.id" clearable/>
         </el-form-item>
@@ -19,44 +22,39 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="success" @click="toExport">{{ T('Export') }}</el-button>
-          <!--          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>-->
-          <el-button type="primary" @click="toBatchAddToAB">{{ T('BatchAddToAB') }}</el-button>
-
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border size="small" @selection-change="handleSelectionChange">
+      </template>
+      <template #bulk>
+        <el-button @click="toBatchAddToAB">{{T('BatchAddToAB')}}</el-button>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center"/>
         <el-table-column prop="id" label="ID" align="center" width="126">
           <template #default="{row}">
-            <span>{{ row.id }} <el-icon @click="handleClipboard(row.id, $event)"><CopyDocument/></el-icon></span>
+            <button class="copy-value" :aria-label="T('Copy')+' '+row.id" @click="handleClipboard(row.id,$event)">{{row.id}}<el-icon><CopyDocument/></el-icon></button>
           </template>
         </el-table-column>
-        <el-table-column prop="hostname" :label="T('Hostname')" align="center" width="150" show-overflow-tooltip/>
-        <el-table-column prop="username" :label="T('Username')" align="center" width="120" show-overflow-tooltip/>
-        <el-table-column prop="alias" :label="T('Alias')" align="center" width="100" show-overflow-tooltip/>
+        <el-table-column prop="hostname" :label="T('Device')" min-width="185">
+            <template #default="{row}"><div class="row-identity"><el-icon><DeviceIcon/></el-icon><span><strong>{{row.alias || row.hostname || row.id}}</strong><small>{{[row.alias?row.hostname:'',row.os].filter(Boolean).join(' · ')}}</small></span></div></template>
+          </el-table-column>
+        <el-table-column v-if="technical" prop="username" :label="T('Username')" align="center" width="120" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="alias" :label="T('Alias')" align="center" width="100" show-overflow-tooltip/>
         <el-table-column prop="last_online_time" :label="T('LastOnlineTime')" align="center" width="140">
           <template #default="{row}">
-            <div class="last_oline_time">
-              <span> {{ row.last_online_time ? timeAgo(row.last_online_time * 1000) : '-' }}</span> <span class="dot" :class="{red: !row.online, green: row.online}"></span>
-            </div>
+            <el-tag :type="row.online?'success':'info'">{{T(row.online?'FleetOnline':'FleetOffline')}}</el-tag>
+              <small v-if="row.last_online_time" style="display:block">{{timeAgo(row.last_online_time*1000)}}</small>
           </template>
         </el-table-column>
-        <el-table-column prop="last_online_ip" :label="T('LastOnlineIp')" align="center" min-width="150"><template #default="{row}"><IpAddress :value="row.last_online_ip"/></template></el-table-column>
-        <el-table-column prop="os" :label="T('Os')" align="center" width="136" show-overflow-tooltip/>
-        <el-table-column prop="version" :label="T('Version')" align="center" width="88"/>
-        <el-table-column prop="uuid" :label="T('Uuid')" align="center" width="160" show-overflow-tooltip/>
-        <el-table-column prop="cpu" label="CPU" align="center" width="160" show-overflow-tooltip/>
-        <el-table-column prop="memory" :label="T('Memory')" align="center" width="108" show-overflow-tooltip/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="150"/>
-        <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center" width="150"/>
+        <el-table-column v-if="technical" prop="last_online_ip" :label="T('LastOnlineIp')" align="center" min-width="150"><template #default="{row}"><IpAddress :value="row.last_online_ip"/></template></el-table-column>
+        <el-table-column v-if="technical" prop="os" :label="T('Os')" align="center" width="136" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="version" :label="T('Version')" align="center" width="88"/>
+        <el-table-column v-if="technical" prop="uuid" :label="T('Uuid')" align="center" width="160" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="cpu" label="CPU" align="center" width="160" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="memory" :label="T('Memory')" align="center" width="108" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="created_at" :label="T('CreatedAt')" align="center" width="150"/>
+        <el-table-column v-if="technical" prop="updated_at" :label="T('UpdatedAt')" align="center" width="150"/>
         <el-table-column :label="T('Actions')" align="center" width="176" class-name="table-actions" fixed="right">
           <template #default="{row}">
-            <el-button type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
+            <el-button v-if="appStore.webClientEnabled" type="primary" text @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
             <el-dropdown trigger="click" @command="command => handlePeerAction(command, row)">
               <el-button>{{ T('More') }}<el-icon class="el-icon--right"><ArrowDown/></el-icon></el-button>
               <template #dropdown><el-dropdown-menu><el-dropdown-item command="address">{{ T('AddToAddressBook') }}</el-dropdown-item><el-dropdown-item command="view">{{ T('View') }}</el-dropdown-item></el-dropdown-menu></template>
@@ -64,16 +62,7 @@
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+    </RecordPanel>
     <el-dialog v-model="formVisible" :title="T('Information')" width="800" :style="{ textAlign: 'center' }">
       <el-form class="dialog-form" ref="form" :model="formData" label-width="120px">
         <el-form-item label="ID" prop="id">
@@ -179,6 +168,12 @@
 </template>
 
 <script setup>
+  import { useAppStore } from '@/store/app'
+  import {useRoute as useListRoute} from 'vue-router'
+import {Download as DownloadFile, Monitor as DeviceIcon} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import {ref as makeFlag} from 'vue'
+const technical=makeFlag(false)
   import { computed, onActivated, onMounted, reactive, ref, watch } from 'vue'
   import { list } from '@/api/my/peer'
   import { ElMessage, ElMessageBox } from 'element-plus'
@@ -192,15 +187,17 @@
   import { batchCreateFromPeers } from '@/api/my/address_book'
   import IpAddress from '@/components/common/IpAddress.vue'
   import { normalizeRustDeskId } from '@/utils/rustdesk'
+  const appStore = useAppStore()
 
   const listRes = reactive({
     list: [], total: 0, loading: false,
   })
+  const listRoute = useListRoute()
   const listQuery = reactive({
     page: 1,
     page_size: 10,
     time_ago: null,
-    id: '',
+    id: typeof listRoute.query.id==='string'?listRoute.query.id:'',
     hostname: '',
   })
 

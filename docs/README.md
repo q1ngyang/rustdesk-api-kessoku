@@ -1,5 +1,7 @@
 # Documentation index
 
+Kessoku **3.1.0** · Starry **1.4.0** · official RustDesk desktop **1.5.5** or newer. Start with [guided installation](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.md) or review [upgrade and rollback](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.md).
+
 **English** | [简体中文](README.zh-CN.md)
 
 Start with the [online Wiki](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Home)

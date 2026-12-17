@@ -22,6 +22,9 @@ func Init(g *gin.Engine) {
 	adg := g.Group("/api/admin")
 	adg.Use(middleware.RequestBodyLimit(2 << 20))
 	LoginBind(adg)
+	g.POST("/api/fleet/v1/report", admin.FleetReport)
+	g.POST("/api/fleet/v2/report", admin.FleetReport)
+	adg.GET("/user/register/captcha", admin.RegistrationCaptcha)
 	adg.POST("/user/register", (&admin.User{}).Register)
 
 	ConfigBind(adg)
@@ -65,19 +68,21 @@ func PresenceBind(rg *gin.RouterGroup) {
 
 func ServerControlBind(adg *gin.RouterGroup) {
 	controller := &admin.StarryControl{}
-	group := adg.Group("/server-control/v1").Use(middleware.SuperAdminPrivilege())
+	group := adg.Group("/server-control/v1", middleware.SuperAdminPrivilege())
+	fleet := group.Group("/instances/:id/fleet")
+	fleet.GET("", admin.Fleet)
+	fleet.POST("/nodes", admin.Fleet)
+	fleet.POST("/nodes/:node/action", admin.Fleet)
+	fleet.GET("/nodes/:node/stats", admin.Fleet)
+	fleet.GET("/nodes/:node/logs", admin.Fleet)
+	fleet.POST("/geo", admin.Fleet)
+	fleet.GET("/geo/v2/:op", admin.FleetRouting)
+	fleet.POST("/geo/v2/:op", admin.FleetRouting)
+	fleet.POST("/rollout", admin.Fleet)
 	group.GET("/instances", controller.Instances)
-	group.GET("/pairing", controller.PairingStatus)
-	group.POST("/pairing/control-agent", controller.CreateControlPairing)
-	group.POST("/pairing/control-agent/revoke", controller.RevokeControlPairing)
-	group.POST("/instances/:id/managed-write", controller.SetManagedWriteEnabled)
 	group.GET("/instances/:id/capabilities", controller.Capabilities)
 	group.GET("/instances/:id/status", controller.Status)
 	group.GET("/instances/:id/relays", controller.Relays)
-	group.GET("/instances/:id/relay-enrollments", controller.RelayEnrollments)
-	group.POST("/instances/:id/relay-enrollments/pairing", controller.CreateRelayPairing)
-	group.POST("/instances/:id/relay-enrollments/activate", controller.ActivateRelayEnrollment)
-	group.POST("/instances/:id/relay-enrollments/revoke", controller.RevokeRelayEnrollment)
 	group.POST("/instances/:id/allocation-simulations", controller.SimulateAllocation)
 	group.GET("/instances/:id/config", controller.GetConfig)
 	group.GET("/instances/:id/config/schema", controller.GetConfigSchema)
@@ -217,6 +222,8 @@ func PeerBind(rg *gin.RouterGroup) {
 	aR.Use(middleware.AdminPrivilege())
 	{
 		cont := &admin.Peer{}
+		aR.POST("/access", cont.Access)
+		aR.GET("/access-state/:row", cont.AccessState)
 		aR.GET("/list", cont.List)
 		aR.GET("/detail/:id", cont.Detail)
 		aR.POST("/update", cont.Update)
@@ -313,6 +320,8 @@ func ConfigBind(rg *gin.RouterGroup) {
 	super.POST("/upload", rs.UploadBrandAsset)
 	system := aR.Group("/system-settings").Use(middleware.SuperAdminPrivilege())
 	system.GET("", rs.SystemSettings)
+	system.GET("/services", rs.LinkedServices)
+	system.POST("/services", rs.ChangeServices)
 	system.POST("", rs.UpdateSystemSettings)
 	system.POST("/geoip/update", rs.UpdateGeoIPDatabase)
 
@@ -368,6 +377,8 @@ func MyBind(rg *gin.RouterGroup) {
 	{
 		cont := &my.Peer{}
 		rg.GET("/my/peer/list", cont.List)
+		rg.GET("/my/connections", cont.History)
+		rg.POST("/my/connections/sync", cont.RecentSync)
 
 	}
 

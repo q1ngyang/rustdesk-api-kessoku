@@ -71,7 +71,7 @@ func (s *DataRetentionService) Cleanup(ctx context.Context, now time.Time) (map[
 		{"login_logs", &model.LoginLog{}, setting.LoginLogRetentionDays, nil},
 		{"connection_logs", &model.AuditConn{}, setting.AuditConnRetentionDays, nil},
 		{"file_logs", &model.AuditFile{}, setting.AuditFileRetentionDays, nil},
-		{"control_audit", &model.AdminAuditEvent{}, setting.ControlAuditRetentionDays, func(tx *gorm.DB) *gorm.DB { return tx.Where("target_type = ?", "starry_instance") }},
+		{"control_audit", &model.AdminAuditEvent{}, setting.ControlAuditRetentionDays, controlAuditScope},
 	}
 	for _, job := range jobs {
 		result[job.name] = 0

@@ -13,6 +13,9 @@ the profile below.
   `6c578292e8ebbbec708b76986ba8c4bc7c509747`.
 - That tag pins its protocol submodule to
   `7e1c392c62d39c364127307cd408421dd5f8cfb0`.
+- Official 1.5.5 desktop permission notifications use the
+  [application schema](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/libs/base/protos/message.proto)
+  and [desktop connection sequence](https://github.com/rustdesk/rustdesk/blob/c8fcee54fa301850cbe22190e0c2dc38ba4f67bf/src/server/connection.rs#L726-L760).
 - Starry compatibility target: published `patch-v1.2.2` WSS paths.
 - Browser transport is forced Relay over WSS. Direct TCP, UDP and P2P are not
   part of this profile.
@@ -64,16 +67,24 @@ map. It never derives a new hostname, port or path from untrusted input.
    Poly1305 secretbox. Each direction owns a 64-bit counter starting at one;
    encode it little-endian into the first eight bytes of a zero-filled 24-byte
    nonce. Counter wrap, authentication failure or decode failure is terminal.
+   Consume authenticated empty plaintext as a no-op after advancing the
+   receive counter. The outer frame length alone cannot establish this.
 9. Receive `Hash`, compute SHA-256(password UTF-8 || salt UTF-8), then
    SHA-256(first digest || challenge UTF-8), and send it in `LoginRequest`.
    Password and derived hashes are erased on disconnect.
 10. Require a successful `LoginResponse` with a bounded `PeerInfo` and at
     least one valid display. Advertise VP9 decoding, disable audio and
     clipboard, and request video acknowledgement.
+    A desktop may announce permissions in `Message.misc` (19),
+    `Misc.permission_info` (6) before login completes or during the session.
+    These notices leave the login step and timeout unchanged. Permission zero
+    controls both keyboard and pointer. Other recognized notices never enable
+    optional services. Reset input permission on a fresh connection.
 11. Decode only VP9 frames through browser WebCodecs. Enforce encoded-frame,
     queue, display-dimension and decoded-frame bounds. Acknowledge consumed
     video, draw with Canvas 2D, and close every `VideoFrame` object.
-12. Send bounded mouse and basic keyboard messages only while connected. Mouse
+12. Send bounded mouse and basic keyboard messages only while connected and
+    permitted by the peer. Mouse
     masks use `buttons << 3 | type`: move=0, down=1, up=2, wheel=3; left=1,
     right=2 and middle=4. Absolute move/down/up coordinates are display-space
     signed integers; wheel deltas occupy `x` and `y`. Printable keyboard input

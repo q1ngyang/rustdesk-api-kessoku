@@ -172,6 +172,7 @@ message LoginRequest {
   string my_name = 5;
   OptionMessage option = 6;
   bool video_ack_required = 9;
+  uint64 session_id = 10;
   string version = 11;
   string my_platform = 13;
 }
@@ -394,10 +395,26 @@ message ChatMessage {
   string text = 1;
 }
 
+message PermissionInfo {
+  enum Permission {
+    Keyboard = 0;
+    Clipboard = 2;
+    Audio = 3;
+    File = 4;
+    Restart = 5;
+    Recording = 6;
+    BlockInput = 7;
+    PrivacyMode = 8;
+  }
+  Permission permission = 1;
+  bool enabled = 2;
+}
+
 message Misc {
   oneof union {
     ChatMessage chat_message = 4;
     SwitchDisplay switch_display = 5;
+    PermissionInfo permission_info = 6;
     OptionMessage option = 7;
     string close_reason = 9;
     bool refresh_video = 10;

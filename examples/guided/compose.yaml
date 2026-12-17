@@ -1,0 +1,23 @@
+name: starrydesk
+services:
+  kessoku:
+    build:
+      context: .
+      network: none
+      args:
+        KESSOKU_IMAGE: ${KESSOKU_IMAGE:?select the Kessoku image}
+        STARRY_IMAGE: ${STARRY_IMAGE:?select the matching Starry image}
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 90s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - deployment:/app/deployment
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+volumes:
+  deployment:

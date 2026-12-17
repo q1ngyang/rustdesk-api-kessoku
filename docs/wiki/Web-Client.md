@@ -1,8 +1,10 @@
 # Built-in Web Client
 
+Kessoku **3.1.0** · Starry **1.4.0** · official RustDesk desktop **1.5.5** or newer. Start with [guided installation](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.md) or review [upgrade and rollback](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.md).
+
 **English** | [简体中文](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Web-Client)
 
-Kessoku v3.0.7 builds its MIT-licensed browser client from the repository's
+Kessoku v3.1.0 builds its MIT-licensed browser client from the repository's
 `web-client/` source and packages it as `resources/client`. The management UI
 in `admin-web/` remains a separate application. Historical `resources/web`,
 `resources/web2`, WebClient2/V2, and remote browser-client downloads are
@@ -58,8 +60,20 @@ keeps `RequestRelay.socket_addr` empty.
 
 ## Launch and authentication
 
-Users may log in directly through the client. An already authenticated admin
-page instead calls `POST /api/web-client/v1/grants` with its RustAuth bearer,
+In v3.1.0, members and administrators can open **Web client** from the personal
+workspace (`/dash/#/my/web-client`) or connect from a recent device on the
+overview. Allow popups on the configured HTTPS workspace. On an IP address,
+HTTP rescue page or another alias, copy the device ID and sign in at the
+workspace origin shown in the prompt. The launcher compares the browser origin
+with `web_client_api_origin` before requesting a grant. Disabled installations
+hide launch controls. **Open web client separately** navigates to the root of
+the independent HTTPS client site for a separate sign-in.
+
+Browser connections use approved static WSS relays. Map each advertised static
+relay address and port to its WSS URL in `relay-wss-urls`. WebRTC and managed
+geographic routing apply to desktop connections.
+
+An already authenticated workspace calls `POST /api/web-client/v1/grants` with its RustAuth bearer,
 opens only the deployment-owned `web_client_public_origin`, and sends the
 short-lived connection grant through exact-origin `postMessage`. The peer ID
 and connection token are carried in memory and never in a URL or persistent

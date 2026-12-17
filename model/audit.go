@@ -5,8 +5,19 @@ const (
 	AuditActionClose = "close"
 )
 
+type NativeAuditReceipt struct {
+	KeyDigest  string `gorm:"size:64;primaryKey"`
+	BodyDigest string `gorm:"size:64;not null"`
+	ExpiresAt  int64  `gorm:"not null;index"`
+}
+
 type AuditConn struct {
 	IdModel
+	// Native session participants at authorization. Never recompute from a current binding.
+	InitiatorID        uint   `json:"-" gorm:"default:0;not null;index"`
+	RecipientID        uint   `json:"-" gorm:"default:0;not null;index"`
+	InitiatorDevice    string `json:"-" gorm:"default:'';not null"`
+	RecipientDevice    string `json:"-" gorm:"default:'';not null"`
 	UserId             uint   `json:"user_id" gorm:"default:0;not null;index"`
 	Client             string `json:"client" gorm:"size:32;default:'';not null;index"`
 	Action             string `json:"action" gorm:"default:'';not null;"`

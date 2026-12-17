@@ -1,3 +1,4 @@
+import { toFlutterColor } from './color.js'
 import { reactive, ref } from 'vue'
 import { create as admin_create, list as admin_list, remove as admin_remove, update as admin_update } from '@/api/tag'
 import { create as my_create, list as my_list, remove as my_remove, update as my_update } from '@/api/my/tag'
@@ -12,6 +13,7 @@ const apis = {
 }
 
 export function useRepositories (api_type = 'my') {
+  const book=useRoute().query.book
 
   //获取query
   const route = useRoute()
@@ -23,7 +25,7 @@ export function useRepositories (api_type = 'my') {
     page: 1,
     page_size: 10,
     user_id: user_id ? parseInt(user_id) : null,
-    collection_id: null,
+    collection_id: typeof book==='string' && /^\d+$/.test(book)?Number(book):null,
   })
 
   const flutterColor2rgba = (color) => {
@@ -38,29 +40,6 @@ export function useRepositories (api_type = 'my') {
     //后六位是颜色
     let rgba = hex.slice(2)
     return `rgba(${parseInt(rgba.slice(0, 2), 16)}, ${parseInt(rgba.slice(2, 4), 16)}, ${parseInt(rgba.slice(4, 6), 16)}, ${parseInt(alpha, 16) / 255})`
-  }
-
-  const rgba2flutterColor = (color) => {
-    //rgba(133, 33, 33, 0.81)
-    let rgba = color.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*(\d+(\.\d+)?)\)/)
-    let alpha = Math.round(parseFloat(rgba[4]) * 255).toString(16)
-    let r = parseInt(rgba[1]).toString(16)
-    let g = parseInt(rgba[2]).toString(16)
-    let b = parseInt(rgba[3]).toString(16)
-    //如果是1位要补位
-    if (alpha.length === 1) {
-      alpha = '0' + alpha
-    }
-    if (r.length === 1) {
-      r = '0' + r
-    }
-    if (g.length === 1) {
-      g = '0' + g
-    }
-    if (b.length === 1) {
-      b = '0' + b
-    }
-    return parseInt(alpha + r + g + b, 16)
   }
 
   const getList = async () => {
@@ -131,14 +110,15 @@ export function useRepositories (api_type = 'my') {
     formData.collection_id = null
   }
   const submit = async () => {
-    if (!formData.color) {
-      ElMessage.error('请选择颜色')
+    const color = toFlutterColor(formData.color)
+    if (color == null) {
+      ElMessage.error(T('ChooseColor'))
       return
     }
     const api = formData.id ? apis[api_type].update : apis[api_type].create
     const data = {
       ...formData,
-      color: rgba2flutterColor(formData.color),
+      color,
     }
     const res = await api(data).catch(_ => false)
     if (res) {

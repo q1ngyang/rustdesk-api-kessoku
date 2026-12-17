@@ -24,7 +24,7 @@ func (as *AuditService) AuditConnList(page, pageSize uint, where func(tx *gorm.D
 	}
 	tx.Count(&res.Total)
 	tx.Order("created_at DESC").Order("id DESC").Scopes(Paginate(page, pageSize)).Find(&res.AuditConns)
-	as.enrichAuditConns(res.AuditConns)
+	// Stored identities describe the session. A later device owner did not participate.
 	return
 }
 
@@ -114,7 +114,9 @@ func (as *AuditService) AuditFileList(page, pageSize uint, where func(tx *gorm.D
 	}
 	tx.Count(&res.Total)
 	tx.Order("created_at DESC").Order("id DESC").Scopes(Paginate(page, pageSize)).Find(&res.AuditFiles)
-	as.enrichAuditFiles(res.AuditFiles)
+	for _, item := range res.AuditFiles {
+		item.ControlledPaths = controlledAuditPaths(item.Path, item.Info)
+	}
 	return
 }
 

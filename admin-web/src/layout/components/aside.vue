@@ -1,52 +1,58 @@
 <template>
-  <div class="sidebar-inner">
-    <button class="sidebar-brand" type="button" :aria-label="T('Overview')" @click="toOverview"><DeploymentBrand :compact="isCollapsed"/></button>
-    <div v-if="!isCollapsed" class="sidebar-caption">{{ T('Workspace') }}</div>
-    <el-scrollbar class="sidebar-scroll"><menus @navigate="$emit('navigate')"/></el-scrollbar>
-    <button class="sidebar-profile" :class="{ 'sidebar-profile--compact': isCollapsed }" type="button" :aria-label="T('Overview')" @click="toOverview">
-      <span class="sidebar-profile__avatar"><img v-if="userStore.avatar" :src="userStore.avatar" alt=""/><template v-else>{{ initial }}</template></span>
-      <span v-if="!isCollapsed" class="sidebar-profile__copy">
-        <strong>{{ userStore.username || T('User') }}</strong>
-        <small>{{ roleLabel }}</small>
-      </span>
-      <span class="sidebar-profile__presence" :title="T('SignedIn')"></span>
-    </button>
+  <div class="rail" :class="{mini}">
+    <router-link class="brand" :to="visible.length > 1 ? '/user/overview' : '/'" @click="emit('navigate')">
+      <DeploymentBrand v-if="mini || custom" :compact="mini"/>
+      <template v-else><DeploymentAsset variant="logo" width="90%" :light-url="app.setting.branding.brand_logo_light_url" :dark-url="app.setting.branding.brand_logo_dark_url" alt="StarryDesk"/></template>
+      <i v-if="!mini" class="band"></i>
+    </router-link>
+    <nav :aria-label="T('Nav0')">
+      <section v-for="g in visible.slice(0,3)" :key="g.color" :style="{'--tone':'var(--kessoku-'+g.color+')'}">
+        <strong v-if="!mini">{{ T(g.title) }}</strong>
+        <router-link v-for="i in g.items" :key="i.id" :class="{chosen:selected===i.id}" :to="i.to" :title="T(i.title)" :aria-label="T(i.title)" @click="emit('navigate')">
+          <el-icon><component :is="i.icon"/></el-icon><span v-if="!mini">{{ T(i.title) }}</span>
+        </router-link>
+      </section>
+    </nav>
+    <footer v-if="visible.length===4">
+      <router-link to="/system/platform" :class="{chosen:section?.color==='blue'}" :title="T('Nav38')" :aria-label="T('Nav38')" @click="emit('navigate')">
+        <el-icon><ElIconSetting/></el-icon><span v-if="!mini">{{ T('Nav38') }}</span>
+      </router-link>
+    </footer>
   </div>
 </template>
-
 <script setup>
 import { computed } from 'vue'
-import { useRouter } from 'vue-router'
-import Menus from '@/layout/components/menu/index.vue'
-import DeploymentBrand from '@/components/brand/DeploymentBrand.vue'
 import { useAppStore } from '@/store/app'
-import { useUserStore } from '@/store/user'
+import DeploymentBrand from '@/components/brand/DeploymentBrand.vue'
+import DeploymentAsset from '@/components/brand/DeploymentAsset.vue'
+import { useNavigation } from '../navigation'
 import { T } from '@/utils/i18n'
-
-defineEmits(['navigate'])
-const appStore = useAppStore()
-const router = useRouter()
-const userStore = useUserStore()
-const isCollapsed = computed(() => appStore.setting.sideIsCollapse && appStore.setting.viewportWidth >= 768)
-const roleLabel = computed(() => ({ admin: T('ScopedAdministrator'), super_admin: T('SuperAdministrator') }[userStore.role] || T('PersonalWorkspace')))
-const initial = computed(() => (userStore.username || 'K').slice(0, 1).toUpperCase())
-const toOverview = () => router.push({ name: 'MyInfo' })
+const emit = defineEmits(['navigate'])
+const {visible,section,selected} = useNavigation()
+const app = useAppStore()
+const mini = computed(()=>app.setting.viewportWidth>1000 && app.setting.sideIsCollapse)
+const custom = computed(()=>{
+  const b = app.setting.branding
+  return b.brand_icon_light_url || b.brand_icon_dark_url ||
+    (b.admin_title && !['RustDesk API','StarryDesk','Kessoku Admin'].includes(b.admin_title)) || (b.admin_subtitle && b.admin_subtitle!=='KESSOKU')
+})
 </script>
-
-<style scoped lang="scss">
-.sidebar-inner { display: flex; box-sizing: border-box; height: 100%; min-width: 0; flex-direction: column; padding: 14px 10px 12px; }
-.sidebar-brand { display: flex; min-height: 54px; align-items: center; padding: 0 9px 12px; border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left; }
-.sidebar-brand:focus-visible { border-radius: 12px; outline: 3px solid var(--focus-ring); }
-.sidebar-caption { padding: 6px 13px 8px; color: var(--text-tertiary); font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-.sidebar-scroll { min-height: 0; flex: 1; }
-.sidebar-profile { position: relative; display: flex; width: 100%; min-width: 0; align-items: center; gap: 10px; margin-top: 10px; padding: 10px; border: 1px solid var(--border-subtle); border-radius: 15px; background: var(--surface-2); color: inherit; cursor: pointer; text-align: left; }
-.sidebar-profile:hover { border-color: var(--primary-border); background: var(--surface-3); }
-.sidebar-profile--compact { justify-content: center; padding-inline: 6px; }
-.sidebar-profile__avatar { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: var(--primary-soft); color: var(--primary); font-size: 13px; font-weight: 800; }
-.sidebar-profile__avatar { overflow: hidden; }.sidebar-profile__avatar img { width: 100%; height: 100%; object-fit: cover; }
-.sidebar-profile__copy { display: flex; min-width: 0; flex: 1; flex-direction: column; }
-.sidebar-profile__copy strong,.sidebar-profile__copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sidebar-profile__copy strong { color: var(--text-primary); font-size: 13px; }.sidebar-profile__copy small { margin-top: 3px; color: var(--text-tertiary); font-size: 10px; }
-.sidebar-profile__presence { width: 10px; height: 10px; flex: 0 0 auto; border: 2px solid var(--surface-2); border-radius: 50%; background: var(--success); box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 15%, transparent); }
-@media (max-width: 767px) { .sidebar-inner { padding-top: calc(14px + env(safe-area-inset-top)); } }
+<style scoped>
+.rail{display:flex;flex-direction:column;height:100%;color:var(--text-secondary)}
+nav{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;padding:0 12px}
+section{margin:18px 0}
+strong{display:flex;align-items:center;gap:9px;font-weight:500;font-size:13px;padding:4px 12px 7px}
+strong:before{content:"";width:6px;height:13px;flex:none;border-radius:9px;background:var(--tone)}
+a{display:flex;align-items:center;position:relative;min-height:39px;padding:5px 13px;gap:13px;border-radius:8px;color:inherit;text-decoration:none;font-size:14px;overflow-wrap:anywhere}
+.el-icon{flex:none;font-size:18px}
+a:not(.brand):hover{background:var(--surface-2)}
+.chosen{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.chosen:before{content:"";position:absolute;left:0;width:3px;height:18px;background:currentColor;border-radius:6px}
+.brand{min-height:var(--header-height);justify-content:center;border-bottom:1px solid var(--border-subtle);border-radius:0;gap:9px}
+.band{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:65%}
+footer{padding:10px 12px;border-top:1px solid var(--border-subtle)}
+footer .el-icon{color:var(--primary)}
+.mini a{justify-content:center}
+@media(max-height:830px){section{margin:9px 0}a{min-height:34px}strong{padding-block:3px}}
+@media(max-width:1000px){a{min-height:44px}}
 </style>

@@ -8,7 +8,7 @@ All handwritten HTML, CSS, and TypeScript in this directory was authored for thi
 
 Generated file:
 
-- `src/generated/kessoku_wire.ts`: `protoc` 28.3 with `ts-proto` 2.12.1, using the command in `package.json`.
+- `src/generated/kessoku_wire.ts`: `protoc` 3.21.12 with `ts-proto` 2.12.1, using the command in `package.json`.
 
 Runtime dependency:
 

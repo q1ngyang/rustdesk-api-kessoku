@@ -65,22 +65,7 @@ jobs:
           release_tag="$(sed -n 's/^release_tag: //p' RELEASE_STATUS)"
           keys="$(sed -n 's/^\([a-z_]*\): .*/\1/p' RELEASE_STATUS | LC_ALL=C sort | tr '\n' ' ')"
           test "$keys" = "release_tag status "
-          case "$status" in
-            APPROVED)
-              release_channel=stable
-              rolling_tag=latest
-              expected_prerelease=false
-              ;;
-            PREVIEW_APPROVED)
-              release_channel=preview
-              rolling_tag=preview
-              expected_prerelease=true
-              ;;
-            *)
-              echo "publication is blocked by RELEASE_STATUS" >&2
-              exit 1
-              ;;
-          esac
+          test "$status" = APPROVED
           printf '%s' "$release_tag" \
             | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.]+)?$'
           test "$release_tag" = "$REQUESTED_RELEASE_TAG"
@@ -155,9 +140,6 @@ jobs:
           {
             printf 'source_sha=%s\n' "$candidate_sha"
             printf 'release_tag=%s\n' "$release_tag"
-            printf 'release_channel=%s\n' "$release_channel"
-            printf 'rolling_tag=%s\n' "$rolling_tag"
-            printf 'expected_prerelease=%s\n' "$expected_prerelease"
           } >> "$GITHUB_OUTPUT"
 
       - name: Download exact candidate from the verified run
@@ -177,6 +159,7 @@ jobs:
           release_tag="$(sed -n 's/^release_tag: //p' RELEASE_STATUS)"
           test -s candidate/docker/release/kessoku-api
           chmod 0755 candidate/docker/release/kessoku-api
+          test -s "candidate/release-assets/guided-setup-${release_tag}.tar.gz"
           test -s candidate/release-assets/VERSION.json
           grep -F '"version":"'"${release_tag#v}"'"' \
             candidate/release-assets/VERSION.json
@@ -211,11 +194,11 @@ jobs:
           cmp "$summary_path" \
             candidate/release-assets/STARRY-RELEASE-SUMMARY.json
           (cd candidate/release-assets && sha256sum --check SHA256SUMS)
-          tar -tvzf candidate/release-assets/*.tar.gz release/kessoku-api \
+          tar -tvzf "candidate/release-assets/kessoku-${release_tag}-linux-amd64.tar.gz" release/kessoku-api \
             | grep -Eq '^-rwxr-xr-x '
           archive_binary="${RUNNER_TEMP}/candidate-kessoku-api"
           test ! -e "$archive_binary"
-          tar -xOzf candidate/release-assets/*.tar.gz release/kessoku-api \
+          tar -xOzf "candidate/release-assets/kessoku-${release_tag}-linux-amd64.tar.gz" release/kessoku-api \
             > "$archive_binary"
           cmp "$archive_binary" candidate/docker/release/kessoku-api
           rm "$archive_binary"
@@ -314,29 +297,29 @@ jobs:
           test "$registry_digest" = "$PUSHED_DIGEST"
 
       - name: Prepare concise release notes
-        env:
-          RELEASE_CHANNEL: ${{ steps.guard.outputs.release_channel }}
-          ROLLING_TAG: ${{ steps.guard.outputs.rolling_tag }}
         run: |
           set -euo pipefail
           release_tag="$(sed -n 's/^release_tag: //p' RELEASE_STATUS)"
           notes_file="docs/releases/${release_tag}/RELEASE-NOTES-${release_tag}.md"
           chinese_notes="docs/releases/${release_tag}/RELEASE-NOTES-${release_tag}.zh-CN.md"
           migration_file="docs/releases/${release_tag}/MIGRATION-${release_tag}.md"
+          chinese_migration="docs/releases/${release_tag}/MIGRATION-${release_tag}.zh-CN.md"
+          test -f "$chinese_migration"
           test -f "$notes_file"
           test -f "$chinese_notes"
           test -f "$migration_file"
           cat > release-notes.md <<EOF
           # Kessoku ${release_tag}
 
-          - Adds typed, fail-closed Starry v1.3.1 FastCompat/FastMedia management and aggregate Relay telemetry.
-          - Adds SP1 one-time Control-Agent pairing and Relay enrollment from the UI or CLI.
-          - Preserves v3.0.7/schema-313 compatibility with an independent persistent registry and static fallback exports.
-          - Pins the exact immutable Starry runtime release summary; new Fast features remain default-off.
-          - Channel: ${RELEASE_CHANNEL}; rolling image: ghcr.io/${GITHUB_REPOSITORY}:${ROLLING_TAG}.
-          - Immutable image: ghcr.io/${GITHUB_REPOSITORY}:${release_tag}.
+          - Upgrade from 3.0.7 (database 313 to 327). Pause automatic updates, stop writes and back up data, configuration and keys. Downgrade by restoring the full backup.
+          - 从 3.0.7 升级到 3.1.0 会将数据库从 313 迁移到 327。升级前请暂停自动更新，停写并完整备份数据、配置和密钥。降级必须恢复旧版备份。
+          - Pair with Starry 1.1.16-patch-v1.4.0 and official RustDesk desktop 1.5.5 or later. Use the guided setup for a new server or a supported import.
+          - 配套 Starry 1.1.16-patch-v1.4.0，官方 RustDesk 桌面客户端最低支持 1.5.5。新增安装向导、受管中继、双端地区路由、个人远控记录和网页客户端入口。兼容模式无法完全隔离被禁设备。
+          - Includes managed relays, two-ended routing, personal session history and web launch. Compatibility mode only partially restricts blocked devices.
+          - Image: ghcr.io/${GITHUB_REPOSITORY}:${release_tag}; latest is updated to this release.
           - Platform: linux/amd64. Pin the versioned image digest in production.
           - Verify assets with SHA256SUMS and the attached Sigstore provenance/SBOM.
+          - [Guided setup / 安装向导](https://github.com/${GITHUB_REPOSITORY}/releases/download/${release_tag}/guided-setup-${release_tag}.tar.gz) · [中文迁移指南](https://github.com/${GITHUB_REPOSITORY}/blob/${release_tag}/${chinese_migration})
           - [Read more](https://github.com/${GITHUB_REPOSITORY}/blob/${release_tag}/${notes_file}) · [中文说明](https://github.com/${GITHUB_REPOSITORY}/blob/${release_tag}/${chinese_notes}) · [Upgrade guide](https://github.com/${GITHUB_REPOSITORY}/blob/${release_tag}/${migration_file})
           EOF
           test "$(wc -l < release-notes.md)" -le 12
@@ -378,47 +361,41 @@ jobs:
             -f ref="refs/tags/${release_tag}" -f sha="$tag_object_sha" \
             --jq .ref | grep -Fx "refs/tags/${release_tag}"
 
-      - name: Promote the exact candidate image to versioned and channel tags
+      - name: Promote the exact candidate image to versioned and stable tags
         if: inputs.mode == 'publish'
         env:
-          ROLLING_TAG: ${{ steps.guard.outputs.rolling_tag }}
           SOURCE_SHA: ${{ steps.guard.outputs.source_sha }}
         run: |
           set -euo pipefail
           candidate_ref="${IMAGE_NAME}:candidate-${SOURCE_SHA}"
           version_ref="${IMAGE_NAME}:${RELEASE_TAG}"
-          rolling_ref="${IMAGE_NAME}:${ROLLING_TAG}"
+          stable_ref="${IMAGE_NAME}:latest"
           candidate_digest="$(docker buildx imagetools inspect "$candidate_ref" \
             | sed -n 's/^Digest:[[:space:]]*//p' | head -n 1)"
           printf '%s' "$candidate_digest" | grep -Eq '^sha256:[0-9a-f]{64}$'
           docker buildx imagetools create --tag "$version_ref" \
-            --tag "$rolling_ref" "$candidate_ref"
+            --tag "$stable_ref" "$candidate_ref"
           version_digest="$(docker buildx imagetools inspect "$version_ref" \
             | sed -n 's/^Digest:[[:space:]]*//p' | head -n 1)"
-          rolling_digest="$(docker buildx imagetools inspect "$rolling_ref" \
+          stable_digest="$(docker buildx imagetools inspect "$stable_ref" \
             | sed -n 's/^Digest:[[:space:]]*//p' | head -n 1)"
           test "$version_digest" = "$candidate_digest"
-          test "$rolling_digest" = "$candidate_digest"
+          test "$stable_digest" = "$candidate_digest"
 
       - name: Publish immutable GitHub release assets
         if: inputs.mode == 'publish'
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_PRERELEASE: ${{ steps.guard.outputs.expected_prerelease }}
           RELEASE_TAG: ${{ steps.guard.outputs.release_tag }}
           SOURCE_SHA: ${{ steps.guard.outputs.source_sha }}
         run: |
           set -euo pipefail
           test "$(wc -l < release-notes.md)" -le 12
           release_title="rustdesk-api-kessoku $RELEASE_TAG"
-          release_flag=--latest
-          if [ "$EXPECTED_PRERELEASE" = true ]; then
-            release_flag=--prerelease
-          fi
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release create "$RELEASE_TAG" --draft --verify-tag \
               --target "$SOURCE_SHA" --title "$release_title" \
-              --notes-file release-notes.md "$release_flag"
+              --notes-file release-notes.md
           fi
 
           test "$(gh release view "$RELEASE_TAG" --json tagName --jq .tagName)" \
@@ -426,14 +403,14 @@ jobs:
           test "$(gh release view "$RELEASE_TAG" --json targetCommitish \
             --jq .targetCommitish)" = "$SOURCE_SHA"
           test "$(gh release view "$RELEASE_TAG" --json isPrerelease \
-            --jq .isPrerelease)" = "$EXPECTED_PRERELEASE"
+            --jq .isPrerelease)" = false
           is_draft="$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)"
           printf '%s' "$is_draft" | grep -Eq '^(true|false)$'
 
           if [ "$is_draft" = true ]; then
             gh release edit "$RELEASE_TAG" --draft --verify-tag \
               --target "$SOURCE_SHA" --title "$release_title" \
-              --notes-file release-notes.md "$release_flag"
+              --notes-file release-notes.md
             gh release upload "$RELEASE_TAG" candidate/release-assets/* --clobber
           fi
 
@@ -459,7 +436,7 @@ jobs:
           (cd "$downloaded_assets" && sha256sum --check SHA256SUMS)
 
           if [ "$is_draft" = true ]; then
-            gh release edit "$RELEASE_TAG" --draft=false "$release_flag"
+            gh release edit "$RELEASE_TAG" --draft=false --latest
           fi
           test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" \
             = false

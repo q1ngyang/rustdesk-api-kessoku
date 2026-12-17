@@ -28,8 +28,10 @@ func TestInspectSchemaStates(t *testing.T) {
 			}
 		}, state: StateEmpty, migration: true},
 		{name: "current", setup: schemaFixture(buildinfo.DatabaseSchema), state: StateCurrent, installed: uintPointer(buildinfo.DatabaseSchema), safe: true},
-		{name: "upgrade", setup: schemaFixture(buildinfo.DatabaseSchema - 1), state: StateUpgradeRequired, installed: uintPointer(buildinfo.DatabaseSchema - 1), migration: true},
+		{name: "upgrade", setup: schemaFixture(313), state: StateUpgradeRequired, installed: uintPointer(313), migration: true},
 		{name: "future", setup: schemaFixture(buildinfo.DatabaseSchema + 1), state: StateNewerThanBinary, installed: uintPointer(buildinfo.DatabaseSchema + 1)},
+		{name: "first experimental schema", setup: schemaFixture(314), state: StateInvalid, installed: uintPointer(314), wantError: true},
+		{name: "last experimental schema", setup: schemaFixture(321), state: StateInvalid, installed: uintPointer(321), wantError: true},
 		{name: "invalid zero", setup: schemaFixture(0), state: StateInvalid, wantError: true},
 		{name: "application table without version", setup: func(t *testing.T, db *gorm.DB) {
 			if err := db.AutoMigrate(&model.User{}); err != nil {

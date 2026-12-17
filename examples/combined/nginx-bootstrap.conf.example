@@ -3,7 +3,7 @@
 server {
     listen 80;
     listen [::]:80;
-    server_name api.example.com client.example.com rustdesk.example.com;
+    server_name api.example.com desk.example.com;
 
     location / {
         default_type text/plain;

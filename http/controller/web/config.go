@@ -50,7 +50,7 @@ func webClientPreferences(c *gin.Context) clientPreferences {
 func (i *Index) ClientConfig(c *gin.Context) {
 	c.Header("Cache-Control", "no-store")
 	c.Header("Pragma", "no-cache")
-	base := global.Config.WebClient.PublicConfig()
+	base := service.RuntimeConfig(&global.Config).WebClient.PublicConfig()
 	branding := service.PublicWebClientBranding{}
 	if service.AllService != nil && service.AllService.BrandingService != nil {
 		branding = service.AllService.BrandingService.PublicForWebClient()

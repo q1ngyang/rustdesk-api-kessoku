@@ -22,3 +22,4 @@ __pycache__/
 
 # Local development plans and status notes are intentionally not published.
 /.local-notes/
+/examples/combined/deployment/

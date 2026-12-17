@@ -1,165 +1,399 @@
 {
-  "Login": {
-    "One": "로그인"
+  "APIOriginLabel": {
+    "One": "Kessoku 주소 확인"
   },
-  "Logout": {
-    "One": "로그아웃"
+  "APIServer": {
+    "One": "API 서버"
   },
-  "Register": {
-    "One": "등록"
+  "ASNDatabaseURL": {
+    "One": "GeoLite2 ASN MMDB URL"
   },
-  "Confirm": {
-    "One": "확인"
+  "ASNHelp": {
+    "One": "1~4294967295의 ASN을 입력하세요. AS는 선택 사항입니다."
   },
-  "Username": {
-    "One": "사용자 이름"
+  "About": {
+    "One": "서비스 정보"
   },
-  "Password": {
-    "One": "비밀번호"
+  "AboutDescription": {
+    "One": "Kessoku에서 사용자, 기기, 주소록, 감사 기록과 사이트 디자인을 관리합니다. Starry는 연결, 릴레이 선택과 WebSocket 접속을 처리합니다."
   },
-  "LoginSuccess": {
-    "One": "로그인 성공"
+  "AboutService": {
+    "One": "서비스 정보"
   },
-  "ForgotPassword": {
-    "One": "비밀번호를 잊으셨나요?"
+  "AccessAbsent": {
+    "One": "이 서버에 등록되지 않음"
   },
-  "ResetPassword": {
-    "One": "비밀번호 재설정"
+  "AccessAllow": {
+    "One": "차단 해제"
   },
-  "ChangePassword": {
-    "One": "비밀번호 변경"
+  "AccessAllowed": {
+    "One": "허용됨"
   },
-  "Userinfo": {
-    "One": "사용자 정보"
+  "AccessBlock": {
+    "One": "기기 차단"
   },
-  "ParamRequired": {
-    "One": "{param} 은 필수입니다"
+  "AccessBlocked": {
+    "One": "차단됨"
   },
-  "HasBind": {
-    "One": "이미 연결됨"
+  "AccessBoundary": {
+    "One": "호환 모드에서는 등록과 수신 연결을 차단합니다. 기기에서 새 연결 또는 파일 전송을 시작할 수 있으며 기존 연결이 유지될 수 있습니다."
   },
-  "NoBind": {
-    "One": "연결되지 않음"
+  "AccessDisabled": {
+    "One": "서버 꺼짐"
   },
-  "UnBind": {
-    "One": "연결 해제"
+  "AccessEnable": {
+    "One": "서버 연결을 확인하고 호환되는 Starry Agent에서 peer_access_enabled를 켜세요."
   },
-  "ToBind": {
-    "One": "연결"
+  "AccessFound": {
+    "One": "서버 확인 완료"
   },
-  "Confirm?": {
-    "One": "{param} 를 확인하시겠습니까?"
+  "AccessGuest": {
+    "One": "로그인 안 함"
   },
-  "Cancel": {
-    "One": "취소"
+  "AccessIncomplete": {
+    "One": "변경이 완료되지 않았습니다. 각 서버를 확인하고 다시 시도하세요."
   },
-  "Platform": {
-    "One": "플랫폼"
+  "AccessInspect": {
+    "One": "접속 상태 확인"
   },
-  "Status": {
-    "One": "상태"
+  "AccessManual": {
+    "One": "기기 보고 대기 중"
+  },
+  "AccessNoRead": {
+    "One": "상태 조회 미지원"
+  },
+  "AccessPaths": {
+    "One": "연결 방식"
+  },
+  "AccessPending": {
+    "One": "확인 대기 중"
+  },
+  "AccessReadHelp": {
+    "One": "Starry 서버와 에이전트가 상태 조회를 지원하는지 확인하고 기기 접근 관리를 켜세요."
+  },
+  "AccessReady": {
+    "One": "연결 수신 가능"
+  },
+  "AccessReadyHint": {
+    "One": "현재 신호 연결 상태입니다. 차단 해제 후 기기가 다시 등록될 때까지 기다려 주세요."
+  },
+  "AccessRestored": {
+    "One": "접속을 허용했습니다. 클라이언트가 다시 등록된 후 연결하세요."
+  },
+  "AccessRetry": {
+    "One": "접속 설정 재시도"
+  },
+  "AccessScope": {
+    "One": "접근 범위"
+  },
+  "AccessSigned": {
+    "One": "로그인됨"
+  },
+  "AccessStrict": {
+    "One": "이 서버는 연결 출처를 확인하므로 공식 클라이언트에서 연결을 시작하지 못할 수 있습니다."
+  },
+  "AccessTimeout": {
+    "One": "서버 확인 안 됨"
+  },
+  "AccessUnsupported": {
+    "One": "접속 관리 꺼짐"
+  },
+  "AccessWaiting": {
+    "One": "재등록 대기 중"
+  },
+  "Account": {
+    "One": "계정"
+  },
+  "AccountAndSecurity": {
+    "One": "계정 및 보안"
+  },
+  "AccountGrant": {
+    "One": "웹 연결 승인"
+  },
+  "AccountLink": {
+    "One": "외부 계정 연결"
+  },
+  "AccountProtected": {
+    "One": "설정된 서버에 의해 보호되는 세션"
+  },
+  "Action": {
+    "One": "작업"
   },
   "Actions": {
     "One": "작업"
   },
-  "Filter": {
-    "One": "필터"
+  "Active": {
+    "One": "활성"
+  },
+  "ActiveCount": {
+    "One": "만료되지 않은 유효 세션"
+  },
+  "Actor": {
+    "One": "작업자"
+  },
+  "AdaptiveRole": {
+    "One": "검사 계획"
+  },
+  "AdaptiveSimulationFlow": {
+    "One": "먼저 {primary}을(를) 검사합니다. 품질이 낮으면 {expansion}도 검사합니다."
   },
   "Add": {
     "One": "추가"
   },
-  "Hostname": {
-    "One": "호스트 이름"
+  "AddBook": {
+    "One": "주소록 추가"
+  },
+  "AddException": {
+    "One": "예외 연결 우회"
+  },
+  "AddItem": {
+    "One": "{item} 추가"
+  },
+  "AddRelayHere": {
+    "One": "서버 추가 및 페어링은 릴레이 노드에서 진행하세요"
+  },
+  "AddRule": {
+    "One": "규칙 추가"
+  },
+  "AddToAddressBook": {
+    "One": "주소록에 추가"
+  },
+  "AddToConfig": {
+    "One": "설정 초안에 추가"
+  },
+  "AddressBook": {
+    "One": "주소록"
+  },
+  "AddressBookCollection": {
+    "One": "주소록"
+  },
+  "AddressBookManage": {
+    "One": "주소록 관리"
+  },
+  "AddressBookName": {
+    "One": "주소록 이름"
+  },
+  "AddressBookNameManage": {
+    "One": "주소록 이름 관리"
+  },
+  "AddressBooks": {
+    "One": "주소록"
+  },
+  "AdminAccessScope": {
+    "One": "관리 범위"
+  },
+  "AdminAccessScopeDescription": {
+    "One": "사용자 지정, 그룹, 공유 주소 책 및 ID 장치 이 관리자는 관리 할 수 있습니다."
+  },
+  "AdminBrand": {
+    "One": "관리 콘솔"
+  },
+  "AdminGroupDN": {
+    "One": "관리자 그룹 DN"
+  },
+  "AdminIcon": {
+    "One": "공유 아이콘"
+  },
+  "AdminLogo": {
+    "One": "공유 로고"
+  },
+  "AdminOverviewDescription": {
+    "One": "팀원과 기기를 확인하고 접근 권한을 관리하세요."
+  },
+  "AdminScopeHint": {
+    "One": "여러분의 범위에 있는 사용자 및 장치만 표시됩니다."
+  },
+  "Administrator": {
+    "One": "관리자"
+  },
+  "AdmissionUnavailable": {
+    "One": "센터에서 릴레이 연결 허용 여부를 확인하지 못해 작업을 중지했습니다. 에이전트 버전, 읽기 권한과 연결 상태를 확인하세요."
+  },
+  "Advanced": {
+    "One": "고급"
+  },
+  "AlertWebhook": {
+    "One": "알림 웹훅"
   },
   "Alias": {
     "One": "별명"
   },
-  "Hash": {
-    "One": "해시"
+  "AllDevicesDescription": {
+    "One": "모든 관리된 사용자를 통한 장치 검토"
   },
-  "Tags": {
-    "One": "태그"
+  "AllItems": {
+    "One": "모두 보기"
   },
-  "Edit": {
-    "One": "편집"
+  "AllUsersDescription": {
+    "One": "계정 관리, 액세스 및 상태"
   },
-  "Delete": {
-    "One": "삭제"
+  "AllocationSimulation": {
+    "One": "양쪽 IP로 경로 확인"
   },
-  "Create": {
-    "One": "생성"
+  "AllowGroupDN": {
+    "One": "로그인 허용 그룹 DN"
   },
-  "Update": {
-    "One": "업데이트"
+  "AllowPopups": {
+    "One": "이 사이트의 팝업을 허용하고 다시 시도하세요."
   },
-  "LoginName": {
-    "One": "로그인 이름"
+  "AllowScope": {
+    "One": "클라이언트는 자동으로 다시 등록됩니다. 계속 오프라인으로 표시되면 잠시 후 다시 시도하거나 해당 기기에서 RustDesk를 다시 시작하세요."
   },
-  "Submit": {
-    "One": "제출"
+  "AlreadyHaveAccount": {
+    "One": "이미 계정이 있습니까?"
   },
-  "OperationSuccess": {
-    "One": "작업 성공"
+  "AlwaysCaptcha": {
+    "One": "모든 로그인"
   },
-  "Owner": {
-    "One": "소유자"
+  "Announcement": {
+    "One": "공지"
   },
-  "Name": {
-    "One": "이름"
+  "AnnouncementContent": {
+    "One": "공지 내용 (Markdown)"
   },
-  "Color": {
-    "One": "색상"
+  "AnnouncementHelp": {
+    "One": "개인 및 팀 개요의 공지를 따로 설정합니다."
   },
-  "CreatedAt": {
-    "One": "생성 시간"
+  "AnnouncementSettings": {
+    "One": "공지 사항"
   },
-  "UpdatedAt": {
-    "One": "업데이트 시간"
+  "AnnouncementSettingsDescription": {
+    "One": "모든 사용자의 개요에 눈에 띄게 표시된 관리자 메시지를 게시합니다."
   },
-  "Memory": {
-    "One": "메모리"
+  "AppID": {
+    "One": "클라이언트 ID"
   },
-  "Os": {
-    "One": "운영 체제"
+  "AppSecret": {
+    "One": "클라이언트 보안 비밀"
   },
-  "Uuid": {
-    "One": "UUID"
+  "ApplyConfigAction": {
+    "One": "설정 적용"
   },
-  "Version": {
-    "One": "버전"
+  "ApplyCrop": {
+    "One": "자르기 적용"
   },
-  "Type": {
-    "One": "유형"
+  "ApplyExactPlan": {
+    "One": "정확한 검토 된 계획 적용"
   },
-  "Group": {
-    "One": "그룹"
+  "ApplyLinks": {
+    "One": "적용 및 다시 불러오기"
   },
-  "CommonGroup": {
-    "One": "일반 그룹"
+  "ApprovedManifest": {
+    "One": "전체 버전에 검증한 SHA-256 해시(소문자 16진수 64자)를 지정하세요. Docker는 /approved를 읽기 전용으로 연결합니다."
   },
-  "CommonGroupNote": {
-    "One": "관리자만 그룹 멤버 및 그들의 장치를 볼 수 있습니다."
+  "AreaNameAF": {
+    "One": "아프리카"
   },
-  "SharedGroup": {
-    "One": "공유 그룹"
+  "AreaNameAN": {
+    "One": "남극"
   },
-  "SharedGroupNote": {
-    "One": "모든 사용자가 그룹 멤버 및 그들의 장치를 볼 수 있습니다."
+  "AreaNameAS": {
+    "One": "아시아"
   },
-  "Nickname": {
-    "One": "닉네임"
+  "AreaNameEU": {
+    "One": "유럽"
   },
-  "UserTags": {
-    "One": "사용자 태그"
+  "AreaNameNA": {
+    "One": "북아메리카"
   },
-  "UserAddressBook": {
-    "One": "사용자 주소록"
+  "AreaNameOC": {
+    "One": "오세아니아"
   },
-  "IsAdmin": {
-    "One": "관리자 여부"
+  "AreaNameSA": {
+    "One": "남아메리카"
   },
-  "PleaseInputNewPassword": {
-    "One": "새 비밀번호를 입력하십시오"
+  "AttemptWindow": {
+    "One": "실패 횟수 집계 기간"
+  },
+  "Audit": {
+    "One": "감사"
+  },
+  "AuditConnLog": {
+    "One": "연결 로그"
+  },
+  "AuditFileLog": {
+    "One": "파일 로그"
+  },
+  "AuditLocalAddress": {
+    "One": "루프백 주소만 보고됨"
+  },
+  "AuditReportedName": {
+    "One": "클라이언트 이름"
+  },
+  "AuditRequested": {
+    "One": "요청 제출됨"
+  },
+  "AuditScope": {
+    "One": "구성 요소별 요청과 응답입니다. 프로세스 출력은 다음을 확인하세요."
+  },
+  "AuthIntroduction": {
+    "One": "장치 관리, 사용자, 주소 책 및 서비스 건강 함께, 다음 시작 및 감사 보안 RustDesk 연결"
+  },
+  "AuthMetricAllowed": {
+    "One": "검증 성공"
+  },
+  "AuthMetricAllowedHelp": {
+    "One": "토큰 검증을 통과한 연결 수입니다. 감사 모드에서만 허용된 연결은 따로 집계합니다."
+  },
+  "AuthMetricAttempts": {
+    "One": "전체 검사"
+  },
+  "AuthMetricAttemptsHelp": {
+    "One": "Starry 시작 또는 카운터 초기화 이후 감사 모드를 포함해 검사한 모든 연결 수입니다."
+  },
+  "AuthMetricAuditWouldDeny": {
+    "One": "감사 모드에서만 허용"
+  },
+  "AuthMetricAuditWouldDenyHelp": {
+    "One": "감사 모드에서 허용된 연결 중 강제 모드에서는 차단되는 연결입니다."
+  },
+  "AuthMetricCacheHits": {
+    "One": "캐시된 결과"
+  },
+  "AuthMetricCacheHitsHelp": {
+    "One": "Starry가 Kessoku에 다시 요청하지 않고 캐시된 검증 결과를 사용한 횟수입니다."
+  },
+  "AuthMetricDenied": {
+    "One": "차단됨"
+  },
+  "AuthMetricDeniedHelp": {
+    "One": "강제 모드에서 토큰 누락, 유효하지 않은 토큰 또는 권한 부족으로 차단한 연결 수입니다."
+  },
+  "AuthMetricIntrospectionFailures": {
+    "One": "온라인 확인 실패"
+  },
+  "AuthMetricIntrospectionFailuresHelp": {
+    "One": "시간 초과, 인증 실패 또는 잘못된 응답 횟수입니다. 계속 늘어나면 네트워크와 인증서를 확인하세요."
+  },
+  "AuthMetricIntrospectionRequests": {
+    "One": "온라인 확인 요청"
+  },
+  "AuthMetricIntrospectionRequestsHelp": {
+    "One": "Starry가 Kessoku에 토큰과 세션 상태를 확인한 횟수입니다."
+  },
+  "AuthTotals": {
+    "One": "hbbs가 다시 시작되면 집계가 초기화됩니다. 인증이 꺼져 있어도 허용 건수는 늘 수 있습니다."
+  },
+  "AuthenticationMetricHelp": {
+    "One": "Starry가 보고한 ‘{name}’ 누적 횟수입니다."
+  },
+  "AuthenticationMetrics": {
+    "One": "Authentication 미터"
+  },
+  "AuthenticatorCode": {
+    "One": "Authenticator 코드"
+  },
+  "AuthenticatorName": {
+    "One": "Authenticator의 서비스명"
+  },
+  "AuthenticatorSecret": {
+    "One": "Authenticator 비밀"
+  },
+  "AuthorizationCompleted": {
+    "One": "인증 완료"
+  },
+  "AuthorizationRequest": {
+    "One": "Authorization 요청"
   },
   "AutoRegister": {
     "One": "자동 등록"
@@ -167,119 +401,926 @@
   "AutoRegisterNote": {
     "One": "사용 시, 사용자가 OAuth로 로그인할 때 기존 계정에 연결하지 않고 자동으로 계정이 등록됩니다."
   },
-  "ThirdName": {
-    "One": "제3자 이름"
+  "AutoRouteHelp": {
+    "One": "기존 규칙은 유지하고 나머지는 자국, 같은 대륙, 기타 순으로 채웁니다. 양쪽 국가가 다르면 먼저 일치한 규칙이 우선입니다."
   },
-  "Close": {
-    "One": "닫기"
+  "AutomaticRelay": {
+    "One": "비워 둠(자동 선택)"
   },
-  "OauthBinding": {
-    "One": "바인딩을 허용하고 있습니다."
+  "AutomaticUpdateInterval": {
+    "One": "자동 업데이트 간격"
   },
-  "OauthLogining": {
-    "One": "로그인을 허용하고 있습니다."
+  "Available": {
+    "One": "사용 가능"
   },
-  "OauthCloseNote": {
-    "One": "귀하가 시작한 권한 부여가 아닌 경우 페이지를 닫아 주시기 바랍니다."
+  "AvailableRelayNodes": {
+    "One": "사용 가능한 릴레이 노드"
   },
-  "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "작업 성공, 3초 후 자동으로 페이지가 닫힙니다."
+  "AvatarCrop": {
+    "One": "프로필 사진 자르기"
   },
-  "ConfirmOauth": {
-    "One": "권한 부여 확인"
+  "AvatarUpdated": {
+    "One": "프로필 사진이 변경되었습니다."
   },
-  "Device": {
-    "One": "장치"
+  "AvatarUploadFailed": {
+    "One": "Avatar 업로드 실패. 구성 된 크기 제한 아래 PNG, JPEG 또는 WebP 이미지를 선택하십시오."
   },
-  "ChangeLang": {
-    "One": "언어 변경"
+  "Back": {
+    "One": "뒤로"
   },
-  "My": {
-    "One": "내"
+  "BackLoginAction": {
+    "One": "로그인으로 돌아가기"
   },
-  "Info": {
-    "One": "정보"
+  "BackToUsers": {
+    "One": "사용자 목록으로"
   },
-  "AddressBooks": {
-    "One": "주소록"
+  "BackToWorkspace": {
+    "One": "workspace로 돌아가기"
   },
-  "System": {
-    "One": "시스템"
+  "BackupCopy": {
+    "One": "전체 저장소, .env, 템플릿, 이미지 버전과 각 릴레이의 data를 암호화해 백업하세요. 소유자와 권한을 보존하고 외부 DB도 일관되게 백업하세요."
   },
-  "PeerManage": {
-    "One": "장치 관리"
+  "BackupRestore": {
+    "One": "같은 시점의 백업을 빈 폴더에 복원하고 외부 DB도 복원하세요. 같은 버전의 이미지를 새 경로로 시작하고 사용자, 기기, 키 지문, 릴레이를 확인하세요."
   },
-  "AddressBookManage": {
-    "One": "주소록 관리"
+  "BackupRollback": {
+    "One": "동시 쓰기를 금지하세요. 복구 시 새 서비스를 중지하고 데이터를 보존한 후 전체 백업을 복원하고 해지 노드를 확인하세요."
   },
-  "GroupManage": {
-    "One": "그룹 관리"
+  "BackupStart": {
+    "One": "백업만 했다면 다시 시작하세요. 이전 중에는 기존 서비스를 중지한 상태로 두세요."
   },
-  "UserManage": {
-    "One": "사용자 관리"
+  "BackupStop": {
+    "One": "점검 시간에 쓰기를 멈추고 Compose 폴더에서 서비스를 중지하세요."
   },
-  "UserAdd": {
-    "One": "사용자 추가"
+  "BadPeer": {
+    "One": "기기 ID를 확인하세요"
   },
-  "UserEdit": {
-    "One": "사용자 편집"
+  "BanHint": {
+    "One": "잘못된 그림 코드도 IP별로 집계합니다. 기본값은 10회입니다."
   },
-  "TagsManage": {
-    "One": "태그 관리"
+  "BanLimit": {
+    "One": "로그인 일시 차단 기준 횟수"
   },
-  "OauthManage": {
-    "One": "OAuth 관리"
+  "BaseDN": {
+    "One": "검색 기준 DN"
   },
-  "LoginLog": {
-    "One": "로그인 로그"
+  "BaseGeneration": {
+    "One": "기준 버전"
   },
-  "LastOnlineTime": {
-    "One": "마지막 온라인 시간"
+  "BasicSignIn": {
+    "One": "로그인 방법"
   },
-  "JustNow": {
-    "One": "방금"
-  },
-  "MinutesAgo": {
-    "One": "{param} 분 전"
-  },
-  "HoursAgo": {
-    "One": "{param} 시간 전"
-  },
-  "DaysAgo": {
-    "One": "{param} 일 전"
-  },
-  "MonthsAgo": {
-    "One": "{param} 개월 전"
-  },
-  "YearsAgo": {
-    "One": "{param} 년 전"
-  },
-  "MinutesLess": {
-    "One": "{param} 분 이내"
-  },
-  "HoursLess": {
-    "One": "{param} 시간 이내"
-  },
-  "DaysLess": {
-    "One": "{param} 일 이내"
-  },
-  "Export": {
-    "One": "내보내기"
-  },
-  "AddToAddressBook": {
-    "One": "주소록에 추가"
+  "BatchAddToAB": {
+    "One": "주소록에 일괄 추가"
   },
   "BatchDelete": {
     "One": "일괄 삭제"
   },
-  "PleaseSelectData": {
-    "One": "데이터를 선택하십시오"
+  "BatchEditTags": {
+    "One": "태그 일괄 편집"
   },
-  "PasswordType": {
-    "One": "비밀번호 유형"
+  "BatchPreflight": {
+    "One": "모든 대상의 업데이트 및 복구 패키지 확인 중"
   },
-  "OncePassword": {
-    "One": "일회용 비밀번호"
+  "BinaryFresh": {
+    "One": "신규 설치 시 관리자 권한으로 실행하거나 아래 임시 실행을 선택하세요."
+  },
+  "Bind": {
+    "One": "연결"
+  },
+  "BindDN": {
+    "One": "바인드 DN"
+  },
+  "BindPassword": {
+    "One": "바인드 비밀번호"
+  },
+  "BindingCompleted": {
+    "One": "계정 바인딩 완료"
+  },
+  "BindingRequest": {
+    "One": "계정 바인딩"
+  },
+  "BlockScope": {
+    "One": "호환 모드에서는 등록과 수신 연결을 차단합니다. 기기에서 새 연결 또는 파일 전송을 시작할 수 있으며 기존 연결이 유지될 수 있습니다."
+  },
+  "BlockWindow": {
+    "One": "차단 시간"
+  },
+  "BodyCopy": {
+    "One": "본문"
+  },
+  "BookHint": {
+    "One": "이전 버전은 /ab/personal을 사용합니다. 끄면 주소록 ID 응답이 중단되며 기기와 연락처는 유지됩니다."
+  },
+  "BothClientIPsRequired": {
+    "One": "클라이언트 IP 주소는 둘 다 요구됩니다"
+  },
+  "Branding": {
+    "One": "브랜드 설정"
+  },
+  "BrandingDescription": {
+    "One": "로그인 페이지, 관리 콘솔 및 웹 클라이언트에 대한 배포 정체성을 관리합니다."
+  },
+  "BriefView": {
+    "One": "간단히"
+  },
+  "BrowserSetup": {
+    "One": "웹 클라이언트 URL"
+  },
+  "Cancel": {
+    "One": "취소"
+  },
+  "Candidate": {
+    "One": "후보 노드"
+  },
+  "CandidateDigest": {
+    "One": "후보 설정 해시"
+  },
+  "CandidateOrder": {
+    "One": "시도 순서"
+  },
+  "CannotOpenSchemaForm": {
+    "One": "편집기를 열기 전에 YAML을 확인하세요. {message}"
+  },
+  "Captcha": {
+    "One": "Captcha"
+  },
+  "CaptchaHint": {
+    "One": "동일 IP가 한도에 도달하면 집계 기간이 끝날 때까지 기다려야 합니다. −1은 임시 차단만 적용하고 0은 클라이언트 비밀번호 로그인을 차단합니다."
+  },
+  "CaptchaLimit": {
+    "One": "클라이언트 로그인 실패 한도"
+  },
+  "CenterHelp": {
+    "One": "센터를 켜면 상태를 볼 수 있습니다. 노드 관리를 켜면 릴레이 설정을 동기화하고 보고를 수신합니다."
+  },
+  "CenterLinksHint": {
+    "One": "접속, 노드 관리 및 알림"
+  },
+  "CenterPurpose": {
+    "One": "선택한 Starry 센터의 설정 파일입니다. 장치 연결을 중개하는 hbbs가 이 파일에서 연결 인증, 고정 릴레이 및 기본 경로를 읽습니다."
+  },
+  "CentersImpact": {
+    "One": "노드 관리를 끄면 동기화가 중지됩니다. 임대 기간이 끝나면 새 연결을 받을 수 없습니다."
+  },
+  "CentreCombined": {
+    "One": "live에 manifest.json이 있으면 시작 시 파일을 검사합니다. 전체 디렉터리를 백업하고 별도 배포에서 검증한 후 전환하세요. 복구를 위해 원본과 매니페스트를 보존하세요."
+  },
+  "CentreEdit": {
+    "One": "현재 파일을 백업하고 검증된 초안과 비교하세요. 소유자와 권한을 유지하고 검토한 변경만 적용하세요. 파일은 비공개로 전달하세요."
+  },
+  "CentreLatency": {
+    "One": "센터 측정 지연 시간"
+  },
+  "CentreLocate": {
+    "One": "통합 배포의 현재 파일"
+  },
+  "CentreManual": {
+    "One": "읽기 전용일 때 직접 업데이트하는 방법"
+  },
+  "CentreOther": {
+    "One": "독립 배포에서는 hbbs와 에이전트가 같은 파일을 가리키는지 확인하세요"
+  },
+  "CentreReload": {
+    "One": "점검 시간에 hbbs를 다시 시작하세요. 새 연결이 잠시 중단될 수 있습니다. Compose 서비스명이 hbbs이면 배포 폴더에서 실행하세요"
+  },
+  "CentreVerify": {
+    "One": "새로 고친 뒤 설정과 배포 상태를 확인하세요. 시작 실패 시 백업을 복원하고 다시 시작하세요."
+  },
+  "CentreWriteSteps": {
+    "One": "초안을 검증하고 변경 계획을 만드세요. 영향과 복구 방법을 확인한 후 적용하세요. 다시 불러오면 디스크 파일을 읽으며 초안은 저장되지 않습니다."
+  },
+  "CertScope": {
+    "One": "신뢰하는 CA와 Kessoku 인증서입니다. 통합 설치 명령은 Agent 인증서도 확인합니다. 외부 HTTPS는 프록시에서 갱신하세요."
+  },
+  "Change": {
+    "One": "변경"
+  },
+  "ChangeLang": {
+    "One": "언어 변경"
+  },
+  "ChangeLogLevel": {
+    "One": "로그 수준 변경"
+  },
+  "ChangePassword": {
+    "One": "비밀번호 변경"
+  },
+  "Check your IdP docs, without": {
+    "One": "IdP 문서에서 발행자를 사용하지 않고"
+  },
+  "CheckGeneration": {
+    "One": "실행 중인 버전 또는 해시가 일치하지 않습니다. 다시 시도하기 전에 작업 결과를 확인하세요."
+  },
+  "CheckLinks": {
+    "One": "검사 및 미리 보기"
+  },
+  "CheckNodeHost": {
+    "One": "호스트 이름이나 IP 주소를 입력하세요. 포트를 추가할 수도 있습니다(예: relay.example.com:21117)."
+  },
+  "CheckNodeWSS": {
+    "One": "wss://호스트/ws/relay 형식으로 입력하세요."
+  },
+  "CheckPackageHint": {
+    "One": "노드의 승인 목록, 대상 파일 및 이전 버전을 확인한 뒤 다시 시도하세요."
+  },
+  "ChooseAlternative": {
+    "One": "예외에 다른 노드나 순서를 지정하세요."
+  },
+  "ChooseColor": {
+    "One": "색상을 선택하세요"
+  },
+  "ChooseEndpoints": {
+    "One": "조건을 하나 이상 입력하세요."
+  },
+  "ChooseIdentityProvider": {
+    "One": "로그인에 사용할 인증 서비스를 선택하세요."
+  },
+  "City": {
+    "One": "도시"
+  },
+  "CityDatabaseURL": {
+    "One": "GeoLite2 도시 MMDB URL"
+  },
+  "ClearSearchFilters": {
+    "One": "검색어 및 필터 지우기"
+  },
+  "ClientAIP": {
+    "One": "클라이언트 A IP"
+  },
+  "ClientAPIHelp": {
+    "One": "HTTPS 주소를 입력하세요. 예: https://api.example.com"
+  },
+  "ClientBIP": {
+    "One": "클라이언트 B IP"
+  },
+  "ClientConfigurationIncomplete": {
+    "One": "서비스 연결 정보가 완전하지 않습니다"
+  },
+  "ClientConfigurationStepOne": {
+    "One": "RustDesk 설정을 열고 네트워크 또는 ID/Relay 서버 설정으로 이동합니다."
+  },
+  "ClientConfigurationStepThree": {
+    "One": "저장 후 두 기기가 같은 서비스를 사용하는지 확인하세요. 보통 릴레이 서버는 비워 두면 됩니다."
+  },
+  "ClientConfigurationStepTwo": {
+    "One": "QR 코드를 스캔하거나 설정 문자열을 붙여 넣거나 ID, API, Key를 각각 입력합니다."
+  },
+  "ClientDefault": {
+    "One": "기본 로그인 유지 시간"
+  },
+  "ClientDesktop": {
+    "One": "클라이언트"
+  },
+  "ClientExportHelp": {
+    "One": "주소를 확인하세요. 서비스 정보와 QR 코드에 반영됩니다. 기존 클라이언트는 다시 가져와야 합니다. 웹과 OAuth 주소는 유지됩니다."
+  },
+  "ClientIDHelp": {
+    "One": "호스트와 포트를 입력하세요. 예: id.example.com:21116"
+  },
+  "ClientImpact": {
+    "One": "새 페이지와 이후 내보내기에 적용됩니다. 리버스 프록시 설정도 확인하세요."
+  },
+  "ClientLinksHint": {
+    "One": "고정 릴레이 및 웹 연결"
+  },
+  "ClientLoginValidity": {
+    "One": "RustDesk 클라이언트 로그인"
+  },
+  "ClientLoginValidityHelp": {
+    "One": "공식 데스크톱 및 모바일 클라이언트에 적용됩니다."
+  },
+  "ClientRelayHint": {
+    "One": "클라이언트 전용 릴레이입니다. 웹 연결은 꺼져 있습니다."
+  },
+  "ClientRelayOnly": {
+    "One": "클라이언트 전용"
+  },
+  "ClientType": {
+    "One": "클라이언트 유형"
+  },
+  "Close": {
+    "One": "닫기"
+  },
+  "CloseTime": {
+    "One": "닫는 시간"
+  },
+  "Code": {
+    "One": "코드"
+  },
+  "CodeIssued": {
+    "One": "페어링 코드 생성됨"
+  },
+  "Color": {
+    "One": "색상"
+  },
+  "Columns": {
+    "One": "열"
+  },
+  "Comment": {
+    "One": "설명"
+  },
+  "Common": {
+    "One": "일반"
+  },
+  "CommonGroup": {
+    "One": "일반 그룹"
+  },
+  "CommonGroupNote": {
+    "One": "관리자만 그룹 멤버 및 그들의 장치를 볼 수 있습니다."
+  },
+  "CommonTasksDescription": {
+    "One": "자주 사용하는 작업을 선택하세요."
+  },
+  "CompareHint": {
+    "One": "제3국을 포함해 양쪽의 왕복 시간을 입력하세요. 계획 점수는 합계에 차이의 1/4을 더합니다. 빈 값은 제외합니다."
+  },
+  "CompareHops": {
+    "One": "지역 간 경로 비교"
+  },
+  "Compatibility": {
+    "One": "클라이언트 호환성"
+  },
+  "ConfigDriftDetected": {
+    "One": "Disk/runtime drift 검출. 다른 변경을 적용하기 전에 재구성합니다."
+  },
+  "ConfigReload": {
+    "One": "다시 시작 필요"
+  },
+  "Configuration": {
+    "One": "구성"
+  },
+  "ConfigurationRootMapping": {
+    "One": "구성 루트는 mapping이어야 합니다."
+  },
+  "ConfigurationString": {
+    "One": "원클릭 설정 문자열"
+  },
+  "ConfigurationStringDescription": {
+    "One": "ID 서버, API 서버, 키를 포함하며 릴레이는 자동 선택됩니다"
+  },
+  "ConfigureLinks": {
+    "One": "확인 및 설정"
+  },
+  "ConfiguredAuth": {
+    "One": "설정된 인증 방식"
+  },
+  "ConfiguredAuthHelp": {
+    "One": "끄면 토큰을 검사하지 않습니다. 감사 모드는 실패를 기록하고 강제 모드는 해당 연결을 차단합니다."
+  },
+  "Confirm": {
+    "One": "확인"
+  },
+  "Confirm?": {
+    "One": "{param} 를 확인하시겠습니까?"
+  },
+  "ConfirmApplyPlan": {
+    "One": "{risk}검토한 변경 사항 {count}개를 포함한 계획 {id}을 적용하시겠습니까?"
+  },
+  "ConfirmAuditedRuntimeReload": {
+    "One": "감사된 런타임 reload를 확인하십시오"
+  },
+  "ConfirmExactPlanApply": {
+    "One": "정확한 계획 적용을 확인"
+  },
+  "ConfirmGuardedRollback": {
+    "One": "확인된 rollback"
+  },
+  "ConfirmOauth": {
+    "One": "권한 부여 확인"
+  },
+  "ConfirmPassword": {
+    "One": "비밀번호 확인"
+  },
+  "ConfirmRollbackRevision": {
+    "One": "롤백을 수정 {id} (화) {generation})?"
+  },
+  "ConfirmRuntimeReload": {
+    "One": "디스크 소스 digest가 여전히 있다면 Reload runtime {digest}?"
+  },
+  "ConnectionLogRetention": {
+    "One": "연결 로그"
+  },
+  "ConnectionLogRetentionHelp": {
+    "One": "데스크톱, 파일, 터널, 카메라와 터미널 연결을 보존합니다."
+  },
+  "ConnectionManagement": {
+    "One": "연결 관리"
+  },
+  "ConnectionServerInformation": {
+    "One": "ID/릴레이 서버"
+  },
+  "ConnectionServerInformationDescription": {
+    "One": "공식 RustDesk 클라이언트가 이 서비스를 사용하기 위한 네트워크 엔드포인트와 공개 키입니다."
+  },
+  "ConnectionTypeHelp": {
+    "One": "0 원격 데스크톱, 1 파일 전송, 2 TCP 터널, 3 카메라 보기, 4 터미널."
+  },
+  "Continent": {
+    "One": "대륙"
+  },
+  "ContractAndAuthentication": {
+    "One": "계약 및 인증"
+  },
+  "ControlAuditRetention": {
+    "One": "서버 제어 감사"
+  },
+  "ControlAuditRetentionHelp": {
+    "One": "Starry 인스턴스 관련 감사만 정리합니다."
+  },
+  "ControlMax": {
+    "One": "중앙 응답 한도(바이트)"
+  },
+  "ControlModeGuide": {
+    "One": "설정 변경 허용 방법"
+  },
+  "ControlModeReadOnlyDescription": {
+    "One": "읽기 전용에서도 임시 초안을 편집하고 검증할 수 있습니다. 새로 고치거나 나가기 전에 다운로드하여 관리자에게 전달하세요."
+  },
+  "ControlModeReadOnlyTitle": {
+    "One": "이 Starry 대리인은 읽기 전용 콘트롤 모드에 있습니다"
+  },
+  "ControlModeRiskDescription": {
+    "One": "라우팅이나 인증 설정이 잘못되면 클라이언트가 연결되지 않거나 관리자 로그인이 차단될 수 있습니다. 별도 관리 경로와 복구용 YAML 사본을 준비하고 롤백이 가능한지 확인하세요."
+  },
+  "ControlModeRiskTitle": {
+    "One": "쓰기 형태는 먼 접근을 중단할 수 있습니다"
+  },
+  "ControlModeStepFour": {
+    "One": "센터 상태를 새로 고치고 변경 및 롤백 지원 여부를 확인한 뒤 계획을 만들고 검토하세요."
+  },
+  "ControlModeStepOne": {
+    "One": "활성 Starry YAML 및 그 signing/TLS 자료를 백업 한 다음 staging 인스턴스에서 적용 및 롤백을 테스트합니다."
+  },
+  "ControlModeStepThree": {
+    "One": "배포 관리자에게 Agent와 Kessoku에서 설정 변경을 허용하도록 요청하세요. 그런 다음 플랫폼 설정의 배포 및 서비스에서 읽기 전용 모드를 끄세요."
+  },
+  "ControlModeStepTwo": {
+    "One": "Starry 제어 에이전트 독점적 인 읽기 / 관리 된 YAML 및 개인 0700 역사 디렉토리의 소유권을 작성하십시오. YAML이 HBBS로만 읽는 마운트."
+  },
+  "ControlOnly": {
+    "One": "중앙 설정 읽기 전용"
+  },
+  "ControlPace": {
+    "One": "요청이 많습니다. 1분 후 새로 고침하세요."
+  },
+  "ControlPlaneAudit": {
+    "One": "운영 작업 기록"
+  },
+  "ControlProtocol": {
+    "One": "제어 프로토콜"
+  },
+  "ControlSide": {
+    "One": "제어 기기"
+  },
+  "ControlUnavailable": {
+    "One": "센터에 연결할 수 없습니다. 서비스 상태를 확인하세요."
+  },
+  "ControlWait": {
+    "One": "중앙 요청 제한 시간(ms)"
+  },
+  "ControlledDevice": {
+    "One": "대상 장치"
+  },
+  "ControlledFullPath": {
+    "One": "대상 장치 전체 경로"
+  },
+  "ControlledID": {
+    "One": "대상 ID"
+  },
+  "ControlledToController": {
+    "One": "대상 → 제어측"
+  },
+  "Controller": {
+    "One": "제어하는 기기"
+  },
+  "ControllerID": {
+    "One": "제어측 ID"
+  },
+  "ControllerToControlled": {
+    "One": "제어측 → 대상"
+  },
+  "Copied": {
+    "One": "복사됨"
+  },
+  "Copy": {
+    "One": "복사"
+  },
+  "CopyConfig": {
+    "One": "설정 복사"
+  },
+  "CopyFailed": {
+    "One": "복사 실패"
+  },
+  "CopySuccess": {
+    "One": "복사 성공"
+  },
+  "Country": {
+    "One": "국가"
+  },
+  "CountryDatabaseHelp": {
+    "One": "City Database는 일반적으로 국가 데이터를 포함합니다. 별도의 작은 국가 데이터베이스는 City data가 누락되거나 일시적으로 사용할 수 없을 때 독립적 인 fallback으로 유지됩니다."
+  },
+  "CountryDatabaseURL": {
+    "One": "GeoLite2 국가 MMDB URL"
+  },
+  "Create": {
+    "One": "생성"
+  },
+  "CreateAccount": {
+    "One": "계정 만들기"
+  },
+  "CreateAccountDescription": {
+    "One": "이 Kessoku workspace에 대한 계정을 설정합니다."
+  },
+  "CreateReviewPlan": {
+    "One": "리뷰 만들기"
+  },
+  "Created": {
+    "One": "생성 일시"
+  },
+  "CreatedAt": {
+    "One": "생성 시간"
+  },
+  "CreatedIP": {
+    "One": "IP 정보"
+  },
+  "CredentialsStayPrivate": {
+    "One": "Credentials는 Kessoku 서버에서만 전송됩니다."
+  },
+  "CurrentAccount": {
+    "One": "현재 계정"
+  },
+  "CurrentGroupRetained": {
+    "One": "현재 그룹 유지"
+  },
+  "CurrentPolicy": {
+    "One": "현재 정책"
+  },
+  "CurrentPolicyHelp": {
+    "One": "적응형은 우선 노드부터 검사하고 동시 검사는 여러 노드를 한 번에 검사합니다."
+  },
+  "CurrentSessionActive": {
+    "One": "현재 세션이 활성화됩니다."
+  },
+  "CurrentStatus": {
+    "One": "현재 상태"
+  },
+  "CustomCSS": {
+    "One": "사용자 정의 CSS"
+  },
+  "CustomCSSSafety": {
+    "One": "사용자 정의 컨테이너에 스코프. 원격 URL, 수입, 고정 위치 및 활성 CSS 생성은 거부됩니다."
+  },
+  "CustomHTML": {
+    "One": "사용자 정의 HTML"
+  },
+  "CustomHTMLSafety": {
+    "One": "격리 된, 위생 컨테이너에 렌더링; 스크립트, 양식, 미디어 및 인라인 스타일 제거."
+  },
+  "CustomNotice": {
+    "One": "사용자 지정 공지"
+  },
+  "DarkMode": {
+    "One": "다크 모드"
+  },
+  "DataGuide": {
+    "One": "백업, 복원 및 이전"
+  },
+  "DataHome": {
+    "One": "통합 설치의 기본 위치는 Compose 폴더 아래 deployment입니다. 변경한 경우 .env에서 STARRYDESK_HOME을 확인하세요."
+  },
+  "DataRetention": {
+    "One": "로그 및 기록 보존"
+  },
+  "DataRetentionDescription": {
+    "One": "만료된 기록을 주기적으로 나누어 정리합니다."
+  },
+  "DatabaseNotDownloaded": {
+    "One": "데이터베이스 아직 다운로드되지 않았습니다"
+  },
+  "DatabaseSource": {
+    "One": "데이터베이스 다운로드 URL"
+  },
+  "DateRange": {
+    "One": "날짜 범위"
+  },
+  "DayUnit": {
+    "One": "일"
+  },
+  "Days": {
+    "One": "{param} 일"
+  },
+  "DaysAgo": {
+    "One": "{param} 일 전"
+  },
+  "DaysLess": {
+    "One": "{param} 일 이내"
+  },
+  "DefaultAnnouncementMarkdown": {
+    "One": "### RustDesk API Kessoku Deployment notices에 오신 것을 환영합니다."
+  },
+  "DefaultAsset": {
+    "One": "기본 자산"
+  },
+  "DefaultBackground": {
+    "One": "기본 gradient 배경"
+  },
+  "DefaultCustomHTML": {
+    "One": "<p><strong>중앙화된 원격 지원</strong></p> <p>Manage 장치, 1개의 워크스페이스에 있는 identities 및 연결.</p>"
+  },
+  "DefaultSetting": {
+    "One": "기본 설정"
+  },
+  "Delete": {
+    "One": "삭제"
+  },
+  "DeploymentManagedLevel": {
+    "One": "배포 관리 수준"
+  },
+  "DeploymentOnly": {
+    "One": "배포에 의해 제공"
+  },
+  "DeploymentVersions": {
+    "One": "배포 및 노드 버전"
+  },
+  "DeploymentVersionsDescription": {
+    "One": "센터와 릴레이 노드가 마지막으로 보고한 버전입니다."
+  },
+  "DesktopTabletMobile": {
+    "One": "데스크톱 · 태블릿 · 모바일"
+  },
+  "Details": {
+    "One": "세부 정보"
+  },
+  "Device": {
+    "One": "장치"
+  },
+  "DeviceAccess": {
+    "One": "계정 및 접속"
+  },
+  "DeviceEntry": {
+    "One": "기기 목록"
+  },
+  "DeviceGroupManage": {
+    "One": "Device Group 관리"
+  },
+  "Devices": {
+    "One": "기기"
+  },
+  "DiagnosticLogs": {
+    "One": "Kessoku, Starry 및 릴레이 진단 로그"
+  },
+  "DigitPrompt": {
+    "One": "그림의 숫자 4자리"
+  },
+  "DirectoryHelp": {
+    "One": "조회 전용 계정을 사용하세요. 주소나 바인드 계정을 바꾸면 비밀번호를 다시 입력하세요."
+  },
+  "DirectoryImpact": {
+    "One": "다음 로그인부터 새 디렉터리와 그룹 규칙이 적용됩니다."
+  },
+  "DirectoryMap": {
+    "One": "사용자 속성 및 그룹"
+  },
+  "DirectorySync": {
+    "One": "로그인할 때 프로필 동기화"
+  },
+  "DirectoryTest": {
+    "One": "조회할 사용자 이름(선택)"
+  },
+  "DirectoryURL": {
+    "One": "디렉터리 주소"
+  },
+  "Disable": {
+    "One": "비활성화"
+  },
+  "DisableTwoFactor": {
+    "One": "2단계 인증 끄기"
+  },
+  "DiscardAndReload": {
+    "One": "변경 사항을 버리고 다시 불러오기"
+  },
+  "DiscardDraft": {
+    "One": "저장하지 않은 변경 사항을 버릴까요?"
+  },
+  "DiscardSettings": {
+    "One": "저장하지 않은 변경 사항을 버릴까요?"
+  },
+  "DisconnectHint": {
+    "One": "이 장치는 다시 로그인해야합니다. 다른 장치가 서명합니다."
+  },
+  "DownloadDraft": {
+    "One": "검증된 초안 다운로드"
+  },
+  "DraftDirty": {
+    "One": "저장 안 됨"
+  },
+  "DraftOnly": {
+    "One": "새 규칙을 맨 위에 넣고 초안의 GEO를 켭니다. 순서, DB, 릴레이를 확인하고 검증한 후 적용하세요."
+  },
+  "DraftPreview": {
+    "One": "두 지역으로 규칙 확인"
+  },
+  "Drop file here or click to upload": {
+    "One": "여기에 파일을 드롭하거나 클릭하여 업로드하십시오"
+  },
+  "EagerCandidate": {
+    "One": "동시 검사 대상"
+  },
+  "EagerSimulationFlow": {
+    "One": "클라이언트는 다음 노드를 동시에 검사한 후 하나를 선택합니다. {candidates}"
+  },
+  "Edit": {
+    "One": "편집"
+  },
+  "EditPersonalInformation": {
+    "One": "내 정보 수정"
+  },
+  "EditSite": {
+    "One": "사이트 디자인 편집"
+  },
+  "EffectiveAuth": {
+    "One": "현재 인증 방식"
+  },
+  "EffectiveAuthHelp": {
+    "One": "현재 hbbs가 사용하는 방식입니다. 다시 불러온 후 설정과 일치하는지 확인하세요."
+  },
+  "EffectiveNow": {
+    "One": "현재 설정"
+  },
+  "EitherSide": {
+    "One": "한쪽이라도"
+  },
+  "Eligible": {
+    "One": "사용 가능"
+  },
+  "EligibleFor": {
+    "One": "사용 가능한 용도"
+  },
+  "Email": {
+    "One": "이메일"
+  },
+  "EmailNotSet": {
+    "One": "이메일 미등록"
+  },
+  "EmptyList": {
+    "One": "기록이 없습니다"
+  },
+  "EmptyNotice": {
+    "One": "기본 공지가 없습니다"
+  },
+  "Enable": {
+    "One": "활성화"
+  },
+  "EnableTwoFactor": {
+    "One": "2단계 인증 켜기"
+  },
+  "EnabledAttr": {
+    "One": "계정 상태 속성"
+  },
+  "EnabledValue": {
+    "One": "활성 상태 값"
+  },
+  "EndDate": {
+    "One": "종료일"
+  },
+  "EndSession": {
+    "One": "이 세션 종료"
+  },
+  "EnterAuthenticatorCode": {
+    "One": "6자리 인증 코드 입력"
+  },
+  "EnterCaptcha": {
+    "One": "인증 코드를 입력"
+  },
+  "EnterCredentials": {
+    "One": "사용자 이름 및 암호 입력"
+  },
+  "EnterEmail": {
+    "One": "이메일을 입력하세요"
+  },
+  "EnterPassword": {
+    "One": "비밀번호"
+  },
+  "EnterUsername": {
+    "One": "사용자 이름"
+  },
+  "Error": {
+    "One": "오류"
+  },
+  "EstimatedProbeAttemptsSaved": {
+    "One": "예상 검사 절감 횟수"
+  },
+  "EstimatedProbeAttemptsSavedHelp": {
+    "One": "단계별 검사로 줄인 예상 검사 횟수입니다."
+  },
+  "EventFeed": {
+    "One": "최근 이벤트"
+  },
+  "EventRecorded": {
+    "One": "기록됨"
+  },
+  "EventWarning": {
+    "One": "확인 필요"
+  },
+  "EventsTab": {
+    "One": "이벤트 및 경고"
+  },
+  "EveryInstance": {
+    "One": "모든 인스턴스"
+  },
+  "EverySource": {
+    "One": "전체 구성 요소"
+  },
+  "ExceptionHint": {
+    "One": "예외가 우선합니다. 대체 릴레이를 선택하세요."
+  },
+  "Exclude": {
+    "One": "제외"
+  },
+  "Excluded": {
+    "One": "제외됨"
+  },
+  "ExclusionReason": {
+    "One": "제외 사유"
+  },
+  "ExistingPermissionModel": {
+    "One": "고립된 자원 범위를 가진 기업 역할 층"
+  },
+  "ExpansionTriggeredRatio": {
+    "One": "추가 검사율"
+  },
+  "ExpansionTriggeredRatioHelp": {
+    "One": "우선 노드를 선택하거나 추가 검사를 시작한 경우 중 다른 노드까지 검사한 비율입니다."
+  },
+  "ExpireTime": {
+    "One": "만료 시간"
+  },
+  "Expired": {
+    "One": "만료됨"
+  },
+  "Expires": {
+    "One": "만료 시각"
+  },
+  "ExpiresLabel": {
+    "One": "만료일"
+  },
+  "ExplicitApplyPlan": {
+    "One": "Explicit는 계획 적용"
+  },
+  "Export": {
+    "One": "내보내기"
+  },
+  "FactorWindow": {
+    "One": "인증 시간 제한"
+  },
+  "FallbackReasons": {
+    "One": "대체 경로를 사용한 이유"
+  },
+  "FamilyName": {
+    "One": "성"
+  },
+  "File": {
+    "One": "파일"
+  },
+  "FileAuditTypeHelp": {
+    "One": "0은 대상에서 제어측, 1은 제어측에서 대상으로 전송합니다."
+  },
+  "FileCount": {
+    "One": "파일 {count}개"
+  },
+  "FileInfo": {
+    "One": "파일 정보"
+  },
+  "FileLogRetention": {
+    "One": "파일 로그"
+  },
+  "FileLogRetentionHelp": {
+    "One": "전송 방향, 끝점 및 파일 정보를 보존합니다."
+  },
+  "FileName": {
+    "One": "파일 이름"
+  },
+  "FileTransfer": {
+    "One": "파일 전송"
+  },
+  "Filter": {
+    "One": "필터"
+  },
+  "FilterLogs": {
+    "One": "표시된 로그 필터링"
+  },
+  "FindOperation": {
+    "One": "작업 ID 찾기"
+  },
+  "FirstPassword": {
+    "One": "로그인 비밀번호 설정"
+  },
+  "FirstReading": {
+    "One": "측정값이 연속으로 기록되면 추세가 표시됩니다."
+  },
+  "FixValidationBeforePlanning": {
+    "One": "계획하기 전에 검증 진단 수정"
   },
   "FixedPassword": {
     "One": "고정 비밀번호"
@@ -287,35 +1328,1508 @@
   "FixedPasswordWarning": {
     "One": "고정 비밀번호는 유출 위험이 있으므로 주의하여 사용하십시오. 일회용 비밀번호를 사용하는 것이 좋습니다."
   },
-  "ExpireTime": {
-    "One": "만료 시간"
+  "FleetActivateAtLeastOnePairedNodeFirst": {
+    "One": "적어도 한 쌍의 노드를 먼저 활성화"
   },
-  "Minutes": {
-    "One": "{param} 분"
+  "FleetAddARelayThenGiveHBBRThe": {
+    "One": "노드를 추가한 후 릴레이 서버에 관리 페이지 주소와 페어링 코드를 입력하세요."
   },
-  "Hours": {
-    "One": "{param} 시간"
+  "FleetAddRegion": {
+    "One": "지역 추가"
   },
-  "Days": {
-    "One": "{param} 일"
+  "FleetAdmission": {
+    "One": "새 세션 허용"
   },
-  "Weeks": {
-    "One": "{param} 주"
+  "FleetAfterActivationAndIdentityPersistenceEmptyThe": {
+    "One": "활성화 후 노드 정보가 저장되면 코드 파일을 비우고 노드를 다시 시작해 연결 상태를 확인하세요."
   },
-  "Months": {
-    "One": "{param} 개월"
+  "FleetAgentIdentityAndCapabilities": {
+    "One": "에이전트 ID 및 기능"
+  },
+  "FleetAllPaths": {
+    "One": "모든 연결 방식"
+  },
+  "FleetAllRegions": {
+    "One": "모든 지역"
+  },
+  "FleetAllRegistered": {
+    "One": "모든 노드"
+  },
+  "FleetAllStates": {
+    "One": "모든 상태"
+  },
+  "FleetAllowClipboardAccess": {
+    "One": "클립보드 액세스를 허용"
+  },
+  "FleetAlreadyIssuedCommandsMayStillRunCheck": {
+    "One": "이미 발급된 명령은 여전히 실행될 수 있습니다. 영향을 받은 노드를 확인하고 취소 후 수동으로 재시작하십시오."
+  },
+  "FleetAvailability": {
+    "One": "가용성"
+  },
+  "FleetAvailabilityOnlyCoversObservedTimeLightBars": {
+    "One": "availability는 단지 관찰한 시간을 포함합니다. 표시등 막대는 간격 또는 견적을 나타냅니다."
+  },
+  "FleetAwaitingCentre": {
+    "One": "중앙 서버 확인 대기 중"
+  },
+  "FleetAwaitingCentreAcknowledgementCheckRoutingAgainLater": {
+    "One": "Awaiting 센터 인정. 나중에 다시 라우팅을 확인하십시오."
+  },
+  "FleetBack": {
+    "One": "뒤로"
+  },
+  "FleetBandwidthCapacity": {
+    "One": "대역폭 및 용량"
+  },
+  "FleetBillingTimeZone": {
+    "One": "청구 시간대"
+  },
+  "FleetBinary": {
+    "One": "바이너리 실행"
+  },
+  "FleetCalendarMonth": {
+    "One": "이번 달"
+  },
+  "FleetCancelRemainingSteps": {
+    "One": "남은 단계 취소"
+  },
+  "FleetCancelled": {
+    "One": "취소됨"
+  },
+  "FleetCentreConfirmed": {
+    "One": "동기화 완료"
+  },
+  "FleetCheckAgentAndSampleTime": {
+    "One": "에이전트 및 샘플 시간 확인"
+  },
+  "FleetCheckClientConfigurationAndHTTPS": {
+    "One": "클라이언트 구성 및 HTTPS 확인"
+  },
+  "FleetCheckHBBRAndPorts": {
+    "One": "hbbr와 포트 확인"
+  },
+  "FleetCheckPublicKey": {
+    "One": "공개 키 확인"
+  },
+  "FleetCheckRequired": {
+    "One": "확인 필요"
+  },
+  "FleetCheckServiceAndHeartbeat": {
+    "One": "서비스와 상태 보고 확인"
+  },
+  "FleetCheckTelemetryEndpointAndVersion": {
+    "One": "원격 측정 엔드포인트 및 버전 확인"
+  },
+  "FleetCheckTheRelayAddressAndAPIOrigin": {
+    "One": "릴레이 주소와 관리 페이지 주소를 확인하세요"
+  },
+  "FleetCheckTheWSSProxyAndNativePort": {
+    "One": "WSS 프록시 및 네이티브 포트 확인"
+  },
+  "FleetChecking": {
+    "One": "확인 중"
+  },
+  "FleetChooseANodeAndRemoveUnavailableReferences": {
+    "One": "노드를 선택하고 사용할 수없는 참조를 제거합니다."
+  },
+  "FleetChooseOnlineActiveNodesWithDrainAnd": {
+    "One": "온라인, 활성 노드를 배수 및 업그레이드 활성화하고 실행되지 않는 작업을 선택하십시오. 서버는 선택 주문, 각 노드를 배수, 제로 세션을 기다리고, 업그레이드 및 재배. 모든 실패가 롤아웃을 중지합니다."
+  },
+  "FleetClear": {
+    "One": "선택 해제"
+  },
+  "FleetClearDraft": {
+    "One": "초안 지우기"
+  },
+  "FleetClosed": {
+    "One": "닫힘"
+  },
+  "FleetCodeExpiredOrUsedPairAgainIf": {
+    "One": "코드 만료 또는 사용. 필요한 경우 쌍 다시."
+  },
+  "FleetCodeExpiredPairAgain": {
+    "One": "코드가 만료되었습니다. 다시 쌍."
+  },
+  "FleetCodeExpires": {
+    "One": "코드 만료"
+  },
+  "FleetComplete": {
+    "One": "완료"
+  },
+  "FleetCompleted": {
+    "One": "완료"
+  },
+  "FleetConfigureWSS": {
+    "One": "WSS 구성"
+  },
+  "FleetConfirmCancellation": {
+    "One": "취소 확인"
+  },
+  "FleetConfirmRollingUpgrade": {
+    "One": "순차 업데이트 확인"
+  },
+  "FleetCopied": {
+    "One": "복사됨"
+  },
+  "FleetCopyClientSettings": {
+    "One": "클라이언트 설정 복사"
+  },
+  "FleetCopyCode": {
+    "One": "페어링 코드 복사"
+  },
+  "FleetCopyLaunchCommand": {
+    "One": "실행 명령 복사"
+  },
+  "FleetCopyTheCodeManually": {
+    "One": "코드 복사"
+  },
+  "FleetCopyTheCommandManually": {
+    "One": "명령을 수동으로 복사"
+  },
+  "FleetCouldNotFetchStatisticsRetry": {
+    "One": "통계 수 없습니다. Retry."
+  },
+  "FleetCountriesOrRegions": {
+    "One": "국가 또는 지역"
+  },
+  "FleetCoverage": {
+    "One": "수집 범위"
+  },
+  "FleetCoverage215": {
+    "One": "수집 범위"
+  },
+  "FleetCreateCode": {
+    "One": "코드 생성"
+  },
+  "FleetCurrentCycle": {
+    "One": "이번 청구 주기"
+  },
+  "FleetCurrentStateUnconfirmedShowingLastReadings": {
+    "One": "현재 상태가 확정되지 않았습니다. 마지막 읽기를 표시합니다."
+  },
+  "FleetCycleUsage": {
+    "One": "이번 청구 주기 사용량"
+  },
+  "FleetDefault": {
+    "One": "기본 경로"
+  },
+  "FleetDegraded": {
+    "One": "연결 불안정"
+  },
+  "FleetDeleteRevoke": {
+    "One": "삭제 및 페어링 해제"
+  },
+  "FleetDetailsControls": {
+    "One": "세부 정보"
+  },
+  "FleetDisk": {
+    "One": "디스크"
+  },
+  "FleetDown": {
+    "One": "아래로 이동"
+  },
+  "FleetDownload": {
+    "One": "다운로드"
+  },
+  "FleetDownloadDeploymentFilesAndLaunchCommands": {
+    "One": "배포 파일 및 실행 명령 다운로드"
+  },
+  "FleetDrain": {
+    "One": "새 세션 중지"
+  },
+  "FleetDrainResume": {
+    "One": "새 세션 중지 및 재개"
+  },
+  "FleetDraining": {
+    "One": "세션 종료 대기 중"
+  },
+  "FleetDraining122": {
+    "One": "세션 종료 대기 중"
+  },
+  "FleetDraining174": {
+    "One": "세션 종료 대기 중"
+  },
+  "FleetEarlier": {
+    "One": "위로 이동"
+  },
+  "FleetEnabledFeaturesEachMustPass": {
+    "One": "사용 가능한 기능 (각은 통과해야 함)"
+  },
+  "FleetEnterADistinctNonEmptyName": {
+    "One": ", 비-empty 이름을 입력하십시오."
+  },
+  "FleetEnterTheHTTPSOriginWithoutDashQuery": {
+    "One": "/dash/, 쿼리 또는 경로없이 HTTPS 원산지를 입력하십시오."
+  },
+  "FleetEstimatesOrGaps": {
+    "One": "추정치 또는 누락 구간 포함"
+  },
+  "FleetEventsAlerts": {
+    "One": "이벤트 및 알림"
+  },
+  "FleetExpires": {
+    "One": "만료 시각"
+  },
+  "FleetExportRedactedChecks": {
+    "One": "민감 정보를 제외한 점검 결과 내보내기"
+  },
+  "FleetFailed": {
+    "One": "검사 실패"
+  },
+  "FleetFailed74": {
+    "One": "실패"
+  },
+  "FleetFailed88": {
+    "One": "실패"
+  },
+  "FleetFallbackIncludingUnknownLocations": {
+    "One": "알 수없는 위치를 포함한 Fallback"
+  },
+  "FleetFindARelayOrGEORule": {
+    "One": "노드 또는 지역 규칙 찾기"
+  },
+  "FleetFindByNameAddressOrRegion": {
+    "One": "이름, 주소 또는 지역 찾기"
+  },
+  "FleetFindEventsNodesOrErrorCodes": {
+    "One": "이벤트, 노드 또는 오류 코드 찾기"
+  },
+  "FleetForDirectLaunchPlaceHbbrAndPrivate": {
+    "One": "직접 실행을 위해, 현재 디렉토리에 hbbr 및 개인 쌍.code를 배치합니다. /etc/starry-relay/relay.env에서 KESSOKU_URL을 설정하고 페어 코드를 저장하십시오."
+  },
+  "FleetFull": {
+    "One": "세션 한도 도달"
+  },
+  "FleetGEORouting": {
+    "One": "GEO 라우팅"
+  },
+  "FleetGap": {
+    "One": "이전 기록 이후 측정 공백 있음"
+  },
+  "FleetGaps": {
+    "One": "측정 누락 구간"
+  },
+  "FleetGenerateFromRegions": {
+    "One": "지역별 규칙 생성"
+  },
+  "FleetHBBRHostnameOrIPDefaultPort21117": {
+    "One": "HBBR hostname 또는 IP, 기본 포트 21117"
+  },
+  "FleetHealthy": {
+    "One": "정상"
+  },
+  "FleetHide": {
+    "One": "접기"
+  },
+  "FleetHighestLoad": {
+    "One": "부하 높은 순"
+  },
+  "FleetHighestProbeLatency": {
+    "One": "지연 시간 긴 순"
+  },
+  "FleetHistory": {
+    "One": "과거 추이"
+  },
+  "FleetHostMetrics": {
+    "One": "시스템 리소스"
+  },
+  "FleetInspectTheLastNodeSVersionDrain": {
+    "One": "마지막 노드의 버전, 배수 상태 및 인정을 검사합니다. 건강한 경우 수동으로 재량하십시오."
+  },
+  "FleetInstallPair": {
+    "One": "설치 및 페어링"
+  },
+  "FleetInstallTheLocationInTheExistingHTTPS": {
+    "One": "기존 HTTPS 사이트의 위치를 설치합니다. Nginx는 TLS 및 프록시를 로컬 포트 21119에 관리합니다."
+  },
+  "FleetInstallationChecks": {
+    "One": "배포 확인"
+  },
+  "FleetInvalidCodeOrAlreadyUsedInAnother": {
+    "One": "잘못된 코드 또는 다른 규칙에 이미 사용"
+  },
+  "FleetInventoryChangedCloseAndCheckTheLatest": {
+    "One": "Inventory가 변경되었습니다. 최신 상태를 확인하고 확인하십시오."
+  },
+  "FleetInventoryOrNodeStateChangedReviewAgain": {
+    "One": "Inventory 또는 노드 상태 변경. 다시 검토하십시오."
+  },
+  "FleetInventoryUnavailable": {
+    "One": "노드 목록 로드 실패"
+  },
+  "FleetInvited": {
+    "One": "페어링 대기 중"
+  },
+  "FleetIssues": {
+    "One": "문제"
+  },
+  "FleetIssuesFirst": {
+    "One": "문제가 있는 노드 우선"
+  },
+  "FleetKeepAnotherOnlineRelayAvailableToAccept": {
+    "One": "트래픽을 허용하기 위해 다른 온라인 릴레이를 유지하십시오."
+  },
+  "FleetLastAction": {
+    "One": "최근 활동"
+  },
+  "FleetLastHealthySample": {
+    "One": "마지막 정상 기록"
+  },
+  "FleetLastIssueSample": {
+    "One": "마지막 이상 기록"
+  },
+  "FleetLastSeen": {
+    "One": "마지막 통신"
+  },
+  "FleetLastSync": {
+    "One": "마지막 동기화"
+  },
+  "FleetLater": {
+    "One": "아래로 이동"
+  },
+  "FleetLifetime": {
+    "One": "누적"
+  },
+  "FleetMaintenance": {
+    "One": "점검 중"
+  },
+  "FleetMaintenanceUntil": {
+    "One": "점검 종료 시각"
+  },
+  "FleetMapTheAdvertisedPortToLocalTCP": {
+    "One": "로컬 TCP 21117에 광고 포트를 맵니다."
+  },
+  "FleetMatchEitherEndpointFromTopToBottom": {
+    "One": "두 기기 중 하나의 지역과 일치하는 첫 번째 규칙을 사용합니다. 나머지 연결에는 마지막 규칙이 적용됩니다. 센터는 MMDB로 지역을 확인합니다."
+  },
+  "FleetMemory": {
+    "One": "메모리"
+  },
+  "FleetMetric": {
+    "One": "측정 항목"
+  },
+  "FleetMixedReady": {
+    "One": "혼합 연결 지원"
+  },
+  "FleetMixedVersions": {
+    "One": "혼합 버전"
+  },
+  "FleetMonthlyResetDay": {
+    "One": "매월 사용량 초기화 날짜"
+  },
+  "FleetName": {
+    "One": "노드 이름"
+  },
+  "FleetNativePathProbe": {
+    "One": "클라이언트 연결"
+  },
+  "FleetNativeRelay": {
+    "One": "클라이언트 릴레이"
+  },
+  "FleetNewNode": {
+    "One": "새로운 노드"
+  },
+  "FleetNewRejections": {
+    "One": "추가 거부 횟수"
+  },
+  "FleetNextReset": {
+    "One": "다음 재설정"
+  },
+  "FleetNo": {
+    "One": "아니요"
+  },
+  "FleetNoEligibleNodes": {
+    "One": "해당 노드가 없습니다."
+  },
+  "FleetNoMatchingNodes": {
+    "One": "조건에 맞는 노드가 없습니다."
+  },
+  "FleetNoReadingsInThisRange": {
+    "One": "이 기간의 측정값이 없습니다"
+  },
+  "FleetNoRecentEvents": {
+    "One": "최근 이벤트 없음"
+  },
+  "FleetNoSamples": {
+    "One": "수집된 데이터 없음"
+  },
+  "FleetNoSnapshotRequestFreshLogsAndWait": {
+    "One": "저장된 로그가 없습니다. 최신 로그를 요청하고 노드의 응답을 기다리세요."
+  },
+  "FleetNoTelemetry": {
+    "One": "수신한 측정값 없음"
+  },
+  "FleetNodePairingIsOffForThisCentre": {
+    "One": "Node 페어링은 이 센터에 있습니다."
+  },
+  "FleetNodeState": {
+    "One": "Node 상태"
+  },
+  "FleetNodeTraffic": {
+    "One": "노드 트래픽"
+  },
+  "FleetNotConfigured": {
+    "One": "설정되지 않음"
+  },
+  "FleetNotProvided": {
+    "One": "제공되지 않음"
+  },
+  "FleetOfficialClientSettingsForThisAPI": {
+    "One": "이 API의 공식 클라이언트 설정"
+  },
+  "FleetOffline": {
+    "One": "오프라인"
+  },
+  "FleetOnline": {
+    "One": "온라인"
+  },
+  "FleetOnlyTheFinalRuleMustOmitCountries": {
+    "One": "최종 규칙 만 omit 국가를해야합니다."
+  },
+  "FleetPairAgain": {
+    "One": "다시 페어링"
+  },
+  "FleetPairingRequiresStarry140And": {
+    "One": "페어링에는 Starry 1.4.0과 중앙 지원이 필요합니다. 기존 릴레이는 연결 품질에서 확인하세요."
+  },
+  "FleetPassed": {
+    "One": "통과"
+  },
+  "FleetPathProbe": {
+    "One": "연결 확인"
+  },
+  "FleetPause": {
+    "One": "일시 중지"
+  },
+  "FleetPeakBandwidth": {
+    "One": "피크 대역폭"
+  },
+  "FleetPeakSessions": {
+    "One": "피크 세션"
+  },
+  "FleetPending": {
+    "One": "페어링 대기 중"
+  },
+  "FleetPending106": {
+    "One": "확인 대기 중"
+  },
+  "FleetPerSessionMbitS": {
+    "One": "세션당 Mbit/s"
+  },
+  "FleetPointTheDomainAtThisNodeAnd": {
+    "One": "이 노드에서 도메인을 점유하고 포트 80 및 443를 예약하십시오. compose.yaml 옆에 Caddyfile을 유지하십시오."
+  },
+  "FleetPreviousCycle": {
+    "One": "이전 사이클"
+  },
+  "FleetPriority": {
+    "One": "순서대로"
+  },
+  "FleetPriorityTriesNodesInOrderWeightedUses": {
+    "One": "우선순위에 노드를 트리거합니다. 무게가 줄어들면 노드 중량을 사용합니다. HBBS의 품질 위임 선택. 사용자 정의 라우팅을 제거하기 위해 모든 규칙을 지우십시오."
+  },
+  "FleetProbe": {
+    "One": "연결 확인"
+  },
+  "FleetProxyWsRelayToLocal21119And": {
+    "One": "프록시 /ws/relay 에 local 21119 과만 허용 프록시는 백엔드에 도달합니다."
+  },
+  "FleetQuality": {
+    "One": "연결 품질순"
+  },
+  "FleetQuotaGB0ForNone": {
+    "One": "할당량 (GB, 없음을 위해 0)"
+  },
+  "FleetReadLogSnapshot": {
+    "One": "최근 로그 보기"
+  },
+  "FleetReadLogs": {
+    "One": "로그 읽기"
+  },
+  "FleetReceived": {
+    "One": "수신량"
+  },
+  "FleetRegion": {
+    "One": "지역"
+  },
+  "FleetRegionTwoLetterCode": {
+    "One": "지역 (2-letter 코드)"
+  },
+  "FleetRejected": {
+    "One": "누적 거부 횟수"
+  },
+  "FleetRelayProbeResults": {
+    "One": "릴레이 연결 확인 결과"
+  },
+  "FleetRelays": {
+    "One": "릴레이 노드"
+  },
+  "FleetReload": {
+    "One": "다시 불러오기"
+  },
+  "FleetRemainingSessions": {
+    "One": "남은 세션"
+  },
+  "FleetRemoteUpgrades": {
+    "One": "원격 업그레이드"
+  },
+  "FleetRemove": {
+    "One": "제거"
+  },
+  "FleetRequestFreshLogs": {
+    "One": "최신 로그 요청"
+  },
+  "FleetRequestRecordedCheckTheNodeAcknowledgementAnd": {
+    "One": "요청 기록. 노드 승인 및 센터 동기화를 확인하십시오."
+  },
+  "FleetReset": {
+    "One": "초기화"
+  },
+  "FleetResetDayDefaultCalendarMonth": {
+    "One": "초기화 날짜(기본 매월 1일)"
+  },
+  "FleetRestart": {
+    "One": "다시 시작"
+  },
+  "FleetRestarts": {
+    "One": "다시 시작 횟수"
+  },
+  "FleetResume": {
+    "One": "새 연결 재개"
+  },
+  "FleetResume204": {
+    "One": "계속"
+  },
+  "FleetResuming": {
+    "One": "새 연결 재개"
+  },
+  "FleetReviewFailedChecksAndPairAgain": {
+    "One": "실패한 항목을 확인한 후 다시 페어링하세요."
+  },
+  "FleetReviewRollout": {
+    "One": "업데이트 계획 확인"
+  },
+  "FleetRevocationAwaitingSync": {
+    "One": "해지 정보 동기화 대기 중"
+  },
+  "FleetRevokeThisPairingGEOReferencesWillBe": {
+    "One": "센터에서 이 노드에 새 연결을 할당하지 않고 지역 규칙에서 삭제합니다. 다시 사용하려면 센터의 확인 후 다시 페어링하세요."
+  },
+  "FleetRevoked": {
+    "One": "해제됨"
+  },
+  "FleetRollingUpgrade": {
+    "One": "순차 업데이트"
+  },
+  "FleetRouteByRegion": {
+    "One": "지역별 라우팅"
+  },
+  "FleetRoutingWeight": {
+    "One": "라우팅 가중치"
+  },
+  "FleetRuleName": {
+    "One": "규칙 이름"
+  },
+  "FleetRunning": {
+    "One": "실행 중"
+  },
+  "FleetRuntimeReady": {
+    "One": "서비스 준비 완료"
+  },
+  "FleetSampleAge": {
+    "One": "마지막 측정"
+  },
+  "FleetSaveGEORouting": {
+    "One": "지역별 라우팅 저장"
+  },
+  "FleetSaveOrReloadYourGEODraftBefore": {
+    "One": "노드를 변경하기 전에 GEO 초안을 저장하거나 다시로드하십시오."
+  },
+  "FleetSaveRouting": {
+    "One": "라우팅 저장"
+  },
+  "FleetSaveTheFilesInADedicatedFolder": {
+    "One": "빈 폴더에 모아 env.example을 .env로 바꾸고 STARRY_IMAGE에 불러온 Starry 1.4.0 이미지 이름을 넣으세요. data 폴더를 보존하세요."
+  },
+  "FleetSavedCheckCentreSync": {
+    "One": "Saved. 센터 동기화를 확인하십시오."
+  },
+  "FleetSearchByNameOrCode": {
+    "One": "이름 또는 코드로 검색"
+  },
+  "FleetSelectAStrategy": {
+    "One": "전략 선택"
+  },
+  "FleetSelectNodesInOrder": {
+    "One": "노드를 순서대로 선택하세요"
+  },
+  "FleetSelectRolloutTargets": {
+    "One": "업데이트할 노드 선택"
+  },
+  "FleetSent": {
+    "One": "전송량"
+  },
+  "FleetServiceControl": {
+    "One": "서비스 관리"
+  },
+  "FleetServiceMayBeInterruptedConfirmSpareCapacity": {
+    "One": "예비 릴레이가 연결을 받을 수 있고 각 노드에 이전 버전이 있는지 확인하세요. 실패하면 일괄 작업이 중지됩니다. 복구 상태를 확인하세요."
+  },
+  "FleetSessionLimit": {
+    "One": "세션 한도"
+  },
+  "FleetSessionTrend": {
+    "One": "세션 추이"
+  },
+  "FleetSessions": {
+    "One": "세션 수"
+  },
+  "FleetSessions27": {
+    "One": "세션 수"
+  },
+  "FleetSessionsLimit": {
+    "One": "세션 / 한도"
+  },
+  "FleetSessionsLimit29": {
+    "One": "세션 한도"
+  },
+  "FleetSessionsOverTheLastHourSamplesReset": {
+    "One": "지난 1시간 동안 조회한 세션 수입니다. 페이지를 닫거나 새로 고침을 일시 중지하면 측정이 누락될 수 있습니다. 30초 넘게 떨어진 측정값은 선으로 잇지 않습니다. Kessoku를 다시 시작하면 기록이 초기화됩니다."
+  },
+  "FleetSettings": {
+    "One": "노드 설정"
+  },
+  "FleetShortMonthsUseTheFinalDayChanging": {
+    "One": "짧은 달은 마지막 날을 사용합니다. 주기를 바꾸는 역사."
+  },
+  "FleetShownOnceSaveToAPrivateFile": {
+    "One": "한 번 표시. 노드의 개인 파일에 저장합니다. URL과 로그를 유지하십시오."
+  },
+  "FleetSort": {
+    "One": "정렬"
+  },
+  "FleetStale": {
+    "One": "오래된 정보"
+  },
+  "FleetStart": {
+    "One": "시작"
+  },
+  "FleetStartHBBROnTheRelayHost": {
+    "One": "릴레이 호스트에 HBBR을 시작합니다"
+  },
+  "FleetStartRollingUpgrade": {
+    "One": "롤링 업그레이드"
+  },
+  "FleetStatus": {
+    "One": "상태"
+  },
+  "FleetStop": {
+    "One": "중지"
+  },
+  "FleetStopAdmittingNewConnectionsWaitForExisting": {
+    "One": "새로운 연결을 인정합니다. 종료하기 전에 기존 세션을 기다립니다."
+  },
+  "FleetStrategy": {
+    "One": "선택 방식"
+  },
+  "FleetSyncedCurrentRevision": {
+    "One": "동기화 / 현재 개정"
+  },
+  "FleetTargetVersion": {
+    "One": "대상 버전"
+  },
+  "FleetTheInventoryChangedReloadBeforeEditing": {
+    "One": "재고가 변경되었습니다. 편집하기 전에 다시로드하십시오."
+  },
+  "FleetThisCanInterruptLiveSessionsDrainFirst": {
+    "One": "이것은 라이브 세션을 중단 할 수 있습니다. 먼저 배수하고 노드를 확인합니다."
+  },
+  "FleetThisMonth": {
+    "One": "이번 달"
+  },
+  "FleetThisNodeIsInARolloutRevoking": {
+    "One": "이 노드는 롤아웃에 있습니다. 일괄 처리를위한 미래 단계를 취소합니다. 문제가있는 작업은 여전히 실행될 수 있습니다."
+  },
+  "FleetThisReplacesPreviousCodesAndCredentialsRepeat": {
+    "One": "이것은 이전 코드와 자격 증명을 대체합니다. 모든 노드 검사를 반복하십시오."
+  },
+  "FleetThisSubmitsRoutingToTheCentreAnd": {
+    "One": "저장하면 규칙이 센터에 전송되어 새 연결에 사용되는 릴레이가 달라질 수 있습니다."
+  },
+  "FleetToday": {
+    "One": "오늘"
+  },
+  "FleetTotal": {
+    "One": "합계"
+  },
+  "FleetTotalMbitS": {
+    "One": "총 Mbit/s"
+  },
+  "FleetTotalSingleBandwidth": {
+    "One": "Total / 단일 대역폭"
+  },
+  "FleetTotalsAddReceivedAndSentInDecimal": {
+    "One": "Totals add ↓ 수신 및 ↑는 소수 GB로 전송되었습니다. VPS 공급자는 트래픽을 다르게 계산할 수 있습니다."
+  },
+  "FleetTrafficSessions": {
+    "One": "트래픽 및 세션"
+  },
+  "FleetTransport": {
+    "One": "연결 방식"
+  },
+  "FleetUnassigned": {
+    "One": "지역 미설정"
+  },
+  "FleetUnavailable": {
+    "One": "사용 불가"
+  },
+  "FleetUntilBrowserTimeZone": {
+    "One": "까지 (시간 영역)"
+  },
+  "FleetUp": {
+    "One": "위로 이동"
+  },
+  "FleetUpTo128Rules": {
+    "One": "최대 128 규칙"
+  },
+  "FleetUpgrading": {
+    "One": "업데이트 중"
+  },
+  "FleetVerifyDNSAndTLSProxyWsId": {
+    "One": "DNS와 TLS 인증서를 확인하세요. /ws/id는 센터의 21118 포트로, /ws/relay는 해당 릴레이의 21119 포트로 전달하세요."
+  },
+  "FleetVerifyThatHBBRCanReachThisAPI": {
+    "One": "HBBR이 API 소스에 도달 할 수 있다는 것을 검증하십시오. Starry 1.4.0를 페어링 지원으로 요구합니다."
+  },
+  "FleetVerifying": {
+    "One": "확인 중"
+  },
+  "FleetViewNode": {
+    "One": "노드 보기"
+  },
+  "FleetWSSRelay": {
+    "One": "웹 릴레이(WSS)"
+  },
+  "FleetWSSRelayURL": {
+    "One": "WSS 릴레이 URL"
+  },
+  "FleetWaitForActiveSessionsToFinish": {
+    "One": "활동 세션을 기다립니다."
+  },
+  "FleetWaiting": {
+    "One": "대기 중"
+  },
+  "FleetWaiting200": {
+    "One": "대기 중"
+  },
+  "FleetWaitingForZeroSessions": {
+    "One": "제로 세션에 대한 기대"
+  },
+  "FleetWeighted": {
+    "One": "가중치 적용"
+  },
+  "FleetYes": {
+    "One": "예"
+  },
+  "FollowPersonal": {
+    "One": "개인 공지와 동일"
+  },
+  "FooterHTML": {
+    "One": "풋어 HTML"
+  },
+  "FooterHTMLHelp": {
+    "One": "로그인 페이지, 관리 콘솔 및 웹 클라이언트에 사용됩니다. 안전한 링크 및 간단한 인라인 텍스트가 지원됩니다. 안전 콘텐츠가 제거되지 않습니다."
+  },
+  "FooterText": {
+    "One": "바닥글 문구"
   },
   "Forever": {
     "One": "영구"
   },
-  "Error": {
-    "One": "오류"
+  "ForgotPassword": {
+    "One": "비밀번호를 잊으셨나요?"
+  },
+  "Fresh": {
+    "One": "최신"
+  },
+  "FromAdministrator": {
+    "One": "관리자의 메시지"
+  },
+  "FromDeployment": {
+    "One": "배포 기본값"
+  },
+  "FromName": {
+    "One": "출처 이름"
+  },
+  "FromPeer": {
+    "One": "출처 장치"
+  },
+  "FromSite": {
+    "One": "사이트 설정"
+  },
+  "FullControl": {
+    "One": "전체 제어"
+  },
+  "FullView": {
+    "One": "자세히"
+  },
+  "GEOPrimary": {
+    "One": "지역 우선 릴레이"
+  },
+  "GEORule": {
+    "One": "GEO 규칙"
+  },
+  "Generation": {
+    "One": "구성 버전"
+  },
+  "GenerationHelp": {
+    "One": "모든 성공적인 활성화 후의 개정 번호가 증가합니다. 실행 서비스가 적용된 변경을 인정한다는 것을 확인하기 위해 사용하십시오."
+  },
+  "GeoActive": {
+    "One": "적용 중"
+  },
+  "GeoActiveDraft": {
+    "One": "초안"
+  },
+  "GeoAddNetwork": {
+    "One": "통신사 그룹 추가"
+  },
+  "GeoAny": {
+    "One": "제한 없음"
+  },
+  "GeoApply": {
+    "One": "센터에 적용"
+  },
+  "GeoAutoHint": {
+    "One": "지역, 국가, 대륙 순으로 우선합니다. 국제 연결은 양측 자료가 충분하고 더 빠르면 제3국을 선택할 수 있습니다."
+  },
+  "GeoBackup": {
+    "One": "예비 그룹"
+  },
+  "GeoBoth": {
+    "One": "양방향"
+  },
+  "GeoBridge": {
+    "One": "국가 간 우선 경로"
+  },
+  "GeoBridgeHelp": {
+    "One": "두 국가와 제3국을 포함한 후보 릴레이를 선택하세요. 양방향 품질을 비교하고 후보가 없으면 기본 설정을 사용합니다."
+  },
+  "GeoCheck": {
+    "One": "조건 및 릴레이 확인"
+  },
+  "GeoChecked": {
+    "One": "센터 검증 통과"
+  },
+  "GeoCityFiles": {
+    "One": "도시 목록 가져오기"
+  },
+  "GeoCityHint": {
+    "One": "도시 검색 또는 GeoNames ID 입력"
+  },
+  "GeoCommitHint": {
+    "One": "새 연결에만 적용하며 기존 국가 규칙 쓰기를 중지합니다. 적용할까요?"
+  },
+  "GeoConvert": {
+    "One": "국가 규칙을 초안으로 복사"
+  },
+  "GeoCost": {
+    "One": "경로 비용"
+  },
+  "GeoCovered": {
+    "One": "앞 규칙과 중복됩니다"
+  },
+  "GeoDecisionID": {
+    "One": "할당 ID"
+  },
+  "GeoDefault": {
+    "One": "일치하는 규칙이 없을 때"
+  },
+  "GeoDirection": {
+    "One": "연결 방향"
+  },
+  "GeoDisabled": {
+    "One": "관리 동기화 꺼짐"
+  },
+  "GeoDraftChanged": {
+    "One": "다른 버전에서 작성된 초안입니다. 적용하기 전에 노드와 조건을 확인하세요."
+  },
+  "GeoDraftPreview": {
+    "One": "초안 미리 보기"
+  },
+  "GeoDraftSaved": {
+    "One": "라우팅 초안 저장됨"
+  },
+  "GeoEmpty": {
+    "One": "모든 그룹을 사용할 수 없을 때"
+  },
+  "GeoFilesHint": {
+    "One": "GeoNames 도시 파일(TXT, 최대 32 MB)을 선택하세요. 이 페이지에서만 사용합니다."
+  },
+  "GeoForbidHint": {
+    "One": "관리 규칙, 예비 그룹, 자동 선택에서 모두 제외합니다. 지역 차단 시 필요한 태그가 없는 릴레이도 제외됩니다."
+  },
+  "GeoForbidden": {
+    "One": "전체 차단 릴레이"
+  },
+  "GeoForward": {
+    "One": "정방향만"
+  },
+  "GeoGeneration": {
+    "One": "정적 설정 세대"
+  },
+  "GeoHealthSnap": {
+    "One": "상태 스냅샷"
+  },
+  "GeoIPSettingsDescription": {
+    "One": "IP hover 카드에 의해 사용되는 국가, 도시 및 네트워크 데이터베이스를 관리합니다."
+  },
+  "GeoIPUpdateFailed": {
+    "One": "MMDB 업데이트 실패: {message}"
+  },
+  "GeoIPUpdateInProgress": {
+    "One": "MMDB 업데이트가 진행 중입니다. 완료되면 자동으로 알려드립니다"
+  },
+  "GeoIPUpdateNotStarted": {
+    "One": "MMDB 업데이트를 시작할 수 없습니다"
+  },
+  "GeoIPUpdateStarted": {
+    "One": "MMDB 업데이트를 시작했습니다. 완료되면 자동으로 알려드립니다"
+  },
+  "GeoIPUpdateStatusTimeout": {
+    "One": "MMDB 업데이트가 백그라운드에서 계속 진행 중입니다. 나중에 상태를 확인하세요"
+  },
+  "GeoIPUpdateSucceeded": {
+    "One": "MMDB 데이터베이스를 업데이트했습니다"
+  },
+  "GeoImpossible": {
+    "One": "선택한 값이 모두 제외됩니다"
+  },
+  "GeoInclude": {
+    "One": "포함 조건"
+  },
+  "GeoJitter": {
+    "One": "지터"
+  },
+  "GeoLegacy": {
+    "One": "국가 규칙으로 돌아가기"
+  },
+  "GeoLegacyOnly": {
+    "One": "이 센터는 국가 규칙만 제공하거나 양단 라우팅이 꺼져 있습니다."
+  },
+  "GeoLegacyPreview": {
+    "One": "기존 경로 미리보기"
+  },
+  "GeoLookup": {
+    "One": "ID로 검색"
+  },
+  "GeoLoss": {
+    "One": "손실"
+  },
+  "GeoLost": {
+    "One": "양쪽 경로를 사용할 수 없습니다. 현재 정책을 유지하고 센터 버전과 권한을 확인하세요."
+  },
+  "GeoManaged": {
+    "One": "관리 릴레이"
+  },
+  "GeoMatchHint": {
+    "One": "한 항목은 값 하나만 일치해도 되지만 모든 항목이 일치해야 합니다. 제외되거나 확인할 수 없으면 다음 규칙으로 이동합니다."
+  },
+  "GeoMigration": {
+    "One": "국가 규칙 순서는 유지됩니다. 적용하기 전에 마지막 기본 그룹을 다시 설정하세요."
+  },
+  "GeoMissing": {
+    "One": "규칙을 자동으로 만들려면 릴레이의 지역을 설정하세요. 지역을 직접 추가해도 됩니다."
+  },
+  "GeoNear": {
+    "One": "가까운 릴레이 우선"
+  },
+  "GeoNetworkHint": {
+    "One": "영문, 숫자, - 또는 _로 이름을 지정하세요. ASN마다 Enter를 누르세요. 한 그룹에만 등록할 수 있습니다."
+  },
+  "GeoNoDatabase": {
+    "One": "센터 지리 데이터 없음"
+  },
+  "GeoNoHistory": {
+    "One": "최근 할당 없음"
+  },
+  "GeoOrderHint": {
+    "One": "먼저 일치하는 규칙을 사용하고 예비 그룹을 차례로 시도한 후 대체 동작을 수행합니다."
+  },
+  "GeoOrg": {
+    "One": "네트워크 조직명"
+  },
+  "GeoPending": {
+    "One": "라우팅 변경 전송됨, 센터 확인 대기 중"
+  },
+  "GeoPerm": {
+    "One": "센터에서 이 작업을 허용하지 않습니다"
+  },
+  "GeoPreview": {
+    "One": "경로 미리보기"
+  },
+  "GeoPreviewActive": {
+    "One": "적용 중인 정책 미리보기"
+  },
+  "GeoPrevious": {
+    "One": "이전 정책"
+  },
+  "GeoPrimary": {
+    "One": "기본 그룹"
+  },
+  "GeoProvider": {
+    "One": "통신사 그룹"
+  },
+  "GeoQualitySnap": {
+    "One": "경로 품질 스냅샷"
+  },
+  "GeoReady": {
+    "One": "아래 릴레이 위치로 규칙을 만들 수 있습니다. 저장하기 전에 양쪽 기기의 지역을 선택해 경로를 확인하세요."
+  },
+  "GeoRecent": {
+    "One": "최근 할당"
+  },
+  "GeoRecentHint": {
+    "One": "센터는 기록을 최대 15분간 보관합니다. 할당은 노드 선택을, 전송 감지는 실제 트래픽을 나타냅니다."
+  },
+  "GeoRefreshHours": {
+    "One": "업데이트 간격(시간)"
+  },
+  "GeoRegionSnap": {
+    "One": "지역 데이터 스냅샷"
+  },
+  "GeoRelations": {
+    "One": "양쪽에 필요한 공통 조건"
+  },
+  "GeoRemoveRule": {
+    "One": "이 규칙을 삭제할까요?"
+  },
+  "GeoRestore": {
+    "One": "저장된 초안 불러오기"
+  },
+  "GeoRevision": {
+    "One": "정책 버전"
+  },
+  "GeoRuleIdentity": {
+    "One": "규칙 ID"
+  },
+  "GeoSamples": {
+    "One": "표본 수"
+  },
+  "GeoSaveDraft": {
+    "One": "초안 저장"
+  },
+  "GeoScenario": {
+    "One": "지역 및 네트워크"
+  },
+  "GeoSelectNodes": {
+    "One": "릴레이 선택"
+  },
+  "GeoSiteHint": {
+    "One": "국가 또는 지역, 도시, ASN을 확인하세요. 모르는 위치는 비워 두세요. 지역 코드로 미리 채울 수 있습니다."
+  },
+  "GeoSites": {
+    "One": "릴레이 위치와 네트워크"
+  },
+  "GeoSkipRule": {
+    "One": "일치하면 규칙 건너뛰기"
+  },
+  "GeoSources": {
+    "One": "품질 데이터"
+  },
+  "GeoSourcesTitle": {
+    "One": "센터 위치 데이터베이스"
+  },
+  "GeoTierContinent": {
+    "One": "한쪽과 같은 대륙"
+  },
+  "GeoTierCountry": {
+    "One": "한쪽과 같은 국가 또는 지역"
+  },
+  "GeoTrace": {
+    "One": "일치 정보 및 스냅샷"
+  },
+  "GeoTry": {
+    "One": "양단 라우팅 설정"
+  },
+  "GeoTwoEnds": {
+    "One": "양단 라우팅"
+  },
+  "GeoUpgrade": {
+    "One": "양쪽 조건을 따로 설정하세요. 적용 전까지 기존 국가 규칙이 유지됩니다."
+  },
+  "GeoUseDefault": {
+    "One": "권장 설정 사용"
+  },
+  "GeoWeb": {
+    "One": "고정 WSS만"
+  },
+  "GeoWeightHelp": {
+    "One": "같은 지역에서는 일치하는 통신망, 상태, 가중치 순으로 고려합니다. 국가, 도시, ASN을 설정하세요."
+  },
+  "GeoWeights": {
+    "One": "릴레이 관리에서 가중치 변경"
+  },
+  "GeoWhy_admission_closed": {
+    "One": "새 연결 차단"
+  },
+  "GeoWhy_affinity_unknown": {
+    "One": "가중치 추정입니다. IP를 입력해 노드를 확인하세요."
+  },
+  "GeoWhy_assigned": {
+    "One": "할당됨"
+  },
+  "GeoWhy_better_path": {
+    "One": "양단 종합 경로 개선"
+  },
+  "GeoWhy_client_probe": {
+    "One": "클라이언트 측정"
+  },
+  "GeoWhy_cohort": {
+    "One": "동일 망 기록 추정"
+  },
+  "GeoWhy_cold_start": {
+    "One": "경로 표본 없음"
+  },
+  "GeoWhy_comparable": {
+    "One": "비교 가능"
+  },
+  "GeoWhy_estimated": {
+    "One": "추정치"
+  },
+  "GeoWhy_excluded": {
+    "One": "제외"
+  },
+  "GeoWhy_forbidden": {
+    "One": "정책으로 차단됨"
+  },
+  "GeoWhy_full": {
+    "One": "용량 도달"
+  },
+  "GeoWhy_group_empty": {
+    "One": "빈 그룹에 릴레이 추가 필요"
+  },
+  "GeoWhy_insufficient_samples": {
+    "One": "표본 부족"
+  },
+  "GeoWhy_lease_expired": {
+    "One": "임대 만료"
+  },
+  "GeoWhy_lookup": {
+    "One": "IP 조회"
+  },
+  "GeoWhy_match": {
+    "One": "일치"
+  },
+  "GeoWhy_miss": {
+    "One": "불일치"
+  },
+  "GeoWhy_no_eligible": {
+    "One": "사용 가능한 릴레이 없음"
+  },
+  "GeoWhy_no_wss": {
+    "One": "WSS 미설정"
+  },
+  "GeoWhy_offered": {
+    "One": "후보 제공됨"
+  },
+  "GeoWhy_one_sided": {
+    "One": "한쪽 데이터 없음"
+  },
+  "GeoWhy_outside_group": {
+    "One": "선택 그룹 외부"
+  },
+  "GeoWhy_private_address": {
+    "One": "사설 주소"
+  },
+  "GeoWhy_probe_missing": {
+    "One": "경로 확인 대기"
+  },
+  "GeoWhy_probe_stale": {
+    "One": "경로 확인 만료"
+  },
+  "GeoWhy_proxy_only": {
+    "One": "프록시 구간만"
+  },
+  "GeoWhy_relaying": {
+    "One": "중계 확인됨"
+  },
+  "GeoWhy_server_health": {
+    "One": "센터 상태 확인"
+  },
+  "GeoWhy_stale": {
+    "One": "표본 만료"
+  },
+  "GeoWhy_sticky": {
+    "One": "기존 경로 유지"
+  },
+  "GeoWhy_unknown_exclusion": {
+    "One": "제외 조건을 확인할 수 없어 건너뜀"
+  },
+  "GeoWorld": {
+    "One": "기타 지역"
+  },
+  "Geo_auto": {
+    "One": "관리 릴레이 자동 선택"
+  },
+  "Geo_auto_static": {
+    "One": "자동 선택 후 고정 릴레이"
+  },
+  "Geo_same_asn": {
+    "One": "같은 ASN"
+  },
+  "Geo_same_city": {
+    "One": "같은 도시"
+  },
+  "Geo_same_continent": {
+    "One": "같은 대륙"
+  },
+  "Geo_same_country": {
+    "One": "같은 국가 또는 지역"
+  },
+  "Geo_same_provider": {
+    "One": "같은 통신사 그룹"
+  },
+  "Geo_static": {
+    "One": "고정 릴레이만"
+  },
+  "Geo_stop": {
+    "One": "릴레이 할당 중지"
+  },
+  "GivenName": {
+    "One": "이름"
+  },
+  "Group": {
+    "One": "그룹"
+  },
+  "GroupCodes": {
+    "One": "대륙별 미할당 국가를 추가합니다. 제외하면 이 규칙에서 뺍니다."
+  },
+  "GroupManage": {
+    "One": "사용자 그룹"
+  },
+  "GuardedImage": {
+    "One": "이미지를 교체하면 기존 연결이 끊깁니다. 제공되는 도구로 실패 시 이전 이미지를 복원할 수 있습니다. 먼저 다른 업데이트 작업을 중지하세요."
+  },
+  "GuideSteps": {
+    "One": "설정 방법"
+  },
+  "GuidedCert": {
+    "One": "시작 시 내부 CA의 남은 기간이 90일 미만이면 양쪽 인증서를 갱신합니다. 서버 공개 키는 유지됩니다."
+  },
+  "GuidedData": {
+    "One": "데이터는 deployment/live에 저장됩니다. Docker는 명명된 볼륨을 사용합니다. 백업 중에는 서비스가 잠시 중단됩니다."
+  },
+  "GuidedHelp": {
+    "One": "영구 디렉터리에서 설정을 변경한 후 설치 서비스를 다시 시작하세요."
+  },
+  "GuidedMode": {
+    "One": "설치 마법사"
+  },
+  "GuidedTools": {
+    "One": "백업, 이전 및 업그레이드"
+  },
+  "HandshakeLimit": {
+    "One": "핸드셰이크 제한 시간"
+  },
+  "HasBind": {
+    "One": "이미 연결됨"
+  },
+  "Hash": {
+    "One": "해시"
+  },
+  "HbbsAuth": {
+    "One": "원격 연결 인증 · hbbs"
+  },
+  "HbbsAuthOff": {
+    "One": "센터에서 연결 토큰을 검사하지 않습니다. 웹 로그인과 릴레이 페어링은 각각의 설정을 따릅니다."
+  },
+  "HbbsAuthScope": {
+    "One": "센터가 원격 연결 토큰을 확인합니다. 거부가 계속 늘면 클라이언트와 센터 설정을 확인하세요."
+  },
+  "HeadingText": {
+    "One": "제목"
+  },
+  "HeartbeatEvery": {
+    "One": "연결 유지 간격"
+  },
+  "HelloUser": {
+    "One": "안녕하세요, {name}"
+  },
+  "HideNotice": {
+    "One": "공지 숨기기"
+  },
+  "HighRiskPrefix": {
+    "One": "서비스가 중단될 수 있습니다. "
+  },
+  "HistoryAll": {
+    "One": "전체"
+  },
+  "HistoryCoverage": {
+    "One": "이 계정에 로그인한 동안 RustDesk가 보고한 원격 데스크톱 연결만 표시합니다."
+  },
+  "HistoryDirection": {
+    "One": "방향"
+  },
+  "HistoryDuration": {
+    "One": "연결 시간"
+  },
+  "HistoryEmpty": {
+    "One": "조건에 맞는 연결이 없습니다"
+  },
+  "HistoryReceived": {
+    "One": "상대가 연결함"
+  },
+  "HistorySent": {
+    "One": "내가 연결함"
+  },
+  "HistoryUnclosed": {
+    "One": "종료 시간 미확인"
+  },
+  "Hostname": {
+    "One": "호스트 이름"
+  },
+  "HourSessions": {
+    "One": "세션 추이 · 최근 1시간"
+  },
+  "HourUnit": {
+    "One": "시간"
+  },
+  "Hours": {
+    "One": "{param} 시간"
+  },
+  "HoursAgo": {
+    "One": "{param} 시간 전"
+  },
+  "HoursLess": {
+    "One": "{param} 시간 이내"
   },
   "IDNotExist": {
     "One": "ID가 존재하지 않음"
   },
-  "RemoteDesktopOffline": {
-    "One": "원격 컴퓨터가 온라인이 아님"
+  "IDServer": {
+    "One": "ID 서버"
+  },
+  "IPDatabaseUnavailable": {
+    "One": "IP 데이터베이스는 아직 사용할 수 없습니다."
+  },
+  "IPGeolocation": {
+    "One": "IP 위치"
+  },
+  "IPGeolocationDescription": {
+    "One": "IP 주소가 나타나는 빠른 hover 카드에서 국가, 도시 및 ASN를 표시합니다."
+  },
+  "IPRefreshFailed": {
+    "One": "마지막 업데이트에 실패했습니다. 다운로드 URL과 네트워크 연결을 확인하세요."
+  },
+  "IPUnavailable": {
+    "One": "IP 없음"
+  },
+  "ISPName": {
+    "One": "통신사 이름"
+  },
+  "Id": {
+    "One": "ID"
+  },
+  "IdP": {
+    "One": "Identity 공급자"
+  },
+  "IdWSS": {
+    "One": "ID 서버 · WSS"
+  },
+  "IdentityProviderConnected": {
+    "One": "Connected identity 제공업체"
+  },
+  "IdentityProviderNotConnected": {
+    "One": "인증 서비스에 연결되지 않음"
+  },
+  "IdleTimeout": {
+    "One": "유휴 제한 시간"
+  },
+  "ImageLimit": {
+    "One": "이미지 업로드 제한 (KiB)"
+  },
+  "ImageURL": {
+    "One": "이미지 URL"
+  },
+  "ImageUpdates": {
+    "One": "Watchtower 이미지 업데이트 시 data 마운트를 유지하세요. 새 연결을 중지하고 세션 종료를 기다리세요. 재생성 후 버전과 하트비트를 확인하고 재개하세요."
+  },
+  "ImageUploaded": {
+    "One": "Image 업로드; 그것을 적용 할 구성을 저장"
+  },
+  "Import": {
+    "One": "가져오기"
+  },
+  "IndexNum": {
+    "One": "순번"
+  },
+  "Info": {
+    "One": "정보"
+  },
+  "Information": {
+    "One": "정보"
+  },
+  "Initiator": {
+    "One": "연결을 시작하는 기기"
+  },
+  "InstallFiles": {
+    "One": "릴레이 서버에 파일 준비"
+  },
+  "Instance": {
+    "One": "인스턴스"
+  },
+  "InstanceReadOnlyNotice": {
+    "One": "이 인스턴스는 읽기 전용입니다. 유효성 및 계획은 사용할 수 있습니다. mutations는 비활성화됩니다."
+  },
+  "Invalid": {
+    "One": "유효하지 않음"
+  },
+  "InvalidEmail": {
+    "One": "올바른 이메일 주소를 입력하세요"
+  },
+  "InvalidParam": {
+    "One": "잘못된 매개 변수"
+  },
+  "InvalidReport": {
+    "One": "유효하지 않은 보고서"
+  },
+  "InvalidReports": {
+    "One": "유효하지 않은 보고서"
+  },
+  "InvalidReportsHelp": {
+    "One": "Starry 검증을 통과하지 못한 보고서 수입니다."
+  },
+  "Ip": {
+    "One": "IP"
+  },
+  "IsAdmin": {
+    "One": "관리자 여부"
+  },
+  "IssuedAt": {
+    "One": "발급 시각"
+  },
+  "Item": {
+    "One": "항목"
+  },
+  "JustNow": {
+    "One": "방금"
+  },
+  "KeepFactor": {
+    "One": "아직 2단계 인증을 사용하는 계정이 있습니다."
+  },
+  "KeepSecret": {
+    "One": "기존 값을 유지하려면 비워 두세요"
+  },
+  "KeepSignIn": {
+    "One": "관리자 계정에 외부 로그인 수단을 먼저 연결하세요."
+  },
+  "KessokuProjectIntroduction": {
+    "One": "계정, 장치, 주소록, 감사, 브랜딩 및 셀프 호스팅 RustDesk 배포를위한 액세스 관리 비행기."
+  },
+  "Key": {
+    "One": "공개 키"
   },
   "KeyMismatch": {
     "One": "키 불일치"
@@ -323,170 +2837,1886 @@
   "KeyOveruse": {
     "One": "키 과다 사용"
   },
-  "Link": {
-    "One": "링크"
+  "Keys": {
+    "One": "키"
   },
-  "CopySuccess": {
-    "One": "복사 성공"
+  "KeysHelp": {
+    "One": "Kessoku public signing key Starry는 현재 신뢰합니다. 계획된 열쇠 교체 도중 더 많은 것은 정상입니다."
   },
-  "CopyFailed": {
-    "One": "복사 실패"
+  "KickerText": {
+    "One": "로그인 브랜드 제목"
   },
-  "Timeout": {
-    "One": "시간 초과"
+  "Kind": {
+    "One": "유형"
   },
-  "AuditConnLog": {
-    "One": "연결 로그"
+  "LastError": {
+    "One": "최근 오류"
   },
-  "Peer": {
-    "One": "장치"
-  },
-  "FromPeer": {
-    "One": "출처 장치"
-  },
-  "FromName": {
-    "One": "출처 이름"
-  },
-  "CloseTime": {
-    "One": "닫는 시간"
-  },
-  "AuditFileLog": {
-    "One": "파일 로그"
-  },
-  "Common": {
-    "One": "일반"
-  },
-  "File": {
-    "One": "파일"
-  },
-  "Num": {
-    "One": "수량"
-  },
-  "Ip": {
-    "One": "IP"
-  },
-  "FileName": {
-    "One": "파일 이름"
-  },
-  "FileInfo": {
-    "One": "파일 정보"
-  },
-  "Path": {
-    "One": "경로"
-  },
-  "IndexNum": {
-    "One": "순번"
-  },
-  "ToRemote": {
-    "One": "원격으로"
-  },
-  "ToLocal": {
-    "One": "로컬로"
-  },
-  "AddressBookName": {
-    "One": "주소록 이름"
-  },
-  "AddRule": {
-    "One": "규칙 추가"
-  },
-  "ShareRules": {
-    "One": "공유 규칙"
-  },
-  "Rule": {
-    "One": "규칙"
-  },
-  "Read": {
-    "One": "읽기"
-  },
-  "ReadWrite": {
-    "One": "읽기/쓰기"
-  },
-  "FullControl": {
-    "One": "전체 제어"
-  },
-  "ShareTo": {
-    "One": "공유 대상"
-  },
-  "MyAddressBook": {
-    "One": "내 주소록"
-  },
-  "AddressBook": {
-    "One": "주소록"
-  },
-  "AddressBookNameManage": {
-    "One": "주소록 이름 관리"
-  },
-  "MyAddressBookTips": {
-    "One": "\"내 주소록\"은 시스템의 기본값이며 수정하거나 삭제할 수 없습니다."
+  "LastErrorHelp": {
+    "One": "Starry에 의해보고 된 최신 부하, 유효성 검사 또는 활성화 오류. dash는 시작부터 오류가 발생하지 않습니다."
   },
   "LastOnlineIp": {
     "One": "마지막 온라인 IP"
   },
-  "OldPassword": {
-    "One": "이전 비밀번호"
+  "LastOnlineTime": {
+    "One": "마지막 온라인 시간"
   },
-  "NewPasswordEqualOldPassword": {
-    "One": "새 비밀번호는 이전 비밀번호와 같을 수 없습니다"
+  "LastSample": {
+    "One": "마지막 업데이트"
+  },
+  "LastSnapshot": {
+    "One": "최근 24시간 릴레이 로그"
+  },
+  "LastUpdatedAt": {
+    "One": "최근 업데이트 {time}"
+  },
+  "LateReports": {
+    "One": "지연된 보고서"
+  },
+  "LateReportsHelp": {
+    "One": "검사 제한 시간이 지난 뒤 도착한 보고서 수입니다."
+  },
+  "LatestChanges": {
+    "One": "최근 이벤트"
+  },
+  "LeaveBlankRecommended": {
+    "One": "비워 두기(권장)"
+  },
+  "LegacyBook": {
+    "One": "이전 클라이언트에 개인 주소록 제공"
+  },
+  "LegacyDefault": {
+    "One": "0을 기본으로 사용하거나 60초에서 360초로 입력합니다."
+  },
+  "LegacyFallback": {
+    "One": "기존 경로 사용"
+  },
+  "LegacyOnline": {
+    "One": "이전 버전 기기의 응답 대기 시간(초)"
+  },
+  "LegacyShareRecordsDescription": {
+    "One": "이 목록은 이전 WebClient 게스트 공유 감사만 보존합니다. v3에서는 인증 없는 임시 공개 링크를 만들지 않으므로 새 공유 메뉴가 없습니다. 주소록 공유 규칙은 별도 기능입니다."
+  },
+  "LegacyShareRecordsTitle": {
+    "One": "이전 임시 공유 기록"
+  },
+  "LightAndDark": {
+    "One": "라이트 · 다크"
+  },
+  "LightMode": {
+    "One": "라이트 모드"
+  },
+  "LimitHint": {
+    "One": "원격 연결을 시작할 수 있는 시간입니다. 최대 1시간입니다."
+  },
+  "Lines": {
+    "One": "줄 수"
+  },
+  "Link": {
+    "One": "연결"
+  },
+  "LinkBind": {
+    "One": "디렉터리에 연결할 수 없습니다. 주소, 인증서, 바인드 DN과 비밀번호를 확인하세요."
+  },
+  "LinkCenter": {
+    "One": "센터 ID, 인증서 및 에이전트 상태를 확인하세요."
+  },
+  "LinkHook": {
+    "One": "웹훅의 전체 HTTPS 주소를 입력하세요."
+  },
+  "LinkInvalid": {
+    "One": "형식, 필수 항목 및 중복 값을 확인하세요."
+  },
+  "LinkKey": {
+    "One": "서버의 Ed25519 공개 키를 입력하세요."
+  },
+  "LinkListen": {
+    "One": "웹 서비스의 포트와 클라이언트 파일을 확인하세요."
+  },
+  "LinkMismatch": {
+    "One": "웹과 앱에서 같은 서버 공개 키를 사용하세요."
+  },
+  "LinkRelay": {
+    "One": "릴레이 주소와 포트를 입력하세요."
+  },
+  "LinkReview": {
+    "One": "미리 보기가 만료되었거나 설정이 변경되었습니다. 다시 검사하세요."
+  },
+  "LinkSearch": {
+    "One": "일치하는 항목이 하나여야 합니다. 검색 기준, 필터 및 그룹을 확인하세요."
+  },
+  "LinkStorage": {
+    "One": "로컬 암호화 키와 파일 권한을 확인하세요."
+  },
+  "LinkTTL": {
+    "One": "웹 연결 권한"
+  },
+  "LinkTooLarge": {
+    "One": "데이터가 너무 많습니다. 매핑 수를 줄이세요."
+  },
+  "LinkWeb": {
+    "One": "도메인, 프로토콜, 경로 및 권한 유효 기간을 확인하세요."
+  },
+  "LinkedServices": {
+    "One": "서비스 연결"
+  },
+  "LinksApplied": {
+    "One": "설정이 적용되었습니다"
+  },
+  "LinksCenters": {
+    "One": "센터 및 노드"
+  },
+  "LinksClient": {
+    "One": "접속 주소 및 공개 키"
+  },
+  "LinksDirectory": {
+    "One": "LDAP 디렉터리"
+  },
+  "LinuxHelp": {
+    "One": "시작 옵션과 작업 디렉터리를 확인하고 hbbs를 실제 systemd 서비스 이름으로 바꾸세요."
+  },
+  "LinuxMode": {
+    "One": "Linux 바이너리"
+  },
+  "LiveRelays": {
+    "One": "온라인 릴레이"
+  },
+  "LoadProblem": {
+    "One": "데이터를로드 할 수 없습니다. 다시 시도하십시오."
+  },
+  "LoadProtocol": {
+    "One": "부하"
+  },
+  "LockedControl": {
+    "One": "이 환경에서는 조회만 가능합니다."
+  },
+  "LogCaller": {
+    "One": "소스 위치 포함"
+  },
+  "LogCompress": {
+    "One": "이전 로그 압축"
+  },
+  "LogCount": {
+    "One": "백업 파일 수"
+  },
+  "LogDays": {
+    "One": "로그 보관 기간(일)"
+  },
+  "LogDefault": {
+    "One": "기본 로그 레벨"
+  },
+  "LogLevelUpdated": {
+    "One": "Kessoku 로그 레벨이 이 프로세스에 업데이트"
+  },
+  "LogLocal": {
+    "One": "아카이브의 현지 시간 사용"
+  },
+  "LogRotation": {
+    "One": "로그 회전"
+  },
+  "LogSize": {
+    "One": "로그 파일 크기 (MB)"
+  },
+  "LogSourcesNotConfigured": {
+    "One": "읽을 수 있는 배포 로그가 설정되지 않았습니다"
+  },
+  "LogSourcesNotConfiguredDescription": {
+    "One": "Kessoku 자체 파일 로그는 자동으로 표시됩니다. Starry, Relay 및 Control Agent 로그는 읽기 전용 파일로 마운트하고 server-control.log-sources에 명시적으로 허용해야 합니다."
+  },
+  "LogSourcesUnavailable": {
+    "One": "일부 로그 소스를 읽을 수 없습니다"
+  },
+  "LogSourcesUnavailableDescription": {
+    "One": "읽기 전용 마운트, 파일 권한 및 허용된 파일 이름을 확인하세요: {sources}"
+  },
+  "Login": {
+    "One": "로그인"
+  },
+  "Login30": {
+    "One": "앱 로그인 유지 시간과 상한을 30일로 설정"
+  },
+  "LoginApp": {
+    "One": "데스크톱 및 모바일 앱"
+  },
+  "LoginBackground": {
+    "One": "로그인 배경"
+  },
+  "LoginBrandTitleHelp": {
+    "One": "제목 위에 표시되는 선택 문구입니다. 제목과 설명을 비워 두면 방문자의 언어로 표시됩니다."
+  },
+  "LoginCap": {
+    "One": "최대 세션 시간"
+  },
+  "LoginCapHint": {
+    "One": "웹과 앱의 로그인 유지 시간은 이 값을 초과할 수 없습니다."
+  },
+  "LoginClientHelp": {
+    "One": "webadmin: 관리 패널, webclient: WebClient, client: 현재 공식 클라이언트, app: 이전 호환 값."
+  },
+  "LoginConflict": {
+    "One": "다음 항목의 시간을 줄이거나 상한을 높이세요."
+  },
+  "LoginExperience": {
+    "One": "로그인 화면"
+  },
+  "LoginImpact": {
+    "One": "다음 로그인부터 적용됩니다. 기존 세션의 만료 시간은 바뀌지 않습니다."
+  },
+  "LoginLog": {
+    "One": "로그인 기록"
+  },
+  "LoginLogRetention": {
+    "One": "로그인 로그"
+  },
+  "LoginLogRetentionHelp": {
+    "One": "계정, OAuth 및 권한 로그인 기록을 보존합니다."
+  },
+  "LoginLogo": {
+    "One": "로그인 로고"
+  },
+  "LoginName": {
+    "One": "로그인 이름"
+  },
+  "LoginPreview": {
+    "One": "로그인 화면 미리 보기"
+  },
+  "LoginProtection": {
+    "One": "로그인 보호"
+  },
+  "LoginSuccess": {
+    "One": "로그인 성공"
+  },
+  "LoginTypeHelp": {
+    "One": "계정 로그인에는 사용자 이름과 비밀번호를, OAuth에는 외부 계정을 사용합니다. 로그인된 세션에서 웹 연결을 승인할 수도 있습니다."
+  },
+  "LoginValidity": {
+    "One": "로그인 유효 기간"
+  },
+  "LoginValidityDescription": {
+    "One": "웹과 클라이언트를 별도로 설정할 수 있으며 최대 {hours}시간입니다."
+  },
+  "LoginValidityMaximumHelp": {
+    "One": "웹 및 앱 세션은이 제한을 초과 할 수 없습니다."
+  },
+  "LoginWeb": {
+    "One": "웹"
+  },
+  "Logout": {
+    "One": "로그아웃"
+  },
+  "Logs": {
+    "One": "로그"
+  },
+  "LogsTruncated": {
+    "One": "가장 새로운 경계 로그 창이 표시됩니다. 현재 창을 내보내거나 이전 항목에 대한 배포 로그 시스템을 검사합니다."
+  },
+  "LookingUpIP": {
+    "One": "IP 주소를 찾고..."
+  },
+  "MMDBHint": {
+    "One": "허가된 MMDB 다운로드 주소를 입력하세요. 비워 두면 로컬 파일을 사용합니다. 자료가 없으면 해당 지역이나 네트워크를 알 수 없습니다."
+  },
+  "MainTitle": {
+    "One": "제목"
+  },
+  "ManageDevices": {
+    "One": "장치 관리"
+  },
+  "ManageDevicesDescription": {
+    "One": "기기를 확인하고 연결하세요."
+  },
+  "ManageItems": {
+    "One": "관리"
+  },
+  "ManageNode": {
+    "One": "노드 관리"
+  },
+  "ManageSignInMethods": {
+    "One": "비밀번호 및 연결 ID 공급자 관리"
+  },
+  "ManagedIdDevices": {
+    "One": "ID 장치 할당"
+  },
+  "ManagedIdDevicesNote": {
+    "One": "할당된 사용자 또는 그룹 밖에서 개별 기기를 부여하기 위해 이것을 사용합니다."
+  },
+  "ManagedInstance": {
+    "One": "관리된 인스턴스"
+  },
+  "ManagedLive": {
+    "One": "온라인 관리 노드"
+  },
+  "ManagedNode": {
+    "One": "관리형 릴레이"
+  },
+  "ManagedPublicAddressBooks": {
+    "One": "관리하는 공용 주소록"
+  },
+  "ManagedPublicAddressBooksNote": {
+    "One": "Entries, 태그 및 공유 규칙을 유지 할 수 있습니다; 공유 대상은 관리 된 사용자와 그룹에 제한됩니다."
+  },
+  "ManagedUserGroups": {
+    "One": "사용자 그룹 할당"
+  },
+  "ManagedUserGroupsNote": {
+    "One": "관리자는 각 그룹에서 일반 사용자를 관리 할 수 있으며 그 사용자가 소유 한 장치."
+  },
+  "ManagedUsers": {
+    "One": "사용자 지정"
+  },
+  "ManagedUsersNote": {
+    "One": "관리자는 이러한 사용자와 그들의 장치를 관리 할 수 있지만 개인 주소 책을 상속하지 않습니다."
+  },
+  "ManagedYAML": {
+    "One": "센터 설정 · YAML"
+  },
+  "ManualFields": {
+    "One": "직접 입력"
+  },
+  "ManualOverride": {
+    "One": "수동 선택"
+  },
+  "ManualSetup": {
+    "One": "키 직접 입력"
+  },
+  "MarkdownSupported": {
+    "One": "Markdown이 지원됩니다. Unsafe HTML은 표시하기 전에 제거됩니다."
+  },
+  "MatchLimit": {
+    "One": "상한을 넘는 시간을 다음으로 변경"
+  },
+  "MatchReverse": {
+    "One": "역방향도 적용"
+  },
+  "MeasuredOrder": {
+    "One": "추천 순서(낮을수록 좋음)"
+  },
+  "Memory": {
+    "One": "메모리"
+  },
+  "Message": {
+    "One": "메시지"
+  },
+  "MinuteUnit": {
+    "One": "분"
+  },
+  "Minutes": {
+    "One": "{param} 분"
+  },
+  "MinutesAgo": {
+    "One": "{param} 분 전"
+  },
+  "MinutesLess": {
+    "One": "{param} 분 이내"
+  },
+  "MixedConnection": {
+    "One": "혼합 연결"
+  },
+  "MonthlyDay": {
+    "One": "매월 {day}일 초기화"
+  },
+  "Months": {
+    "One": "{param} 개월"
+  },
+  "MonthsAgo": {
+    "One": "{param} 개월 전"
+  },
+  "More": {
+    "One": "더 보기"
+  },
+  "MoreActions": {
+    "One": "더 보기"
+  },
+  "MoreEvents": {
+    "One": "이벤트 더 보기"
+  },
+  "MoreFields": {
+    "One": "열 더 보기"
+  },
+  "MoveDown": {
+    "One": "아래로 이동"
+  },
+  "MoveUp": {
+    "One": "위로 이동"
+  },
+  "My": {
+    "One": "내"
+  },
+  "MyAddressBook": {
+    "One": "내 주소록"
+  },
+  "MyAddressBookTips": {
+    "One": "기본 주소록은 이름을 바꾸거나 삭제할 수 없습니다."
+  },
+  "MyPeer": {
+    "One": "내 기기"
+  },
+  "MySide": {
+    "One": "내 기기"
+  },
+  "Name": {
+    "One": "이름"
+  },
+  "Native": {
+    "One": "네이티브"
+  },
+  "Nav0": {
+    "One": "작업 공간"
+  },
+  "Nav1": {
+    "One": "전체 기능"
+  },
+  "Nav10": {
+    "One": "주소록"
+  },
+  "Nav11": {
+    "One": "기기 목록, 태그 및 공유"
+  },
+  "Nav12": {
+    "One": "내 활동"
+  },
+  "Nav13": {
+    "One": "원격 연결 및 로그인 기록"
+  },
+  "Nav14": {
+    "One": "서비스 정보"
+  },
+  "Nav15": {
+    "One": "연결 설정 및 서비스 버전"
+  },
+  "Nav16": {
+    "One": "팀 관리"
+  },
+  "Nav17": {
+    "One": "관리 개요"
+  },
+  "Nav18": {
+    "One": "팀 현황 및 할 일"
+  },
+  "Nav19": {
+    "One": "사용자 및 그룹"
+  },
+  "Nav2": {
+    "One": "최고 관리자"
+  },
+  "Nav20": {
+    "One": "구성원, 그룹 및 관리 범위"
+  },
+  "Nav21": {
+    "One": "관리 대상 기기"
+  },
+  "Nav22": {
+    "One": "기기 소유자 및 그룹"
+  },
+  "Nav23": {
+    "One": "공유 주소록"
+  },
+  "Nav24": {
+    "One": "소유자, 항목 및 공유 범위"
+  },
+  "Nav25": {
+    "One": "감사 기록"
+  },
+  "Nav26": {
+    "One": "로그인, 연결 및 파일 전송"
+  },
+  "Nav27": {
+    "One": "서비스 관리"
+  },
+  "Nav28": {
+    "One": "운영 현황"
+  },
+  "Nav29": {
+    "One": "서비스 상태 및 배포 점검"
+  },
+  "Nav3": {
+    "One": "최고 관리자 · 기능 22개"
+  },
+  "Nav30": {
+    "One": "릴레이 서버"
+  },
+  "Nav31": {
+    "One": "페어링, 트래픽 및 순차 업데이트"
+  },
+  "Nav32": {
+    "One": "지역별 라우팅"
+  },
+  "Nav33": {
+    "One": "지역 규칙 및 경로 미리 보기"
+  },
+  "Nav34": {
+    "One": "운영 기록"
+  },
+  "Nav35": {
+    "One": "경고, 로그 및 작업 내역"
+  },
+  "Nav36": {
+    "One": "센터 설정"
+  },
+  "Nav37": {
+    "One": "검사, 변경 사항 및 버전 기록"
+  },
+  "Nav38": {
+    "One": "플랫폼 설정"
+  },
+  "Nav39": {
+    "One": "로그인 및 가입"
+  },
+  "Nav4": {
+    "One": "계정 및 보안"
+  },
+  "Nav40": {
+    "One": "로그인 방식 및 계정 정책"
+  },
+  "Nav41": {
+    "One": "세션 유지 시간"
+  },
+  "Nav42": {
+    "One": "최대 시간 및 클라이언트별 유지 시간"
+  },
+  "Nav43": {
+    "One": "기록 및 로그"
+  },
+  "Nav44": {
+    "One": "보관 기간 및 로그 순환"
+  },
+  "Nav45": {
+    "One": "클라이언트 연결"
+  },
+  "Nav46": {
+    "One": "주소, 포트 및 웹 연결"
+  },
+  "Nav47": {
+    "One": "사이트 콘텐츠"
+  },
+  "Nav48": {
+    "One": "브랜드, 공지 및 기본 언어"
+  },
+  "Nav49": {
+    "One": "IP 위치 정보"
+  },
+  "Nav5": {
+    "One": "내 작업 공간"
+  },
+  "Nav50": {
+    "One": "데이터베이스 및 업데이트 일정"
+  },
+  "Nav51": {
+    "One": "배포 및 서비스"
+  },
+  "Nav52": {
+    "One": "서비스 활성화 및 적용 상태"
+  },
+  "Nav53": {
+    "One": "관리 개요"
+  },
+  "Nav54": {
+    "One": "기기"
+  },
+  "Nav55": {
+    "One": "릴레이"
+  },
+  "Nav56": {
+    "One": "더 보기"
+  },
+  "Nav57": {
+    "One": "프로필"
+  },
+  "Nav58": {
+    "One": "테마 전환"
+  },
+  "Nav59": {
+    "One": "로그아웃"
+  },
+  "Nav6": {
+    "One": "내 홈"
+  },
+  "Nav7": {
+    "One": "자주 쓰는 기기 및 최근 활동"
+  },
+  "Nav8": {
+    "One": "내 기기"
+  },
+  "Nav9": {
+    "One": "기기 확인 및 연결"
+  },
+  "NavShortBooks": {
+    "One": "주소록"
+  },
+  "NavShortHome": {
+    "One": "내 홈"
+  },
+  "NavShortManaged": {
+    "One": "관리 기기"
+  },
+  "NavShortPeople": {
+    "One": "사용자"
+  },
+  "NeedsAttention": {
+    "One": "확인 필요"
+  },
+  "NetworkFailure": {
+    "One": "서버에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요."
+  },
+  "NetworkProvider": {
+    "One": "네트워크 / 공급자"
+  },
+  "NeverCleanup": {
+    "One": "정리 안 함"
+  },
+  "NewNode": {
+    "One": "릴레이 추가"
   },
   "NewPassword": {
     "One": "새 비밀번호"
   },
-  "ConfirmPassword": {
-    "One": "비밀번호 확인"
+  "NewPasswordEqualOldPassword": {
+    "One": "새 비밀번호는 이전 비밀번호와 같을 수 없습니다"
   },
-  "PasswordNotMatchConfirmPassword": {
-    "One": "비밀번호가 확인 비밀번호와 일치하지 않습니다"
+  "NewerValue": {
+    "One": "설정이 변경되었습니다. 저장하기 전에 최신 값을 확인하세요."
   },
-  "ToLogin": {
-    "One": "로그인하려면 클릭하십시오"
+  "NextStep": {
+    "One": "다음"
   },
-  "UserToken": {
-    "One": "사용자 토큰"
+  "Nickname": {
+    "One": "닉네임"
   },
-  "MyPeer": {
-    "One": "내 피어"
+  "NoAnnouncements": {
+    "One": "공지 사항이 없습니다."
   },
-  "BatchAddToAB": {
-    "One": "주소록에 일괄 추가"
+  "NoBind": {
+    "One": "연결되지 않음"
   },
-  "BatchEditTags": {
-    "One": "태그 일괄 편집"
+  "NoDataSource": {
+    "One": "연결되지 않음"
   },
-  "User": {
-    "One": "사용자"
+  "NoDevicesYet": {
+    "One": "아직 기기 없음"
   },
-  "ShareRecord": {
-    "One": "공유 기록"
+  "NoIdentityProviders": {
+    "One": "외부 ID 공급자가 구성되지 않습니다."
   },
-  "Second": {
-    "One": "초"
+  "NoIssues": {
+    "One": "확인할 문제가 없습니다"
   },
-  "Captcha": {
-    "One": "Captcha"
+  "NoLinkChanges": {
+    "One": "검사를 통과했습니다. 변경 사항이 없습니다."
   },
-  "ServerControl": {
-    "One": "서버 제어"
+  "NoLinkedDevices": {
+    "One": "클라이언트에서 이 계정으로 로그인하면 여기에 기기가 표시됩니다."
   },
-  "Simple": {
-    "One": "간단"
+  "NoLogsAvailable": {
+    "One": "로그 라인은 이 소스에 사용할 수 없습니다"
   },
-  "Advanced": {
-    "One": "고급"
+  "NoProbeHistory": {
+    "One": "시작 이후 고정 릴레이 측정 기록이 없습니다."
   },
-  "Available": {
-    "One": "사용 가능"
+  "NoQualityCandidateAlert": {
+    "One": "품질 기준으로 선택할 수 있는 노드가 없습니다"
+  },
+  "NoQualityCandidateAlertHelp": {
+    "One": "대체 규칙이 적용될 수 있습니다. 각 노드의 연결 방식, 검사 지원 여부와 최근 부하를 확인하세요."
+  },
+  "NoRelayNodesConfigured": {
+    "One": "이 배포에서 별도 릴레이 노드를 공개하지 않습니다"
+  },
+  "NoServerInstancesConfigured": {
+    "One": "서버 제어 인스턴스가 없습니다"
+  },
+  "NoSpareHint": {
+    "One": "이 경로에 여유 용량이 있는 온라인 중계 노드를 하나 더 확보하세요."
+  },
+  "NoStarryInstance": {
+    "One": "Starry 인스턴스를 사용할 수 없습니다."
+  },
+  "NoStaticNodes": {
+    "One": "먼저 relay_servers에 고정 릴레이를 추가하세요."
+  },
+  "NoVisibleStarryInstances": {
+    "One": "Starry 인스턴스 세부 사항은 이 계정에서 사용할 수 없습니다."
+  },
+  "NodeActivated": {
+    "One": "검사 통과, 릴레이 활성화됨"
+  },
+  "NodeHeartbeat": {
+    "One": "노드 하트비트"
+  },
+  "NodeHint": {
+    "One": "릴레이의 공인 IP 주소나 도메인을 입력하세요. 설치할 때 해당 서버에 관리 페이지 주소와 페어링 코드를 입력하세요."
+  },
+  "NodeHint2": {
+    "One": "클라이언트 릴레이와 트래픽 통계는 기본으로 켜집니다. 브라우저 연결을 지원하려면 웹 연결을 선택하고 WSS 주소를 입력하세요. 나머지 기능은 선택 사항입니다."
+  },
+  "NodeHint3": {
+    "One": "코드는 생성 후 15분 동안 유효합니다. 릴레이 서버에서 설치를 마친 후 여기에서 검사 결과를 확인하세요."
+  },
+  "NodeIdentifier": {
+    "One": "노드 ID"
+  },
+  "NodeLiveRate": {
+    "One": "현재 대역폭"
+  },
+  "NodeManagement": {
+    "One": "노드 관리"
+  },
+  "NodePaired": {
+    "One": "페어링됨, 기능 확인 중"
+  },
+  "NodePairing": {
+    "One": "노드 페어링"
+  },
+  "NodeStep1": {
+    "One": "주소 입력"
+  },
+  "NodeStep2": {
+    "One": "기능 선택"
+  },
+  "NodeStep3": {
+    "One": "확인 및 페어링"
+  },
+  "NonBindingSimulation": {
+    "One": "경로 미리 보기"
+  },
+  "NonBindingSimulationHelp": {
+    "One": "현재 설정을 기준으로 예상한 경로입니다. 부하와 연결 상태에 따라 선택되는 노드가 달라질 수 있습니다."
+  },
+  "None": {
+    "One": "없음"
   },
   "NotAvailable": {
     "One": "사용 불가"
   },
+  "NotConfigured": {
+    "One": "설정되지 않음"
+  },
+  "NotQualityCandidate": {
+    "One": "품질 평가 제외"
+  },
+  "NoticePreview": {
+    "One": "공지 미리보기"
+  },
+  "Num": {
+    "One": "수량"
+  },
+  "OIDCIssuer": {
+    "One": "발급자 URL"
+  },
+  "OIDCScopes": {
+    "One": "권한 범위"
+  },
+  "OTPAuthURI": {
+    "One": "OTPAuth URI의 특징"
+  },
+  "OauthBind": {
+    "One": "OAuth를 연결합니다"
+  },
+  "OauthBinding": {
+    "One": "외부 계정을 연결할까요?"
+  },
+  "OauthCloseNote": {
+    "One": "귀하가 시작한 권한 부여가 아닌 경우 페이지를 닫아 주시기 바랍니다."
+  },
+  "OauthLogin": {
+    "One": "OAuth 로그인"
+  },
+  "OauthLogining": {
+    "One": "이 기기에서 로그인을 허용할까요?"
+  },
+  "OauthManage": {
+    "One": "외부 로그인"
+  },
+  "OffState": {
+    "One": "꺼짐"
+  },
+  "OfficialClientConfiguration": {
+    "One": "공식 클라이언트 설정"
+  },
+  "OfficialClientConfigurationRequired": {
+    "One": "정식 RustDesk 클라이언트는 먼저 이 정보를 설정해야 합니다"
+  },
+  "OfficialClientConfigurationRequiredDescription": {
+    "One": "기본 RustDesk 클라이언트에서 로그인하기 전에 ID 서버, API 서버 및 공개 키를 입력하세요."
+  },
+  "OfficialFallback": {
+    "One": "공식적인 fallback"
+  },
+  "OldPassword": {
+    "One": "이전 비밀번호"
+  },
+  "OnState": {
+    "One": "켜짐"
+  },
+  "OncePassword": {
+    "One": "일회용 비밀번호"
+  },
+  "Op": {
+    "One": "공급자 코드"
+  },
+  "OpenAddressBook": {
+    "One": "주소록 열기"
+  },
+  "OpenAddressBookDescription": {
+    "One": "저장된 연결 구성"
+  },
+  "OpenLogin": {
+    "One": "작업 공간에 로그인"
+  },
+  "Operation": {
+    "One": "작업"
+  },
+  "OperationConfirmed": {
+    "One": "릴레이에서 작업을 확인했습니다"
+  },
+  "OperationFailed": {
+    "One": "작업 실패"
+  },
+  "OperationNonTerminal": {
+    "One": "가동은 비 맨끝을 남아 있습니다; 계속 조사에 그것의 ID를 사용하십시오"
+  },
+  "OperationSucceededAcknowledged": {
+    "One": "가동은 성공하고 런타임 승인 받았습니다"
+  },
+  "OperationSuccess": {
+    "One": "작업 성공"
+  },
+  "OperationSuccessAndCloseAfter3Seconds": {
+    "One": "작업 성공, 3초 후 자동으로 페이지가 닫힙니다."
+  },
+  "OperatorContextPlaceholder": {
+    "One": "연산자 context가 권장됩니다."
+  },
+  "Optional, default is": {
+    "One": "선택 사항; 기본값은"
+  },
+  "OptionalField": {
+    "One": "선택 사항"
+  },
+  "Order": {
+    "One": "순서"
+  },
+  "OrderRules": {
+    "One": "규칙 순서"
+  },
+  "OrdinaryUser": {
+    "One": "일반 사용자"
+  },
+  "OriginsHelp": {
+    "One": "웹 클라이언트와 API에 서로 다른 HTTPS 주소를 쓰세요. 각 릴레이에 해당하는 WSS 주소를 입력하세요."
+  },
+  "Os": {
+    "One": "운영 체제"
+  },
+  "OtherLogs": {
+    "One": "별도 배포 시 로그 디렉터리를 마운트하고 log-sources를 설정하세요. 원격 릴레이는 로그 권한을 켜고 상세 화면에서 요청하세요."
+  },
+  "OtherRegions": {
+    "One": "기타 지역"
+  },
+  "OtherSide": {
+    "One": "상대 기기"
+  },
+  "OtherTargets": {
+    "One": "예외용 릴레이"
+  },
+  "Overview": {
+    "One": "개요"
+  },
+  "OverviewDescription": {
+    "One": "기기와 최근 로그인 기록을 확인하고 계정 보안을 관리하세요."
+  },
+  "Owner": {
+    "One": "소유자"
+  },
+  "P2PCancelled": {
+    "One": "직접 연결 후 취소된 검사"
+  },
+  "P2PCancelledHelp": {
+    "One": "직접 연결에 성공해 우선 노드 검사를 중지한 횟수입니다."
+  },
+  "PageNotFound": {
+    "One": "이 페이지는 찾을 수 없습니다"
+  },
+  "PageNotFoundDescription": {
+    "One": "이 주소는 변경 될 수 있습니다, 또는 귀하의 계정에 액세스 할 수 없습니다."
+  },
+  "PageSize": {
+    "One": "페이지당 항목 수"
+  },
+  "PageUnit": {
+    "One": "페이지"
+  },
+  "PairInventory": {
+    "One": "페어링된 릴레이"
+  },
+  "PairShell": {
+    "One": "릴레이 설치 폴더에서 Bash로 각 블록을 실행하세요. pair.code에 코드를 붙여 넣고 Enter를 누르세요. 입력은 표시되지 않습니다."
+  },
+  "ParamRequired": {
+    "One": "{param} 항목을 입력하세요"
+  },
+  "ParamsError": {
+    "One": "잘못된 매개 변수"
+  },
+  "Password": {
+    "One": "비밀번호"
+  },
+  "PasswordByteLimit": {
+    "One": "비밀번호를 128바이트 이하로 줄이세요."
+  },
+  "PasswordChangeNote": {
+    "One": "저장한 후 다시 로그인하세요."
+  },
+  "PasswordLengthInvalid": {
+    "One": "12~128자를 사용하세요"
+  },
+  "PasswordNotMatchConfirmPassword": {
+    "One": "비밀번호가 확인 비밀번호와 일치하지 않습니다"
+  },
+  "PasswordSecurityDescription": {
+    "One": "이 작업 공간에 사용되는 비밀번호 업데이트"
+  },
+  "PasswordType": {
+    "One": "비밀번호 유형"
+  },
+  "PastAccount": {
+    "One": "삭제된 사용자"
+  },
+  "Path": {
+    "One": "경로"
+  },
+  "PathAdmission": {
+    "One": "연결 및 세션 허용"
+  },
+  "PathDesktopDown": {
+    "One": "클라이언트 릴레이 사용 불가"
+  },
+  "PathWebDown": {
+    "One": "웹 릴레이 사용 불가"
+  },
+  "PathWebMissing": {
+    "One": "웹 릴레이 미설정"
+  },
+  "PauseAssignments": {
+    "One": "새 세션 할당 중지"
+  },
+  "Peer": {
+    "One": "장치"
+  },
+  "PeerManage": {
+    "One": "기기"
+  },
+  "PendingFields": {
+    "One": "변경된 항목 {n}개"
+  },
+  "PendingSection": {
+    "One": "먼저 변경 사항을 저장하거나 취소하세요."
+  },
+  "PeriodVolume": {
+    "One": "이번 주기 트래픽"
+  },
+  "PersonalWorkspace": {
+    "One": "내 작업 공간"
+  },
+  "PkceEnable": {
+    "One": "PKCE 지원"
+  },
+  "PkceMethod": {
+    "One": "PKCE 방법"
+  },
+  "PlanID": {
+    "One": "계획 ID"
+  },
+  "PlanMissingOrExpired": {
+    "One": "계획은 누락되거나 만료됩니다. 새로운 계획을 만드십시오"
+  },
+  "Platform": {
+    "One": "플랫폼"
+  },
+  "PlatformIntro": {
+    "One": "사이트 전체 설정. 각 섹션을 별도로 저장합니다."
+  },
+  "PlatformSettings": {
+    "One": "플랫폼 설정"
+  },
+  "PlatformSettingsDescription": {
+    "One": "Kessoku 로그인 기간과 데이터 보존 정책을 관리합니다."
+  },
+  "Please upload csv file": {
+    "One": "csv 파일을 업로드하십시오"
+  },
+  "PleaseInputNewPassword": {
+    "One": "새 비밀번호를 입력하십시오"
+  },
+  "PleaseSelectData": {
+    "One": "데이터를 선택하십시오"
+  },
+  "Pointer": {
+    "One": "설정 경로"
+  },
+  "PoolHint": {
+    "One": "호스트와 포트를 입력하세요. 관리형 노드는 릴레이에서 페어링하세요."
+  },
+  "PossibleAdaptiveFlow": {
+    "One": "검사 순서"
+  },
+  "PossibleExpansionCandidate": {
+    "One": "대체 노드"
+  },
+  "PreviewRoute": {
+    "One": "경로 미리 보기"
+  },
+  "PreviousStep": {
+    "One": "이전"
+  },
+  "PrimaryAcceptedRatio": {
+    "One": "우선 노드 채택률"
+  },
+  "PrimaryAcceptedRatioHelp": {
+    "One": "우선 노드를 그대로 선택하거나 추가 검사를 시작한 경우 중 우선 노드를 선택한 비율입니다."
+  },
+  "Priority": {
+    "One": "우선순위"
+  },
+  "PrivateNetwork": {
+    "One": "개인 네트워크"
+  },
+  "ProbeDomain": {
+    "One": "WSS에는 릴레이 도메인이 필요합니다. 고급 설정에서 확인 주소를 지정하세요."
+  },
+  "ProbeFailure": {
+    "One": "검사 실패"
+  },
+  "ProbeHint": {
+    "One": "릴레이 연결 상태"
+  },
+  "ProbeProtocol": {
+    "One": "연결 검사"
+  },
+  "ProfileUpdated": {
+    "One": "프로필을 저장했습니다."
+  },
+  "ProjectIdentity": {
+    "One": "프로젝트 정체성"
+  },
+  "ProjectIdentityDescription": {
+    "One": "응용 아이콘은 관리 인터페이스를 통해 KESSOKU와 페어링됩니다."
+  },
+  "Protocol": {
+    "One": "프로토콜"
+  },
+  "ProtocolHelp": {
+    "One": "Kessoku와 Starry Agent가 사용하는 API 버전입니다. 호환되지 않는 작업은 비활성화됩니다."
+  },
+  "PwdSwitch": {
+    "One": "비밀번호 로그인"
+  },
+  "QualityAdaptive": {
+    "One": "적응형"
+  },
+  "QualityCandidate": {
+    "One": "품질 평가 대상"
+  },
+  "QualityEager": {
+    "One": "동시 검사"
+  },
+  "QualityProtocolVersion": {
+    "One": "검사 프로토콜"
+  },
+  "QualityProtocolVersionHelp": {
+    "One": "Starry에서 사용하는 릴레이 품질 검사 프로토콜 버전입니다."
+  },
+  "QuickAccess": {
+    "One": "빠른 액세스"
+  },
+  "QuickSetup": {
+    "One": "빠른 설정"
+  },
+  "QuotaReached": {
+    "One": "트래픽 한도 도달"
+  },
+  "Read": {
+    "One": "읽기"
+  },
+  "ReadAudit": {
+    "One": "감사 기록 조회"
+  },
+  "ReadCapabilities": {
+    "One": "에이전트 기능 조회"
+  },
+  "ReadConfig": {
+    "One": "중앙 설정 조회"
+  },
+  "ReadFailed": {
+    "One": "데이터를 불러오지 못했습니다. 다시 시도하세요."
+  },
+  "ReadHealth": {
+    "One": "서비스 상태 조회"
+  },
+  "ReadHistory": {
+    "One": "설정 기록 조회"
+  },
+  "ReadInstances": {
+    "One": "인스턴스 목록 조회"
+  },
+  "ReadLogs": {
+    "One": "로그 조회"
+  },
+  "ReadOnlyMode": {
+    "One": "읽기 전용"
+  },
+  "ReadOperation": {
+    "One": "작업 진행 상황 조회"
+  },
+  "ReadRelays": {
+    "One": "릴레이 조회"
+  },
+  "ReadSchema": {
+    "One": "설정 항목 정의 조회"
+  },
+  "ReadSources": {
+    "One": "로그 소스 조회"
+  },
+  "ReadWrite": {
+    "One": "읽기/쓰기"
+  },
+  "Ready": {
+    "One": "준비됨"
+  },
+  "ReadyCheck": {
+    "One": "준비 상태 확인"
+  },
+  "ReadyHelp": {
+    "One": "Kessoku가 Starry 제어 에이전트에 도달 할 수 있는지 표시, 에이전트는 로컬 HBBS 제어 포트에 도달 할 수 있으며, 활성화 구성은 성공적으로로드. False는 구성 변경이보고 된 오류가 해결 될 때까지 중지해야합니다."
+  },
+  "Receiver": {
+    "One": "연결 대상 기기"
+  },
+  "RecentBook": {
+    "One": "최근 연결"
+  },
+  "RecentDevices": {
+    "One": "최근 사용 기기"
+  },
+  "RecentExplain": {
+    "One": "같은 계정의 RustDesk에서 최근 연결한 기기 50대의 ID와 개인 별칭만 읽기 전용 주소록에 동기화합니다. 끄면 다음 새로고침 때 주소록이 사라지고 이 페이지의 기록은 유지됩니다."
+  },
+  "RecentSignIns": {
+    "One": "최근 로그인"
+  },
+  "RecentSync": {
+    "One": "기기 간 최근 연결 동기화"
+  },
+  "RecentVolume": {
+    "One": "최근 30일 총 트래픽"
+  },
+  "Recheck": {
+    "One": "다시 확인"
+  },
+  "RedirectUrl": {
+    "One": "콜백 URL"
+  },
   "Refresh": {
     "One": "새로 고침"
+  },
+  "RefreshCaptcha": {
+    "One": "새로 고침 인증 코드"
+  },
+  "RefreshOnStart": {
+    "One": "시작할 때 업데이트"
+  },
+  "RegApproval": {
+    "One": "새 계정에 관리자 승인 필요"
+  },
+  "RegChallenge": {
+    "One": "가입하려면 이메일 주소가 필요합니다."
+  },
+  "RegOpen": {
+    "One": "회원 가입 허용"
+  },
+  "RegUnavailable": {
+    "One": "현재 가입할 수 없습니다"
+  },
+  "Register": {
+    "One": "가입"
+  },
+  "Relay": {
+    "One": "릴레이"
+  },
+  "RelayAutomatic": {
+    "One": "QR 코드로 설정하면 경로가 자동으로 선택됩니다. 특정 노드를 지정해야 할 때만 고정 릴레이를 사용하세요."
+  },
+  "RelayCapability": {
+    "One": "릴레이 기능"
+  },
+  "RelayCount": {
+    "One": "릴레이 수"
+  },
+  "RelayInventory": {
+    "One": "릴레이 목록"
+  },
+  "RelayLeaveBlankHelp": {
+    "One": "ID 서버가 호환 릴레이 방식을 자동 선택합니다."
+  },
+  "RelayNodeStatus": {
+    "One": "릴레이 노드 및 프로토콜"
+  },
+  "RelayNodeStatusHelp": {
+    "One": "아래에서 Native, WSS와 버전을 확인하며 포트를 직접 입력할 필요가 없습니다."
+  },
+  "RelayQualityAcceptScoreHelp": {
+    "One": "점수가 기준 이상이고 패킷 손실률이 한도 이내이면 기본 노드를 사용합니다."
+  },
+  "RelayQualityControl": {
+    "One": "릴레이 연결 품질"
+  },
+  "RelayQualityDisabledFlow": {
+    "One": "릴레이 평가가 꺼져 있어 대체 규칙을 적용합니다."
+  },
+  "RelayQualityLossGateHelp": {
+    "One": "최대 기본 패킷 손실율, 기본 포인트에서, 1 차 합격을 허용. 그것은 집계 점수가 패스 할 때에도 확장을 유발할 수 있습니다."
+  },
+  "RelayQualityP2PGraceHelp": {
+    "One": "적응형 모드에서는 이 시간 안에 직접 연결되면 릴레이 검사를 건너뜁니다."
+  },
+  "RelayQualityPrimarySamplesHelp": {
+    "One": "적응형 모드에서는 기본 노드를 먼저 검사한 후 결과에 따라 다른 노드도 검사합니다."
+  },
+  "RelayQualityStrategyHelp": {
+    "One": "적응형은 우선 노드를 먼저 검사하고 품질이 낮을 때 다른 노드를 검사합니다. 동시 검사는 모든 후보를 한 번에 검사합니다."
+  },
+  "RelayQualityUnsupported": {
+    "One": "이 센터에서는 릴레이 품질을 측정할 수 없습니다"
+  },
+  "RelayQualityUnsupportedHelp": {
+    "One": "노드 목록은 볼 수 있지만 점수와 검사 통계는 제공되지 않습니다."
+  },
+  "RelaySelectionHelp": {
+    "One": "일반적으로 릴레이 서버를 비워 자동 선택합니다. 직접 지정할 경우 연결하는 두 장치에서 같은 Relay 노드를 사용해야 합니다."
+  },
+  "RelayServer": {
+    "One": "릴레이 서버"
+  },
+  "RelayTelemetryStaleAlert": {
+    "One": "데이터가 오래된 노드 {count}개"
+  },
+  "RelayTelemetryStaleAlertHelp": {
+    "One": "각 노드의 마지막 보고 시간을 확인하세요. 새 데이터가 도착하면 다시 평가합니다."
+  },
+  "RelayWSS": {
+    "One": "릴레이 주소 및 WSS URL"
+  },
+  "RelaysAndSimulation": {
+    "One": "연결 품질"
+  },
+  "ReloadRuntime": {
+    "One": "Reload 런타임"
+  },
+  "Remark": {
+    "One": "비고"
+  },
+  "RemoteDesktop": {
+    "One": "원격 데스크톱"
+  },
+  "RemoteDesktopOffline": {
+    "One": "원격 컴퓨터가 온라인이 아님"
+  },
+  "RemoteHistory": {
+    "One": "원격 연결"
+  },
+  "RemoteSide": {
+    "One": "원격 기기"
+  },
+  "Remove": {
+    "One": "제거"
+  },
+  "RenewBack": {
+    "One": "중앙과 노드를 확인하세요. 갱신 실패 시 기존 인증서가 유효할 때만 복구하세요."
+  },
+  "RenewImpact": {
+    "One": "CA와 양쪽 인증서 교체 시 Agent 및 API가 재시작되어 로그인과 관리가 잠시 중단됩니다. hbbs와 hbbr는 계속 실행되며 클라이언트 설정도 유지됩니다."
+  },
+  "RenewPlan": {
+    "One": "호스트의 Compose 폴더에서 매주 실행하세요. 만료 90일 이내면 갱신합니다. 별도 인증서는 발급처에 문의하세요."
+  },
+  "Renewal": {
+    "One": "내부 인증서 갱신"
+  },
+  "RepairInstall": {
+    "One": "데이터 폴더를 유지하고 새 코드로 시작하세요. 페어링 후 코드 파일을 비우고 STARRY_FLEET_REPAIR를 제거하세요."
+  },
+  "ReportLate": {
+    "One": "보고 지연"
+  },
+  "RequestAccount": {
+    "One": "계정이 필요하면 사이트 관리자에게 문의하세요."
+  },
+  "RequestID": {
+    "One": "요청 ID"
+  },
+  "RequestUnavailable": {
+    "One": "요청을 확인할 수 없습니다. 원래 기기에서 다시 시도하세요."
+  },
+  "RequiredFeature": {
+    "One": "필수"
+  },
+  "ResetPassword": {
+    "One": "비밀번호 재설정"
+  },
+  "ResponsiveInterface": {
+    "One": "Responsive 공용영역"
+  },
+  "ResponsiveInterfaceDescription": {
+    "One": "핵심 워크플로우는 권한 모델을 변경하지 않고 사용할 수 있는 공간에 적합합니다."
+  },
+  "RestartRequired": {
+    "One": "다시 시작 필요"
+  },
+  "RestoreAssignments": {
+    "One": "새 세션 할당 재개"
+  },
+  "RestoreDefault": {
+    "One": "배포 기본값 복원"
+  },
+  "RestoreDefaults": {
+    "One": "기본값 복원"
+  },
+  "RestorePrevious": {
+    "One": "이전 버전 복원"
+  },
+  "RestoreValue": {
+    "One": "변경 취소"
+  },
+  "Result": {
+    "One": "결과"
+  },
+  "ResultsCount": {
+    "One": "총 {n}개"
+  },
+  "RetentionCleanupHelp": {
+    "One": "삭제는 복구할 수 없습니다. 요구 사항에 맞게 설정하고 DB를 백업하세요."
+  },
+  "RetentionZeroHelp": {
+    "One": "0으로 설정하면 영구 보존되며 자동 정리를 수행하지 않습니다."
+  },
+  "ReviewLoginActivity": {
+    "One": "로그인 기록 확인"
+  },
+  "ReviewLoginActivityDescription": {
+    "One": "최근 로그인한 기기와 시간을 확인하세요."
+  },
+  "ReviewUpdate": {
+    "One": "변경 사항 검토"
+  },
+  "RevisionHistory": {
+    "One": "변경 내역"
+  },
+  "RevisionLabel": {
+    "One": "버전"
+  },
+  "RevokeSessions": {
+    "One": "세션 종료"
+  },
+  "Revoked": {
+    "One": "철회됨"
+  },
+  "Risk": {
+    "One": "위험도"
+  },
+  "Role": {
+    "One": "역할"
+  },
+  "RoleChange": {
+    "One": "이 사용자의 역할 변경?"
+  },
+  "RollBusy": {
+    "One": "유지보수 중이거나 대기 중인 작업 있음"
+  },
+  "RollNotReady": {
+    "One": "오프라인, 연결 종료 중 또는 상태 미갱신"
+  },
+  "RollPermissions": {
+    "One": "연결 종료와 업그레이드 기능 필요"
+  },
+  "Rollback": {
+    "One": "되돌리기"
+  },
+  "RollbackToGeneration": {
+    "One": "롤백 세대 {generation}"
+  },
+  "RolloutTab": {
+    "One": "순차 업데이트"
+  },
+  "RouteBuilder": {
+    "One": "고정 릴레이 규칙 만들기"
+  },
+  "RouteLeaseExpired": {
+    "One": "노드 승인 만료"
+  },
+  "RouteMismatch": {
+    "One": "연결 방식 사용 불가"
+  },
+  "RouteOnly": {
+    "One": "사용 가능한 릴레이 1개"
+  },
+  "RouteRotation": {
+    "One": "순환 할당"
+  },
+  "RouteSaved": {
+    "One": "라우팅 업데이트됨"
+  },
+  "RouteTargets": {
+    "One": "후보 릴레이"
+  },
+  "RoutineActions": {
+    "One": "자주 쓰는 작업"
+  },
+  "Rule": {
+    "One": "규칙"
+  },
+  "RulePreview": {
+    "One": "규칙 미리 보기"
+  },
+  "Rules": {
+    "One": "규칙"
+  },
+  "RunRelay": {
+    "One": "페어링 코드 입력 후 시작"
+  },
+  "RunSimulationForAdaptiveFlow": {
+    "One": "양쪽 IP를 입력하면 후보 릴레이가 표시됩니다."
+  },
+  "Runtime": {
+    "One": "런타임"
+  },
+  "RuntimeGenerationAcknowledged": {
+    "One": "실행 중인 버전 {generation} 확인됨"
+  },
+  "RuntimeStateHelp": {
+    "One": "HBBS에 의해 현재 사용되는 구성의 상태. 활성은 성공적으로로드 의미; degraded 의미 서비스는 경고로 실행된다; 오류는 최신 구성을 활성화 할 수 없습니다 의미한다."
+  },
+  "SameArea": {
+    "One": "A 조건을 B에 복사"
+  },
+  "SampleSource": {
+    "One": "데이터 출처"
   },
   "Save": {
     "One": "저장"
   },
-  "SendCustom": {
-    "One": "사용자 정의 전송"
+  "SaveAccessScope": {
+    "One": "접근 범위 저장"
+  },
+  "SaveProfile": {
+    "One": "프로필 저장"
+  },
+  "Saved": {
+    "One": "저장됨"
+  },
+  "SavedValues": {
+    "One": "저장된 설정"
+  },
+  "ScanToConfigure": {
+    "One": "스캔하여 서버 추가"
+  },
+  "ScanToConfigureDescription": {
+    "One": "서버 설정 스캔을 지원하는 RustDesk 클라이언트에서 사용하세요"
+  },
+  "Schema": {
+    "One": "형식 버전"
+  },
+  "SchemaAuthHint": {
+    "One": "배포 시 로그인을 필수로 설정했다면 필수 검증을 유지하세요."
+  },
+  "SchemaDigest": {
+    "One": "스키마 지문"
+  },
+  "SchemaDigestHelp": {
+    "One": "설정 JSON Schema의 안정적인 다이제스트는 UI 및 서버 컨트랙트를 정렬하도록 사용했습니다."
+  },
+  "SchemaFallbackHint": {
+    "One": "예비 릴레이는 대체 경로에만 사용되며 후보 수에 포함되지 않습니다."
+  },
+  "SchemaFastHint": {
+    "One": "보안 시그널링 인증과 릴레이 선택을 마친 후 임시 권한이 발급됩니다."
+  },
+  "SchemaFileHint": {
+    "One": "최근에 사용한 유효한 키 모음의 읽기 전용 경로입니다."
+  },
+  "SchemaForm": {
+    "One": "시각적 편집기"
+  },
+  "SchemaHelp": {
+    "One": "Starry 's YAML의 형식 버전. 활성화하기 전에 필드가 이해되고 검증 된 것을 결정합니다."
+  },
+  "SchemaKey_allocation_ttl_seconds": {
+    "One": "할당 유효 시간 (s)"
+  },
+  "SchemaKey_allowed_origins": {
+    "One": "허용된 출처"
+  },
+  "SchemaKey_asn": {
+    "One": "네트워크 (ASN)"
+  },
+  "SchemaKey_audience": {
+    "One": "수신자"
+  },
+  "SchemaKey_authorization_ttl_seconds": {
+    "One": "승인 유효 시간 (s)"
+  },
+  "SchemaKey_ca_file": {
+    "One": "CA 인증서 파일"
+  },
+  "SchemaKey_cache_ttl_seconds": {
+    "One": "캐시 유효 시간 (s)"
+  },
+  "SchemaKey_cert_file": {
+    "One": "인증서 파일"
+  },
+  "SchemaKey_city": {
+    "One": "도시"
+  },
+  "SchemaKey_client_a": {
+    "One": "기기 A"
+  },
+  "SchemaKey_client_b": {
+    "One": "기기 B"
+  },
+  "SchemaKey_clock_skew_seconds": {
+    "One": "허용 시간 오차 (s)"
+  },
+  "SchemaKey_connection_auth": {
+    "One": "연결 인증"
+  },
+  "SchemaKey_country": {
+    "One": "국가 또는 지역"
+  },
+  "SchemaKey_download_timeout_seconds": {
+    "One": "다운로드 제한 시간 (s)"
+  },
+  "SchemaKey_enabled": {
+    "One": "사용"
+  },
+  "SchemaKey_endpoints": {
+    "One": "점검 주소"
+  },
+  "SchemaKey_failure_threshold": {
+    "One": "장애 판정 연속 실패 횟수"
+  },
+  "SchemaKey_fast_compat_enabled": {
+    "One": "FastCompat 사용"
+  },
+  "SchemaKey_fast_mode": {
+    "One": "고속 모드"
+  },
+  "SchemaKey_file": {
+    "One": "파일"
+  },
+  "SchemaKey_force_update": {
+    "One": "강제 업데이트"
+  },
+  "SchemaKey_geo": {
+    "One": "지역별 라우팅"
+  },
+  "SchemaKey_handshake_timeout_ms": {
+    "One": "핸드셰이크 제한 시간 (ms)"
+  },
+  "SchemaKey_hysteresis_basis_points": {
+    "One": "전환에 필요한 최소 점수 차이 (× 0.01%)"
+  },
+  "SchemaKey_idle_timeout_ms": {
+    "One": "유휴 제한 시간 (ms)"
+  },
+  "SchemaKey_interval_seconds": {
+    "One": "점검 간격 (s)"
+  },
+  "SchemaKey_introspection": {
+    "One": "온라인 토큰 검증"
+  },
+  "SchemaKey_issuer": {
+    "One": "발급자"
+  },
+  "SchemaKey_jitter": {
+    "One": "지터"
+  },
+  "SchemaKey_jitter_bad_ms": {
+    "One": "높은 지터 기준 (ms)"
+  },
+  "SchemaKey_jwks": {
+    "One": "검증 키 (JWKS)"
+  },
+  "SchemaKey_keepalive_interval_ms": {
+    "One": "연결 유지 간격 (ms)"
+  },
+  "SchemaKey_key_file": {
+    "One": "개인 키 파일"
+  },
+  "SchemaKey_legacy_fallback_relays": {
+    "One": "예비 릴레이"
+  },
+  "SchemaKey_load": {
+    "One": "부하"
+  },
+  "SchemaKey_loss": {
+    "One": "패킷 손실"
+  },
+  "SchemaKey_match": {
+    "One": "일치 조건"
+  },
+  "SchemaKey_max_allocations": {
+    "One": "최대 할당 수"
+  },
+  "SchemaKey_max_bitrate_kbps": {
+    "One": "최대 비트 전송률 (kbit/s)"
+  },
+  "SchemaKey_max_cache_entries": {
+    "One": "최대 캐시 항목 수"
+  },
+  "SchemaKey_max_candidates": {
+    "One": "최대 후보 수"
+  },
+  "SchemaKey_max_frame_bytes": {
+    "One": "최대 프레임 크기 (B)"
+  },
+  "SchemaKey_max_sessions": {
+    "One": "최대 세션 수"
+  },
+  "SchemaKey_max_sessions_per_effective_ip": {
+    "One": "IP당 최대 세션 수"
+  },
+  "SchemaKey_max_stale_seconds": {
+    "One": "만료된 데이터 사용 한도 (s)"
+  },
+  "SchemaKey_max_telemetry_age_seconds": {
+    "One": "측정값 유효 시간 (s)"
+  },
+  "SchemaKey_max_token_bytes": {
+    "One": "최대 토큰 크기 (B)"
+  },
+  "SchemaKey_minimum_bytes": {
+    "One": "최소 파일 크기 (B)"
+  },
+  "SchemaKey_missing_report_penalty_basis_points": {
+    "One": "보고 누락 감점 (× 0.01%)"
+  },
+  "SchemaKey_mmdb": {
+    "One": "IP 위치 데이터베이스"
+  },
+  "SchemaKey_mode": {
+    "One": "모드"
+  },
+  "SchemaKey_name": {
+    "One": "이름"
+  },
+  "SchemaKey_negative_cache_seconds": {
+    "One": "거부 결과 캐시 시간 (s)"
+  },
+  "SchemaKey_outbound_queue_capacity": {
+    "One": "송신 대기열 용량"
+  },
+  "SchemaKey_p2p_probe_grace_ms": {
+    "One": "직접 연결 대기 시간 (ms)"
+  },
+  "SchemaKey_path": {
+    "One": "파일 경로"
+  },
+  "SchemaKey_positive_cache_seconds": {
+    "One": "승인 결과 캐시 시간 (s)"
+  },
+  "SchemaKey_primary_accept_score": {
+    "One": "기본 노드 최소 점수 (× 0.01%)"
+  },
+  "SchemaKey_primary_max_loss_basis_points": {
+    "One": "기본 노드 최대 손실률 (× 0.01%)"
+  },
+  "SchemaKey_primary_probe_samples": {
+    "One": "기본 노드 검사 횟수"
+  },
+  "SchemaKey_probe_interval_ms": {
+    "One": "검사 주기 (ms)"
+  },
+  "SchemaKey_probe_samples": {
+    "One": "검사당 표본 수"
+  },
+  "SchemaKey_probe_timeout_ms": {
+    "One": "검사 제한 시간 (ms)"
+  },
+  "SchemaKey_refresh_interval_seconds": {
+    "One": "새로 고침 간격 (s)"
+  },
+  "SchemaKey_registration_rate_per_minute": {
+    "One": "분당 등록 한도"
+  },
+  "SchemaKey_registration_timeout_ms": {
+    "One": "등록 제한 시간 (ms)"
+  },
+  "SchemaKey_relay": {
+    "One": "릴레이"
+  },
+  "SchemaKey_relay_health": {
+    "One": "릴레이 상태 점검"
+  },
+  "SchemaKey_relay_quality": {
+    "One": "릴레이 품질 및 선택"
+  },
+  "SchemaKey_relay_servers": {
+    "One": "릴레이 서버"
+  },
+  "SchemaKey_relays": {
+    "One": "릴레이 후보"
+  },
+  "SchemaKey_report_timeout_ms": {
+    "One": "보고 제한 시간 (ms)"
+  },
+  "SchemaKey_required": {
+    "One": "확인 필수"
+  },
+  "SchemaKey_required_scope": {
+    "One": "필요한 권한 범위"
+  },
+  "SchemaKey_rtt": {
+    "One": "왕복 시간"
+  },
+  "SchemaKey_rtt_bad_ms": {
+    "One": "높은 지연 기준 (ms)"
+  },
+  "SchemaKey_rules": {
+    "One": "라우팅 규칙"
+  },
+  "SchemaKey_secure_tcp": {
+    "One": "보안 TCP"
+  },
+  "SchemaKey_server_name": {
+    "One": "서버 이름"
+  },
+  "SchemaKey_strategy": {
+    "One": "선택 전략"
+  },
+  "SchemaKey_success_threshold": {
+    "One": "복구에 필요한 연속 성공 횟수"
+  },
+  "SchemaKey_symmetric": {
+    "One": "양방향 일치"
+  },
+  "SchemaKey_telemetry_secret_file": {
+    "One": "측정 키 파일"
+  },
+  "SchemaKey_timeout_ms": {
+    "One": "제한 시간 (ms)"
+  },
+  "SchemaKey_token_use": {
+    "One": "토큰 용도"
+  },
+  "SchemaKey_trusted_proxies": {
+    "One": "신뢰할 수 있는 프록시"
+  },
+  "SchemaKey_update_interval_hours": {
+    "One": "업데이트 주기 (h)"
+  },
+  "SchemaKey_update_on_start": {
+    "One": "시작 시 업데이트"
+  },
+  "SchemaKey_url": {
+    "One": "URL"
+  },
+  "SchemaKey_version": {
+    "One": "설정 버전"
+  },
+  "SchemaKey_websocket_signal": {
+    "One": "WebSocket 시그널링"
+  },
+  "SchemaKey_weights": {
+    "One": "평가 가중치"
+  },
+  "SchemaOptadaptive": {
+    "One": "적응형"
+  },
+  "SchemaOptaudit": {
+    "One": "기록만"
+  },
+  "SchemaOptauto": {
+    "One": "자동"
+  },
+  "SchemaOpteager": {
+    "One": "동시 검사"
+  },
+  "SchemaOptenforce": {
+    "One": "필수 검증"
+  },
+  "SchemaOptoff": {
+    "One": "끄기"
+  },
+  "SchemaPickSection": {
+    "One": "설정 그룹"
+  },
+  "SchemaWeightHint": {
+    "One": "네 가중치의 합은 10,000이어야 합니다. 100점은 1%입니다."
+  },
+  "ScopeUnionDescription": {
+    "One": "선택한 모든 리소스에 접근할 수 있습니다. 사용자와 그룹을 선택하면 소유 기기도 포함됩니다. 공유 주소록과 다른 기기는 따로 선택하세요. 모두 비워 두면 팀 리소스를 볼 수 없습니다."
+  },
+  "ScopeUnionNotice": {
+    "One": "이 관리자는 무엇을 볼 수 있나요?"
+  },
+  "ScopedAdministrator": {
+    "One": "범위 관리자"
+  },
+  "SearchDevice": {
+    "One": "기기 이름, 별칭 또는 ID"
+  },
+  "SearchIdDevices": {
+    "One": "ID, 호스트 이름 또는 별명으로 검색"
+  },
+  "SearchLogin": {
+    "One": "기기, 플랫폼 또는 IP"
+  },
+  "SearchNow": {
+    "One": "검색"
+  },
+  "SearchPeers": {
+    "One": "양쪽 기기의 ID로 검색"
+  },
+  "SearchPublicAddressBooks": {
+    "One": "검색 및 공유 주소 책 선택"
+  },
+  "SearchSessions": {
+    "One": "기기 ID 또는 클라이언트"
+  },
+  "SearchUser": {
+    "One": "사용자 이름, 별명 또는 이메일"
+  },
+  "SearchUserGroups": {
+    "One": "검색 및 사용자 그룹 선택"
+  },
+  "SearchUsers": {
+    "One": "검색 및 선택 일반 사용자"
+  },
+  "Second": {
+    "One": "초"
+  },
+  "SecondUnit": {
+    "One": "초"
+  },
+  "SecureAuto": {
+    "One": "보안 TCP 자동 협상"
+  },
+  "SecureHelp": {
+    "One": "지원하는 기기에서는 암호화를 우선하며 일반 TCP도 유지합니다."
+  },
+  "SecureManagementConsole": {
+    "One": "보안 관리 콘솔"
+  },
+  "SelectInstance": {
+    "One": "사용 가능한 인스턴스 선택"
+  },
+  "SelectLogSource": {
+    "One": "로그 소스 선택"
+  },
+  "SelectedCount": {
+    "One": "{n}개 선택"
+  },
+  "Selection": {
+    "One": "경로 선택 결과"
   },
   "Send": {
     "One": "보내기"
@@ -494,39 +4724,619 @@
   "SendCmd": {
     "One": "명령 보내기"
   },
-  "Result": {
-    "One": "결과"
+  "SendCustom": {
+    "One": "사용자 정의 전송"
   },
-  "Drop file here or click to upload": {
-    "One": "여기에 파일을 드롭하거나 클릭하여 업로드하십시오"
+  "SeparateInstall": {
+    "One": "통합 설치는 관리형 매니페스트를 사용합니다. 경로 변경과 쓰기는 별도 복사본에서 검증하고 원본을 보관하세요."
   },
-  "Please upload csv file": {
-    "One": "csv 파일을 업로드하십시오"
+  "ServerControl": {
+    "One": "서비스 관리"
   },
-  "Columns": {
-    "One": "열"
+  "ServerControlDescription": {
+    "One": "Inspect runtime 건강과 안전하게 Typed Starry 구성을 관리합니다."
+  },
+  "ServerHealthAtAGlance": {
+    "One": "한 눈에 서버 건강 및 릴레이 상태"
+  },
+  "ServerInstanceNameFallback": {
+    "One": "비워 두면 배포 이름 사용: {name}"
+  },
+  "ServerInstanceNames": {
+    "One": "서버 제어 인스턴스 이름"
+  },
+  "ServerInstanceNamesHelp": {
+    "One": "표시 이름만 변경하며 ID, 주소와 인증은 유지됩니다."
+  },
+  "ServerTime": {
+    "One": "서버 시간"
+  },
+  "ServiceActions": {
+    "One": "서비스 유지보수"
+  },
+  "ServiceInformation": {
+    "One": "서비스 정보"
+  },
+  "ServiceTotals": {
+    "One": "센터 {centers}개 · 릴레이 {relays}개"
+  },
+  "SessionIdentifier": {
+    "One": "세션 ID"
+  },
+  "SetupChecks": {
+    "One": "배포 점검"
+  },
+  "SetupComplete": {
+    "One": "설정 완료"
+  },
+  "SetupTitle": {
+    "One": "배포 점검"
+  },
+  "Severity": {
+    "One": "심각도"
+  },
+  "ShareRecord": {
+    "One": "공유 기록"
+  },
+  "ShareRules": {
+    "One": "공유 규칙"
+  },
+  "ShareTo": {
+    "One": "공유 대상"
+  },
+  "SharedBrandAssets": {
+    "One": "공유 상표 자산"
+  },
+  "SharedGroup": {
+    "One": "공유 그룹"
+  },
+  "SharedGroupNote": {
+    "One": "모든 사용자가 그룹 멤버 및 그들의 장치를 볼 수 있습니다."
+  },
+  "ShowDetails": {
+    "One": "세부 정보"
+  },
+  "SidebarUsesAdminIcon": {
+    "One": "작업 공간과 로그인 화면에는 현재 테마의 로고가, 브라우저 탭에는 아이콘이 표시됩니다."
+  },
+  "SignInToContinue": {
+    "One": "관리 작업 영역을 열려면 로그인하십시오."
+  },
+  "SignalHelp": {
+    "One": "브라우저와 WSS 데스크톱 앱에 신호를 제공합니다."
+  },
+  "SignalSettings": {
+    "One": "연결 및 신호"
+  },
+  "SignedIn": {
+    "One": "로그인하기"
+  },
+  "Simple": {
+    "One": "간단"
+  },
+  "Simulate": {
+    "One": "경로 미리 보기"
+  },
+  "SingleUpgrade": {
+    "One": "먼저 새 연결을 중지하고 세션 수가 0이 될 때까지 기다리세요. 업그레이드 후 버전을 확인하고 연결을 재개하세요."
+  },
+  "SiteLang": {
+    "One": "기본 언어"
+  },
+  "Size": {
+    "One": "크기"
+  },
+  "SizeUnknown": {
+    "One": "크기 알 수 없음"
+  },
+  "SourceDigest": {
+    "One": "원본 해시"
+  },
+  "SourceDigestHelp": {
+    "One": "활성 YAML의 SHA-256 지문. Kessoku는 디스크에 파일을 비교하여 out-of-band 편집을 감지하고 unseen 변경을 방지합니다."
+  },
+  "SsoSwitch": {
+    "One": "앱 통합 로그인"
+  },
+  "StageTimeouts": {
+    "One": "검사 시간 초과"
+  },
+  "StageTimeoutsHelp": {
+    "One": "제한 시간 내에 유효한 결과를 얻지 못한 검사 단계 수입니다."
+  },
+  "Stale": {
+    "One": "최신 정보 아님"
+  },
+  "StaleReading": {
+    "One": "오래된 데이터"
+  },
+  "StarryProjectIntroduction": {
+    "One": "Starry는 RustDesk Server에 릴레이 라우팅, 서비스 관리와 WebSocket 접속 기능을 추가합니다."
+  },
+  "StarryRuntimeLevelUnavailable": {
+    "One": "Starry Patch v1.2는 안전한 실행 시간 로그 레벨 작동을 노출하지 않습니다. RUST_LOG를 배포 구성으로 변경하고 유지 보수 창에서 다시 시작하십시오."
+  },
+  "StarryVersionHelp": {
+    "One": "RustDesk Server Starry 버전이 관리된 인스턴스에 의해 보고되었습니다."
+  },
+  "StartDate": {
+    "One": "시작일"
+  },
+  "State": {
+    "One": "상태"
+  },
+  "StaticAddressError": {
+    "One": "호스트, 포트, 중복 주소를 확인하세요."
+  },
+  "StaticDependency": {
+    "One": "모니터링 또는 경로에서 사용 중입니다. 먼저 고급 설정에서 참조를 변경하세요."
+  },
+  "StaticEntry": {
+    "One": "양쪽 도시, 대륙, 통신사별 고정 릴레이 경로"
+  },
+  "StaticHelp": {
+    "One": "중앙에서 설정됨. 연결 품질을 확인할 수 있습니다."
+  },
+  "StaticPool": {
+    "One": "고정 릴레이"
+  },
+  "StaticQualityOff": {
+    "One": "고정 릴레이 품질 평가가 꺼져 있습니다. 관리형 릴레이의 지역 라우팅은 별도로 작동합니다."
+  },
+  "StaticQualityScope": {
+    "One": "고정 릴레이의 측정과 대체 경로 통계입니다. 관리형 릴레이는 지역 라우팅에서 확인하세요."
+  },
+  "StaticRelay": {
+    "One": "고정 릴레이"
+  },
+  "StaticScope": {
+    "One": "고정 릴레이 전용입니다. 관리 노드는 지역 라우팅에서 설정하세요. 각 단말의 모든 조건이 일치해야 하며 빈칸은 제한이 없습니다."
+  },
+  "Status": {
+    "One": "상태"
+  },
+  "StrategyHelp": {
+    "One": "릴레이 선택 방식"
+  },
+  "Submit": {
+    "One": "제출"
+  },
+  "Subtitle": {
+    "One": "부제목"
+  },
+  "Success": {
+    "One": "성공"
+  },
+  "SuperAdministrator": {
+    "One": "슈퍼 관리자"
+  },
+  "Supported": {
+    "One": "지원됨"
+  },
+  "SwapSides": {
+    "One": "기기 맞바꾸기"
+  },
+  "System": {
+    "One": "시스템"
+  },
+  "SystemManagement": {
+    "One": "시스템 관리"
+  },
+  "SystemSettings": {
+    "One": "시스템 설정"
+  },
+  "SystemSettingsDescription": {
+    "One": "작업 공간 발표 및 배포 전체 운영 데이터 소스를 관리합니다."
+  },
+  "SystemTitle": {
+    "One": "시스템 제목"
+  },
+  "TCPTunnel": {
+    "One": "TCP 터널"
+  },
+  "Tags": {
+    "One": "태그"
+  },
+  "TagsManage": {
+    "One": "태그 관리"
+  },
+  "TechDetails": {
+    "One": "기술 세부 정보"
+  },
+  "TelemetryFreshness": {
+    "One": "보고 상태"
+  },
+  "TemplateHint": {
+    "One": "템플릿을 받아 두고 시작 전에 .env에 KESSOKU_URL을 설정하세요."
+  },
+  "Terminal": {
+    "One": "터미널"
+  },
+  "ThemeAdaptation": {
+    "One": "테마 적응"
+  },
+  "ThemeAdaptationDescription": {
+    "One": "전용 작품은 각 인터페이스 테마에 자동으로 선택됩니다."
+  },
+  "ThirdName": {
+    "One": "제3자 이름"
+  },
+  "Time": {
+    "One": "시간"
+  },
+  "Timeout": {
+    "One": "시간 초과"
+  },
+  "To": {
+    "One": "~"
+  },
+  "ToBind": {
+    "One": "연결"
+  },
+  "ToLocal": {
+    "One": "로컬로"
+  },
+  "ToLogin": {
+    "One": "로그인하려면 클릭하십시오"
+  },
+  "ToRemote": {
+    "One": "원격으로"
+  },
+  "ToggleNavigation": {
+    "One": "메뉴 열기 또는 닫기"
+  },
+  "Token": {
+    "One": "Token"
+  },
+  "TotalUsers": {
+    "One": "사용자 수"
+  },
+  "TrafficScope": {
+    "One": "관리형 릴레이 송수신 합계"
+  },
+  "TransferDirection": {
+    "One": "이동 방향"
+  },
+  "Transport": {
+    "One": "전송 방식"
+  },
+  "TransportEligibility": {
+    "One": "연결 방식 지원"
+  },
+  "TwoEndRule": {
+    "One": "위에서부터 두 지역 중 하나와 처음 일치하는 규칙을 적용합니다."
+  },
+  "TwoFactorAuthentication": {
+    "One": "2단계 인증"
+  },
+  "TwoFactorChangedRelogin": {
+    "One": "보안 설정 변경. 다시 로그인하십시오."
+  },
+  "TwoFactorDisabledDescription": {
+    "One": "비밀번호 서명을 보호하기 위해 TOTP 인증기를 추가하십시오."
+  },
+  "TwoFactorEnabledDescription": {
+    "One": "TOTP 인증자는 비밀번호 서명을 위해 필요합니다."
+  },
+  "TwoFactorReauthentication": {
+    "One": "인증자 비밀을 생성하기 전에 현재 암호를 확인합니다. 비밀번호가 없는 ID-provider 계정은 하나에 들어가지 않고 계속될 수 있습니다."
+  },
+  "TwoFactorRequired": {
+    "One": "2단계 인증이 필요합니다"
+  },
+  "TwoFactorSetupNotice": {
+    "One": "이 비밀을 인증자에게 추가하면 현재 6자리 코드를 입력합니다. 모든 세션은 변경 후 수정됩니다."
+  },
+  "Type": {
+    "One": "유형"
+  },
+  "TypedStarryControlAPI": {
+    "One": "Typed Starry 제어 API"
+  },
+  "TypedStarryControlDescription": {
+    "One": "DTO는 배포된 인스턴스로 전송됩니다. Shell, arbitrary command, URL, path 및 Docker-socket 입력은 절대 허용되지 않습니다."
+  },
+  "UnBind": {
+    "One": "연결 해제"
+  },
+  "UnifiedDeviceManagement": {
+    "One": "통합된 장치 및 주소록 관리"
+  },
+  "UnitPackage": {
+    "One": "직접 실행은 ./approved를 사용하세요. systemd는 /opt/starry-relay/approved를 사용하며 서비스 계정에 읽기와 실행 권한을 부여하세요."
+  },
+  "Unknown": {
+    "One": "알 수 없음"
+  },
+  "UnknownType": {
+    "One": "알 수 없음"
+  },
+  "Unsupported": {
+    "One": "지원되지 않음"
+  },
+  "Update": {
+    "One": "업데이트"
+  },
+  "UpdateNow": {
+    "One": "지금 업데이트"
+  },
+  "UpdatedAt": {
+    "One": "업데이트 시간"
+  },
+  "UpgradeChoice": {
+    "One": "Watchtower로 이미지를 업데이트하면 원격 업그레이드를 선택하지 마세요. 원격 업그레이드는 새 연결 일시 중지도 켜며 서버에 패키지가 필요합니다."
+  },
+  "UploadImage": {
+    "One": "이미지 업로드"
+  },
+  "UploadLimit": {
+    "One": "파일 수 한도에 도달했습니다"
+  },
+  "UpstreamVersion": {
+    "One": "Upstream 버전"
+  },
+  "UseAutomatic": {
+    "One": "자동 할당"
+  },
+  "UseDefault": {
+    "One": "기본 설정"
+  },
+  "UseNativeKey": {
+    "One": "앱 키 사용"
+  },
+  "User": {
+    "One": "사용자"
+  },
+  "UserAdd": {
+    "One": "사용자 추가"
+  },
+  "UserAddressBook": {
+    "One": "사용자 주소록"
+  },
+  "UserEdit": {
+    "One": "사용자 편집"
+  },
+  "UserManage": {
+    "One": "사용자 관리"
+  },
+  "UserTags": {
+    "One": "사용자 태그"
+  },
+  "UserToken": {
+    "One": "로그인 세션"
+  },
+  "UserTokenRetention": {
+    "One": "로그인 세션 기록"
+  },
+  "UserTokenRetentionHelp": {
+    "One": "세션 만료 또는 취소 후 계산하며 활성 세션은 삭제하지 않습니다."
+  },
+  "Userinfo": {
+    "One": "사용자 정보"
+  },
+  "Username": {
+    "One": "사용자 이름"
+  },
+  "UsernameRange": {
+    "One": "사용자 이름은 2~32자로 입력하세요"
+  },
+  "UsersDN": {
+    "One": "사용자 검색 기준"
+  },
+  "Uuid": {
+    "One": "UUID"
+  },
+  "Valid": {
+    "One": "유효함"
+  },
+  "Validate": {
+    "One": "검증"
+  },
+  "ValidateConfig": {
+    "One": "설정 확인"
+  },
+  "Validation": {
+    "One": "검증 결과"
+  },
+  "ValidationPassed": {
+    "One": "센터가 설정을 검증했습니다."
+  },
+  "Verifier": {
+    "One": "검증 도구"
+  },
+  "VerifierHelp": {
+    "One": "Starry가 신뢰할 수있는 Kessoku 서명 키를 성공적으로로드하고 연결 토큰을 확인할 수 있는지 여부. 건강한 / 온라인은 시행 모드로 전환하기 전에 필요합니다."
+  },
+  "VerifyLogin": {
+    "One": "저장하기 전에 사용할 수 있는 로그인 방법을 하나 이상 남겨 두세요."
+  },
+  "VerifyWrites": {
+    "One": "Agent와 Kessoku 재시작 후 권한을 확인하세요. 검증과 미리보기로는 초안이 적용되지 않습니다."
+  },
+  "Version": {
+    "One": "버전"
+  },
+  "VersionNotReported": {
+    "One": "이 릴레이에 의해 보고되지 않음"
+  },
+  "View": {
+    "One": "보기"
+  },
+  "ViewCamera": {
+    "One": "카메라 보기"
+  },
+  "ViewChecks": {
+    "One": "검사 결과 보기"
+  },
+  "ViewDetails": {
+    "One": "상세 보기"
+  },
+  "ViewRelayNodeStatus": {
+    "One": "노드 상태 보기"
+  },
+  "WSSLatency": {
+    "One": "WSS 대기 시간 (MS)"
+  },
+  "WaitingState": {
+    "One": "대기 중"
+  },
+  "WarnState": {
+    "One": "확인 필요"
+  },
+  "WebChallenge": {
+    "One": "로그인 및 가입 그림 인증"
+  },
+  "WebChallengeHint": {
+    "One": "웹 비밀번호 로그인과 가입 시 숫자를 입력합니다. 꺼도 로그인 실패 제한은 유지됩니다."
+  },
+  "WebClientBackground": {
+    "One": "웹 클라이언트 배경"
+  },
+  "WebClientBrand": {
+    "One": "웹 클라이언트"
+  },
+  "WebClientIcon": {
+    "One": "웹 클라이언트 아이콘"
+  },
+  "WebClientLogo": {
+    "One": "웹 클라이언트 로고"
+  },
+  "WebEntry": {
+    "One": "웹"
+  },
+  "WebKey": {
+    "One": "웹 클라이언트 공개 키"
+  },
+  "WebLoginValidity": {
+    "One": "API 웹 로그인"
+  },
+  "WebLoginValidityHelp": {
+    "One": "관리 패널과 WebClient 표준 세션에 적용됩니다."
+  },
+  "WebOpenFailed": {
+    "One": "웹 클라이언트 창이 닫혔거나 응답이 없습니다. 웹 클라이언트를 따로 열어 접속이 가능한지 확인하고 다시 시도하세요."
+  },
+  "WebProbeSummary": {
+    "One": "WSS 사용 가능 / 설정됨"
+  },
+  "Weeks": {
+    "One": "{param} 주"
+  },
+  "WeightHelp": {
+    "One": "가중 분배 전용입니다. 1~100 사이의 정수이며 기본값은 1입니다. 2로 설정하면 1보다 약 두 배의 기기 쌍을 담당합니다. 트래픽은 다를 수 있습니다."
+  },
+  "WelcomeBack": {
+    "One": "다시 오신 것을 환영합니다"
+  },
+  "WelcomeToKessoku": {
+    "One": "clarity와 모든 원격 연결 관리"
+  },
+  "WorkQuick": {
+    "One": "빠른 작업"
+  },
+  "WorkerApproved": {
+    "One": "Kessoku로 작업 프로세스 업데이트"
+  },
+  "WorkerExternal": {
+    "One": "외부 도구로 이미지 업데이트"
+  },
+  "WorkerFiles": {
+    "One": "각 Linux 노드의 approved/에 아키텍처에 맞는 실행 파일과 approved.json을 두세요. root 또는 실행 계정이 소유하고 그룹과 다른 사용자의 쓰기를 금지하세요. 현재 및 복구 버전을 보관하세요."
+  },
+  "WorkerLegacy": {
+    "One": "이전 노드는 패키지를 로컬에서 확인합니다"
+  },
+  "WorkerMethod": {
+    "One": "업데이트 방식"
+  },
+  "WorkerPreflight": {
+    "One": "현재 중계 노드의 패키지 재확인 중"
+  },
+  "WorkerPrerequisites": {
+    "One": "업그레이드 전 준비 사항"
+  },
+  "WorkerRecovery": {
+    "One": "최근 복구 사유"
+  },
+  "WorkerRestored": {
+    "One": "업데이트에 실패해 이전 버전이 연결을 다시 받습니다. 남은 노드는 건너뛰었습니다."
+  },
+  "WorkerRollback": {
+    "One": "이전 버전 복구 확인 중"
+  },
+  "WorkerRunning": {
+    "One": "실행 중인 hbbr"
+  },
+  "WorkerSupervisor": {
+    "One": "관리 프로세스 버전"
+  },
+  "WorkerUpgrade": {
+    "One": "hbbr 작업 프로세스 순차 업데이트"
+  },
+  "WorkerWatchtower": {
+    "One": "Kessoku는 로컬에서 승인된 hbbr 실행 파일로 전환합니다. 이미지와 관리 프로세스는 별도로 업데이트하세요. 생성된 업그레이드 설정은 Watchtower를 제외합니다. 기존 컨테이너의 레이블도 확인하세요."
+  },
+  "Workspace": {
+    "One": "작업 공간"
+  },
+  "WriteControlEnabled": {
+    "One": "쓰기 허용"
+  },
+  "YAMLEditor": {
+    "One": "YAML 편집기"
+  },
+  "YearsAgo": {
+    "One": "{param} 년 전"
   },
   "You can reference export file": {
     "One": "내보내기 파일을 참조할 수 있습니다"
   },
-  "GeoIPUpdateStarted": { "One": "MMDB 업데이트를 시작했습니다. 완료되면 자동으로 알려드립니다" },
-  "GeoIPUpdateInProgress": { "One": "MMDB 업데이트가 진행 중입니다. 완료되면 자동으로 알려드립니다" },
-  "GeoIPUpdateSucceeded": { "One": "MMDB 데이터베이스를 업데이트했습니다" },
-  "GeoIPUpdateFailed": { "One": "MMDB 업데이트 실패: {message}" },
-  "GeoIPUpdateStatusTimeout": { "One": "MMDB 업데이트가 백그라운드에서 계속 진행 중입니다. 나중에 상태를 확인하세요" },
-  "GeoIPUpdateNotStarted": { "One": "MMDB 업데이트를 시작할 수 없습니다" },
-  "Remark": { "One": "비고" },
-  "AboutService": { "One": "서비스 정보" }, "ConnectionServerInformation": { "One": "ID/릴레이 서버" }, "ConnectionServerInformationDescription": { "One": "공식 RustDesk 클라이언트가 이 서비스를 사용하기 위한 네트워크 엔드포인트와 공개 키입니다." }, "OfficialClientConfiguration": { "One": "공식 클라이언트 설정" },
-  "IDServer": { "One": "ID 서버" }, "RelayServer": { "One": "릴레이 서버" }, "APIServer": { "One": "API 서버" }, "NotConfigured": { "One": "설정되지 않음" }, "AutomaticRelay": { "One": "비워 둠(자동 선택)" }, "AvailableRelayNodes": { "One": "사용 가능한 릴레이 노드" }, "NoRelayNodesConfigured": { "One": "이 배포에서 별도 릴레이 노드를 공개하지 않습니다" }, "RelaySelectionHelp": { "One": "일반적으로 릴레이 서버를 비워 자동 선택합니다. 직접 지정할 경우 연결하는 두 장치에서 같은 Relay 노드를 사용해야 합니다." },
-  "ConfigurationString": { "One": "원클릭 설정 문자열" }, "ConfigurationStringDescription": { "One": "ID 서버, API 서버, 키를 포함하며 릴레이는 자동 선택됩니다" }, "ClientConfigurationIncomplete": { "One": "서비스 연결 정보가 완전하지 않습니다" }, "ScanToConfigure": { "One": "스캔하여 서버 추가" }, "ScanToConfigureDescription": { "One": "서버 설정 스캔을 지원하는 RustDesk 클라이언트에서 사용하세요" },
-  "ClientConfigurationStepOne": { "One": "RustDesk 설정을 열고 네트워크 또는 ID/Relay 서버 설정으로 이동합니다." }, "ClientConfigurationStepTwo": { "One": "QR 코드를 스캔하거나 설정 문자열을 붙여 넣거나 ID, API, Key를 각각 입력합니다." }, "ClientConfigurationStepThree": { "One": "저장 후 양쪽 장치가 같은 서비스를 사용하는지 확인하고 필요한 경우에만 같은 Relay를 직접 지정합니다." }, "OfficialClientConfigurationRequired": { "One": "정식 RustDesk 클라이언트는 먼저 이 정보를 설정해야 합니다" }, "OfficialClientConfigurationRequiredDescription": { "One": "ID 서버, API 서버 및 Key가 없으면 이 Kessoku 서비스에 로그인하거나 장치를 올바르게 검색하고 감사할 수 없습니다." },
-  "LogSourcesNotConfigured": { "One": "읽을 수 있는 배포 로그가 설정되지 않았습니다" }, "LogSourcesNotConfiguredDescription": { "One": "Kessoku 자체 파일 로그는 자동으로 표시됩니다. Starry, Relay 및 Control Agent 로그는 읽기 전용 파일로 마운트하고 server-control.log-sources에 명시적으로 허용해야 합니다." }, "LogSourcesUnavailable": { "One": "일부 로그 소스를 읽을 수 없습니다" }, "LogSourcesUnavailableDescription": { "One": "읽기 전용 마운트, 파일 권한 및 허용된 파일 이름을 확인하세요: {sources}" },
-  "ServiceInformation": { "One": "서비스 정보" }, "ViewDetails": { "One": "상세 보기" }, "LeaveBlankRecommended": { "One": "비워 두기(권장)" }, "RelayLeaveBlankHelp": { "One": "ID 서버가 호환 릴레이 방식을 자동 선택합니다." }, "RelayNodeStatus": { "One": "릴레이 노드 및 프로토콜" }, "RelayNodeStatusHelp": { "One": "아래에서 Native, WSS와 버전을 확인하며 포트를 직접 입력할 필요가 없습니다." }, "ViewRelayNodeStatus": { "One": "노드 상태 보기" },
-  "ServerInstanceNames": { "One": "서버 제어 인스턴스 이름" }, "ServerInstanceNamesHelp": { "One": "표시 이름만 변경하며 ID, 주소와 인증은 유지됩니다." }, "NoServerInstancesConfigured": { "One": "서버 제어 인스턴스가 없습니다" }, "ServerInstanceNameFallback": { "One": "비워 두면 배포 이름 사용: {name}" },
-  "PlatformSettings": { "One": "플랫폼 설정" }, "PlatformSettingsDescription": { "One": "Kessoku 로그인 기간과 데이터 보존 정책을 관리합니다." }, "LoginValidity": { "One": "로그인 유효 기간" }, "LoginValidityDescription": { "One": "웹과 클라이언트를 별도로 설정할 수 있으며 최대 {hours}시간입니다." }, "WebLoginValidity": { "One": "API 웹 로그인" }, "WebLoginValidityHelp": { "One": "관리 패널과 WebClient 표준 세션에 적용됩니다." }, "ClientLoginValidity": { "One": "RustDesk 클라이언트 로그인" }, "ClientLoginValidityHelp": { "One": "공식 데스크톱 및 모바일 클라이언트에 적용됩니다." }, "LoginValidityMaximumHelp": { "One": "최대값은 auth.maximum-token-ttl로 제한되며 현재 {hours}시간입니다." },
-  "DataRetention": { "One": "로그 및 기록 보존" }, "DataRetentionDescription": { "One": "만료된 기록을 주기적으로 나누어 정리합니다." }, "UserTokenRetention": { "One": "사용자 Token" }, "UserTokenRetentionHelp": { "One": "세션 만료 또는 취소 후 계산하며 활성 세션은 삭제하지 않습니다." }, "LoginLogRetention": { "One": "로그인 로그" }, "LoginLogRetentionHelp": { "One": "계정, OAuth 및 권한 로그인 기록을 보존합니다." }, "ConnectionLogRetention": { "One": "연결 로그" }, "ConnectionLogRetentionHelp": { "One": "데스크톱, 파일, 터널, 카메라와 터미널 연결을 보존합니다." }, "FileLogRetention": { "One": "파일 로그" }, "FileLogRetentionHelp": { "One": "전송 방향, 끝점 및 파일 정보를 보존합니다." }, "ControlAuditRetention": { "One": "서버 제어 감사" }, "ControlAuditRetentionHelp": { "One": "Starry 인스턴스 관련 감사만 정리합니다." }, "RetentionCleanupHelp": { "One": "삭제는 복구할 수 없습니다. 요구 사항에 맞게 설정하고 DB를 백업하세요." }, "DayUnit": { "One": "일" },
-  "DateRange": { "One": "날짜 범위" }, "To": { "One": "~" }, "StartDate": { "One": "시작일" }, "EndDate": { "One": "종료일" }, "ControllerID": { "One": "제어측 ID" }, "ControlledID": { "One": "대상 ID" }, "Controller": { "One": "제어측" }, "ControlledDevice": { "One": "대상 장치" }, "IPUnavailable": { "One": "IP 없음" }, "ConnectionTypeHelp": { "One": "0 원격 데스크톱, 1 파일 전송, 2 TCP 터널, 3 카메라 보기, 4 터미널." }, "RemoteDesktop": { "One": "원격 데스크톱" }, "FileTransfer": { "One": "파일 전송" }, "TCPTunnel": { "One": "TCP 터널" }, "ViewCamera": { "One": "카메라 보기" }, "Terminal": { "One": "터미널" }, "UnknownType": { "One": "알 수 없음" },
-  "FileAuditTypeHelp": { "One": "0은 대상에서 제어측, 1은 제어측에서 대상으로 전송합니다." }, "ControllerToControlled": { "One": "제어측 → 대상" }, "ControlledToController": { "One": "대상 → 제어측" }, "FileCount": { "One": "파일 {count}개" }, "SizeUnknown": { "One": "크기 알 수 없음" }, "LoginClientHelp": { "One": "webadmin: 관리 패널, webclient: WebClient, client: 현재 공식 클라이언트, app: 이전 호환 값." }, "LoginTypeHelp": { "One": "account: 비밀번호, oauth: OAuth, grant: 기존 세션의 WebClient 연결 권한." },
-  "NeverCleanup": { "One": "정리 안 함" }, "RetentionZeroHelp": { "One": "0으로 설정하면 영구 보존되며 자동 정리를 수행하지 않습니다." }, "ControlledFullPath": { "One": "대상 장치 전체 경로" },
-  "LegacyShareRecordsTitle": { "One": "이전 임시 공유 기록" }, "LegacyShareRecordsDescription": { "One": "이 목록은 이전 WebClient 게스트 공유 감사만 보존합니다. v3에서는 인증 없는 임시 공개 링크를 만들지 않으므로 새 공유 메뉴가 없습니다. 주소록 공유 규칙은 별도 기능입니다." }
+  "Your IdP Name": {
+    "One": "Identity 공급자 이름"
+  },
+  "Zoom": {
+    "One": "확대/축소"
+  },
+  "or login in with": {
+    "One": "다른 방법으로 로그인"
+  },
+  "首页": {
+    "One": "홈"
+  },
+  "BrowserClient": {
+    "One": "웹 클라이언트"
+  },
+  "BrowserClientHint": {
+    "One": "앱을 설치하지 않고 브라우저에서 기기를 원격으로 제어합니다."
+  },
+  "WebTarget": {
+    "One": "원격 기기 ID"
+  },
+  "WebInputHint": {
+    "One": "새 탭이 열리면 원격 기기의 비밀번호를 입력하세요."
+  },
+  "WebStandalone": {
+    "One": "웹 클라이언트 따로 열기"
+  },
+  "WebSwitch": {
+    "One": "HTTPS 작업 공간으로 이동"
+  },
+  "WebSwitchHint": {
+    "One": "현재 주소에서는 웹 클라이언트를 인증할 수 없습니다. 아래 HTTPS 주소에서 로그인한 뒤 기기를 선택하거나 ID를 입력하세요."
+  },
+  "WebDisabled": {
+    "One": "이 사이트에서는 웹 클라이언트가 꺼져 있습니다."
+  },
+  "WebOriginInvalid": {
+    "One": "관리자에게 작업 공간과 웹 클라이언트의 HTTPS 주소를 확인해 달라고 요청하세요."
+  },
+  "WebConfigReadFailed": {
+    "One": "웹 클라이언트 설정을 불러올 수 없습니다. 페이지를 새로 고친 후 다시 시도하세요."
+  },
+  "WebGrantFailed": {
+    "One": "연결 권한을 받지 못했습니다. 다시 시도하거나 관리자에게 웹 클라이언트 접근 권한을 확인해 달라고 요청하세요."
+  },
+  "WebSignInAgain": {
+    "One": "세션이 만료되었습니다. 다시 로그인한 후 연결하세요."
+  }
 }

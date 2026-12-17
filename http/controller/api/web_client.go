@@ -48,10 +48,12 @@ type webClientPreferenceRequest struct {
 }
 
 type webClientAuditStartRequest struct {
-	PeerID   string `json:"peer_id"`
-	DeviceID string `json:"device_id"`
-	UUID     string `json:"uuid"`
-	Platform string `json:"platform"`
+	ControllerID string `json:"controller_id"`
+	WireSession  string `json:"wire_session"`
+	PeerID       string `json:"peer_id"`
+	DeviceID     string `json:"device_id"`
+	UUID         string `json:"uuid"`
+	Platform     string `json:"platform"`
 }
 
 type webClientAuditFinishRequest struct {
@@ -70,7 +72,7 @@ type webClientTokenResponse struct {
 
 func (w *WebClient) Login(c *gin.Context) {
 	setWebClientNoStore(c)
-	if global.Config.App.DisablePwdLogin {
+	if !service.CurrentPolicy(&global.Config).Password {
 		webClientProblem(c, http.StatusForbidden, "PASSWORD_LOGIN_DISABLED", "password login is disabled")
 		return
 	}
@@ -134,7 +136,7 @@ func (w *WebClient) Login(c *gin.Context) {
 		Ip:       clientIP,
 		Type:     model.LoginLogTypeAccount,
 		Platform: request.Platform,
-	}, global.Config.WebClient.EffectiveConnectionTokenTTL())
+	}, time.Duration(service.CurrentPolicy(&global.Config).Connection)*time.Second)
 	if token == nil {
 		webClientProblem(c, http.StatusServiceUnavailable, "TOKEN_UNAVAILABLE", "connection token is unavailable")
 		return
@@ -163,7 +165,7 @@ func (w *WebClient) Grant(c *gin.Context) {
 		Ip:       c.ClientIP(),
 		Type:     model.LoginLogTypeGrant,
 		Platform: request.Platform,
-	}, global.Config.WebClient.EffectiveConnectionTokenTTL())
+	}, time.Duration(service.CurrentPolicy(&global.Config).Connection)*time.Second)
 	if token == nil {
 		webClientProblem(c, http.StatusServiceUnavailable, "TOKEN_UNAVAILABLE", "connection token is unavailable")
 		return
@@ -280,7 +282,7 @@ func (w *WebClient) SessionStatus(c *gin.Context) {
 	}
 	avatar := ""
 	if strings.HasPrefix(user.Avatar, "/media/avatars/") && !strings.Contains(user.Avatar, "..") {
-		avatar = strings.TrimRight(global.Config.WebClient.APIOrigin, "/") + user.Avatar
+		avatar = strings.TrimRight(service.RuntimeConfig(&global.Config).WebClient.APIOrigin, "/") + user.Avatar
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"authenticated": true, "username": user.Username, "display_name": displayName, "avatar": avatar,
@@ -301,7 +303,7 @@ func (w *WebClient) SessionGrant(c *gin.Context) {
 		webClientProblem(c, http.StatusUnauthorized, "SESSION_EXPIRED", "browser session has expired")
 		return
 	}
-	token := service.AllService.UserService.LoginConnection(user, &model.LoginLog{UserId: user.Id, Client: model.LoginLogClientWeb, DeviceId: request.DeviceID, Uuid: request.UUID, Ip: c.ClientIP(), Type: model.LoginLogTypeGrant, Platform: request.Platform}, global.Config.WebClient.EffectiveConnectionTokenTTL())
+	token := service.AllService.UserService.LoginConnection(user, &model.LoginLog{UserId: user.Id, Client: model.LoginLogClientWeb, DeviceId: request.DeviceID, Uuid: request.UUID, Ip: c.ClientIP(), Type: model.LoginLogTypeGrant, Platform: request.Platform}, time.Duration(service.CurrentPolicy(&global.Config).Connection)*time.Second)
 	if token == nil {
 		webClientProblem(c, http.StatusServiceUnavailable, "TOKEN_UNAVAILABLE", "connection token is unavailable")
 		return
@@ -371,6 +373,13 @@ func (w *WebClient) AuditConnectionStart(c *gin.Context) {
 	connID := connectionNumber.Int64()
 	if connID == 0 {
 		connID = 1
+	}
+	if request.ControllerID != "" || request.WireSession != "" {
+		connID = service.WebAuditConnectionID(request.PeerID, request.ControllerID, request.WireSession)
+		if connID == 0 {
+			webClientProblem(c, http.StatusBadRequest, "REQUEST_INVALID", "invalid remote connection identity")
+			return
+		}
 	}
 	audit := &model.AuditConn{
 		UserId: user.Id, Client: model.LoginLogClientWeb, Action: model.AuditActionNew,

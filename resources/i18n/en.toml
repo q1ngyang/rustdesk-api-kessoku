@@ -1,17 +1,12 @@
-[Test]
-description = "test"
-one = "test1 "
-other = "Test2 {{.P0}}"
-
 [ParamsError]
 description = "Params validation failed."
-one = "Params validation failed."
-other = "Params validation failed."
+one = "Check your entries."
+other = "Check your entries."
 
 [OperationFailed]
 description = "OperationFailed."
-one = "the operation failed."
-other = "the operation failed."
+one = "Couldn’t complete the action. Try again."
+other = "Couldn’t complete the action. Try again."
 
 [OperationSuccess]
 description = "OperationSuccess."
@@ -30,131 +25,151 @@ other = "Item not found."
 
 [NoAccess]
 description = "No access."
-one = "No access."
-other = "No access."
+one = "You don’t have permission to do that."
+other = "You don’t have permission to do that."
 
 [NeedLogin]
 description = "Need login."
-one = "Please log in first."
-other = "Please log in first."
+one = "Sign in to continue."
+other = "Sign in to continue."
 
 [UsernameOrPasswordError]
 description = "Username or password error."
-one = "Username or password error."
-other = "Username or password error."
+one = "Incorrect username or password. Try again."
+other = "Incorrect username or password. Try again."
 
 [SystemError]
 description = "System error."
-one = "System error."
-other = "System error."
+one = "Service unavailable. Try again later."
+other = "Service unavailable. Try again later."
 
 [ConfigNotFound]
 description = "Config not found."
-one = "Config not found."
-other = "Config not found."
+one = "Configuration not found."
+other = "Configuration not found."
 
 [OauthExpired]
 description = "OAuth expired."
-one = "OAuth expired, please try again."
-other = "OAuth expired,please try again."
+one = "Authorization expired. Authorize again."
+other = "Authorization expired. Authorize again."
 
 [OauthFailed]
 description = "OAuth failed."
-one = "OAuth failed."
-other = "OAuth failed."
+one = "Couldn’t complete authorization. Try again."
+other = "Couldn’t complete authorization. Try again."
 
 [OauthHasBindOtherUser]
 description = "OAuth has bind other user."
-one = "OAuth has bind other user."
-other = "OAuth has bind other user."
+one = "This account is already linked to another user."
+other = "This account is already linked to another user."
 
 [ParamIsEmpty]
 description = "Param is empty."
-one = "{{.P0}} is empty."
-other = "{{.P0}} is empty."
+one = "Enter {{.P0}}."
+other = "Enter {{.P0}}."
 
 [BindFail]
 description = "Bind fail."
-one = "Bind fail."
-other = "Bind fail."
+one = "Couldn’t link your account. Try again."
+other = "Couldn’t link your account. Try again."
 [BindSuccess]
 description = "Bind success."
-one = "Bind success."
-other = "Bind success."
+one = "Account linked."
+other = "Account linked."
 [OauthHasBeenSuccess]
 description = "OAuth has been success."
-one = "OAuth has been success."
-other = "OAuth has been success."
+one = "Already authorized."
+other = "Already authorized."
 [OauthSuccess]
 description = "OAuth success."
-one = "OAuth success."
-other = "OAuth success."
+one = "Access granted."
+other = "Access granted."
 [OauthRegisterSuccess]
 description = "OAuth register success."
-one = "OAuth register success."
-other = "OAuth register success."
+one = "Account created."
+other = "Account created."
 [OauthRegisterFailed]
 description = "OAuth register failed."
-one = "OAuth register failed."
-other = "OAuth register failed."
+one = "Couldn’t create an account. Contact your administrator."
+other = "Couldn’t create an account. Contact your administrator."
 [GetOauthTokenError]
 description = "Get OAuth token error."
-one = "Get OAuth token error."
-other = "Get OAuth token error."
+one = "Couldn’t complete authorization. Try again."
+other = "Couldn’t complete authorization. Try again."
 [GetOauthUserInfoError]
 description = "Get OAuth user info error."
-one = "Get OAuth user info error."
-other = "Get OAuth user info error."
+one = "Couldn’t retrieve your account details. Authorize again."
+other = "Couldn’t retrieve your account details. Authorize again."
 [DecodeOauthUserInfoError]
 description = "Decode OAuth user info error."
-one = "Decode OAuth user info error."
-other = "Decode OAuth user info error."
+one = "Couldn’t read your account details. Authorize again."
+other = "Couldn’t read your account details. Authorize again."
 
 [OldPasswordError]
 description = "Old password error."
-one = "Old password error."
-other = "Old password error."
+one = "Incorrect current password. Try again."
+other = "Incorrect current password. Try again."
 
 [DefaultGroup]
 description = "Default group"
-one = "Default Group"
-other = "Default Group"
+one = "Default group"
+other = "Default group"
 
 [ShareGroup]
 description = "Share group"
-one = "Share Group"
-other = "Share Group"
+one = "Shared group"
+other = "Shared group"
 [RegisterClosed]
 description = "Register closed."
-one = "Register closed."
-other = "Register closed."
+one = "Registration is closed."
+other = "Registration is closed."
 
 [CaptchaRequired]
 description = "Captcha required."
-one = "Captcha required."
-other = "Captcha required."
+one = "Enter the verification code."
+other = "Enter the verification code."
 
 [CaptchaError]
 description = "Captcha error."
-one = "Captcha error."
-other = "Captcha error."
+one = "Incorrect code. Try again."
+other = "Incorrect code. Try again."
 
 [PwdLoginDisabled]
 description = "Password login disabled."
-one = "Password login disabled."
-other = "Password login disabled."
+one = "Password sign-in is disabled. Choose another sign-in method."
+other = "Password sign-in is disabled. Choose another sign-in method."
 
 [CannotShareToSelf]
 description = "Cannot share to self."
-one = "Cannot share to self."
-other = "Cannot share to self."
+one = "You can’t share this with yourself."
+other = "You can’t share this with yourself."
 
 [Banned]
 description = "Banned."
-one = "Banned."
-other = "Banned."
+one = "This account is disabled."
+other = "This account is disabled."
 
 [RegisterSuccessWaitAdminConfirm]
 description = "Register success, wait admin confirm."
-one = "Register success, wait admin confirm."
-other = "Register success, wait admin confirm."
+one = "Registration submitted. Wait for administrator approval."
+other = "Registration submitted. Wait for administrator approval."
+
+[LoginBanned]
+one = "Too many sign-in attempts. Try again later."
+other = "Too many sign-in attempts. Try again later."
+
+[LoginFailed]
+one = "Couldn’t sign in. Try again."
+other = "Couldn’t sign in. Try again."
+
+[UserDisabled]
+one = "This account is disabled. Contact your administrator."
+other = "This account is disabled. Contact your administrator."
+
+[NoCaptchaRequired]
+one = "No verification code is needed for this sign-in."
+other = "No verification code is needed for this sign-in."
+
+[UserNotFound]
+one = "User not found."
+other = "User not found."

@@ -1,6 +1,26 @@
-# 快速开始：单独部署 Kessoku
+# 快速开始
 
 [English](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Getting-Started) | **简体中文**
+
+## 新服务器安装
+
+准备 Linux amd64、Docker Compose v2、域名和 Nginx 或 Caddy。打开[稳定版下载页](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest)，下载 `guided-setup-版本号.tar.gz` 和 `SHA256SUMS` 到空目录。确认只有一个向导压缩包，执行以下命令。
+
+```sh
+sha256sum --ignore-missing -c SHA256SUMS && tar -xzf guided-setup-*.tar.gz
+cd guided
+cp -n .env.example .env
+docker compose up -d --build
+docker compose ps
+```
+
+1. 在可信网络访问 `http://服务器IP:21114/`。按向导配置反向代理，验证域名并切换到 HTTPS。
+2. 在 `https://你的域名/_setup/` 按提示输入服务器终端运行 `docker compose exec kessoku ./kessoku-api setup code` 生成的验证码。
+3. 创建管理员或向空站点恢复备份，按需启用中心、中继和设备管理。进入 `/dash/` 获取客户端配置。网页远控需要独立 HTTPS 域名。
+
+[安装、备份与救援](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.zh-CN.md) · [升级与回退](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.zh-CN.md)。保留 `/app/deployment` 对应的数据卷。已有服务请先停写并备份，禁止直接覆盖原部署。
+
+## 仅安装 API 和管理后台
 
 本教程面向第一次使用 Docker 的用户，从一台已经运行 HBBS/HBBR 的 Linux 服务器开始，
 部署 Kessoku API、管理后台和内置浏览器远控页面。完成后可以使用 RustDesk 客户端登录、
@@ -106,7 +126,7 @@ editor .env
 至少修改以下内容：
 
 ```dotenv
-KESSOKU_IMAGE=ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.0.7
+KESSOKU_IMAGE=ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.1.0
 KESSOKU_PUBLIC_URL=https://api.example.com
 
 RUSTDESK_ID_SERVER=rustdesk.example.com:21116

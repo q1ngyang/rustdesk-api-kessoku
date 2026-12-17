@@ -7,7 +7,7 @@ import { computed } from 'vue'
 import DOMPurify from 'dompurify'
 
 const props = defineProps({ html: { type: String, default: '' } })
-const defaultFooter = '<a href="https://github.com/q1ngyang/rustdesk-api-kessoku" target="_blank" rel="noopener noreferrer"><span>RustDesk API Kessoku</span><span>Github</span></a>'
+const defaultFooter = '<a href="https://github.com/q1ngyang/rustdesk-api-kessoku" target="_blank" rel="noopener noreferrer"><span>RustDesk API Kessoku</span><span>GitHub</span></a>'
 
 const safeHTML = computed(() => {
   const sanitized = DOMPurify.sanitize(props.html || defaultFooter, {

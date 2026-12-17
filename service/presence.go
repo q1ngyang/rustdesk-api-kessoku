@@ -333,7 +333,7 @@ func (ps *PeerService) DeactivatePresenceActivation(
 }
 
 func (ps *PeerService) IsOnlineAt(peer *model.Peer, now int64) bool {
-	if peer == nil {
+	if peer == nil || peer.NetworkBlocked {
 		return false
 	}
 	if peer.PresenceOnlineUntil > now {
@@ -342,7 +342,12 @@ func (ps *PeerService) IsOnlineAt(peer *model.Peer, now int64) bool {
 	if peer.PresenceV2SeenAt > 0 && now-peer.PresenceV2SeenAt <= int64(PresenceLegacyFallbackAfter/time.Second) {
 		return false
 	}
-	return peer.LastOnlineTime > now-60
+	// A longer polling interval must never extend a lease through the legacy fallback.
+	window := int64(60)
+	if peer.PresenceV2SeenAt == 0 && Config != nil && CurrentPolicy(Config).Legacy > window {
+		window = CurrentPolicy(Config).Legacy
+	}
+	return peer.LastOnlineTime > 0 && peer.LastOnlineTime > now-window
 }
 
 func validatePresenceActivation(epoch uint64, activationID string) error {

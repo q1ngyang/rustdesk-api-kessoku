@@ -4,55 +4,57 @@
       <span class="oauth-action__icon"><el-icon><Key/></el-icon></span>
       <span class="oauth-action__eyebrow">{{ T('BindingRequest') }}</span>
       <h1>{{ T('OauthBinding') }}</h1>
-      <p>{{ T('OauthCloseNote') }}</p>
-      <dl class="oauth-action__details">
+      <el-skeleton v-if="loading" :rows="2" animated/>
+      <el-alert v-else-if="!ready" type="warning" :closable="false" :title="T('RequestUnavailable')"/>
+      <dl v-if="ready" class="oauth-action__details">
+        <div><dt>{{T('CurrentAccount')}}</dt><dd>{{account.username}}</dd></div>
         <div><dt>{{ T('Op') }}</dt><dd>{{ oauthInfo.op || '—' }}</dd></div>
         <div><dt>{{ T('ThirdName') }}</dt><dd>{{ oauthInfo.third_name || '—' }}</dd></div>
       </dl>
       <el-alert v-if="resStatus" :title="T('BindingCompleted')" type="success" :closable="false" show-icon/>
       <div class="oauth-action__buttons">
-        <el-button v-if="!resStatus" type="primary" size="large" @click="toConfirm">{{ T('Bind') }}</el-button>
-        <el-button size="large" @click="out">{{ T('Close') }}</el-button>
+        <el-button v-if="ready && !resStatus" :loading="busy" type="primary" size="large" @click="toConfirm">{{ T('Bind') }}</el-button>
+        <el-button size="large" @click="out">{{ T('BackToWorkspace') }}</el-button>
       </div>
     </section>
   </AuthActionLayout>
 </template>
 
 <script setup>
+import {useUserStore} from '@/store/user'
+const account=useUserStore()
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Key } from '@element-plus/icons-vue'
-import { ElMessage } from 'element-plus'
+
 import AuthActionLayout from '@/components/auth/AuthActionLayout.vue'
 import { bindConfirm, info } from '@/api/oauth'
 import { T } from '@/utils/i18n'
 
-const oauthInfo = ref({})
-const route = useRoute()
-const router = useRouter()
-const code = route.params?.code
-const resStatus = ref(0)
-if (!code) router.push('/')
-
-const getInfo = async () => {
-  const result = await info({ code }).catch(() => false)
-  if (result) oauthInfo.value = result.data
-  else router.push('/')
+import {computed} from 'vue'
+const route=useRoute()
+const router=useRouter()
+const code=route.params.code
+const oauthInfo=ref({})
+const resStatus=ref(false)
+const loading=ref(true)
+const busy=ref(false)
+const ready=computed(()=>Boolean(oauthInfo.value.op && oauthInfo.value.third_name))
+async function load(){
+  try{
+    if(typeof code==='string'&&code.length===32)oauthInfo.value=(await info({code}))?.data || {}
+  }catch{oauthInfo.value={}}finally{loading.value=false}
 }
-const toConfirm = async () => {
-  const result = await bindConfirm({ code }).catch(() => false)
-  if (!result) return
-  resStatus.value = 1
-  if (result.data.device_type === 'webadmin') {
-    ElMessage.success(T('OperationSuccess'))
-    router.push('/')
-    return
-  }
-  ElMessage.success(T('OperationSuccessAndCloseAfter3Seconds'))
-  setTimeout(() => out(), 3000)
+async function toConfirm(){
+ if(!ready.value||busy.value||resStatus.value)return
+ busy.value=true
+ try{
+   await bindConfirm({code})
+   resStatus.value=true
+ }catch{oauthInfo.value={}}finally{busy.value=false}
 }
-const out = () => window.close()
-getInfo()
+const out=()=>router.replace('/')
+load()
 </script>
 
 <style scoped lang="scss">

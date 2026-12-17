@@ -41,6 +41,10 @@ func (f *PeerForm) ToPeer() *model.Peer {
 }
 
 type PeerQuery struct {
+	Access  string `form:"access" binding:"omitempty,oneof=guest blocked pending"`
+	Recent  bool   `form:"recent"`
+	Search  string `form:"search" binding:"max=128"`
+	GroupID uint   `form:"group_id"`
 	PageQuery
 	TimeAgo  int    `json:"time_ago" form:"time_ago"`
 	Id       string `json:"id" form:"id"`

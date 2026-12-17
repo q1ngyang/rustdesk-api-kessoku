@@ -20,8 +20,6 @@ const (
 	DefaultGeoIPASNURL     = "https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-ASN.mmdb"
 )
 
-type SystemSettingService struct{}
-
 func defaultSystemSetting() *model.SystemSetting {
 	loginHours := configuredDefaultLoginHours()
 	return &model.SystemSetting{
@@ -111,6 +109,13 @@ func (s *SystemSettingService) Get() (*model.SystemSetting, error) {
 		setting.ClientLoginHours = defaults.ClientLoginHours
 	}
 	setting.LoginMaximumHours = defaults.LoginMaximumHours
+	if setting.WorkspaceJSON != "" {
+		p, e := WorkspaceFor(setting)
+		if e != nil {
+			return setting, e
+		}
+		setting.LoginMaximumHours = uint(max(1, p.Limit/3600))
+	}
 	return setting, err
 }
 
@@ -119,27 +124,11 @@ func (s *SystemSettingService) EffectiveLoginTTL(client string) time.Duration {
 	if err != nil {
 		return configuredDefaultLoginTTL()
 	}
-	hours := setting.WebLoginHours
-	if model.IsNativeLoginClient(client) {
-		hours = setting.ClientLoginHours
+	p, err := WorkspaceFor(setting)
+	if err != nil {
+		return configuredDefaultLoginTTL()
 	}
-	maximum := configuredMaximumLoginHours()
-	if hours < 1 || hours > maximum {
-		hours = configuredDefaultLoginHours()
-		if hours < 1 {
-			return configuredDefaultLoginTTL()
-		}
-		if hours > maximum {
-			hours = maximum
-		}
-	}
-	ttl := time.Duration(hours) * time.Hour
-	if Config != nil && Config.Auth.Enabled {
-		if maximumTTL := Config.Auth.EffectiveMaximumTokenTTL(); ttl > maximumTTL {
-			ttl = maximumTTL
-		}
-	}
-	return ttl
+	return p.loginDuration(client)
 }
 
 func (s *SystemSettingService) UpdateContext(ctx context.Context, actor uint, requestID string, next *model.SystemSetting) (operationErr error) {
@@ -154,13 +143,24 @@ func (s *SystemSettingService) UpdateContext(ctx context.Context, actor uint, re
 		return err
 	}
 	defer finalizeSecurityAudit(event, &operationErr, "system_settings_update_failed")
+	s.publishMu.Lock()
+	defer s.publishMu.Unlock()
+	finish, err := s.prepare(next, next.Revision+1)
+	if err != nil {
+		return err
+	}
+	committed := false
+	defer func() { finish(committed) }()
 	current := defaultSystemSetting()
-	return DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.FirstOrCreate(current, model.SystemSetting{IdModel: model.IdModel{Id: systemSettingSingletonID}}).Error; err != nil {
 			return err
 		}
-		return tx.Model(current).Updates(map[string]interface{}{
+		result := tx.Model(current).Where("revision = ?", next.Revision).Updates(map[string]interface{}{
+			"revision": next.Revision + 1, "workspace_json": next.WorkspaceJSON, "limit_history": next.LimitHistory, "announcement_mode": next.AnnouncementMode,
 			"announcement":                 next.Announcement,
+			"team_announcement":            next.TeamAnnouncement,
+			"team_announcement_mode":       next.TeamAnnouncementMode,
 			"geo_ip_enabled":               next.GeoIPEnabled,
 			"geo_ip_city_url":              next.GeoIPCityURL,
 			"geo_ip_country_url":           next.GeoIPCountryURL,
@@ -174,8 +174,21 @@ func (s *SystemSettingService) UpdateContext(ctx context.Context, actor uint, re
 			"audit_file_retention_days":    next.AuditFileRetentionDays,
 			"control_audit_retention_days": next.ControlAuditRetentionDays,
 			"updated_by":                   actor,
-		}).Error
+		})
+		if result.Error != nil {
+			return result.Error
+		}
+		if result.RowsAffected != 1 {
+			return ErrPolicyConflict
+		}
+		return nil
 	})
+	if err != nil {
+		return err
+	}
+	next.Revision++
+	committed = true
+	return nil
 }
 
 func validateSystemSetting(setting *model.SystemSetting) error {
@@ -186,13 +199,34 @@ func validateSystemSetting(setting *model.SystemSetting) error {
 	if setting.ClientLoginHours == 0 {
 		setting.ClientLoginHours = defaults.ClientLoginHours
 	}
-	if len(setting.Announcement) > 16<<10 || strings.ContainsRune(setting.Announcement, '\x00') {
+	switch setting.TeamAnnouncementMode {
+	case "", "default", "hidden", "custom":
+	default:
+		return errors.New("invalid team announcement mode")
+	}
+	if setting.TeamAnnouncementMode == "custom" && strings.TrimSpace(setting.TeamAnnouncement) == "" {
+		return errors.New("empty team announcement")
+	}
+	if len(setting.TeamAnnouncement) > 16<<10 || strings.ContainsRune(setting.TeamAnnouncement, '\x00') || len(setting.Announcement) > 16<<10 || strings.ContainsRune(setting.Announcement, '\x00') {
 		return errors.New("announcement is invalid or too long")
 	}
 	if setting.GeoIPUpdateHours < 1 || setting.GeoIPUpdateHours > 24*90 {
 		return errors.New("geoip_update_hours must be between 1 and 2160")
 	}
+	if setting.AnnouncementMode != "" && setting.AnnouncementMode != "default" && setting.AnnouncementMode != "hidden" && setting.AnnouncementMode != "custom" {
+		return errors.New("invalid announcement mode")
+	}
 	maximumHours := configuredMaximumLoginHours()
+	if setting.WorkspaceJSON != "" {
+		p, err := WorkspaceFor(setting)
+		if err != nil {
+			return err
+		}
+		if err = p.validate(); err != nil {
+			return err
+		}
+		maximumHours = uint(max(1, p.Limit/3600))
+	}
 	if setting.WebLoginHours < 1 || setting.WebLoginHours > maximumHours || setting.ClientLoginHours < 1 || setting.ClientLoginHours > maximumHours {
 		return fmt.Errorf("login validity must be between 1 and %d hours", maximumHours)
 	}

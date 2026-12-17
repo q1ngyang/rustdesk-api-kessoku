@@ -1,316 +1,55 @@
-# Complete deployment: Kessoku + Starry HBBS/HBBR
+# Install Kessoku and Starry with two domains
 
-**English** | [简体中文](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Complete-Deployment)
+For separate containers use Linux amd64, Docker Compose v2, SQLite and an external HTTPS/WSS proxy. New installations can use the [guided setup](https://github.com/q1ngyang/rustdesk-api-kessoku/tree/v3.1.0/examples/guided).
 
-This tutorial deploys the complete single-host stack on a blank Linux server:
+This template uses Kessoku 3.1.0 and Starry 1.4.0. For managed relays enable `fleet_sync_enabled` on the Agent and set `KESSOKU_FLEET_INSTANCE=local` in `.env` before recreating the API. Preserve the data directory. Static configuration writes can stay disabled.
 
-- Kessoku API and administration UI;
-- Kessoku's built-in browser client;
-- Starry HBBS;
-- the unmodified HBBR bundled in the same pinned Starry image;
-- Nginx, HTTPS, and WSS.
+## Prepare the proxy
 
-Kessoku also works with compatible official HBBS/HBBR services. Starry is the
-recommended new deployment because it is maintained by the same developer and
-adds Secure TCP, WSS signalling, Geo Relay selection, connection-token
-verification, and an optional control agent.
+Point two distinct lowercase DNS names at the host and obtain valid certificates. Use nginx.conf.example or Caddyfile.example in examples/combined, replacing domains and certificate paths before validation. For a panel, create two HTTPS sites, preserve Host and paths and enable WebSocket upgrades. An HTTP bootstrap example is included.
 
-The examples use Debian/Ubuntu `linux/amd64` and three DNS names:
+| Example | Loopback port | Purpose |
+| --- | --- | --- |
+| api.example.com | 21114 | API and /dash/ |
+| desk.example.com/ws/id | 21118 | HBBS signalling |
+| desk.example.com/ws/relay | 21119 | Same HBBR as 21117 |
+| desk.example.com/ws/telemetry | 21119 | Allow only the HBBS source IP, loopback by default |
 
-| Name | Service |
-| --- | --- |
-| `rustdesk.example.com` | Native HBBS/HBBR address and WSS entry point |
-| `api.example.com` | Kessoku API and administration UI |
-| `client.example.com` | Dedicated browser-client site |
+Expose TCP 443 and 21115–21117 and UDP 21116 to clients. Keep 21118–21122 private. HBBS must reach its own HTTPS endpoint through the ID hostname. Use local DNS for loopback as needed. The services share the host network. A panel in a separate container needs access to the host proxy backends.
 
-## Final network layout
+## Start once
 
-```text
-RustDesk desktop clients
-  ├─ 21115/TCP        HBBS NAT test
-  ├─ 21116/TCP+UDP    registration, signalling, NAT traversal, Secure TCP
-  ├─ 21117/TCP        native HBBR Relay
-  └─ 443/TCP          Nginx
-       ├─ rustdesk.example.com/ws/id    -> 127.0.0.1:21118
-       ├─ rustdesk.example.com/ws/relay -> 127.0.0.1:21119
-       ├─ api.example.com/*             -> 127.0.0.1:21114
-       └─ client.example.com/*          -> 127.0.0.1:21122
-```
-
-Ports 21114, 21118, 21119, and 21122 are proxy backends and must not be public.
-Optional control/authentication ports 21120 and 21121 are private as well.
-
-## 1. Install Docker and configure DNS
-
-Install Docker Engine and the Compose plugin from the
-[official Docker instructions](https://docs.docker.com/engine/install/), then
-check them:
-
+From the repository root, set the domains in .env. Use an empty persistent root outside synced folders. STARRYDESK_HOME defaults to ./deployment and accepts an absolute path.
 ```sh
-docker version
-docker compose version
+cd examples/combined
+cp .env.example .env
+# Edit STARRYDESK_API_DOMAIN and STARRYDESK_HBBS_DOMAIN in .env
+docker compose config --quiet
+docker compose up -d
+docker compose ps -a
 ```
 
-Create `A` records for all three names. Add `AAAA` records only when the host
-has working public IPv6:
-
+Expect prepare, identity, bind-key, validate, migrate and installed to exit 0. For first login, save a new password to an owner-only temporary file using a password manager and set PRIVATE_FILE to its path. Remove the host file after use. Repeating the command resets the password.
 ```sh
-getent ahosts rustdesk.example.com
-getent ahosts api.example.com
-getent ahosts client.example.com
+docker compose exec -T kessoku-api sh -ec '
+  umask 077
+  trap "unlink /app/runtime/initial" EXIT
+  cat > /app/runtime/initial
+  ./kessoku-api reset-admin-pwd --config /local/config.yaml --password-file /app/runtime/initial
+' < "$PRIVATE_FILE"
 ```
 
-## 2. Download the deployment files
+Sign in as admin at `https://api.example.com/dash/`. In Server Control check Local, generation and fingerprint, then copy the client settings. Use desk.example.com for ID and relay and https://api.example.com for the API. Check DNS, certificates, telemetry access and WS routes if WSS is pending. Retry after the next sample. Verify video and input on two clients. HTTP 101 confirms only the handshake.
 
-```sh
-sudo install -d -m 0750 -o "$(id -u)" -g "$(id -g)" /opt/rustdesk-stack
-cd /opt/rustdesk-stack
+## Ownership, extensions and recovery
 
-base_url=https://raw.githubusercontent.com/q1ngyang/rustdesk-api-kessoku/master/examples/combined
-curl -fsSLo compose.yaml "$base_url/compose.yaml"
-curl -fsSLo .env "$base_url/.env.example"
-curl -fsSLo kessoku-config.yaml "$base_url/kessoku-config.yaml"
-curl -fsSLo starry-config.yaml "$base_url/starry-config.yaml"
-curl -fsSLo nginx-bootstrap.conf "$base_url/nginx-bootstrap.conf.example"
-curl -fsSLo nginx-rustdesk.conf "$base_url/nginx.conf.example"
+Under live, prepare creates configuration and credentials in config, api, agent, shared, relay and state. The Starry identity utility initializes hbbs. Bind-key exports only the public key to api. HBBS writes hbbs, Agent 65532 writes state and API 65534 writes data including SQLite, media and the TOTP key. Runtime is ephemeral. Management defaults to read-only. Repeated starts reuse the files. Preserve interrupted installs, correct the cause and retry. On drift or missing files save edits and restore a matching backup. Plan changes to domains, write access, external databases or extra relays on a separate advanced deployment copy. Keep the manifest intact.
 
-chmod 0600 .env
-chmod 0644 compose.yaml kessoku-config.yaml starry-config.yaml \
-  nginx-bootstrap.conf nginx-rustdesk.conf
-```
+- To enable WebClient set STARRYDESK_WEB_DOMAIN to client.example.com before first start. Add a separate HTTPS site on 21122 using nginx-web.conf.example. The initializer adds the origin and local relay mapping. Add a matching WSS URL for each extra native relay. Desktop WSS works with two domains.
+- Follow the managed relay setup (`examples/managed-relay/README.zh-CN.md`) for paired nodes. Native-only nodes can use an IP address. WSS can use external Nginx or optional Caddy.
+- For a static compatibility test, use Starry examples/relay at the same revision. Share only the public key. In standalone v4 configuration add relay_servers and relay_health.endpoints and corresponding telemetry files. Check native, WSS, drain and actual assignments. Legacy probes lack admission data. Existing sessions stay on their assigned relay.
+- Stop writes and run `docker compose stop`. Save the entire persistent root, .env, templates and image IDs plus consistent external database backups. Restore with permissions intact to an empty root on an isolated host. Check fingerprints, instance, generation, users, peers and login. Standalone installations keep the root docker-compose.yaml and their own configuration. Back up first and test the migration to schema 327 on an isolated copy. Stop writes, preserve the new database and restore the entire old set before rollback.
 
-## 3. Prepare persistent storage and Kessoku secrets
+## Internal certificate renewal
 
-```sh
-sudo install -d -m 0700 -o 65534 -g 65534 \
-  /opt/rustdesk-stack/data/kessoku \
-  /opt/rustdesk-stack/secrets/kessoku
-sudo install -d -m 0700 -o root -g root \
-  /opt/rustdesk-stack/data/starry
-
-sudo openssl genpkey -algorithm ED25519 \
-  -out /opt/rustdesk-stack/secrets/kessoku/kessoku-access-ed25519.pem
-openssl rand -base64 24 | sudo tee \
-  /opt/rustdesk-stack/secrets/kessoku/bootstrap-admin-password >/dev/null
-sudo chown 65534:65534 /opt/rustdesk-stack/secrets/kessoku/*
-sudo chmod 0600 /opt/rustdesk-stack/secrets/kessoku/*
-```
-
-Kessoku runs as UID/GID `65534:65534`; both the data and secret directories
-must be traversable by that identity. Do not solve permission failures with
-root containers or mode 0777.
-
-Back up these paths:
-
-```text
-/opt/rustdesk-stack/data/kessoku/
-/opt/rustdesk-stack/secrets/kessoku/
-/opt/rustdesk-stack/data/starry/
-/opt/rustdesk-stack/.env
-/opt/rustdesk-stack/compose.yaml
-/opt/rustdesk-stack/kessoku-config.yaml
-/opt/rustdesk-stack/starry-config.yaml
-/etc/nginx/sites-available/rustdesk-stack.conf
-/etc/letsencrypt/
-```
-
-## 4. Edit `.env` and both YAML files
-
-Set the exact DNS names and absolute host paths in `.env`:
-
-```dotenv
-RUSTDESK_DOMAIN=rustdesk.example.com
-KESSOKU_PUBLIC_URL=https://api.example.com
-
-KESSOKU_CONFIG_FILE=/opt/rustdesk-stack/kessoku-config.yaml
-KESSOKU_DATA_DIR=/opt/rustdesk-stack/data/kessoku
-KESSOKU_SECRETS_DIR=/opt/rustdesk-stack/secrets/kessoku
-STARRY_CONFIG_FILE=/opt/rustdesk-stack/starry-config.yaml
-STARRY_DATA_DIR=/opt/rustdesk-stack/data/starry
-```
-
-Keep explicit release versions:
-
-```dotenv
-KESSOKU_IMAGE=ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.0.7
-STARRY_IMAGE=ghcr.io/q1ngyang/rustdesk-server-starry
-STARRY_VERSION=1.1.16-patch-v1.2.2
-```
-
-Leave `RUSTDESK_SERVER_PUBLIC_KEY=REPLACE_AFTER_FIRST_HBBS_START` until HBBS
-has generated its identity.
-
-In `starry-config.yaml`, replace the RustDesk and client hostnames. The safe
-initial settings are:
-
-```yaml
-secure_tcp:
-  mode: auto
-websocket_signal:
-  enabled: true
-  allowed_origins:
-    - https://client.example.com
-connection_auth:
-  mode: off
-geo:
-  enabled: false
-```
-
-In `kessoku-config.yaml`, replace all three names. Keep authentication enabled,
-the browser client in `builtin` mode, SQLite selected, Swagger disabled, and
-server control read-only with no instances. The API and browser origins must
-be different. The key in `relay-wss-urls` must exactly equal the corresponding
-`relay_servers` entry, including `:21117`.
-
-## 5. Configure the firewall
-
-Allow the real SSH port before enabling a remote firewall:
-
-```sh
-sudo ufw allow 22/tcp
-sudo ufw allow 80/tcp
-sudo ufw allow 443/tcp
-sudo ufw allow 21115/tcp
-sudo ufw allow 21116/tcp
-sudo ufw allow 21116/udp
-sudo ufw allow 21117/tcp
-sudo ufw deny 21114/tcp
-sudo ufw deny 21118/tcp
-sudo ufw deny 21119/tcp
-sudo ufw deny 21120/tcp
-sudo ufw deny 21121/tcp
-sudo ufw deny 21122/tcp
-sudo ufw enable
-sudo ufw status numbered
-```
-
-Apply the same public allow-list to the cloud security group. Kessoku's two
-published ports remain bound to `127.0.0.1` even when a firewall is present.
-
-## 6. Install Nginx and certificates
-
-```sh
-sudo apt update
-sudo apt install -y nginx certbot python3-certbot-nginx
-
-sudo cp nginx-bootstrap.conf /etc/nginx/sites-available/rustdesk-stack.conf
-sudo editor /etc/nginx/sites-available/rustdesk-stack.conf
-sudo ln -sfn /etc/nginx/sites-available/rustdesk-stack.conf \
-  /etc/nginx/sites-enabled/rustdesk-stack.conf
-sudo nginx -t
-sudo systemctl reload nginx
-
-sudo certbot certonly --nginx -d rustdesk.example.com
-sudo certbot certonly --nginx -d api.example.com
-sudo certbot certonly --nginx -d client.example.com
-```
-
-Install the final example, replace every name and certificate path, and test it
-before reloading:
-
-```sh
-sudo cp nginx-rustdesk.conf /etc/nginx/sites-available/rustdesk-stack.conf
-sudo editor /etc/nginx/sites-available/rustdesk-stack.conf
-sudo nginx -t
-sudo systemctl reload nginx
-```
-
-Never proxy ports 21120 or 21121 through the public site.
-
-## 7. Start HBBS/HBBR and obtain the public key
-
-```sh
-cd /opt/rustdesk-stack
-docker compose --env-file .env -f compose.yaml config --quiet
-docker compose --env-file .env -f compose.yaml pull hbbs hbbr
-docker compose --env-file .env -f compose.yaml up -d hbbs hbbr
-docker compose --env-file .env -f compose.yaml ps
-docker compose --env-file .env -f compose.yaml logs --tail 150 hbbs hbbr
-
-sudo test -s data/starry/id_ed25519
-sudo test -s data/starry/id_ed25519.pub
-sudo cat data/starry/id_ed25519.pub
-```
-
-Only display the `.pub` file. Paste its complete single-line value into:
-
-1. `.env` as `RUSTDESK_SERVER_PUBLIC_KEY`;
-2. `kessoku-config.yaml` as `web-client.server-public-key`.
-
-Then confirm no placeholders remain:
-
-```sh
-grep -RniE 'example\.com|REPLACE|replace-with' \
-  .env kessoku-config.yaml starry-config.yaml \
-  /etc/nginx/sites-available/rustdesk-stack.conf
-```
-
-## 8. Start Kessoku and set the administrator password
-
-```sh
-docker compose --env-file .env -f compose.yaml config --quiet
-docker compose --env-file .env -f compose.yaml up -d kessoku-api
-docker compose --env-file .env -f compose.yaml logs --tail 150 kessoku-api
-
-docker compose --env-file .env -f compose.yaml exec kessoku-api \
-  ./kessoku-api reset-admin-pwd \
-  --password-file /run/secrets/bootstrap-admin-password
-```
-
-Sign in to `https://api.example.com/dash/` as `admin`, rotate the password in
-the UI, store it in a password manager, then remove the one-use password file.
-Create a normal user in the administration UI.
-
-## 9. Configure and verify native clients
-
-Configure two RustDesk clients:
-
-| Field | Value |
-| --- | --- |
-| ID Server | `rustdesk.example.com` |
-| API Server | `https://api.example.com` |
-| Key | complete `id_ed25519.pub` value |
-| Relay Server | empty, so Starry can select it |
-| WebSocket | off for the first native test |
-
-Verify ID registration, Kessoku login/address-book synchronization, a real P2P
-desktop session, and a forced Relay session. Compare client and server logs for
-the same attempt. API login does not prove HBBS/HBBR connectivity.
-
-## 10. Verify WSS and the browser client
-
-Probe both upgrade paths:
-
-```sh
-for path in ws/id ws/relay; do
-  curl --http1.1 --include --no-buffer --max-time 5 \
-    -H 'Connection: Upgrade' \
-    -H 'Upgrade: websocket' \
-    -H 'Sec-WebSocket-Version: 13' \
-    -H "Sec-WebSocket-Key: $(openssl rand -base64 16)" \
-    "https://rustdesk.example.com/$path"
-done
-
-curl -fsS https://api.example.com/api/version
-curl -fsS https://client.example.com/config/v1.json
-```
-
-Open `https://client.example.com/`, sign in as the normal user, and complete a
-VP9 Relay session with video, mouse, basic keyboard, and logout. Then enable
-WebSocket on the desktop clients and test WSS/WSS plus both mixed directions.
-An HTTP 101 alone is not an end-to-end RustDesk test.
-
-## Optional features
-
-- Place lawfully obtained MMDB files under `data/starry/mmdb`, add a catch-all
-  rule, and only then enable `geo`.
-- Keep connection authentication `off` until the private mTLS listener is
-  deployed; spend a full observation period in `audit` before `enforce`.
-- Deploy the Starry control agent read-only first; enable writes only during a
-  separately tested maintenance window.
-
-See [Configuration Reference](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Configuration-Reference),
-[Relay-Only Deployment](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Relay-Only-Deployment),
-[Connection Authentication](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Connection-Authentication),
-[Starry Control](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Starry-Control), and
-[Operations and Verification](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Operations-and-Verification).
+Run `./maintain-control.sh status` to check the local Agent and API certificate set. Schedule `./maintain-control.sh renew` weekly on the host. Within 90 days of expiry this rotates the CA and both certificates, briefly restarting the Agent and API only. Use `rotate` for a manual rehearsal and `rollback` to restore the previous unexpired set. See the operations guide in Chinese (`docs/operations/CONTROL-ROTATION.zh-CN.md`). Keep public HTTPS renewal at your proxy. Container logs are limited to five 20 MiB files per service.

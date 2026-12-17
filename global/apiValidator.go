@@ -88,7 +88,7 @@ func ApiInitValidator() {
 		err := Validator.Validate.Struct(i)
 		lang := ctx.GetHeader("Accept-Language")
 		if lang == "" {
-			lang = Config.Lang
+			lang = defaultLanguage()
 		}
 		trans := getTranslatorForLang(lang)
 		errList := make([]string, 0, 10)
@@ -107,7 +107,7 @@ func ApiInitValidator() {
 		err := Validator.Validate.Var(field, tag)
 		lang := ctx.GetHeader("Accept-Language")
 		if lang == "" {
-			lang = Config.Lang
+			lang = defaultLanguage()
 		}
 		trans := getTranslatorForLang(lang)
 		errList := make([]string, 0, 10)

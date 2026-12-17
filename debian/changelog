@@ -1,10 +1,14 @@
-rustdesk-api-kessoku (3.0.8-1) UNRELEASED; urgency=high
+rustdesk-api-kessoku (3.1.0-1) UNRELEASED; urgency=medium
 
-  * Add Starry v1.3.1 FastCompat/FastMedia contract management and telemetry.
-  * Add the independent SP1 Control Agent and Relay enrollment registry.
-  * Preserve schema 313 and v3.0.7-compatible static control exports.
+  * Add managed Relay enrollment, usage history and control rotation (schema 323).
 
- -- q1ngyang <q1ngyang@users.noreply.github.com>  Thu, 03 Sep 2026 00:00:00 +0800
+ -- q1ngyang <3444592+q1ngyang@users.noreply.github.com>  Mon, 14 Dec 2026 00:00:00 +0800
+
+rustdesk-api-kessoku (3.0.9-1) UNRELEASED; urgency=medium
+
+  * Handle early desktop permissions and native audit receipts (schema 322).
+
+ -- q1ngyang <3444592+q1ngyang@users.noreply.github.com>  Sun, 13 Dec 2026 04:06:00 +0800
 
 rustdesk-api-kessoku (3.0.7-1) UNRELEASED; urgency=high
 

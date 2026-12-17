@@ -1,17 +1,25 @@
 package model
 
 type Peer struct {
-	RowId    uint   `json:"row_id" gorm:"primaryKey;"`
-	Id       string `json:"id"  gorm:"default:'';not null;index;uniqueIndex:uidx_peers_id_v313"`
-	Cpu      string `json:"cpu"  gorm:"default:'';not null;"`
-	Hostname string `json:"hostname"  gorm:"default:'';not null;"`
-	Memory   string `json:"memory"  gorm:"default:'';not null;"`
-	Os       string `json:"os"  gorm:"default:'';not null;"`
-	Username string `json:"username"  gorm:"default:'';not null;"`
-	Uuid     string `json:"uuid"  gorm:"default:'';not null;index"`
-	Version  string `json:"version"  gorm:"default:'';not null;"`
-	UserId   uint   `json:"user_id"  gorm:"default:0;not null;index"`
-	User     *User  `json:"user,omitempty"`
+	SignedIn         bool              `json:"signed_in" gorm:"->;-:migration"`
+	NetworkBlocked   bool              `json:"network_blocked" gorm:"default:false;not null"`
+	NetworkDesired   bool              `json:"network_desired" gorm:"default:false;not null"`
+	NetworkPending   bool              `json:"network_pending" gorm:"default:false;not null"`
+	NetworkLease     int64             `json:"-" gorm:"default:0;not null"`
+	NetworkCenters   string            `json:"-" gorm:"type:text"`
+	AccessIncomplete bool              `json:"access_incomplete,omitempty" gorm:"-"`
+	AccessResults    map[string]string `json:"access_results,omitempty" gorm:"-"`
+	RowId            uint              `json:"row_id" gorm:"primaryKey;"`
+	Id               string            `json:"id"  gorm:"default:'';not null;index;uniqueIndex:uidx_peers_id_v313"`
+	Cpu              string            `json:"cpu"  gorm:"default:'';not null;"`
+	Hostname         string            `json:"hostname"  gorm:"default:'';not null;"`
+	Memory           string            `json:"memory"  gorm:"default:'';not null;"`
+	Os               string            `json:"os"  gorm:"default:'';not null;"`
+	Username         string            `json:"username"  gorm:"default:'';not null;"`
+	Uuid             string            `json:"uuid"  gorm:"default:'';not null;index"`
+	Version          string            `json:"version"  gorm:"default:'';not null;"`
+	UserId           uint              `json:"user_id"  gorm:"default:0;not null;index"`
+	User             *User             `json:"user,omitempty"`
 	// IdentitySource records which trusted path established the ID/UUID pair.
 	// It is deliberately independent from UserId: a network-discovered device
 	// can later be claimed by an authenticated RustDesk account.

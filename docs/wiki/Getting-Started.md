@@ -2,6 +2,26 @@
 
 **English** | [简体中文](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Getting-Started)
 
+## Install on a new server
+
+Prepare Linux amd64, Docker Compose v2, a domain and Nginx or Caddy. Download the `guided-setup-<version>.tar.gz` archive and `SHA256SUMS` from the [stable release](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest) into an empty directory. With a single guided archive present, run the following commands.
+
+```sh
+sha256sum --ignore-missing -c SHA256SUMS && tar -xzf guided-setup-*.tar.gz
+cd guided
+cp -n .env.example .env
+docker compose up -d --build
+docker compose ps
+```
+
+1. Open `http://SERVER-IP:21114/` on a trusted network. Use the wizard to configure your reverse proxy and verify HTTPS.
+2. Open `https://YOUR-DOMAIN/_setup/`. When prompted, run `docker compose exec kessoku ./kessoku-api setup code` on the host and enter the code in the browser.
+3. Create an administrator or restore a backup into an empty site. Select the center, relays and device controls you need. Open `/dash/` for client settings. The web client requires a separate HTTPS origin.
+
+[Installation, backups and rescue](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.md) · [Upgrade and rollback](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.md). Retain the `/app/deployment` volume. Stop writes and back up existing systems before upgrading.
+
+## Install the standalone API and admin console
+
 This guide deploys Kessoku for an existing HBBS/HBBR installation. If no
 HBBS/HBBR exists yet, use the
 [complete Kessoku + Starry tutorial](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Complete-Deployment). It intentionally

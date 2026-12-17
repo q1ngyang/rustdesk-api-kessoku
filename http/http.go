@@ -5,6 +5,7 @@ import (
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/global"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/http/middleware"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/http/router"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/service"
 	"github.com/sirupsen/logrus"
 	"net/http"
 	"strings"
@@ -37,6 +38,8 @@ func ApiInit() {
 	router.WebInit(g)
 	router.Init(g)
 	router.ApiInit(g)
+	stopFleet := service.AllService.SystemSettingService.RunFleet()
+	defer stopFleet()
 	Run(g, global.Config.Gin.ApiAddr)
 }
 

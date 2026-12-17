@@ -5,17 +5,17 @@ import (
 )
 
 type UserForm struct {
-	Id       uint   `json:"id"`
-	Username string `json:"username" validate:"required,gte=2,lte=32"`
-	Email    string `json:"email"` //validate:"required,email" email不强制
-	//Password string           `json:"password" validate:"required,gte=4,lte=20"`
-	Nickname string           `json:"nickname"`
-	Avatar   string           `json:"avatar"`
-	GroupId  uint             `json:"group_id" validate:"required"`
-	Role     model.UserRole   `json:"role" validate:"omitempty,oneof=user admin super_admin"`
-	IsAdmin  *bool            `json:"is_admin"`
-	Status   model.StatusCode `json:"status" validate:"required,oneof=1 2"`
-	Remark   string           `json:"remark"`
+	Id              uint             `json:"id"`
+	Username        string           `json:"username" validate:"required,gte=2,lte=32"`
+	Email           string           `json:"email"` //validate:"required,email" email不强制
+	InitialPassword string           `json:"initial_password,omitempty" validate:"omitempty,gte=12,lte=128"`
+	Nickname        string           `json:"nickname"`
+	Avatar          string           `json:"avatar"`
+	GroupId         uint             `json:"group_id" validate:"required"`
+	Role            model.UserRole   `json:"role" validate:"omitempty,oneof=user admin super_admin"`
+	IsAdmin         *bool            `json:"is_admin"`
+	Status          model.StatusCode `json:"status" validate:"required,oneof=1 2"`
+	Remark          string           `json:"remark"`
 }
 
 func (uf *UserForm) FromUser(user *model.User) *UserForm {
@@ -52,6 +52,8 @@ type PageQuery struct {
 }
 
 type UserQuery struct {
+	Search  string `form:"search" binding:"max=128"`
+	GroupID uint   `form:"group_id"`
 	PageQuery
 	Username string `form:"username"`
 }
@@ -65,13 +67,13 @@ type UserSessionRevokeForm struct {
 }
 
 type ChangeCurPasswordForm struct {
-	OldPassword string `json:"old_password" validate:"required,gte=4,lte=32"`
+	OldPassword string `json:"old_password" validate:"omitempty,gte=4,lte=128"`
 	NewPassword string `json:"new_password" validate:"required,gte=12,lte=128"`
 }
 
 type CurrentProfileForm struct {
 	Nickname string `json:"nickname" validate:"lte=64"`
-	Email    string `json:"email" validate:"omitempty,email,lte=254"`
+	Email    string `json:"email" validate:"required,email,lte=254"`
 }
 
 type UserPreferenceForm struct {
@@ -85,8 +87,10 @@ type GroupUsersQuery struct {
 }
 
 type RegisterForm struct {
+	CaptchaID       string `json:"captcha_id"`
+	Captcha         string `json:"captcha"`
 	Username        string `json:"username" validate:"required,gte=2,lte=32"`
-	Email           string `json:"email" validate:"omitempty,email,lte=254"`
+	Email           string `json:"email" validate:"required,email,lte=254"`
 	Password        string `json:"password" validate:"required,gte=12,lte=128"`
 	ConfirmPassword string `json:"confirm_password" validate:"required,gte=12,lte=128"`
 }

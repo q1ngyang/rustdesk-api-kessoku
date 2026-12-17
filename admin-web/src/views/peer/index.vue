@@ -1,35 +1,8 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="60px">
-        <el-form-item label="ID">
-          <el-input v-model="listQuery.id" clearable/>
-        </el-form-item>
-        <el-form-item :label="T('Hostname')">
-          <el-input v-model="listQuery.hostname" clearable/>
-        </el-form-item>
-        <el-form-item :label="T('LastOnlineTime')" label-width="100px">
-          <el-select v-model="listQuery.time_ago" clearable>
-            <el-option
-                v-for="item in timeFilters"
-                :key="item.value"
-                :label="item.text"
-                :value="item.value"
-                :disabled="item.value === 0"
-            ></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item :label="T('Username')">
-          <el-input v-model="listQuery.username" clearable/>
-        </el-form-item>
-        <el-form-item label="IP">
-          <el-input v-model="listQuery.ip" clearable/>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button v-if="isSuperAdmin" type="danger" @click="toAdd">{{ T('Add') }}</el-button>
-          <el-button type="success" @click="toExport">{{ T('Export') }}</el-button>
-          <el-popover v-if="isSuperAdmin" :visible="showImport" placement="bottom" :width="600">
+    <RecordPanel :result="listRes" :query="listQuery" caption="Nav21" @search="handlerQuery" :search="T('SearchDevice')" :filters="['id', 'hostname', 'time_ago', 'username', 'ip', 'group_id']" :selected="multipleSelection.length">
+      <template #primary>
+        <el-popover v-if="isSuperAdmin" :visible="showImport" placement="bottom" :width="'min(600px, 94vw)'">
             <el-upload
                 class="upload-demo"
                 drag
@@ -53,28 +26,62 @@
             </el-upload>
             <el-button @click="showImport=false" type="primary">{{ T('Cancel') }}</el-button>
             <template #reference>
-              <el-button @click="showImport=true" type="danger" :icon="ArrowDown">{{ T('Import') }}</el-button>
+              <el-button @click="showImport=true" type="primary" :icon="UploadFile">{{ T('Import') }}</el-button>
             </template>
           </el-popover>
-          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
-          <el-button type="primary" @click="openBatchAddToAB">{{ T('BatchAddToAB') }}</el-button>
+      </template>
+      <template #actions>
+        <el-button :icon="DownloadFile" @click="toExport">{{ T('Export') }}</el-button>
+        <el-button v-if="isSuperAdmin" type="primary" :icon="AddIcon" @click="toAdd">{{T('Add')}}</el-button>
+        <el-button :icon="Setting" @click="showColumnSetting">{{T('Columns')}}</el-button>
+      </template>
+      <template #filters>
+        <el-form-item label="ID">
+          <el-input v-model="listQuery.id" clearable/>
         </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <div style="text-align: right; margin-bottom: 10px">
-        <el-button :icon="Setting" @click="showColumnSetting"></el-button>
+        <el-form-item :label="T('Hostname')">
+          <el-input v-model="listQuery.hostname" clearable/>
+        </el-form-item>
+        <el-form-item :label="T('LastOnlineTime')">
+          <el-select v-model="listQuery.time_ago" clearable>
+            <el-option
+                v-for="item in timeFilters"
+                :key="item.value"
+                :label="item.text"
+                :value="item.value"
+                :disabled="item.value === 0"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item :label="T('Username')">
+          <el-input v-model="listQuery.username" clearable/>
+        </el-form-item>
+        <el-form-item label="IP">
+          <el-input v-model="listQuery.ip" clearable/>
+        </el-form-item>
+        <el-form-item :label="T('Group')">
+          <el-select v-model="listQuery.group_id" clearable filterable><el-option v-for="g in groupListRes.list" :key="g.id" :label="g.name" :value="g.id"/></el-select>
+        </el-form-item>
+      </template>
+      <template #bulk>
+        <el-button type="danger" plain :disabled="multipleSelection.some(protectedPeer)" @click="toBatchDelete">{{T('BatchDelete')}}</el-button>
+        <el-button @click="openBatchAddToAB">{{T('BatchAddToAB')}}</el-button>
+      </template>
+      <div class="access-strip" role="group" :aria-label="T('DeviceAccess')">
+        <button v-for="[id,name] in filters" :key="id" :aria-pressed="listQuery.access===id"
+          @click="listQuery.access=id;handlerQuery()">{{T(name)}}</button>
       </div>
-
-      <el-table :data="listRes.list" v-loading="listRes.loading" border size="small" @selection-change="handleSelectionChange">
+      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center"/>
-        <template v-for="c in visibleColumns.filter(cc => cc.visible)" :key="c">
+        <template v-for="c in visibleColumns.filter(cc => cc.visible)" :key="c.name">
           <el-table-column v-if="c.name==='id'" prop="id" label="ID" align="center" width="126">
             <template #default="{row}">
-              <span>{{ row.id }} <el-icon @click="handleClipboard(row.id, $event)"><CopyDocument/></el-icon></span>
+              <button class="copy-value" :aria-label="T('Copy')+' '+row.id" @click="handleClipboard(row.id,$event)">{{row.id}}<el-icon><CopyDocument/></el-icon></button>
             </template>
           </el-table-column>
-          <el-table-column v-if="c.name==='hostname'" prop="hostname" :label="T('Hostname')" align="center" width="150" show-overflow-tooltip/>
+          <el-table-column v-if="c.name==='hostname'" prop="hostname" :label="T('Device')" min-width="185">
+            <template #default="{row}"><div class="row-identity"><el-icon><DeviceIcon/></el-icon><span><strong>{{row.alias || row.hostname || row.id}}</strong><small>{{[row.alias?row.hostname:'',row.os].filter(Boolean).join(' · ')}}</small></span></div></template>
+          </el-table-column>
           <el-table-column v-if="c.name==='username'" prop="username" :label="T('Username')" align="center" width="120" show-overflow-tooltip/>
           <el-table-column v-if="c.name==='group_id'" prop="group_id" :label="T('Group')" align="center" width="120">
             <template #default="{row}">
@@ -85,9 +92,8 @@
           <el-table-column v-if="c.name==='alias'" prop="alias" :label="T('Alias')" align="center" width="100" show-overflow-tooltip/>
           <el-table-column v-if="c.name==='last_online_time'" prop="last_online_time" :label="T('LastOnlineTime')" align="center" width="140">
             <template #default="{row}">
-              <div class="last_oline_time">
-                <span> {{ row.last_online_time ? timeAgo(row.last_online_time * 1000) : '-' }}</span> <span class="dot" :class="{red: !row.online, green: row.online}"></span>
-              </div>
+              <el-tag v-if="!row.network_blocked" :type="row.online?'success':'info'">{{T(row.online?'FleetOnline':'FleetOffline')}}</el-tag>
+              <small v-if="row.last_online_time" style="display:block">{{timeAgo(row.last_online_time*1000)}}</small>
             </template>
           </el-table-column>
           <el-table-column v-if="c.name==='last_online_ip'" prop="last_online_ip" :label="T('LastOnlineIp')" align="center" min-width="150"><template #default="{row}"><IpAddress :value="row.last_online_ip"/></template></el-table-column>
@@ -100,33 +106,85 @@
           <el-table-column v-if="c.name==='updated_at'" prop="updated_at" :label="T('UpdatedAt')" align="center" width="150"/>
         </template>
 
-        <el-table-column :label="T('Actions')" align="center" width="176" class-name="table-actions" fixed="right">
+        <el-table-column :label="T('DeviceAccess')" min-width="146">
           <template #default="{row}">
-            <el-button type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
+            <div class="access-summary">
+              <span>{{T(discovered(row)?row.signed_in?'AccessSigned':'AccessGuest':'AccessManual')}}</span>
+              <el-button v-if="protectedPeer(row)" link :type="row.network_pending?'warning':'danger'" @click="openAccess(row)">
+                {{T(row.network_pending?'AccessPending':'AccessBlocked')}}
+              </el-button>
+              <small v-else-if="row.identity_source==='starry_registry'">{{T('AccessFound')}}</small>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column :label="T('Actions')" align="center" width="154" class-name="table-actions" fixed="right">
+          <template #default="{row}">
+            <el-button v-if="!protectedPeer(row) && appStore.webClientEnabled" type="primary" text @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
             <el-dropdown trigger="click" @command="command => handlePeerAction(command, row)">
               <el-button>{{ T('More') }}<el-icon class="el-icon--right"><ArrowDown/></el-icon></el-button>
-              <template #dropdown><el-dropdown-menu><el-dropdown-item command="address">{{ T('AddToAddressBook') }}</el-dropdown-item><el-dropdown-item command="edit">{{ T('Edit') }}</el-dropdown-item><el-dropdown-item command="delete" divided>{{ T('Delete') }}</el-dropdown-item></el-dropdown-menu></template>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item command="address">{{T('AddToAddressBook')}}</el-dropdown-item>
+                  <el-dropdown-item command="edit">{{T('Edit')}}</el-dropdown-item>
+                  <el-dropdown-item v-if="isSuperAdmin" command="auditConn">{{T('AuditConnLog')}}</el-dropdown-item>
+                  <el-dropdown-item v-if="isSuperAdmin" command="auditFile">{{T('AuditFileLog')}}</el-dropdown-item>
+                  <el-dropdown-item v-if="discovered(row)" command="state" divided>{{T('AccessInspect')}}</el-dropdown-item>
+                  <el-dropdown-item v-if="discovered(row)" command="access">{{T(row.network_pending?'AccessRetry':row.network_blocked?'AccessAllow':'AccessBlock')}}</el-dropdown-item>
+                  <el-dropdown-item v-if="!protectedPeer(row)" command="delete">{{T('Delete')}}</el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
             </el-dropdown>
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
-    <el-dialog v-model="formVisible" :title="!formData.row_id?T('Create'):T('Update')" width="800">
+    </RecordPanel>
+    <el-dialog v-model="showState" :title="T('AccessInspect')" width="min(510px,94vw)" @close="inspection++">
+      <div v-if="target" class="access-check">
+        <strong>{{ [target.alias || target.hostname, target.id].filter(Boolean).join(' · ') }}</strong>
+        <p>{{ T('AccessReadyHint') }}</p>
+        <section v-loading="reading" class="inspection" aria-live="polite">
+          <article v-for="(s, center) in centers" :key="center">
+            <code>{{ center }}</code>
+            <div><b>{{ T(stateKeys[s.state] || 'AccessTimeout') }}</b>
+              <small v-if="s.transport && s.transport !== 'none'"> · {{ s.transport === 'websocket' ? 'WebSocket' : 'RustDesk' }}</small>
+              <p v-if="s.mode === 'strict'">{{T('AccessStrict')}}</p>
+            </div>
+          </article>
+          <p v-if="!reading && !Object.keys(centers).length">{{ T('AccessTimeout') }}</p>
+        </section>
+        <p v-if="!reading && (!Object.keys(centers).length || Object.values(centers).some(c=>c.state==='unsupported'))">{{T('AccessReadHelp')}}</p>
+        <el-alert v-if="target.network_pending" :title="T('AccessIncomplete')" type="warning" :closable="false"/>
+        <p class="scope-note">{{T('AccessBoundary')}}</p>
+      </div>
+      <template #footer>
+        <el-button @click="showState=false">{{T('Close')}}</el-button>
+        <el-button type="primary" :loading="reading" @click="inspectAccess(target)">{{T('Refresh')}}</el-button>
+      </template>
+    </el-dialog>
+    <el-dialog v-model="showAccess" :title="T(block?'AccessBlock':'AccessAllow')" width="min(510px,94vw)"
+      :close-on-click-modal="false" :show-close="!applying" :close-on-press-escape="!applying">
+      <div v-if="target" class="access-check">
+        <strong>{{[target.alias||target.hostname,target.id].filter(Boolean).join(' · ')}}</strong>
+        <p>{{T(block?'BlockScope':'AllowScope')}}</p>
+        <template v-if="target.access_incomplete || target.network_pending || target.access_results">
+          <el-alert v-if="target.network_pending || target.access_incomplete" :title="T('AccessIncomplete')" type="warning" :closable="false"/>
+          <div v-for="(status,id) in target.access_results" :key="id"><code>{{id}}</code> {{T(statusKeys[status]||'Unknown')}}</div>
+          <p v-if="!Object.keys(target.access_results||{}).length || Object.values(target.access_results).includes('unsupported')">{{T('AccessEnable')}}</p>
+        </template>
+      </div>
+      <template #footer>
+        <el-button :disabled="applying" @click="showAccess=false">{{T('Cancel')}}</el-button>
+        <el-button v-if="target?.network_pending" :disabled="applying" @click="block=!block">{{T(block?'AccessAllow':'AccessBlock')}}</el-button>
+        <el-button :loading="applying" :type="block?'danger':'primary'" @click="applyAccess">{{T(target?.network_pending&&target.network_desired===block?'AccessRetry':block?'AccessBlock':'AccessAllow')}}</el-button>
+      </template>
+    </el-dialog>
+    <el-dialog v-model="formVisible" :title="!formData.row_id?T('Create'):T('Update')" width="min(800px, 94vw)">
       <el-form class="dialog-form" ref="form" :model="formData" label-width="120px">
         <el-form-item label="ID" prop="id" required>
-          <el-input v-model="formData.id"></el-input>
+          <el-input v-model="formData.id" :disabled="fixedIdentity"></el-input>
         </el-form-item>
         <el-form-item v-if="isSuperAdmin" :label="T('Group')" prop="group_id">
-          <el-select v-model="formData.group_id">
+          <el-select v-model="formData.group_id" clearable :value-on-clear="0">
             <el-option
                 v-for="item in groupListRes.list"
                 :key="item.id"
@@ -135,6 +193,7 @@
             ></el-option>
           </el-select>
         </el-form-item>
+        <template v-if="!fixedIdentity">
         <el-form-item :label="T('Username')" prop="username">
           <el-input v-model="formData.username"></el-input>
         </el-form-item>
@@ -151,11 +210,12 @@
           <el-input v-model="formData.os"></el-input>
         </el-form-item>
         <el-form-item :label="T('Uuid')" prop="uuid">
-          <el-input v-model="formData.uuid"></el-input>
+          <el-input v-model="formData.uuid" :disabled="!!formData.row_id"></el-input>
         </el-form-item>
         <el-form-item :label="T('Version')" prop="version">
           <el-input v-model="formData.version"></el-input>
         </el-form-item>
+        </template>
         <el-form-item :label="T('Alias')" prop="alias">
           <el-input v-model="formData.alias"></el-input>
         </el-form-item>
@@ -166,11 +226,11 @@
       </el-form>
     </el-dialog>
 
-    <el-dialog v-model="ABFormVisible" width="800" :title="T('Create')" destroy-on-close>
+    <el-dialog v-model="ABFormVisible" width="min(720px, 94vw)" :title="T('AddToAddressBook')" destroy-on-close>
       <createABForm :peer="clickRow" @success="ABFormVisible=false" @cancel="ABFormVisible=false"></createABForm>
     </el-dialog>
 
-    <el-dialog v-model="batchABFormVisible" width="800" :title="T('Create')">
+    <el-dialog v-model="batchABFormVisible" width="min(800px, 94vw)" :title="T('Create')">
       <el-form class="dialog-form" ref="form" :model="batchABFormData" label-width="120px">
         <el-form-item v-if="isSuperAdmin" :label="T('Owner')" prop="user_id" required>
           <el-select v-model="batchABFormData.user_id" @change="changeUserForBatchCreateAB">
@@ -230,6 +290,11 @@
 </template>
 
 <script setup>
+import {Download as DownloadFile, Monitor as DeviceIcon, Plus as AddIcon, Upload as UploadFile} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import request from '@/utils/request'
+import {useRouter,useRoute as useListRoute} from 'vue-router'
+const listRoute=useListRoute()
   import { computed, onActivated, onMounted, reactive, ref, watch } from 'vue'
   import { batchRemove, create, list, remove, update } from '@/api/peer'
   import { list as groupList } from '@/api/device_group'
@@ -244,10 +309,12 @@
   import { batchCreateFromPeers } from '@/api/address_book'
   import { useRepositories as useCollectionRepositories } from '@/views/address_book/collection'
   import createABForm from '@/views/peer/createABForm.vue'
+  import { useAppStore } from '@/store/app'
   import { useUserStore } from '@/store/user'
   import IpAddress from '@/components/common/IpAddress.vue'
   import { normalizeRustDeskId } from '@/utils/rustdesk'
 
+  const appStore = useAppStore()
   const userStore = useUserStore()
   const isSuperAdmin = computed(() => userStore.role === 'super_admin')
 
@@ -255,17 +322,19 @@
   const groupListRes = reactive({
     list: [], total: 0, loading: false,
   })
-  const groupListQuery = reactive({
-    page: 1,
-    page_size: 999,
-  })
   const getGroupList = async () => {
     groupListRes.loading = true
-    const res = await groupList(groupListQuery).catch(_ => false)
-    groupListRes.loading = false
-    if (res) {
-      groupListRes.list = res.data.list
-      groupListRes.total = res.data.total
+    const groups = []
+    try {
+      for (let page = 1; ; page++) {
+        const { data } = await groupList({ page, page_size: 500 })
+        groups.push(...data.list)
+        if (!data.list.length || groups.length >= data.total) break
+      }
+      groupListRes.list = groups
+      groupListRes.total = groups.length
+    } finally {
+      groupListRes.loading = false
     }
   }
   onMounted(() => { if (isSuperAdmin.value) getGroupList() })
@@ -274,21 +343,74 @@
   const listRes = reactive({
     list: [], total: 0, loading: false,
   })
+  const router = useRouter()
+  const protectedPeer = row => row.network_blocked || row.network_pending
+  const discovered = row => !!row.uuid && ['starry_registry','native_login'].includes(row.identity_source)
+  const filters = [['','HistoryAll'],['guest','AccessGuest'],['blocked','AccessBlocked'],['pending','AccessPending']]
+  const statusKeys = {unavailable:'AccessTimeout',disabled:'AccessDisabled',unsupported:'AccessUnsupported',blocked:'AccessBlocked',allowed:'AccessAllowed',absent:'AccessAbsent'}
+  const target=ref(null),showAccess=ref(false),applying=ref(false),block=ref(true)
+  const showState=ref(false), reading=ref(false), centers=ref({})
+  const stateKeys={...statusKeys,ready:'AccessReady',offline:'FleetOffline',unregistered:'AccessAbsent',awaiting_registration:'AccessWaiting',unsupported:'AccessNoRead'}
+  let inspection=0
+  async function inspectAccess(row){
+    const attempt=++inspection
+    target.value=row
+    centers.value={}
+    showState.value=true
+    reading.value=true
+    try{
+      const {data}=await request({url:'/peer/access-state/'+row.row_id,method:'get',timeout:16000})
+      if(attempt===inspection)centers.value=data||{}
+    }catch{ /* The request interceptor reports the error. */ }
+    finally{if(attempt===inspection)reading.value=false}
+  }
+  function openAccess(row){
+    target.value=row
+    block.value=row.network_pending?row.network_desired:!row.network_blocked
+    showAccess.value=true
+  }
+  async function applyAccess(){
+    if(applying.value)return
+    applying.value=true
+    try {
+      const {data}=await request({url:'/peer/access',method:'post',timeout:38000,data:{row_id:target.value.row_id,blocked:block.value}})
+      target.value=data
+      if(!data.network_pending && !data.access_incomplete){
+        showAccess.value=false
+        ElMessage.success(T(data.network_blocked?'AccessBlocked':'AccessRestored'))
+        if(!data.network_blocked)inspectAccess(data)
+      }
+    }catch{ /* The request interceptor reports the error. */ }
+    finally{applying.value=false;getList()}
+  }
+
   const listQuery = reactive({
+    access:'',
     page: 1,
     page_size: 10,
     time_ago: null,
-    id: '',
+    id: typeof listRoute.query.id==='string'?listRoute.query.id:'',
     hostname: '',
     username: '',
     ip: '',
   })
 
+
+  listQuery.group_id=Number(listRoute.query.group)||null
+  watch(()=>listRoute.query.group,v=>{listQuery.group_id=Number(v)||null;handlerQuery()})
+  let requestNumber = 0
   const getList = async () => {
+    const request = ++requestNumber
     listRes.loading = true
-    const res = await list(listQuery).catch(_ => false)
+    const res = await list({ ...listQuery }).catch(_ => false)
+    if (request !== requestNumber) return
     listRes.loading = false
     if (res) {
+      const lastPage = Math.max(1, Math.ceil(res.data.total / listQuery.page_size))
+      if (listQuery.page > lastPage) {
+        listQuery.page = lastPage
+        return
+      }
       listRes.list = res.data.list
       listRes.total = res.data.total
     }
@@ -303,7 +425,7 @@
   }
 
   const del = async (row) => {
-    const cf = await ElMessageBox.confirm(T('Confirm?', { param: T('Delete') }), {
+    const cf = await ElMessageBox.confirm(T('Confirm?', { param: T('Delete') + ' · ' + row.id }), {
       confirmButtonText: T('Confirm'),
       cancelButtonText: T('Cancel'),
       type: 'warning',
@@ -326,7 +448,10 @@
   watch(() => listQuery.page_size, handlerQuery)
 
   const formVisible = ref(false)
+  const fixedIdentity=computed(()=>!!formData.row_id && formData.identity_source!=='manual')
   const formData = reactive({
+    alias:'',
+    identity_source:'',
     row_id: 0,
     group_id: null,
     cpu: '',
@@ -349,6 +474,9 @@
   const toAdd = () => {
     formVisible.value = true
     //重置formData
+    formData.alias = ''
+    formData.identity_source = ''
+    formData.group_id = null
     formData.row_id = 0
     formData.cpu = ''
     formData.hostname = ''
@@ -440,9 +568,7 @@
     reader.readAsText(file)
     return false
   }
-  const toImport = () => {
-    ElMessage.warning('暂未实现')
-  }
+
 
   const ABFormVisible = ref(false)
   const clickRow = ref({})
@@ -451,6 +577,9 @@
     ABFormVisible.value = true
   }
   const handlePeerAction = (command, row) => {
+    if (command === 'state')inspectAccess(row)
+    if (command === 'access')openAccess(row)
+    if (isSuperAdmin.value && ['auditConn','auditFile'].includes(command))router.push({path:'/'+command,query:{device:row.id}})
     if (command === 'address') toAddressBook(row)
     if (command === 'edit') toEdit(row)
     if (command === 'delete') del(row)
@@ -465,7 +594,9 @@
       ElMessage.warning(T('PleaseSelectData'))
       return false
     }
-    const cf = await ElMessageBox.confirm(T('Confirm?', { param: T('BatchDelete') }), {
+    const selected = [...multipleSelection.value]
+    const targets = selected.map(item => item.id).join(', ')
+    const cf = await ElMessageBox.confirm(T('Confirm?', { param: T('BatchDelete') }) + ' (' + selected.length + ') ' + targets, {
       confirmButtonText: T('Confirm'),
       cancelButtonText: T('Cancel'),
       type: 'warning',
@@ -474,7 +605,7 @@
       return false
     }
 
-    const res = await batchRemove({ row_ids: multipleSelection.value.map(i => i.row_id) }).catch(_ => false)
+    const res = await batchRemove({ row_ids: selected.map(i => i.row_id) }).catch(_ => false)
     if (res) {
       ElMessage.success(T('OperationSuccess'))
       getList()
@@ -548,17 +679,17 @@
     { name: 'id', visible: true, label: 'Id' },
     { name: 'hostname', visible: true, label: 'Hostname' },
     { name: 'username', visible: true, label: 'Username' },
-    { name: 'group_id', visible: true, label: 'Group' },
-    { name: 'alias', visible: true, label: 'Alias' },
+    { name: 'group_id', visible: false, label: 'Group' },
+    { name: 'alias', visible: false, label: 'Alias' },
     { name: 'last_online_time', visible: true, label: 'LastOnlineTime' },
-    { name: 'last_online_ip', visible: true, label: 'LastOnlineIp' },
-    { name: 'os', visible: true, label: 'Os' },
-    { name: 'version', visible: true, label: 'Version' },
-    { name: 'uuid', visible: true, label: 'Uuid' },
-    { name: 'cpu', visible: true, label: 'Cpu' },
-    { name: 'memory', visible: true, label: 'Memory' },
-    { name: 'created_at', visible: true, label: 'CreatedAt' },
-    { name: 'updated_at', visible: true, label: 'UpdatedAt' },
+    { name: 'last_online_ip', visible: false, label: 'LastOnlineIp' },
+    { name: 'os', visible: false, label: 'Os' },
+    { name: 'version', visible: false, label: 'Version' },
+    { name: 'uuid', visible: false, label: 'Uuid' },
+    { name: 'cpu', visible: false, label: 'Cpu' },
+    { name: 'memory', visible: false, label: 'Memory' },
+    { name: 'created_at', visible: false, label: 'CreatedAt' },
+    { name: 'updated_at', visible: false, label: 'UpdatedAt' },
   ])
   const visibleColumns = ref(JSON.parse(localStorage.getItem('peer_visible_columns_v2')) || allColumns.value)
   const showColumnSetting = () => {
@@ -587,8 +718,23 @@
 </script>
 
 <style scoped lang="scss">
-.list-query .el-select {
-  --el-select-width: 180px;
+.peer-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 14px;
+  .el-form-item { margin: 0; min-width: 0; }
+  :deep(.el-input), :deep(.el-select) { width: 100%; }
+  :deep(.el-form-item__label) { width: auto; line-height: 1.4; }
+  .peer-actions {
+    grid-column: 1 / -1;
+    :deep(.el-form-item__content) { gap: 10px; }
+    :deep(.el-button) { margin: 0; }
+  }
+}
+.list-page :deep(.el-pagination) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .last_oline_time {
@@ -612,4 +758,19 @@
     background-color: green;
   }
 }
+</style>
+
+<style scoped>
+.access-strip{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 15px}
+.access-strip button{font:inherit;background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:20px;cursor:pointer;color:var(--text-secondary);padding:6px 14px}
+.access-strip button[aria-pressed=true]{background:var(--primary-soft);border-color:var(--el-color-primary-light-5);color:var(--el-color-primary)}
+.access-summary{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.access-summary small{color:var(--text-secondary)}
+.inspection{min-height:54px}
+.inspection article{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:var(--bg-page);margin:8px 0}
+.inspection article div{text-align:right}
+.inspection article p{margin:.25em 0 0}
+.scope-note{color:var(--text-secondary);font-size:13px}
+.access-check{line-height:1.65;overflow-wrap:anywhere}
+.access-check>div{margin:9px 0;display:flex;gap:10px;justify-content:space-between}
 </style>

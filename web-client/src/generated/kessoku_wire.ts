@@ -240,6 +240,7 @@ export interface LoginRequest {
   myName: string;
   option: OptionMessage | undefined;
   videoAckRequired: boolean;
+  sessionId: bigint;
   version: string;
   myPlatform: string;
 }
@@ -407,9 +408,27 @@ export interface ChatMessage {
   text: string;
 }
 
+export interface PermissionInfo {
+  permission: PermissionInfo_Permission;
+  enabled: boolean;
+}
+
+export enum PermissionInfo_Permission {
+  Keyboard = 0,
+  Clipboard = 2,
+  Audio = 3,
+  File = 4,
+  Restart = 5,
+  Recording = 6,
+  BlockInput = 7,
+  PrivacyMode = 8,
+  UNRECOGNIZED = -1,
+}
+
 export interface Misc {
   chatMessage?: ChatMessage | undefined;
   switchDisplay?: SwitchDisplay | undefined;
+  permissionInfo?: PermissionInfo | undefined;
   option?: OptionMessage | undefined;
   closeReason?: string | undefined;
   refreshVideo?: boolean | undefined;
@@ -2069,6 +2088,7 @@ function createBaseLoginRequest(): LoginRequest {
     myName: "",
     option: undefined,
     videoAckRequired: false,
+    sessionId: 0n,
     version: "",
     myPlatform: "",
   };
@@ -2093,6 +2113,12 @@ export const LoginRequest: MessageFns<LoginRequest> = {
     }
     if (message.videoAckRequired !== false) {
       writer.uint32(72).bool(message.videoAckRequired);
+    }
+    if (message.sessionId !== 0n) {
+      if (BigInt.asUintN(64, message.sessionId) !== message.sessionId) {
+        throw new globalThis.Error("value provided for field message.sessionId of type uint64 too large");
+      }
+      writer.uint32(80).uint64(message.sessionId);
     }
     if (message.version !== "") {
       writer.uint32(90).string(message.version);
@@ -2164,6 +2190,14 @@ export const LoginRequest: MessageFns<LoginRequest> = {
             message.videoAckRequired = reader.bool();
             continue;
           }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.sessionId = reader.uint64() as bigint;
+            continue;
+          }
           case 11: {
             if (tag !== 90) {
               break;
@@ -2205,6 +2239,7 @@ export const LoginRequest: MessageFns<LoginRequest> = {
       ? OptionMessage.fromPartial(object.option)
       : undefined;
     message.videoAckRequired = object.videoAckRequired ?? false;
+    message.sessionId = (object.sessionId !== undefined && object.sessionId !== null) ? BigInt(object.sessionId) : 0n;
     message.version = object.version ?? "";
     message.myPlatform = object.myPlatform ?? "";
     return message;
@@ -4280,10 +4315,78 @@ export const ChatMessage: MessageFns<ChatMessage> = {
   },
 };
 
+function createBasePermissionInfo(): PermissionInfo {
+  return { permission: 0, enabled: false };
+}
+
+export const PermissionInfo: MessageFns<PermissionInfo> = {
+  encode(message: PermissionInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.permission !== 0) {
+      writer.uint32(8).int32(message.permission);
+    }
+    if (message.enabled !== false) {
+      writer.uint32(16).bool(message.enabled);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PermissionInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePermissionInfo();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.permission = reader.int32() as any;
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.enabled = reader.bool();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create(base?: DeepPartial<PermissionInfo>): PermissionInfo {
+    return PermissionInfo.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<PermissionInfo>): PermissionInfo {
+    const message = createBasePermissionInfo();
+    message.permission = object.permission ?? 0;
+    message.enabled = object.enabled ?? false;
+    return message;
+  },
+};
+
 function createBaseMisc(): Misc {
   return {
     chatMessage: undefined,
     switchDisplay: undefined,
+    permissionInfo: undefined,
     option: undefined,
     closeReason: undefined,
     refreshVideo: undefined,
@@ -4298,6 +4401,9 @@ export const Misc: MessageFns<Misc> = {
     }
     if (message.switchDisplay !== undefined) {
       SwitchDisplay.encode(message.switchDisplay, writer.uint32(42).fork()).join();
+    }
+    if (message.permissionInfo !== undefined) {
+      PermissionInfo.encode(message.permissionInfo, writer.uint32(50).fork()).join();
     }
     if (message.option !== undefined) {
       OptionMessage.encode(message.option, writer.uint32(58).fork()).join();
@@ -4341,6 +4447,14 @@ export const Misc: MessageFns<Misc> = {
             }
 
             message.switchDisplay = SwitchDisplay.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.permissionInfo = PermissionInfo.decode(reader, reader.uint32());
             continue;
           }
           case 7: {
@@ -4397,6 +4511,9 @@ export const Misc: MessageFns<Misc> = {
       : undefined;
     message.switchDisplay = (object.switchDisplay !== undefined && object.switchDisplay !== null)
       ? SwitchDisplay.fromPartial(object.switchDisplay)
+      : undefined;
+    message.permissionInfo = (object.permissionInfo !== undefined && object.permissionInfo !== null)
+      ? PermissionInfo.fromPartial(object.permissionInfo)
       : undefined;
     message.option = (object.option !== undefined && object.option !== null)
       ? OptionMessage.fromPartial(object.option)

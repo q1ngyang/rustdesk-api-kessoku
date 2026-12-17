@@ -15,19 +15,20 @@ const constantRoutes = [
   },
   {
     path: '/404',
+    meta:{title:'PageNotFound'},
     component: () => import('@/views/error-page/404.vue'),
     hidden: true,
   },
   {
     path: '/oauth/:code',
-    meta: { title: 'OauthLogin' },
-    component: () => import('@/views/oauth/login.vue'),
+    component: () => import('@/layout/index.vue'),
+    children:[{path:'',name:'OauthLoginRequest',meta:{title:'OauthLogin',hide:true},component:()=>import('@/views/oauth/login.vue')}],
     hidden: true,
   },
   {
     path: '/oauth/bind/:code',
-    meta: { title: 'OauthBind' },
-    component: () => import('@/views/oauth/bind.vue'),
+    component: () => import('@/layout/index.vue'),
+    children:[{path:'',name:'OauthBindRequest',meta:{title:'OauthBind',hide:true},component:()=>import('@/views/oauth/bind.vue')}],
     hidden: true,
   },
   {
@@ -51,22 +52,6 @@ const constantRoutes = [
   { path: '/branding', redirect: '/system/branding', hidden: true },
 ]
 export const asyncRoutes = [
-  // {
-  //   path: '/',
-  //   name: 'Index',
-  //   redirect: '/Home',
-  //   meta: { title: '首页', icon: 'house' },
-  //   component: () => import('@/layout/index.vue'),
-  //   children: [
-  //     {
-  //       path: '/Home',
-  //       name: 'Home',
-  //       meta: { title: '首页', icon: 'house' },
-  //       component: () => import('@/views/index/index.vue'),
-  //     },
-  //
-  //   ],
-  // },
   {
     path: '/my',
     name: 'My',
@@ -79,6 +64,12 @@ export const asyncRoutes = [
         name: 'MyInfo',
         meta: { title: 'Overview', icon: 'User' /*keepAlive: true*/ },
         component: () => import('@/views/my/info.vue'),
+      },
+      {
+        path: 'web-client',
+        name: 'MyWebClient',
+        meta: { title: 'BrowserClient', icon: 'Platform' },
+        component: () => import('@/views/my/WebClient.vue'),
       },
       {
         path: 'peer',
@@ -105,6 +96,12 @@ export const asyncRoutes = [
         component: () => import('@/views/my/tag/index.vue'),
       },
       {
+        path: 'connections',
+        name: 'MyConnections',
+        meta: { title: 'RemoteHistory', icon: 'Clock' },
+        component: () => import('@/views/my/connections.vue'),
+      },
+      {
         path: 'loginLog',
         name: 'MyLoginLog',
         meta: { title: 'LoginLog', icon: 'List' /*keepAlive: true*/ },
@@ -125,6 +122,9 @@ export const asyncRoutes = [
     meta: { title: 'ConnectionManagement', icon: 'Connection' },
     component: () => import('@/layout/index.vue'),
     children: [
+      {
+        path: 'overview', name: 'TeamOverview', meta: { title:'Nav17' }, component: () => import('@/views/my/info.vue'),
+      },
       {
         path: 'peer',
         name: 'Peer',
@@ -225,6 +225,9 @@ export const asyncRoutes = [
     component: () => import('@/layout/index.vue'),
     children: [
       {
+        path: 'directory', name: 'Directory', meta: { title:'Nav1' }, component: () => import('@/views/index/directory.vue'),
+      },
+      {
         path: 'platform',
         name: 'PlatformSettings',
         meta: { title: 'PlatformSettings', icon: 'Tools' },
@@ -258,7 +261,7 @@ export const asyncRoutes = [
   },
 ]
 export const lastRoutes = [
-  { path: '/:catchAll(.*)', redirect: '/404', meta: { hide: true } },
+  { path: '/:catchAll(.*)', name:'NotFoundFallback', redirect: '/404', meta: { hide: true } },
 ]
 
 export const router = createRouter({

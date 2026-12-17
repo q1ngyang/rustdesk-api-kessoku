@@ -4,7 +4,7 @@
       <button class="setting__icon" type="button" :aria-label="isDark ? T('LightMode') : T('DarkMode')" @click="isDark = !isDark"><el-icon><Sunny v-if="isDark"/><Moon v-else/></el-icon></button>
     </el-tooltip>
     <el-dropdown trigger="click">
-      <button class="setting__icon" type="button" :aria-label="T('ChangeLang')"><el-icon><Guide/></el-icon></button>
+      <button class="setting__icon" type="button" :aria-label="T('ChangeLang')"><el-icon><LanguageIcon/></el-icon></button>
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item v-for="(language, key) in appStore.setting.langs" :key="key" :class="{ 'is-active-language': key === appStore.setting.lang }" @click="changeLang(key)">{{ language.name }}</el-dropdown-item>
@@ -13,10 +13,11 @@
     </el-dropdown>
     <el-dropdown trigger="click">
       <button class="setting__user" type="button">
-        <span class="setting__avatar"><img v-if="user.avatar" :src="user.avatar" alt=""/><template v-else>{{ initial }}</template></span><span class="setting__name">{{ user.username }}</span><el-icon><ArrowDown/></el-icon>
+        <UserAvatar class="setting__avatar" :user="user"/><span class="setting__name">{{ user.username }}</span><el-icon><ArrowDown/></el-icon>
       </button>
       <template #dropdown>
         <el-dropdown-menu>
+          <el-dropdown-item @click="router.push({name:'MyInfo',hash:'#account'})"><el-icon><Lock/></el-icon>{{ T('AccountAndSecurity') }}</el-dropdown-item>
           <el-dropdown-item @click="toProfile"><el-icon><User/></el-icon>{{ T('Userinfo') }}</el-dropdown-item>
           <el-dropdown-item @click="showChangePwd"><el-icon><Lock/></el-icon>{{ T('ChangePassword') }}</el-dropdown-item>
           <el-dropdown-item @click="toAbout"><el-icon><InfoFilled/></el-icon>{{ T('About') }}</el-dropdown-item>
@@ -29,10 +30,12 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import UserAvatar from '@/components/avatar/UserAvatar.vue'
+import LanguageIcon from '@/components/common/LanguageIcon.vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useDark } from '@vueuse/core'
-import { ArrowDown, Guide, InfoFilled, Lock, Moon, Sunny, SwitchButton, User } from '@element-plus/icons-vue'
+import { ArrowDown, InfoFilled, Lock, Moon, Sunny, SwitchButton, User } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 import { useAppStore } from '@/store/app'
 import changePwdDialog from '@/components/changePwdDialog.vue'
@@ -61,7 +64,6 @@ const applyAccountTheme = event => {
 }
 onMounted(() => window.addEventListener('kessoku:account-theme', applyAccountTheme))
 onBeforeUnmount(() => window.removeEventListener('kessoku:account-theme', applyAccountTheme))
-const initial = computed(() => (user.username || 'K').slice(0, 1).toUpperCase())
 const logout = () => { user.logout(); window.location.reload() }
 const showChangePwd = () => { changePwdVisible.value = true }
 const changeLang = value => appStore.changeLang(value)

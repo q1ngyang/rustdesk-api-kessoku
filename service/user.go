@@ -52,7 +52,7 @@ func (us *UserService) InfoByOpenid(openid string) *model.User {
 
 // InfoByUsernamePassword 根据用户名密码取用户信息
 func (us *UserService) InfoByUsernamePassword(username, password string) *model.User {
-	if Config.Ldap.Enable {
+	if RuntimeConfig(Config).Ldap.Enable {
 		u, err := AllService.LdapService.Authenticate(username, password)
 		if err == nil {
 			return u
@@ -105,7 +105,7 @@ func (us *UserService) AuthenticateAccessTokenContext(ctx context.Context, token
 	var claims *internalAuth.AccessClaims
 	strictVerificationFailed := false
 	if Auth != nil {
-		verified, err := Auth.VerifyAccessToken(token, internalAuth.VerifyOptions{
+		verified, err := currentManager().VerifyAccessToken(token, internalAuth.VerifyOptions{
 			Audience:      audience,
 			RequiredScope: requiredScope,
 		})
@@ -171,14 +171,20 @@ func (us *UserService) GenerateTokenForClient(u *model.User, client string) (int
 		}
 	}
 	ttl := 7 * 24 * time.Hour
+	manager := Auth
 	if AllService != nil && AllService.SystemSettingService != nil {
-		ttl = AllService.SystemSettingService.EffectiveLoginTTL(client)
+		if v := AllService.SystemSettingService.state.Load(); v != nil {
+			manager = v.auth
+			ttl = v.policy.loginDuration(client)
+		} else {
+			ttl = AllService.SystemSettingService.EffectiveLoginTTL(client)
+		}
 	}
-	if Auth != nil {
-		if maximum := Auth.MaximumTTL(); maximum > 0 && ttl > maximum {
+	if manager != nil {
+		if maximum := manager.MaximumTTL(); maximum > 0 && ttl > maximum {
 			ttl = maximum
 		}
-		return Auth.IssueAccessTokenWithTTL(u.Id, u.AuthVersion, ttl)
+		return manager.IssueAccessTokenWithTTL(u.Id, u.AuthVersion, ttl)
 	}
 	random := make([]byte, 32)
 	if _, err := rand.Read(random); err != nil {
@@ -226,7 +232,7 @@ func (us *UserService) LoginConnection(u *model.User, llog *model.LoginLog, ttl 
 			return nil
 		}
 	}
-	issued, err := Auth.IssueConnectionToken(u.Id, u.AuthVersion, ttl)
+	issued, err := currentManager().IssueConnectionToken(u.Id, u.AuthVersion, ttl)
 	if err != nil {
 		Logger.Errorf("issue connection token: %v", err)
 		return nil
@@ -319,7 +325,7 @@ func (us *UserService) ListByIds(ids []uint) (res []*model.User) {
 // ListByGroupId 根据组id取用户列表
 func (us *UserService) ListByGroupId(groupId, page, pageSize uint) (res *model.UserList) {
 	res = us.List(page, pageSize, func(tx *gorm.DB) {
-		tx.Where("group_id = ?", groupId)
+		tx.Where("group_id = ?", groupId).Order("id ASC")
 	})
 	return
 }
@@ -377,10 +383,10 @@ func (us *UserService) CreateContext(ctx context.Context, actorUserID uint, requ
 
 // GetUuidByToken 根据token和user取uuid
 func (us *UserService) GetUuidByToken(u *model.User, token string) string {
-	return us.getUuidByTokenContext(context.Background(), u, token)
+	return us.deviceByToken(context.Background(), u, token).DeviceUuid
 }
 
-func (us *UserService) getUuidByTokenContext(ctx context.Context, u *model.User, token string) string {
+func (us *UserService) deviceByToken(ctx context.Context, u *model.User, token string) *model.UserToken {
 	ut := &model.UserToken{}
 	hash := internalAuth.TokenHashHex(token)
 	database := DB.WithContext(ctx)
@@ -389,9 +395,9 @@ func (us *UserService) getUuidByTokenContext(ctx context.Context, u *model.User,
 		err = database.Where("user_id = ? AND token = ?", u.Id, token).First(ut).Error
 	}
 	if err != nil {
-		return ""
+		return &model.UserToken{}
 	}
-	return ut.DeviceUuid
+	return ut
 }
 
 // Logout revokes one JTI. It does not increment the user-wide auth version.
@@ -403,7 +409,7 @@ func (us *UserService) LogoutContext(ctx context.Context, u *model.User, token s
 	if u == nil || u.Id == 0 {
 		return nil
 	}
-	uuid := us.getUuidByTokenContext(ctx, u, token)
+	device := us.deviceByToken(ctx, u, token)
 	now := time.Now().Unix()
 	hash := internalAuth.TokenHashHex(token)
 	database := DB.WithContext(ctx)
@@ -419,8 +425,8 @@ func (us *UserService) LogoutContext(ctx context.Context, u *model.User, token s
 	if err != nil {
 		return err
 	}
-	if uuid != "" {
-		AllService.PeerService.UuidUnbindUserId(uuid, u.Id)
+	if device.DeviceUuid != "" && device.DeviceId != "" && (device.Client == model.LoginLogClientNative || device.Client == model.LoginLogClientApp) {
+		return database.Model(&model.Peer{}).Where("id = ? AND uuid = ? AND user_id = ?", device.DeviceId, device.DeviceUuid, u.Id).Where("NOT EXISTS (?)", activePeerSession(now)).Update("user_id", 0).Error
 	}
 	return nil
 }
@@ -938,7 +944,11 @@ func (us *UserService) UserThirdInfo(userId uint, op string) *model.UserThird {
 // client session. Historical login logs alone are not authority: the token may
 // have expired, been revoked, or been invalidated by an auth-version change.
 func (us *UserService) FindActiveNativeUserID(uuid string, deviceID string, now int64) uint {
-	if DB == nil || uuid == "" {
+	return activeNativeUserID(DB, uuid, deviceID, now, 0)
+}
+
+func activeNativeUserID(db *gorm.DB, uuid, deviceID string, now, started int64) uint {
+	if db == nil || uuid == "" {
 		return 0
 	}
 	deviceID = utils.NormalizeRustDeskID(deviceID)
@@ -946,7 +956,10 @@ func (us *UserService) FindActiveNativeUserID(uuid string, deviceID string, now 
 		return 0
 	}
 	token := &model.UserToken{}
-	err := DB.Table("user_tokens").
+	if started > 0 {
+		db = db.Where("user_tokens.issued_at <= ?", started)
+	}
+	err := db.Table("user_tokens").
 		Select("user_tokens.*").
 		Joins("JOIN users ON users.id = user_tokens.user_id").
 		Where("user_tokens.device_uuid = ? AND user_tokens.device_id = ?", uuid, deviceID).
@@ -986,7 +999,7 @@ func (us *UserService) IsPasswordEmptyByUser(u *model.User) bool {
 
 // Register 注册, 如果用户名已存在则返回nil
 func (us *UserService) Register(username string, email string, password string, status model.StatusCode) *model.User {
-	if len(username) < 2 || len(username) > 32 || len(email) > 254 || len(password) < 12 || len(password) > 128 {
+	if len(username) < 2 || len(username) > 32 || len(email) == 0 || len(email) > 254 || len(password) < 12 || len(password) > 128 {
 		return nil
 	}
 	u := &model.User{

@@ -288,3 +288,13 @@ func testManager(t *testing.T, currentID string, previous map[string]ed25519.Pub
 	}
 	return manager, privateKey
 }
+
+func TestSessionPolicyCutovers(t *testing.T) {
+	signer, _ := testManager(t, "current", nil)
+	current := signer.WithLifetime(time.Hour, []LifetimeWindow{{Until: 120, Seconds: 7200}, {Until: 150, Seconds: 14400}})
+	for second, want := range map[int64]time.Duration{100: 2 * time.Hour, 120: 4 * time.Hour, 130: 4 * time.Hour, 150: 4 * time.Hour, 151: time.Hour} {
+		if got := current.validationLimit(time.Unix(second, 0)); got != want {
+			t.Fatalf("at %d: %s, want %s", second, got, want)
+		}
+	}
+}

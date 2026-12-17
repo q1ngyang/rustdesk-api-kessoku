@@ -1,103 +1,176 @@
-# Recommended single-host Kessoku + Starry HBBS/HBBR stack for Linux.
-# Starry uses host networking so HBBS sees the real peer address. Kessoku's
-# HTTP listeners are published only on host loopback and must be served by TLS.
-name: ${COMPOSE_PROJECT_NAME:-rustdesk-kessoku-starry}
+name: kessoku-starry
+x-log: &bounded-log
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+x-init: &init
+  logging: *bounded-log
+  image: ${KESSOKU_IMAGE:-ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.1.0}
+  user: "0:0"
+  network_mode: none
+  read_only: true
+  environment:
+    STARRYDESK_API_DOMAIN: ${STARRYDESK_API_DOMAIN:?set API domain}
+    STARRYDESK_HBBS_DOMAIN: ${STARRYDESK_HBBS_DOMAIN:?set HBBS domain}
+    STARRYDESK_WEB_DOMAIN: ${STARRYDESK_WEB_DOMAIN:-}
+  entrypoint: ["/app/combined-init"]
+  volumes:
+    - ${STARRYDESK_HOME:-./deployment}:/deployment
+    - ./agent.yaml:/templates/agent.yaml:ro
+    - ./starry-config.yaml:/templates/starry-config.yaml:ro
+    - ./kessoku-config.yaml:/templates/kessoku-config.yaml:ro
+
+x-starry: &starry
+  logging: *bounded-log
+  image: ${STARRY_IMAGE:-ghcr.io/q1ngyang/rustdesk-server-starry:1.1.16-patch-v1.4.0@sha256:fccefeea541e4ef24bbcb2eceae271e782c8a131563ca6c2c57589c130f005c7}
+  network_mode: host
+  restart: unless-stopped
+  stop_grace_period: 30s
+
+x-api: &api
+  environment:
+    KESSOKU_FLEET_INSTANCE: ${KESSOKU_FLEET_INSTANCE:-}
+  logging: *bounded-log
+  image: ${KESSOKU_IMAGE:-ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.1.0}
+  user: "65534:65534"
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: ["/app/runtime:uid=65534,gid=65534,mode=0700"]
+  volumes:
+    - type: bind
+      source: ${STARRYDESK_HOME:-./deployment}/live/api
+      target: /local
+      read_only: true
+      bind: {create_host_path: true}
+    - type: bind
+      source: ${STARRYDESK_HOME:-./deployment}/live/data
+      target: /app/data
+      read_only: false
+      bind: {create_host_path: true}
 
 services:
+  prepare:
+    <<: *init
+    command: [prepare]
+  identity:
+    logging: *bounded-log
+    image: ${STARRY_IMAGE:-ghcr.io/q1ngyang/rustdesk-server-starry:1.1.16-patch-v1.4.0@sha256:fccefeea541e4ef24bbcb2eceae271e782c8a131563ca6c2c57589c130f005c7}
+    network_mode: none
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+    command: [rustdesk-utils, init-identity]
+    volumes:
+      - ${STARRYDESK_HOME:-./deployment}/live/hbbs:/root
   hbbs:
-    image: ${STARRY_IMAGE:-ghcr.io/q1ngyang/rustdesk-server-starry}:${STARRY_VERSION:-1.1.16-patch-v1.2.2}
-    container_name: rustdesk-starry-hbbs
-    command:
-      - hbbs
-      - --starry-config=/etc/starry/config.yaml
+    <<: *starry
+    depends_on:
+      identity: {condition: service_completed_successfully}
+    command: [hbbs, --starry-config=/starry/config.yaml]
     environment:
-      RUST_LOG: ${RUSTDESK_LOG_LEVEL:-info}
+      STARRY_LOCAL_CONTROL_TOKEN_FILE: /shared/local-control.token
     volumes:
       - type: bind
-        source: ${STARRY_DATA_DIR:-./data/starry}
+        source: ${STARRYDESK_HOME:-./deployment}/live/hbbs
         target: /root
+        read_only: false
+        bind: {create_host_path: true}
       - type: bind
-        source: ${STARRY_CONFIG_FILE:-./starry-config.yaml}
-        target: /etc/starry/config.yaml
+        source: ${STARRYDESK_HOME:-./deployment}/live/config
+        target: /starry
         read_only: true
-    network_mode: host
-    restart: ${STARRY_RESTART_POLICY:-unless-stopped}
-    stop_grace_period: 20s
+        bind: {create_host_path: true}
+      - type: bind
+        source: ${STARRYDESK_HOME:-./deployment}/live/shared
+        target: /shared
+        read_only: true
+        bind: {create_host_path: true}
+      - type: bind
+        source: ${STARRYDESK_HOME:-./deployment}/live/relay
+        target: /relay
+        read_only: true
+        bind: {create_host_path: true}
     healthcheck:
-      test:
-        - CMD-SHELL
-        - >-
-          test -s /root/id_ed25519 &&
-          test -s /root/id_ed25519.pub &&
-          nc -w 2 127.0.0.1 21116 </dev/null
-      interval: 15s
-      timeout: 5s
-      retries: 12
-      start_period: 20s
-    logging:
-      driver: json-file
-      options:
-        max-size: 20m
-        max-file: "5"
-
+      test: ["CMD", "rustdesk-utils", "hbbs-ready"]
+      interval: 2s
+      retries: 20
   hbbr:
-    image: ${STARRY_IMAGE:-ghcr.io/q1ngyang/rustdesk-server-starry}:${STARRY_VERSION:-1.1.16-patch-v1.2.2}
-    container_name: rustdesk-starry-hbbr
-    command:
-      - hbbr
-      - -k
-      - _
+    <<: *starry
+    depends_on:
+      hbbs: {condition: service_healthy}
+    command: [hbbr, -k, _]
     environment:
-      RUST_LOG: ${RUSTDESK_LOG_LEVEL:-info}
+      STARRY_RELAY_TELEMETRY_SECRET_FILE: /relay/telemetry
     volumes:
       - type: bind
-        source: ${STARRY_DATA_DIR:-./data/starry}
+        source: ${STARRYDESK_HOME:-./deployment}/live/hbbs
         target: /root
-    network_mode: host
+        read_only: true
+        bind: {create_host_path: true}
+      - type: bind
+        source: ${STARRYDESK_HOME:-./deployment}/live/relay
+        target: /relay
+        read_only: true
+        bind: {create_host_path: true}
+  agent:
+    <<: *starry
+    user: "65532:65532"
+    command: [starry-control-agent, /agent/agent.yaml]
     depends_on:
-      hbbs:
-        condition: service_healthy
-    restart: ${STARRY_RESTART_POLICY:-unless-stopped}
-    stop_grace_period: 30s
-    logging:
-      driver: json-file
-      options:
-        max-size: 50m
-        max-file: "5"
-
-  kessoku-api:
-    image: ${KESSOKU_IMAGE:-ghcr.io/q1ngyang/rustdesk-api-kessoku:v3.0.8}
-    container_name: rustdesk-api-kessoku
-    restart: unless-stopped
-    read_only: true
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-    environment:
-      TZ: ${TZ:-Asia/Shanghai}
-      RUSTDESK_API_LANG: ${KESSOKU_LANG:-zh-CN}
-      RUSTDESK_API_RUSTDESK_ID_SERVER: ${RUSTDESK_DOMAIN:?set RUSTDESK_DOMAIN}:21116
-      RUSTDESK_API_RUSTDESK_RELAY_SERVER: ${RUSTDESK_DOMAIN:?set RUSTDESK_DOMAIN}:21117
-      RUSTDESK_API_RUSTDESK_API_SERVER: ${KESSOKU_PUBLIC_URL:?set KESSOKU_PUBLIC_URL}
-      RUSTDESK_API_RUSTDESK_KEY: ${RUSTDESK_SERVER_PUBLIC_KEY:?set RUSTDESK_SERVER_PUBLIC_KEY}
-      RUSTDESK_API_GIN_TRUST_PROXY: ${KESSOKU_TRUST_PROXY:-}
-      RUSTDESK_API_SERVER_CONTROL_HOST_IDENTITY_FILE: /run/kessoku-host-machine-id
-    ports:
-      - ${KESSOKU_BIND_ADDRESS:-127.0.0.1}:${KESSOKU_API_PORT:-21114}:21114
-      - ${KESSOKU_CLIENT_BIND_ADDRESS:-127.0.0.1}:${KESSOKU_CLIENT_PORT:-21122}:21122
+      hbbs: {condition: service_healthy}
     volumes:
-      - ${KESSOKU_DATA_DIR:-./data/kessoku}:/app/data
-      - ${KESSOKU_SECRETS_DIR:-./secrets/kessoku}:/run/secrets:ro
-      - ${KESSOKU_CONFIG_FILE:-./kessoku-config.yaml}:/app/conf/config.yaml:ro
-      - ${KESSOKU_HOST_IDENTITY_FILE:-/etc/machine-id}:/run/kessoku-host-machine-id:ro
-    tmpfs:
-      - /app/runtime:uid=65534,gid=65534,mode=0700
+      - type: bind
+        source: ${STARRYDESK_HOME:-./deployment}/live/agent
+        target: /agent
+        read_only: true
+        bind: {create_host_path: true}
+      - type: bind
+        source: ${STARRYDESK_HOME:-./deployment}/live/state
+        target: /control-state
+        read_only: false
+        bind: {create_host_path: true}
+      - type: bind
+        source: ${STARRYDESK_HOME:-./deployment}/live/shared
+        target: /shared
+        read_only: true
+        bind: {create_host_path: true}
+      - type: bind
+        source: ${STARRYDESK_HOME:-./deployment}/live/config
+        target: /starry
+        read_only: true
+        bind: {create_host_path: true}
+  bind-key:
+    <<: *init
+    command: [bind]
     depends_on:
-      hbbs:
-        condition: service_healthy
-    logging:
-      driver: json-file
-      options:
-        max-size: 20m
-        max-file: "5"
+      hbbs: {condition: service_healthy}
+  validate:
+    <<: *api
+    network_mode: none
+    command: [./kessoku-api, config, validate, -c, /local/config.yaml, --json]
+    depends_on:
+      bind-key: {condition: service_completed_successfully}
+  migrate:
+    <<: *api
+    network_mode: none
+    command: [./kessoku-api, database, migrate, -c, /local/config.yaml, --json]
+    depends_on:
+      validate: {condition: service_completed_successfully}
+  kessoku-api:
+    <<: *api
+    network_mode: host
+    restart: unless-stopped
+    command: [./kessoku-api, -c, /local/config.yaml]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      agent: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "/app/combined-init", "api-ready"]
+      interval: 2s
+      retries: 20
+  installed:
+    <<: *init
+    command: [installed]
+    depends_on:
+      kessoku-api: {condition: service_healthy}

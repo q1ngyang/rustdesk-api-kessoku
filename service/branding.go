@@ -148,7 +148,7 @@ func (s *BrandingService) PublicForWebClient() PublicWebClientBranding {
 	}
 	for _, target := range []*string{&web.LogoLightURL, &web.LogoDarkURL, &web.IconLightURL, &web.IconDarkURL, &web.BackgroundLightURL, &web.BackgroundDarkURL} {
 		if strings.HasPrefix(*target, "/media/") {
-			*target = strings.TrimRight(Config.WebClient.APIOrigin, "/") + *target
+			*target = strings.TrimRight(RuntimeConfig(Config).WebClient.APIOrigin, "/") + *target
 		}
 	}
 	return web

@@ -28,16 +28,17 @@ var (
 )
 
 type Manager struct {
-	issuer       string
-	audiences    jwt.ClaimStrings
-	ttl          time.Duration
-	maximumTTL   time.Duration
-	clockSkew    time.Duration
-	maxTokenSize int
-	currentID    string
-	current      ed25519.PrivateKey
-	public       map[string]ed25519.PublicKey
-	now          func() time.Time
+	issuer         string
+	audiences      jwt.ClaimStrings
+	ttl            time.Duration
+	maximumTTL     time.Duration
+	previousLimits []LifetimeWindow
+	clockSkew      time.Duration
+	maxTokenSize   int
+	currentID      string
+	current        ed25519.PrivateKey
+	public         map[string]ed25519.PublicKey
+	now            func() time.Time
 }
 
 func NewManager(cfg config.Auth) (*Manager, error) {
@@ -121,8 +122,8 @@ func (m *Manager) IssueAccessToken(userID uint, authVersion uint64) (IssuedToken
 	return m.issueAccessToken(userID, authVersion, m.audiences, m.ttl)
 }
 
-// IssueAccessTokenWithTTL lets the platform choose a shorter web/native
-// session lifetime while the deployment-owned maximum remains authoritative.
+// IssueAccessTokenWithTTL lets the platform choose a web/native
+// session lifetime while the active maximum remains authoritative.
 func (m *Manager) IssueAccessTokenWithTTL(userID uint, authVersion uint64, ttl time.Duration) (IssuedToken, error) {
 	if m == nil {
 		return IssuedToken{}, errors.New("Ed25519 access-token signer is not configured")
@@ -263,7 +264,7 @@ func (m *Manager) VerifyAccessToken(tokenString string, options VerifyOptions) (
 	if claims.IssuedAt == nil || claims.NotBefore == nil || claims.ExpiresAt == nil {
 		return nil, ErrTokenInvalid
 	}
-	if claims.ExpiresAt.Time.Sub(claims.IssuedAt.Time) > m.maximumTTL || claims.ExpiresAt.Time.Before(claims.IssuedAt.Time) {
+	if claims.ExpiresAt.Time.Sub(claims.IssuedAt.Time) > m.validationLimit(claims.IssuedAt.Time) || claims.ExpiresAt.Time.Before(claims.IssuedAt.Time) {
 		return nil, ErrTokenInvalid
 	}
 	return claims, nil
@@ -363,4 +364,37 @@ func decodeKeyMaterial(raw []byte) ([]byte, error) {
 		return decoded, nil
 	}
 	return nil, ErrInvalidKeyFile
+}
+
+// LifetimeWindow keeps the policy in effect when an existing session began.
+// Retain it only until the last possible expiry of that generation.
+type LifetimeWindow struct {
+	Until   int64
+	Seconds int64
+}
+
+func (m *Manager) WithLifetime(limit time.Duration, previous []LifetimeWindow) *Manager {
+	if m == nil || limit <= 0 {
+		return m
+	}
+	next := *m
+	next.maximumTTL = limit
+	next.ttl = min(next.ttl, limit)
+	next.previousLimits = append([]LifetimeWindow(nil), previous...)
+	return &next
+}
+func (m *Manager) validationLimit(issued time.Time) time.Duration {
+	// Timestamps are second-granular. At an exact boundary either
+	// adjacent revision may have issued a still-valid session.
+	var boundary time.Duration
+	for _, w := range m.previousLimits {
+		limit := time.Duration(w.Seconds) * time.Second
+		if issued.Unix() < w.Until {
+			return max(limit, boundary)
+		}
+		if issued.Unix() == w.Until {
+			boundary = limit
+		}
+	}
+	return max(m.maximumTTL, boundary)
 }

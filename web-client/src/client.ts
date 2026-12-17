@@ -9,6 +9,8 @@ import {
   Message,
   NatType,
   OptionMessage_BoolOption,
+  PermissionInfo_Permission,
+  type Misc,
   RendezvousMessage,
   SupportedDecoding_PreferCodec,
   type KeyEvent,
@@ -66,6 +68,41 @@ export function testDelayResponse(message: TestDelay): TestDelay | undefined {
   // from_client is already the response to a probe initiated by this side;
   // this MVP does not initiate probes, so it is safe to ignore.
   return message.fromClient ? undefined : { ...message };
+}
+
+export function openApplicationMessage(channel: SecretChannel, encrypted: Uint8Array): Message | undefined {
+  const plaintext = channel.open(encrypted);
+  // RustDesk desktop peers send sealed empty messages (16-byte secretbox
+  // of zero plaintext); the desktop stack treats them as a no-op.  Skip
+  // them here too, after open() so the receive counter still advances.
+  if (plaintext.byteLength === 0) return undefined;
+  const fieldNumbers = topLevelFieldNumbers(plaintext);
+  const message = Message.decode(plaintext);
+  if (countAppVariants(message) !== 1) {
+    throw new Error(`Unsupported application message field(s): ${fieldNumbers.join(",") || "none"}`);
+  }
+  return message;
+}
+
+export function inputAfterPermission(current: boolean, misc: Misc): boolean {
+  const notice = misc.permissionInfo;
+  if (notice === undefined || Object.values(misc).filter(value => value !== undefined).length !== 1) {
+    throw new Error("Invalid permission notice");
+  }
+  switch (notice.permission) {
+    case PermissionInfo_Permission.Keyboard:
+      return notice.enabled;
+    case PermissionInfo_Permission.Clipboard:
+    case PermissionInfo_Permission.Audio:
+    case PermissionInfo_Permission.File:
+    case PermissionInfo_Permission.Restart:
+    case PermissionInfo_Permission.Recording:
+    case PermissionInfo_Permission.BlockInput:
+    case PermissionInfo_Permission.PrivacyMode:
+      return current;
+    default:
+      throw new Error("Unknown peer permission");
+  }
 }
 
 function sendBytes(socket: WebSocket, bytes: Uint8Array): void {
@@ -128,6 +165,12 @@ export class RemoteClient {
   #state: ClientState = "idle";
   #profile: ClientProfile | undefined;
   #peerId = "";
+  #controllerID = "";
+  #wireSession = 0n;
+
+  get auditLink(): { controller_id: string; wire_session: string } {
+    return { controller_id: this.#controllerID, wire_session: String(this.#wireSession) };
+  }
   #token = "";
   #password: Uint8Array | undefined;
   #rendezvous: WebSocket | undefined;
@@ -135,6 +178,7 @@ export class RemoteClient {
   #channel: SecretChannel | undefined;
   #renderer: Vp9CanvasRenderer | undefined;
   #authStep: "hash" | "login" | "done" = "hash";
+  #inputAllowed = true;
   #display = 0;
   #authTimer = 0;
   #receiveChain = Promise.resolve();
@@ -253,16 +297,8 @@ export class RemoteClient {
     const size = event.data instanceof Blob ? event.data.size : event.data instanceof ArrayBuffer ? event.data.byteLength : LIMITS.websocketFrame + 1;
     if (size > LIMITS.websocketFrame) throw new Error("Inbound frame exceeds limit");
     const encrypted = await frameBytes(event.data);
-    const plaintext = this.#channel!.open(encrypted);
-    // RustDesk desktop peers send sealed empty messages (16-byte secretbox
-    // of zero plaintext); the desktop stack treats them as a no-op.  Skip
-    // them here too, after open() so the receive counter still advances.
-    if (plaintext.byteLength === 0) return;
-    const fieldNumbers = topLevelFieldNumbers(plaintext);
-    const message = Message.decode(plaintext);
-    if (countAppVariants(message) !== 1) {
-      throw new Error(`Unsupported application message field(s): ${fieldNumbers.join(",") || "none"}`);
-    }
+    const message = openApplicationMessage(this.#channel!, encrypted);
+    if (message === undefined) return;
     if (message.audioFrame !== undefined || message.clipboard !== undefined || message.cliprdr !== undefined) {
       validateDisabledSideChannel(message);
       return;
@@ -281,6 +317,12 @@ export class RemoteClient {
           keyEvent: undefined, misc: undefined, peerInfo: undefined,
         });
       }
+      return;
+    }
+    // Desktop peers announce restrictions between Hash and LoginResponse.
+    // A notice never advances login or starts an optional service.
+    if (message.misc?.permissionInfo !== undefined) {
+      this.#inputAllowed = inputAfterPermission(this.#inputAllowed, message.misc);
       return;
     }
     if (this.#authStep === "hash") {
@@ -344,6 +386,8 @@ export class RemoteClient {
     const response = await passwordChallenge(this.#password, salt, challenge);
     wipe(this.#password);
     this.#password = undefined;
+    this.#controllerID = String(100_000_000 + crypto.getRandomValues(new Uint32Array(1))[0]! % 900_000_000);
+    this.#wireSession = crypto.getRandomValues(new BigUint64Array(1))[0]! || 1n;
     this.#sendEncrypted({
       signedId: undefined,
       publicKey: undefined,
@@ -354,7 +398,8 @@ export class RemoteClient {
         // destination identity guard, not as an operating-system account.
         username: this.#peerId,
         password: response,
-        myId: String(100_000_000 + crypto.getRandomValues(new Uint32Array(1))[0]! % 900_000_000),
+        myId: this.#controllerID,
+        sessionId: this.#wireSession,
         myName: "Kessoku Web",
         option: {
           imageQuality: ImageQuality.Balanced,
@@ -415,7 +460,7 @@ export class RemoteClient {
   }
 
   sendMouse(event: MouseEvent): void {
-    if (this.#state !== "connected") return;
+    if (this.#state !== "connected" || !this.#inputAllowed) return;
     if (!Number.isInteger(event.x) || !Number.isInteger(event.y) || event.x < -LIMITS.displayDimension || event.y < -LIMITS.displayDimension ||
       event.x > LIMITS.displayDimension || event.y > LIMITS.displayDimension || !Number.isInteger(event.mask) || event.mask < 0 || event.mask > 255) return;
     this.#sendEncrypted({
@@ -427,7 +472,7 @@ export class RemoteClient {
   }
 
   sendKey(event: KeyEvent): void {
-    if (this.#state !== "connected") return;
+    if (this.#state !== "connected" || !this.#inputAllowed) return;
     if (event.modifiers.length > 4 || event.seq !== undefined && utf8.encode(event.seq).byteLength > 32) return;
     this.#sendEncrypted({
       signedId: undefined, publicKey: undefined, testDelay: undefined, videoFrame: undefined,
@@ -479,6 +524,7 @@ export class RemoteClient {
     this.#token = "";
     this.#peerId = "";
     this.#authStep = "hash";
+    this.#inputAllowed = true;
     this.#display = 0;
     window.clearTimeout(this.#authTimer);
     this.#authTimer = 0;

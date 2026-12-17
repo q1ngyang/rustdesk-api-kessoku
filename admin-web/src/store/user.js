@@ -10,6 +10,7 @@ export const useUserStore = defineStore({
   id: 'user',
   state: () => ({
     nickname: '',
+    has_password: true,
     username: '',
     email: '',
     token: '',
@@ -27,6 +28,7 @@ export const useUserStore = defineStore({
       useRouteStore().resetRoutes()
       this.$patch({
         nickname: '',
+        has_password: true,
         username: '',
         email: '',
         token: '',
@@ -56,9 +58,9 @@ export const useUserStore = defineStore({
       const res = await login(form).catch(e => e)
       if (!res.code) {
 		if (res.data?.requires_two_factor) return res.data
-        useAppStore().loadConfig()
         const userData = res.data
         this.saveUserData(userData)
+        useAppStore().loadConfig()
         return userData
       } else {
         return Promise.reject(res)
@@ -67,9 +69,9 @@ export const useUserStore = defineStore({
     async info () {
       const res = await current().catch(_ => false)
       if (res) {
-        useAppStore().loadConfig()
         const userData = res.data
         this.saveUserData(userData)
+        useAppStore().loadConfig()
         return userData
       }
       return false
@@ -104,9 +106,9 @@ export const useUserStore = defineStore({
       const res = await oidcQuery(params).catch(_ => false)
       if (res) {
         removeCode()
-        useAppStore().loadConfig()
         const userData = res.data
         this.saveUserData(userData)
+        useAppStore().loadConfig()
         return userData
       }
       return false

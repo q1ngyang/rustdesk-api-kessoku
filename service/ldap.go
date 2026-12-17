@@ -105,6 +105,7 @@ func (ls *LdapService) connectAndBind(cfg *config.Ldap, username, password strin
 		return nil, errors.Join(ErrLdapConnectFailed, err)
 	}
 
+	conn.SetTimeout(8 * time.Second)
 	// Bind as the "service" user
 	if err = conn.Bind(username, password); err != nil {
 		conn.Close()
@@ -131,15 +132,14 @@ func (ls *LdapService) verifyCredentials(cfg *config.Ldap, username, password st
 // Authenticate checks the provided username and password against LDAP.
 // Returns the corresponding *model.User if successful, or an error if not.
 func (ls *LdapService) Authenticate(username, password string) (*model.User, error) {
-	ldapUser, err := ls.GetUserInfoByUsernameLdap(username)
+	cfg := &RuntimeConfig(Config).Ldap
+	ldapUser, err := ls.lookupUsername(cfg, username)
 	if err != nil {
 		return nil, err
 	}
 	if !ldapUser.Enabled {
 		return nil, ErrLdapUserDisabled
 	}
-	cfg := &Config.Ldap
-
 	// Skip allow-group check for admins
 	isAdmin := ls.isUserAdmin(cfg, ldapUser)
 
@@ -305,7 +305,7 @@ func lsBaseDN(cfg *config.Ldap) string {
 // IsUsernameExists checks if a username exists in LDAP (can be useful for local registration checks).
 func (ls *LdapService) IsUsernameExists(username string) bool {
 
-	cfg := &Config.Ldap
+	cfg := &RuntimeConfig(Config).Ldap
 	if !cfg.Enable {
 		return false
 	}
@@ -318,7 +318,7 @@ func (ls *LdapService) IsUsernameExists(username string) bool {
 
 // IsEmailExists checks if an email exists in LDAP (can be useful for local registration checks).
 func (ls *LdapService) IsEmailExists(email string) bool {
-	cfg := &Config.Ldap
+	cfg := &RuntimeConfig(Config).Ldap
 	if !cfg.Enable {
 		return false
 	}
@@ -331,7 +331,9 @@ func (ls *LdapService) IsEmailExists(email string) bool {
 
 // GetUserInfoByUsernameLdap returns the user info from LDAP for the given username.
 func (ls *LdapService) GetUserInfoByUsernameLdap(username string) (*LdapUser, error) {
-	cfg := &Config.Ldap
+	return ls.lookupUsername(&RuntimeConfig(Config).Ldap, username)
+}
+func (ls *LdapService) lookupUsername(cfg *config.Ldap, username string) (*LdapUser, error) {
 	if !cfg.Enable {
 		return nil, ErrLdapNotEnabled
 	}
@@ -347,16 +349,19 @@ func (ls *LdapService) GetUserInfoByUsernameLdap(username string) (*LdapUser, er
 
 // GetUserInfoByUsernameLocal returns the user info from LDAP for the given username. If the user exists, it will sync the user info to the local database.
 func (ls *LdapService) GetUserInfoByUsernameLocal(username string) (*model.User, error) {
-	ldapUser, err := ls.GetUserInfoByUsernameLdap(username)
+	cfg := &RuntimeConfig(Config).Ldap
+	ldapUser, err := ls.lookupUsername(cfg, username)
 	if err != nil {
 		return &model.User{}, err
 	}
-	return ls.mapToLocalUser(&Config.Ldap, ldapUser)
+	return ls.mapToLocalUser(cfg, ldapUser)
 }
 
 // GetUserInfoByEmailLdap returns the user info from LDAP for the given email.
 func (ls *LdapService) GetUserInfoByEmailLdap(email string) (*LdapUser, error) {
-	cfg := &Config.Ldap
+	return ls.lookupEmail(&RuntimeConfig(Config).Ldap, email)
+}
+func (ls *LdapService) lookupEmail(cfg *config.Ldap, email string) (*LdapUser, error) {
 	if !cfg.Enable {
 		return nil, ErrLdapNotEnabled
 	}
@@ -372,11 +377,12 @@ func (ls *LdapService) GetUserInfoByEmailLdap(email string) (*LdapUser, error) {
 
 // GetUserInfoByEmailLocal returns the user info from LDAP for the given email. if the user exists, it will synchronize the user information to local database.
 func (ls *LdapService) GetUserInfoByEmailLocal(email string) (*model.User, error) {
-	ldapUser, err := ls.GetUserInfoByEmailLdap(email)
+	cfg := &RuntimeConfig(Config).Ldap
+	ldapUser, err := ls.lookupEmail(cfg, email)
 	if err != nil {
 		return &model.User{}, err
 	}
-	return ls.mapToLocalUser(&Config.Ldap, ldapUser)
+	return ls.mapToLocalUser(cfg, ldapUser)
 }
 
 // usernameSearchResult returns the search result for the given username.

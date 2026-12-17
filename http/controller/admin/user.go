@@ -80,6 +80,9 @@ func (ct *User) Create(c *gin.Context) {
 		u.Role = model.UserRoleUser
 		u.NormalizeRole()
 	}
+	// Only creation accepts an initial password. Edits go through the
+	// dedicated password workflow with its existing revocation handling.
+	u.Password = f.InitialPassword
 	err := service.AllService.UserService.CreateContext(c.Request.Context(), actor.Id, controlRequestID(c), u)
 	if err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
@@ -110,6 +113,13 @@ func (ct *User) List(c *gin.Context) {
 	actor := service.AllService.UserService.CurUser(c)
 	res := service.AllService.UserService.List(query.Page, query.PageSize, func(tx *gorm.DB) {
 		service.AllService.AdminScopeService.ApplyUserScope(tx, actor)
+		if query.Search != "" {
+			pattern := "%" + query.Search + "%"
+			tx.Where("(username LIKE ? OR nickname LIKE ? OR email LIKE ?)", pattern, pattern, pattern)
+		}
+		if query.GroupID != 0 {
+			tx.Where("group_id = ?", query.GroupID)
+		}
 		if query.Username != "" {
 			tx.Where("username like ?", "%"+query.Username+"%")
 		}
@@ -154,6 +164,7 @@ func (ct *User) Update(c *gin.Context) {
 		return
 	}
 	u := f.ToUser()
+	u.Avatar = current.Avatar
 	if !service.AllService.UserService.IsSuperAdmin(actor) {
 		u.Role = model.UserRoleUser
 		u.NormalizeRole()
@@ -372,6 +383,10 @@ func (ct *User) ChangeCurPwd(c *gin.Context) {
 	u := service.AllService.UserService.CurUser(c)
 	// Verify the old password only when the account already has one set
 	if !service.AllService.UserService.IsPasswordEmptyByUser(u) {
+		if f.OldPassword == "" {
+			response.Fail(c, 101, response.TranslateMsg(c, "OldPasswordError"))
+			return
+		}
 		ok, _, err := utils.VerifyPassword(u.Password, f.OldPassword)
 		if err != nil || !ok {
 			response.Fail(c, 101, response.TranslateMsg(c, "OldPasswordError"))
@@ -445,9 +460,38 @@ func (ct *User) GroupUsers(c *gin.Context) {
 	})
 }
 
+// Keep public sign-up challenges separate from sign-in attempts and policy.
+var registrationChallenges = func() *utils.LoginLimiter {
+	l := utils.NewLoginLimiter(utils.SecurityPolicy{})
+	l.RegisterProvider(utils.B64StringCaptchaProvider{})
+	return l
+}()
+
+func RegistrationCaptcha(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
+	policy := service.CurrentPolicy(&global.Config)
+	if !policy.Register {
+		response.Fail(c, 101, response.TranslateMsg(c, "RegisterClosed"))
+		return
+	}
+	if !policy.WebCaptcha {
+		response.Fail(c, 101, response.TranslateMsg(c, "NoCaptchaRequired"))
+		return
+	}
+	err, challenge := registrationChallenges.RequireCaptcha()
+	if err == nil {
+		if err, image := registrationChallenges.DrawCaptcha(challenge.Content); err == nil {
+			response.Success(c, gin.H{"id": challenge.Id, "b64": image})
+			return
+		}
+	}
+	response.Fail(c, 101, response.TranslateMsg(c, "CaptchaError"))
+}
+
 // Register
 func (ct *User) Register(c *gin.Context) {
-	if !global.Config.App.Register {
+	policy := service.CurrentPolicy(&global.Config)
+	if !policy.Register {
 		response.Fail(c, 101, response.TranslateMsg(c, "RegisterClosed"))
 		return
 	}
@@ -466,7 +510,14 @@ func (ct *User) Register(c *gin.Context) {
 		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
 		return
 	}
-	regStatus := model.StatusCode(global.Config.App.RegisterStatus)
+	if policy.WebCaptcha && !registrationChallenges.ConsumeCaptcha(f.CaptchaID, strings.TrimSpace(f.Captcha)) {
+		response.Fail(c, 101, response.TranslateMsg(c, "CaptchaError"))
+		return
+	}
+	regStatus := model.COMMON_STATUS_ENABLE
+	if policy.Approval {
+		regStatus = model.COMMON_STATUS_DISABLED
+	}
 	// 注册状态可能未配置，默认启用
 	if regStatus != model.COMMON_STATUS_DISABLED && regStatus != model.COMMON_STATUS_ENABLE {
 		regStatus = model.COMMON_STATUS_ENABLE
@@ -479,7 +530,7 @@ func (ct *User) Register(c *gin.Context) {
 	}
 	if regStatus == model.COMMON_STATUS_DISABLED {
 		// 需要管理员审核
-		response.Fail(c, 101, response.TranslateMsg(c, "RegisterSuccessWaitAdminConfirm"))
+		response.Success(c, gin.H{"pending_approval": true, "message": response.TranslateMsg(c, "RegisterSuccessWaitAdminConfirm")})
 		return
 	}
 	// 注册成功后自动登录

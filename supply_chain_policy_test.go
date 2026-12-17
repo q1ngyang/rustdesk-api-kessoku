@@ -157,10 +157,7 @@ func TestPublicationConsumesExactApprovedCandidateAndAttestsIt(t *testing.T) {
 	}
 	workflow := string(contents)
 	for _, required := range []string{
-		`PREVIEW_APPROVED)`,
-		`release_channel=preview`,
-		`rolling_tag=preview`,
-		`expected_prerelease=true`,
+		`test "$status" = APPROVED`,
 		`id: guard`,
 		`test "$release_tag" = "${GITHUB_REF_NAME}"`,
 		`if [ "${GITHUB_REF_TYPE}" = tag ]; then`,
@@ -181,14 +178,13 @@ func TestPublicationConsumesExactApprovedCandidateAndAttestsIt(t *testing.T) {
 		`test "$registry_digest" = "$PUSHED_DIGEST"`,
 		`docker buildx imagetools create`,
 		`test "$version_digest" = "$candidate_digest"`,
-		`test "$rolling_digest" = "$candidate_digest"`,
+		`test "$stable_digest" = "$candidate_digest"`,
 		`repos/${GITHUB_REPOSITORY}/git/tags`,
 		`refs/tags/${release_tag}`,
 		`exact annotated tag already exists`,
 		`gh release create "$RELEASE_TAG" --draft --verify-tag`,
 		`gh release upload "$RELEASE_TAG" candidate/release-assets/* --clobber`,
-		`release_flag=--prerelease`,
-		`gh release edit "$RELEASE_TAG" --draft=false "$release_flag"`,
+		`gh release edit "$RELEASE_TAG" --draft=false --latest`,
 		`gh release download "$RELEASE_TAG" --dir "$downloaded_assets"`,
 		`diff -u "$expected_assets" "$actual_assets"`,
 		`(cd "$downloaded_assets" && sha256sum --check SHA256SUMS)`,
@@ -232,7 +228,6 @@ func TestPublicationConsumesExactApprovedCandidateAndAttestsIt(t *testing.T) {
 	buildWorkflow := string(buildContents)
 	for _, required := range []string{
 		`release_tag:`,
-		`PREVIEW_APPROVED|APPROVED`,
 		`test "${GITHUB_REF_TYPE}" = branch`,
 		`test "${GITHUB_REF_NAME}" = master`,
 		`test "$release_tag" = "$REQUESTED_RELEASE_TAG"`,
@@ -283,16 +278,29 @@ func TestPublicationConsumesExactApprovedCandidateAndAttestsIt(t *testing.T) {
 	}
 	statusText := string(status)
 	releaseTag := regexp.MustCompile(`(?m)^release_tag: (v[0-9]+\.[0-9]+\.[0-9]+(?:[.-][A-Za-z0-9.]+)?)$`).FindStringSubmatch(statusText)
-	releaseStatus := regexp.MustCompile(`(?m)^status: (APPROVED|PREVIEW_APPROVED|BLOCKED)$`).FindStringSubmatch(statusText)
-	if len(releaseStatus) != 2 || len(releaseTag) != 2 {
-		t.Fatal("release source must name a valid blocked, preview, or stable immutable tag")
+	statuses := regexp.MustCompile("(?m)^status: (.*)$").FindAllStringSubmatch(statusText, -1)
+	if len(statuses) != 1 || len(releaseTag) != 2 {
+		t.Fatal("candidate requires a single status and immutable tag")
+	}
+	switch statuses[0][1] {
+	case "DEVELOPMENT":
+		// A development source must fail both protected workflow entry points.
+		for _, path := range []string{".github/workflows/build.yml", ".github/workflows/release.yml"} {
+			contents, err := os.ReadFile(path)
+			if err != nil || !regexp.MustCompile(`(?m)^\s*test "\$status" = APPROVED\s*$`).Match(contents) || strings.Contains(string(contents), "DEVELOPMENT") {
+				t.Fatalf("%s must reject unapproved candidates", path)
+			}
+		}
+	case "APPROVED":
+	default:
+		t.Fatal("unexpected release status")
 	}
 	versionContents, err := os.ReadFile("resources/version")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if strings.TrimSpace(string(versionContents)) != releaseTag[1] {
-		t.Fatal("runtime version must match the declared release tag")
+		t.Fatal("runtime version must match the approved release tag")
 	}
 }
 
@@ -300,20 +308,20 @@ func TestCompilerFrontendAndVulnerabilityScannerArePinned(t *testing.T) {
 	files := map[string][]string{
 		"go.mod": {
 			"go 1.26",
-			"toolchain go1.26.6",
+			"toolchain go1.26.12",
 		},
 		"Dockerfile.dev": {
-			"golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36",
+			"golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
 			"node:24.15.0-bookworm@sha256:f22d6a1f082c02f292e86929b5b0442ac2e5eaf438a5dea9b1566601c3e05940",
 			`test "$(npm --version)" = "11.12.1"`,
 		},
 		".github/workflows/ci.yml": {
 			"govulncheck@v1.7.0",
-			"go1.26.6",
+			"go1.26.12",
 			"shell: bash",
 		},
 		".github/workflows/build.yml": {
-			"GO_VERSION: 1.26.6",
+			"GO_VERSION: 1.26.12",
 			"NODE_VERSION: 24.15.0",
 			"NPM_VERSION: 11.12.1",
 			"shell: bash",

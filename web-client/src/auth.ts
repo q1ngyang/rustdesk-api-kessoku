@@ -104,11 +104,11 @@ export async function logout(profile: ClientProfile, connectionToken: string): P
   if (response.status !== 204) throw new Error("Logout was not acknowledged");
 }
 
-export async function startConnectionAudit(profile: ClientProfile, connectionToken: string, peerId: string): Promise<ConnectionAudit> {
+export async function startConnectionAudit(profile: ClientProfile, connectionToken: string, peerId: string, link?: { controller_id: string; wire_session: string }): Promise<ConnectionAudit> {
   if (connectionToken.length === 0 || connectionToken.length > LIMITS.token || peerId.length === 0 || peerId.length > LIMITS.controlText) throw new Error("Invalid connection audit request");
   const device = webDeviceIdentity();
   const result = await authRequest(profile, "/api/web-client/v1/connections/audit/start", {
-    peer_id: peerId, device_id: device.device_id, uuid: device.uuid, platform: device.platform,
+    peer_id: peerId, device_id: device.device_id, uuid: device.uuid, platform: device.platform, ...link,
   }, connectionToken);
   if (typeof result !== "object" || result === null || Array.isArray(result)) throw new Error("Invalid connection audit response");
   const value = result as Record<string, unknown>;

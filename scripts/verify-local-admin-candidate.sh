@@ -19,7 +19,7 @@ web_client_root="$repo_root/web-client"
 evidence_dir=${KESSOKU_LOCAL_EVIDENCE_DIR:-}
 admin_import_commit=2a9d037fc271cf96b39fd4add4b97c4ff4477f12
 admin_seed_commit=3998c2a9213fcd047252776d0f0db33e6717026c
-go_image=golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36
+go_image=golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
 node_image=node:24.15.0-bookworm@sha256:f22d6a1f082c02f292e86929b5b0442ac2e5eaf438a5dea9b1566601c3e05940
 debian_test_image=debian:bookworm-slim@sha256:abd67ffcfa541b485a3dff59865ab629aa048a6c613e639d36e7456b0b229241
 
@@ -256,7 +256,7 @@ install -m 0644 "$web_client_source/web-client.cdx.json" \
   printf 'source_commit=%s\n' "$source_sha"
   printf 'release_tag=%s\n' 'UNPUBLISHED'
   printf 'artifact_label=%s\n' "$local_artifact_label"
-  printf 'go_version=%s\n' '1.26.6'
+  printf 'go_version=%s\n' '1.26.12'
   printf 'admin_web_path=%s\n' 'admin-web'
   printf 'admin_web_source_commit=%s\n' "$source_sha"
   printf 'admin_web_import_commit=%s\n' "$admin_import_commit"

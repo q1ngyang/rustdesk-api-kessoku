@@ -1,6 +1,7 @@
 package admin
 
 type AuditQuery struct {
+	Search      string `form:"search" binding:"max=128"`
 	PeerId      string `form:"peer_id"`
 	FromPeer    string `form:"from_peer"`
 	CreatedFrom string `form:"created_from"`

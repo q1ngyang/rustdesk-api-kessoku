@@ -28,7 +28,8 @@ type Login struct {
 // @Failure 500 {object} response.Response
 // @Router /admin/login [post]
 func (ct *Login) Login(c *gin.Context) {
-	if global.Config.App.DisablePwdLogin {
+	policy := service.CurrentPolicy(&global.Config)
+	if !policy.Password {
 		response.Fail(c, 101, response.TranslateMsg(c, "PwdLoginDisabled"))
 		return
 	}
@@ -36,7 +37,7 @@ func (ct *Login) Login(c *gin.Context) {
 	// 检查登录限制
 	loginLimiter := global.LoginLimiter
 	clientIp := c.ClientIP()
-	banned, needCaptcha := loginLimiter.CheckSecurityStatus(clientIp)
+	banned, _ := loginLimiter.CheckSecurityStatus(clientIp)
 	if banned {
 		response.Fail(c, 101, response.TranslateMsg(c, "LoginBanned"))
 		return
@@ -62,8 +63,9 @@ func (ct *Login) Login(c *gin.Context) {
 	secondFactor := f.Challenge != "" || f.TfaCode != ""
 	// A valid one-time challenge already proves completion of the password and
 	// CAPTCHA stage. It remains bound to this admin client and platform.
-	if needCaptcha && !secondFactor {
-		if f.CaptchaId == "" || f.Captcha == "" || !loginLimiter.VerifyCaptcha(f.CaptchaId, f.Captcha) {
+	if policy.WebCaptcha && !secondFactor {
+		if !loginLimiter.ConsumeCaptcha(f.CaptchaId, f.Captcha) {
+			loginLimiter.RecordFailedAttempt(clientIp)
 			response.Fail(c, 101, response.TranslateMsg(c, "CaptchaError"))
 			return
 		}
@@ -81,7 +83,7 @@ func (ct *Login) Login(c *gin.Context) {
 	if err != nil || u == nil || u.Id == 0 {
 		global.Logger.Warn(fmt.Sprintf("Login Fail: %s %s %s", "UsernameOrPasswordError", c.RemoteIP(), clientIp))
 		loginLimiter.RecordFailedAttempt(clientIp)
-		if _, needCaptcha = loginLimiter.CheckSecurityStatus(clientIp); needCaptcha {
+		if policy.WebCaptcha {
 			response.Fail(c, 110, response.TranslateMsg(c, "UsernameOrPasswordError"))
 		} else {
 			response.Fail(c, 101, response.TranslateMsg(c, "UsernameOrPasswordError"))
@@ -90,7 +92,7 @@ func (ct *Login) Login(c *gin.Context) {
 	}
 
 	if !service.AllService.UserService.CheckUserEnable(u) {
-		if needCaptcha {
+		if policy.WebCaptcha {
 			response.Fail(c, 110, response.TranslateMsg(c, "UserDisabled"))
 			return
 		}
@@ -126,25 +128,27 @@ func (ct *Login) Login(c *gin.Context) {
 	responseLoginSuccess(c, u, ut.Token)
 }
 func (ct *Login) Captcha(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
+	policy := service.CurrentPolicy(&global.Config)
 	loginLimiter := global.LoginLimiter
 	clientIp := c.ClientIP()
-	banned, needCaptcha := loginLimiter.CheckSecurityStatus(clientIp)
+	banned, _ := loginLimiter.CheckSecurityStatus(clientIp)
 	if banned {
 		response.Fail(c, 101, response.TranslateMsg(c, "LoginBanned"))
 		return
 	}
-	if !needCaptcha {
+	if !policy.WebCaptcha || !policy.Password {
 		response.Fail(c, 101, response.TranslateMsg(c, "NoCaptchaRequired"))
 		return
 	}
 	err, captcha := loginLimiter.RequireCaptcha()
 	if err != nil {
-		response.Fail(c, 101, response.TranslateMsg(c, "CaptchaError")+err.Error())
+		response.Fail(c, 101, response.TranslateMsg(c, "CaptchaError"))
 		return
 	}
 	err, b64 := loginLimiter.DrawCaptcha(captcha.Content)
 	if err != nil {
-		response.Fail(c, 101, response.TranslateMsg(c, "CaptchaError")+err.Error())
+		response.Fail(c, 101, response.TranslateMsg(c, "CaptchaError"))
 		return
 	}
 	response.Success(c, gin.H{
@@ -187,20 +191,23 @@ func (ct *Login) Logout(c *gin.Context) {
 // @Failure 500 {object} response.ErrorResponse
 // @Router /admin/login-options [post]
 func (ct *Login) LoginOptions(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
+	policy := service.CurrentPolicy(&global.Config)
 	loginLimiter := global.LoginLimiter
 	clientIp := c.ClientIP()
-	banned, needCaptcha := loginLimiter.CheckSecurityStatus(clientIp)
+	banned, _ := loginLimiter.CheckSecurityStatus(clientIp)
 	if banned {
 		response.Fail(c, 101, response.TranslateMsg(c, "LoginBanned"))
 		return
 	}
 	ops := service.AllService.OauthService.GetOauthProviders()
 	response.Success(c, gin.H{
-		"ops":          ops,
-		"register":     global.Config.App.Register,
-		"need_captcha": needCaptcha,
-		"disable_pwd":  global.Config.App.DisablePwdLogin,
-		"auto_oidc":    global.Config.App.DisablePwdLogin && len(ops) == 1,
+		"ops":              ops,
+		"register":         policy.Register,
+		"need_captcha":     policy.WebCaptcha && policy.Password,
+		"register_captcha": policy.WebCaptcha && policy.Register,
+		"disable_pwd":      !policy.Password,
+		"auto_oidc":        !policy.Password && len(ops) == 1,
 	})
 }
 

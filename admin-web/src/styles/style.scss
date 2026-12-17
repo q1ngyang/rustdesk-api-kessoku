@@ -96,7 +96,8 @@ a { color: var(--primary); }
 .el-card { overflow: visible; border: 1px solid var(--border-subtle); border-radius: 18px; background: var(--surface-1); box-shadow: var(--shadow-sm) !important; }
 .el-card:hover { box-shadow: var(--shadow-md) !important; }.el-card__body { padding: 20px; }
 .el-button { min-height: 36px; border-radius: 10px; font-weight: 650; transition: transform var(--motion-fast), color var(--motion-fast), background var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast); }
-.el-button:hover { transform: translateY(-1px); }.el-button:active { transform: translateY(0); }.el-button--primary { box-shadow: 0 7px 16px rgba(94, 115, 238, .2); }
+.el-button--primary:not(.is-link):not(.is-text):not(.is-plain) { box-shadow: 0 2px 5px rgba(43, 79, 194, .13); }
+.el-button.is-text,.el-button.is-link {box-shadow:none;min-width:0}
 .el-button--danger { --el-button-bg-color: var(--danger); --el-button-border-color: var(--danger); }.el-button--success { --el-button-bg-color: var(--success); --el-button-border-color: var(--success); }
 .el-input__wrapper,.el-select__wrapper,.el-textarea__inner,.el-date-editor.el-input__wrapper { min-height: 38px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border-strong) inset; transition: box-shadow var(--motion-fast), background var(--motion-fast); }
 .el-input__wrapper:hover,.el-select__wrapper:hover,.el-textarea__inner:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 45%, var(--border-strong)) inset; }

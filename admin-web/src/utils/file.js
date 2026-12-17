@@ -64,8 +64,8 @@ export function downBlob (blob, filename) {
   a.click()
   setTimeout(() => {
     window.URL.revokeObjectURL(url)
-    document.body.removeChild(a)
-  })
+    a.remove()
+  }, 30000)
 }
 
 export function sizeFormat (size) {

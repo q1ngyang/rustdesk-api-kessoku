@@ -1,0 +1,16 @@
+# Optional overlay for locally approved Linux worker updates.
+# Use with compose.yaml. Match the optional permissions with the pairing form.
+services:
+  hbbr:
+    environment:
+      STARRY_FLEET_ALLOW: drain,upgrade
+      STARRY_FLEET_UPGRADE_BACKEND: approved_worker
+      STARRY_FLEET_RELEASES: /approved
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    volumes:
+      - type: bind
+        source: ./approved
+        target: /approved
+        read_only: true
+        bind: {create_host_path: false}

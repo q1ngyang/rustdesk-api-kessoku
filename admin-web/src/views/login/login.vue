@@ -2,9 +2,8 @@
   <AuthLayout show-starry-logo>
     <section class="auth-card" aria-labelledby="login-title">
       <header class="auth-card__header">
-        <span class="auth-card__kicker">RustDesk API Kessoku</span>
-        <h2 id="login-title">{{ T('WelcomeBack') }}</h2>
-        <p>{{ disablePwd ? T('ChooseIdentityProvider') : T('SignInToContinue') }}</p>
+        <h2 id="login-title">{{ T('OpenLogin') }}</h2>
+        <p v-if="disablePwd">{{T('ChooseIdentityProvider')}}</p>
       </header>
 
       <el-form v-if="!disablePwd" label-position="top" class="auth-form" @submit.prevent="login">
@@ -14,25 +13,26 @@
           </el-input>
         </el-form-item>
         <el-form-item v-if="!form.challenge" :label="T('Password')">
-          <el-input v-model="form.password" name="password" autocomplete="current-password" type="password" show-password :placeholder="T('EnterPassword')" size="large" @keyup.enter="login">
+          <el-input v-model="form.password" name="password" autocomplete="current-password" type="password" show-password :placeholder="T('EnterPassword')" size="large">
             <template #prefix><el-icon><Lock/></el-icon></template>
           </el-input>
         </el-form-item>
 		<el-form-item v-if="form.challenge" :label="T('AuthenticatorCode')">
-		  <el-input v-model.trim="form.tfa_code" name="one-time-code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" :placeholder="T('EnterAuthenticatorCode')" size="large" @keyup.enter="login">
+		  <el-input v-model.trim="form.tfa_code" name="one-time-code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" :placeholder="T('EnterAuthenticatorCode')" size="large">
 			<template #prefix><el-icon><Key/></el-icon></template>
 		  </el-input>
 		</el-form-item>
-        <el-form-item v-if="captchaCode && !form.challenge" :label="T('Captcha')">
-          <el-input v-model.trim="form.captcha" :placeholder="T('EnterCaptcha')" size="large" @keyup.enter="login">
+        <el-form-item v-if="required && !form.challenge" :label="T('Captcha')">
+          <el-input v-model.trim="form.captcha" name="captcha" inputmode="numeric" maxlength="4" autocomplete="off" :placeholder="T('DigitPrompt')" size="large">
             <template #prefix><el-icon><Key/></el-icon></template>
             <template #append>
-              <button class="captcha-button" type="button" :aria-label="T('RefreshCaptcha')" @click="loadCaptcha"><img :src="captchaCode.b64" alt="captcha"/></button>
+              <button class="captcha-button" type="button" :aria-label="T('RefreshCaptcha')"  :disabled="refreshing || loginLoading" :title="T('RefreshCaptcha')" @click="loadCaptcha"><img v-if="captchaCode" :src="captchaCode.b64" alt=""/><span v-else>{{T('RefreshCaptcha')}}</span></button>
             </template>
           </el-input>
         </el-form-item>
-        <el-button class="auth-card__primary" type="primary" native-type="submit" size="large" :loading="loginLoading" @click="login">{{ T('Login') }}</el-button>
-        <el-button v-if="allowRegister" class="auth-card__secondary" size="large" @click="register">{{ T('CreateAccount') }}</el-button>
+        <el-button v-if="optionsFailed" text @click="loadLoginOptions">{{T('Refresh')}}</el-button>
+        <el-button :disabled="!ready || (!form.challenge && required && (!captchaCode || refreshing))" class="auth-card__primary" type="primary" native-type="submit" size="large" :loading="loginLoading">{{ T('Login') }}</el-button>
+        <el-button v-if="allowRegister" text type="primary" class="auth-card__secondary" size="large" @click="register">{{ T('CreateAccount') }}</el-button>
       </el-form>
 
       <div v-if="options.length > 0 && !disablePwd" class="auth-divider"><span>{{ T('or login in with') }}</span></div>
@@ -41,7 +41,7 @@
           <img :src="getProviderImage(option.name)" alt=""/><span>{{ T(option.name) }}</span><el-icon><ArrowRight/></el-icon>
         </el-button>
       </div>
-      <p class="auth-card__privacy"><el-icon><Lock/></el-icon>{{ T('CredentialsStayPrivate') }}</p>
+
     </section>
   </AuthLayout>
 </template>
@@ -66,10 +66,23 @@ const route = useRoute()
 const router = useRouter()
 const options = reactive([])
 const captchaCode = ref('')
+const ready = ref(false)
+const required = ref(false)
+const refreshing = ref(false)
+const optionsFailed = ref(false)
 const allowRegister = ref(false)
 const disablePwd = ref(false)
 const loginLoading = ref(false)
-const redirect = route.query?.redirect
+// The guard may redirect from a protected URL while the sign-in
+// component is already mounted. Read the current query after sign-in.
+function landingPage(){
+  const requested=route.query.redirect
+  if(typeof requested==='string' && /^\/[^/\\]/.test(requested)){
+    const resolved=router.resolve(requested)
+    if(resolved.matched.length && !['/login','/register'].includes(resolved.path))return requested
+  }
+  return userStore.role==='user'?'/':'/user/overview'
+}
 const userAgent = navigator.userAgent
 let platform = navigator.platform || 'web'
 if (platform.startsWith('Mac')) platform = 'mac'
@@ -88,7 +101,11 @@ const providerImages = { google: googleImage, github: githubImage, oidc: oidcIma
 const getProviderImage = provider => providerImages[provider.toLowerCase()] || providerImages.default
 
 const login = async () => {
-  if (loginLoading.value) return
+  if (loginLoading.value || !ready.value || refreshing.value) return
+  if (!form.challenge && required.value && (!captchaCode.value || !/^\d{4}$/.test(form.captcha))) {
+    ElMessage.warning(T('DigitPrompt'))
+    return
+  }
   if (!form.username || (!form.challenge && !form.password)) {
     ElMessage.warning(T('EnterCredentials'))
     return
@@ -106,16 +123,20 @@ const login = async () => {
 	  ElMessage.info(T('TwoFactorRequired'))
 	  return
 	}
-    ElMessage.success(T('LoginSuccess'))
-    await router.push({ path: redirect || '/', replace: true })
-  } catch (error) {
-    if (error?.code === 110) await loadCaptcha()
+    await router.replace(landingPage())
+  } catch {
+    form.challenge = form.tfa_code = ''
+    await loadLoginOptions()
   } finally {
     loginLoading.value = false
   }
 }
 const loadCaptcha = async () => {
+  if (refreshing.value) return
+  refreshing.value = true
+  captchaCode.value = form.captcha = form.captcha_id = ''
   const result = await captcha().catch(() => false)
+  refreshing.value = false
   if (!result?.data?.captcha) return
   captchaCode.value = result.data.captcha
   form.captcha_id = result.data.captcha.id
@@ -123,8 +144,15 @@ const loadCaptcha = async () => {
 const handleOIDCLogin = provider => userStore.oidc(provider, platform, browser)
 const register = () => router.push('/register')
 const loadLoginOptions = async () => {
+  ready.value = optionsFailed.value = false
   const result = await loginOptions().catch(() => false)
-  if (!result?.data) return
+  if (!result?.data) {
+    optionsFailed.value = true
+    return
+  }
+  ready.value = true
+  required.value = Boolean(result.data.need_captcha)
+  if (!required.value) captchaCode.value = form.captcha_id = form.captcha = ''
   options.splice(0, options.length, ...(result.data.ops || []).map(name => ({ name })))
   disablePwd.value = Boolean(result.data.disable_pwd)
   allowRegister.value = Boolean(result.data.register)
@@ -135,10 +163,10 @@ onMounted(async () => {
   const code = getCode()
   if (!code) return loadLoginOptions()
   const user = await userStore.query(code)
+  if (!user) return loadLoginOptions()
   if (user) {
     removeCode()
-    ElMessage.success(T('LoginSuccess'))
-    await router.push({ path: redirect || '/', replace: true })
+    await router.replace(landingPage())
   }
 })
 </script>

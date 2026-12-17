@@ -684,10 +684,22 @@ const docTemplateapi = `{
                             "type": "string"
                         }
                     },
-                    "500": {
-                        "description": "Internal Server Error",
+                    "400": {
+                        "description": "Invalid device or report",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "$ref": "#/definitions/response.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Nonce already used with a different report",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
+                        }
+                    },
+                    "503": {
+                        "description": "Audit storage unavailable",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
                         }
                     }
                 }
@@ -724,10 +736,22 @@ const docTemplateapi = `{
                             "type": "string"
                         }
                     },
-                    "500": {
-                        "description": "Internal Server Error",
+                    "400": {
+                        "description": "Invalid device or report",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "$ref": "#/definitions/response.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Nonce already used with a different report",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
+                        }
+                    },
+                    "503": {
+                        "description": "Audit storage unavailable",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
                         }
                     }
                 }
@@ -794,6 +818,12 @@ const docTemplateapi = `{
                     },
                     {
                         "type": "integer",
+                        "description": "客户端页码，兼容 page",
+                        "name": "current",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
                         "description": "每页数量",
                         "name": "pageSize",
                         "in": "query"
@@ -848,81 +878,6 @@ const docTemplateapi = `{
                         "description": "Internal Server Error",
                         "schema": {
                             "$ref": "#/definitions/response.Response"
-                        }
-                    }
-                }
-            }
-        },
-        "/internal/v1/starry/pairing/claim": {
-            "post": {
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Starry Pairing"
-                ],
-                "summary": "Claim a pre-approved SP1 enrollment",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Request UUID",
-                        "name": "X-Request-ID",
-                        "in": "header"
-                    },
-                    {
-                        "description": "Frozen SP1 claim",
-                        "name": "body",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/servercontrolregistry.ClaimRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/servercontrolregistry.ClaimResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/internalapi.StarryPairingAPIProblem"
-                        }
-                    },
-                    "409": {
-                        "description": "Conflict",
-                        "schema": {
-                            "$ref": "#/definitions/internalapi.StarryPairingAPIProblem"
-                        }
-                    },
-                    "410": {
-                        "description": "Gone",
-                        "schema": {
-                            "$ref": "#/definitions/internalapi.StarryPairingAPIProblem"
-                        }
-                    },
-                    "415": {
-                        "description": "Unsupported Media Type",
-                        "schema": {
-                            "$ref": "#/definitions/internalapi.StarryPairingAPIProblem"
-                        }
-                    },
-                    "429": {
-                        "description": "Too Many Requests",
-                        "schema": {
-                            "$ref": "#/definitions/internalapi.StarryPairingAPIProblem"
-                        }
-                    },
-                    "503": {
-                        "description": "Service Unavailable",
-                        "schema": {
-                            "$ref": "#/definitions/internalapi.StarryPairingAPIProblem"
                         }
                     }
                 }
@@ -1144,6 +1099,12 @@ const docTemplateapi = `{
                         "type": "integer",
                         "description": "页码",
                         "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "客户端页码，兼容 page",
+                        "name": "current",
                         "in": "query"
                     },
                     {
@@ -1529,6 +1490,12 @@ const docTemplateapi = `{
                     },
                     {
                         "type": "integer",
+                        "description": "客户端页码，兼容 page",
+                        "name": "current",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
                         "description": "每页数量",
                         "name": "pageSize",
                         "in": "query"
@@ -1632,6 +1599,9 @@ const docTemplateapi = `{
                 "ip": {
                     "type": "string"
                 },
+                "nonce": {
+                    "type": "string"
+                },
                 "peer": {
                     "type": "array",
                     "items": {
@@ -1639,7 +1609,8 @@ const docTemplateapi = `{
                     }
                 },
                 "session_id": {
-                    "type": "number"
+                    "type": "integer",
+                    "format": "uint64"
                 },
                 "type": {
                     "type": "integer"
@@ -1660,6 +1631,9 @@ const docTemplateapi = `{
                 },
                 "is_file": {
                     "type": "boolean"
+                },
+                "nonce": {
+                    "type": "string"
                 },
                 "path": {
                     "type": "string"
@@ -1917,22 +1891,6 @@ const docTemplateapi = `{
                 }
             }
         },
-        "internalapi.StarryPairingAPIError": {
-            "type": "object",
-            "properties": {
-                "code": {
-                    "type": "string"
-                }
-            }
-        },
-        "internalapi.StarryPairingAPIProblem": {
-            "type": "object",
-            "properties": {
-                "error": {
-                    "$ref": "#/definitions/internalapi.StarryPairingAPIError"
-                }
-            }
-        },
         "model.AddressBookCollection": {
             "type": "object",
             "required": [
@@ -2032,65 +1990,6 @@ const docTemplateapi = `{
                 "data": {},
                 "message": {
                     "type": "string"
-                }
-            }
-        },
-        "servercontrolregistry.ClaimRequest": {
-            "type": "object",
-            "properties": {
-                "action": {
-                    "type": "string"
-                },
-                "configuration_digest": {
-                    "type": "string"
-                },
-                "csr_pem": {
-                    "type": "string"
-                },
-                "enrollment_id": {
-                    "type": "string"
-                },
-                "instance_id": {
-                    "type": "string"
-                },
-                "key_fingerprint": {
-                    "type": "string"
-                },
-                "purpose": {
-                    "type": "string"
-                },
-                "request_digest": {
-                    "type": "string"
-                },
-                "secret": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "servercontrolregistry.ClaimResponse": {
-            "type": "object",
-            "properties": {
-                "bundle": {},
-                "configuration_digest": {
-                    "type": "string"
-                },
-                "enrollment_id": {
-                    "type": "string"
-                },
-                "key_fingerprint": {
-                    "type": "string"
-                },
-                "purpose": {
-                    "type": "string"
-                },
-                "request_digest": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "integer"
                 }
             }
         }

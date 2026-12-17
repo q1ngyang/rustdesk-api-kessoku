@@ -75,7 +75,7 @@ go mod download
 if [ -n "${DOCS}" ]; then
     echo "Generating Swagger documentation with swag v1.16.6..."
     go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/apimain.go --output docs/api --instanceName api --exclude http/controller/admin
-    go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/apimain.go --output docs/admin --instanceName admin --exclude http/controller/api,http/controller/internalapi
+    go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/apimain.go --output docs/admin --instanceName admin --exclude http/controller/api
 else
     echo "Skipping Swagger documentation generation due to DOCS is empty."
 fi
@@ -87,6 +87,7 @@ KESSOKU_BUILD_TIME=$(git show -s --format=%cI HEAD)
 KESSOKU_RELEASE_VERSION=$(sed -n 's/^v//p' resources/version)
 KESSOKU_BUILD_LDFLAGS="-X github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/buildinfo.Version=${KESSOKU_RELEASE_VERSION} -X github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/buildinfo.GitCommit=${KESSOKU_SOURCE_COMMIT} -X github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/buildinfo.BuildTime=${KESSOKU_BUILD_TIME}"
 CGO_ENABLED=1 GOOS=linux GOARCH="${KESSOKU_BUILD_ARCH}" go build -trimpath -buildvcs=true -ldflags "${KESSOKU_BUILD_LDFLAGS}" -o release/kessoku-api ./cmd
+CGO_ENABLED=0 GOOS=linux GOARCH="${KESSOKU_BUILD_ARCH}" go build -trimpath -o release/combined-init ./cmd/combined-init
 release/kessoku-api version --json > release/VERSION.json
 grep -F "\"version\":\"${KESSOKU_RELEASE_VERSION}\"" release/VERSION.json >/dev/null
 grep -F "\"git_commit\":\"${KESSOKU_SOURCE_COMMIT}\"" release/VERSION.json >/dev/null

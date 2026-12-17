@@ -70,9 +70,24 @@ func (us *GroupService) DeviceGroupList(page, pageSize uint, where func(tx *gorm
 		where(tx)
 	}
 	tx.Count(&res.Total)
-	tx.Scopes(Paginate(page, pageSize))
-	tx.Find(&res.DeviceGroups)
+	tx.Order("id ASC").Scopes(Paginate(page, pageSize)).Find(&res.DeviceGroups)
 	return
+}
+
+// DeviceGroupsForPeers resolves names from the selected peer page, including high group IDs.
+func (us *GroupService) DeviceGroupsForPeers(peers []*model.Peer) ([]model.DeviceGroup, error) {
+	ids := make([]uint, 0, len(peers))
+	for _, peer := range peers {
+		if peer.GroupId != 0 {
+			ids = append(ids, peer.GroupId)
+		}
+	}
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	var groups []model.DeviceGroup
+	err := DB.Select("id", "name").Where("id IN ?", ids).Find(&groups).Error
+	return groups, err
 }
 
 func (us *GroupService) DeviceGroupCreate(u *model.DeviceGroup) error {

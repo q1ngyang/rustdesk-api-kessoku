@@ -6,6 +6,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	mysqlDriver "github.com/go-sql-driver/mysql"
@@ -46,6 +47,9 @@ func TestDatabaseDSNBuildersPreserveCredentialsAndTLS(t *testing.T) {
 	}
 	password, _ := parsedPostgres.User.Password()
 	query := parsedPostgres.Query()
+	if !strings.Contains(parsedPostgres.RawQuery, "timezone=Asia/Singapore") || query.Get("timezone") != "Asia/Singapore" {
+		t.Fatal("timezone must be readable by both GORM and pgx")
+	}
 	if parsedPostgres.User.Username() != global.Config.Postgresql.User || password != global.Config.Postgresql.Password || parsedPostgres.Host != "postgres.example.test:5432" || query.Get("sslmode") != "verify-full" || query.Get("sslrootcert") != global.Config.Postgresql.Sslrootcert {
 		t.Fatalf("PostgreSQL DSN lost values or TLS: %s", parsedPostgres.Redacted())
 	}

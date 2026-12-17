@@ -131,10 +131,10 @@ describe("connection audit lifecycle", () => {
     const fetchMock = vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(new Response(JSON.stringify({ audit_id: 42, session_id: "a".repeat(43), peer_hostname: "design-workstation" }), { status: 200, headers: { "Content-Type": "application/json" } }))
       .mockResolvedValueOnce(new Response(null, { status: 204 }));
-    const audit = await startConnectionAudit(profile, "connection-token", "990100001");
+    const audit = await startConnectionAudit(profile, "connection-token", "990100001", {controller_id:"123456789",wire_session:"18446744073709551615"});
     expect(audit).toEqual({ auditId: 42, sessionId: "a".repeat(43), peerHostname: "design-workstation" });
     const start = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
-    expect(start).toMatchObject({ peer_id: "990100001" });
+    expect(start).toMatchObject({ peer_id: "990100001",controller_id:"123456789",wire_session:"18446744073709551615" });
     expect(start.device_id).toMatch(/browser/i);
     expect(start.uuid).toMatch(/^[0-9a-f-]{36}$/i);
     await expect(finishConnectionAudit(profile, "connection-token", audit)).resolves.toBeUndefined();

@@ -7,6 +7,7 @@ import (
 	"encoding/base32"
 	"encoding/binary"
 	"fmt"
+	"os"
 	"path/filepath"
 	"testing"
 	"time"
@@ -82,4 +83,37 @@ func testTOTP(secret []byte, at time.Time) string {
 	offset := sum[len(sum)-1] & 0x0f
 	value := (binary.BigEndian.Uint32(sum[offset:offset+4]) & 0x7fffffff) % 1000000
 	return fmt.Sprintf("%06d", value)
+}
+
+func TestTwoFactorRecoveryNeedsOriginalKey(t *testing.T) {
+	previous := DB
+	t.Cleanup(func() { DB = previous })
+	db, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "retained.db")), &gorm.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	DB = db
+	if err := db.AutoMigrate(&model.UserTwoFactor{}); err != nil {
+		t.Fatal(err)
+	}
+	for _, state := range []model.UserTwoFactor{
+		{UserID: 1, PendingSecretCiphertext: "pending"},
+		{UserID: 2, SecretCiphertext: "retained"},
+		{UserID: 3, Enabled: true},
+	} {
+		if err := db.Create(&state).Error; err != nil {
+			t.Fatal(err)
+		}
+		keyFile := filepath.Join(t.TempDir(), "restored", "totp.key")
+		s := NewTwoFactorService(config.TwoFactor{Enabled: true, KeyFile: keyFile})
+		if s.Init() == nil || s.Available() {
+			t.Fatal("retained state accepted a replacement key")
+		}
+		if _, err := os.Stat(filepath.Dir(keyFile)); !os.IsNotExist(err) {
+			t.Fatalf("unexpected recovery directory: %v", err)
+		}
+		if err := db.Delete(&state).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
 }

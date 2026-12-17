@@ -78,7 +78,6 @@ func TestCaptchaFlow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("生成验证码失败: %v", err)
 	}
-	fmt.Printf("验证码内容: %#v\n", capc)
 
 	// 验证成功
 	if !limiter.VerifyCaptcha(capc.Id, capc.Answer) {
@@ -113,7 +112,6 @@ func TestCaptchaMustFlow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("生成验证码失败: %v", err)
 	}
-	fmt.Printf("验证码内容: %#v\n", capc)
 
 	// 验证成功
 	if !limiter.VerifyCaptcha(capc.Id, capc.Answer) {
@@ -269,14 +267,18 @@ func TestB64CaptchaFlow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("生成验证码失败: %v", err)
 	}
-	fmt.Printf("验证码内容: %#v\n", capc)
+	if len(capc.Content) != 4 || capc.Content != capc.Answer {
+		t.Error("expected a copyable 4-digit challenge")
+	}
 
 	//draw
 	err, b64 := limiter.DrawCaptcha(capc.Content)
 	if err != nil {
 		t.Fatalf("绘制验证码失败: %v", err)
 	}
-	fmt.Printf("验证码内容: %#v\n", b64)
+	if len(b64) < 100 {
+		t.Error("empty challenge image")
+	}
 
 	// 验证成功
 	if !limiter.VerifyCaptcha(capc.Id, capc.Answer) {
@@ -286,5 +288,23 @@ func TestB64CaptchaFlow(t *testing.T) {
 	// 验证后状态
 	if banned, need := limiter.CheckSecurityStatus(ip); banned || need {
 		t.Error("验证成功后应该重置状态")
+	}
+}
+
+func TestRegistrationChallengesAreSingleAttempt(t *testing.T) {
+	limiter := NewLoginLimiter(SecurityPolicy{})
+	limiter.RegisterProvider(B64StringCaptchaProvider{})
+	for _, correct := range []bool{true, false} {
+		err, c := limiter.RequireCaptcha()
+		if err != nil {
+			t.Fatal(err)
+		}
+		answer := c.Answer
+		if !correct {
+			answer += "extra"
+		}
+		if limiter.ConsumeCaptcha(c.Id, answer) != correct || limiter.ConsumeCaptcha(c.Id, c.Answer) {
+			t.Fatal("challenge not consumed exactly once")
+		}
 	}
 }

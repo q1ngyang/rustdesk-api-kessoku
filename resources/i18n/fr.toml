@@ -1,17 +1,12 @@
-[Test]
-description = "test"
-one = "test1 "
-other = "Test2 {{.P0}}"
-
 [ParamsError]
 description = "Params validation failed."
-one = "La validation des paramètres a échoué."
-other = "La validation des paramètres a échoué."
+one = "Vérifiez les informations saisies."
+other = "Vérifiez les informations saisies."
 
 [OperationFailed]
 description = "OperationFailed."
-one = "l'opération a échoué."
-other = "l'opération a échoué."
+one = "L’opération a échoué. Réessayez."
+other = "L’opération a échoué. Réessayez."
 
 [OperationSuccess]
 description = "OperationSuccess."
@@ -45,8 +40,8 @@ other = "Nom d'utilisateur ou de mot de passe incorrect."
 
 [SystemError]
 description = "System error."
-one = "Erreur system."
-other = "Erreur system."
+one = "Service indisponible. Réessayez plus tard."
+other = "Service indisponible. Réessayez plus tard."
 
 [ConfigNotFound]
 description = "Config not found."
@@ -167,3 +162,23 @@ other = "Banni."
 description = "Register success wait admin confirm."
 one = "Inscription réussie, veuillez attendre la confirmation de l'administrateur."
 other = "Inscription réussie, veuillez attendre la confirmation de l'administrateur."
+
+[LoginBanned]
+one = "Trop de tentatives de connexion. Réessayez plus tard."
+other = "Trop de tentatives de connexion. Réessayez plus tard."
+
+[LoginFailed]
+one = "Connexion impossible. Réessayez."
+other = "Connexion impossible. Réessayez."
+
+[UserDisabled]
+one = "Ce compte est désactivé. Contactez votre administrateur."
+other = "Ce compte est désactivé. Contactez votre administrateur."
+
+[NoCaptchaRequired]
+one = "Aucun code de vérification requis pour cette connexion."
+other = "Aucun code de vérification requis pour cette connexion."
+
+[UserNotFound]
+one = "Utilisateur introuvable."
+other = "Utilisateur introuvable."

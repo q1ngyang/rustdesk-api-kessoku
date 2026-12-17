@@ -1,165 +1,399 @@
 {
-  "Login": {
-    "One": "登录"
+  "APIOriginLabel": {
+    "One": "确认 Kessoku 地址"
   },
-  "Logout": {
-    "One": "退出登录"
+  "APIServer": {
+    "One": "API 服务器"
   },
-  "Register": {
-    "One": "注册"
+  "ASNDatabaseURL": {
+    "One": "GeoLite2 ASN MMDB 地址"
   },
-  "Confirm": {
-    "One": "确认"
+  "ASNHelp": {
+    "One": "请填写 1 到 4294967295 的 ASN，可带 AS 前缀。"
   },
-  "Username": {
-    "One": "用户名"
+  "About": {
+    "One": "关于"
   },
-  "Password": {
-    "One": "密码"
+  "AboutDescription": {
+    "One": "Kessoku 管理用户、设备、地址簿、审计记录和站点外观。Starry 负责连接服务、中继选路和 WebSocket 接入。"
   },
-  "LoginSuccess": {
-    "One": "登录成功"
+  "AboutService": {
+    "One": "关于服务"
   },
-  "ForgotPassword": {
-    "One": "忘记密码"
+  "AccessAbsent": {
+    "One": "此中心未登记该设备"
   },
-  "ResetPassword": {
-    "One": "重置密码"
+  "AccessAllow": {
+    "One": "恢复接入"
   },
-  "ChangePassword": {
-    "One": "修改密码"
+  "AccessAllowed": {
+    "One": "已允许接入"
   },
-  "Userinfo": {
-    "One": "用户信息"
+  "AccessBlock": {
+    "One": "禁止接入"
   },
-  "ParamRequired": {
-    "One": "{param} 是必须的"
+  "AccessBlocked": {
+    "One": "已禁止接入"
   },
-  "HasBind": {
-    "One": "已绑定"
+  "AccessBoundary": {
+    "One": "兼容官方客户端时，禁止接入会阻止注册和被控。设备仍可能主动发起远控或文件传输，已有会话也可能继续。"
   },
-  "NoBind": {
-    "One": "未绑定"
+  "AccessDisabled": {
+    "One": "中心已停用"
   },
-  "UnBind": {
-    "One": "解绑"
+  "AccessEnable": {
+    "One": "请检查中心连接，并在支持此功能的 Starry Agent 中开启 peer_access_enabled。"
   },
-  "ToBind": {
-    "One": "绑定"
+  "AccessFound": {
+    "One": "中心已核验"
   },
-  "Confirm?": {
-    "One": "确定{param}?"
+  "AccessGuest": {
+    "One": "未登录账号"
   },
-  "Cancel": {
-    "One": "取消"
+  "AccessIncomplete": {
+    "One": "尚未完成，请检查各中心状态后重试。"
   },
-  "Platform": {
-    "One": "平台"
+  "AccessInspect": {
+    "One": "查看接入状态"
   },
-  "Status": {
-    "One": "状态"
+  "AccessManual": {
+    "One": "待设备上报"
+  },
+  "AccessNoRead": {
+    "One": "不支持状态查询"
+  },
+  "AccessPaths": {
+    "One": "连接方式"
+  },
+  "AccessPending": {
+    "One": "等待确认"
+  },
+  "AccessReadHelp": {
+    "One": "请检查 Starry 中心与 Agent 是否支持接入状态查询，并开启设备接入管理。"
+  },
+  "AccessReady": {
+    "One": "可接听"
+  },
+  "AccessReadyHint": {
+    "One": "这是中心当前的信令状态。恢复接入后，等设备重新注册再连接。"
+  },
+  "AccessRestored": {
+    "One": "已允许接入。请等待客户端重新注册后再连接。"
+  },
+  "AccessRetry": {
+    "One": "重试接入设置"
+  },
+  "AccessScope": {
+    "One": "管理范围"
+  },
+  "AccessSigned": {
+    "One": "已登录账号"
+  },
+  "AccessStrict": {
+    "One": "此中心要求核验来源，原版客户端可能无法发起连接。"
+  },
+  "AccessTimeout": {
+    "One": "中心未确认"
+  },
+  "AccessUnsupported": {
+    "One": "未启用设备接入管理"
+  },
+  "AccessWaiting": {
+    "One": "等待设备重新注册"
+  },
+  "Account": {
+    "One": "账号"
+  },
+  "AccountAndSecurity": {
+    "One": "账号与安全"
+  },
+  "AccountGrant": {
+    "One": "网页连接授权"
+  },
+  "AccountLink": {
+    "One": "关联外部账号"
+  },
+  "AccountProtected": {
+    "One": "当前会话由已配置的服务保护"
+  },
+  "Action": {
+    "One": "操作"
   },
   "Actions": {
     "One": "操作"
   },
-  "Filter": {
-    "One": "筛选"
+  "Active": {
+    "One": "有效"
+  },
+  "ActiveCount": {
+    "One": "未过期且未撤销的会话"
+  },
+  "Actor": {
+    "One": "操作者"
+  },
+  "AdaptiveRole": {
+    "One": "探测安排"
+  },
+  "AdaptiveSimulationFlow": {
+    "One": "先测试首选节点 {primary}。如果质量不佳，再测试其他候选节点（{expansion}）。"
   },
   "Add": {
     "One": "添加"
   },
-  "Hostname": {
-    "One": "主机名"
+  "AddBook": {
+    "One": "新建地址簿"
+  },
+  "AddException": {
+    "One": "排除特定连接并改道"
+  },
+  "AddItem": {
+    "One": "添加{item}"
+  },
+  "AddRelayHere": {
+    "One": "添加或配对新服务器，请前往中继节点"
+  },
+  "AddRule": {
+    "One": "添加规则"
+  },
+  "AddToAddressBook": {
+    "One": "添加到地址簿"
+  },
+  "AddToConfig": {
+    "One": "添加到中心配置草稿"
+  },
+  "AddressBook": {
+    "One": "地址簿"
+  },
+  "AddressBookCollection": {
+    "One": "地址簿集"
+  },
+  "AddressBookManage": {
+    "One": "地址簿管理"
+  },
+  "AddressBookName": {
+    "One": "地址簿名称"
+  },
+  "AddressBookNameManage": {
+    "One": "地址簿名称"
+  },
+  "AddressBooks": {
+    "One": "地址簿"
+  },
+  "AdminAccessScope": {
+    "One": "管理范围"
+  },
+  "AdminAccessScopeDescription": {
+    "One": "为管理员分配可管理的用户、用户组、公共地址簿和 ID 设备。"
+  },
+  "AdminBrand": {
+    "One": "后台面板"
+  },
+  "AdminGroupDN": {
+    "One": "管理员组 DN"
+  },
+  "AdminIcon": {
+    "One": "统一图标"
+  },
+  "AdminLogo": {
+    "One": "统一 Logo"
+  },
+  "AdminOverviewDescription": {
+    "One": "查看团队成员和设备，处理常用管理任务。"
+  },
+  "AdminScopeHint": {
+    "One": "只显示管理范围内的用户和设备。"
+  },
+  "Administrator": {
+    "One": "管理员"
+  },
+  "AdmissionUnavailable": {
+    "One": "中心未确认中继可接入，批次已停止。请检查中心 Agent 版本、读取权限和中继连通性。"
+  },
+  "Advanced": {
+    "One": "高级"
+  },
+  "AlertWebhook": {
+    "One": "告警通知 · Webhook"
   },
   "Alias": {
     "One": "别名"
   },
-  "Hash": {
-    "One": "哈希"
+  "AllDevicesDescription": {
+    "One": "查看全部受管用户的设备"
   },
-  "Tags": {
-    "One": "标签"
+  "AllItems": {
+    "One": "查看全部"
   },
-  "Edit": {
-    "One": "编辑"
+  "AllUsersDescription": {
+    "One": "管理账户、访问权限与状态"
   },
-  "Delete": {
-    "One": "删除"
+  "AllocationSimulation": {
+    "One": "按两端 IP 预览选路"
   },
-  "Create": {
-    "One": "创建"
+  "AllowGroupDN": {
+    "One": "允许登录的组 DN"
   },
-  "Update": {
-    "One": "更新"
+  "AllowPopups": {
+    "One": "请允许本站打开新窗口后重试。"
   },
-  "LoginName": {
-    "One": "登录名"
+  "AllowScope": {
+    "One": "恢复后，客户端会自动向中心重新注册。若仍显示离线，请稍后重试，或重启对方的 RustDesk 服务。"
   },
-  "Submit": {
-    "One": "提交"
+  "AlreadyHaveAccount": {
+    "One": "已有账户？"
   },
-  "OperationSuccess": {
-    "One": "操作成功"
+  "AlwaysCaptcha": {
+    "One": "每次登录"
   },
-  "Owner": {
-    "One": "所有者"
+  "Announcement": {
+    "One": "公告"
   },
-  "Name": {
-    "One": "名称"
+  "AnnouncementContent": {
+    "One": "公告内容（Markdown）"
   },
-  "Color": {
-    "One": "颜色"
+  "AnnouncementHelp": {
+    "One": "分别设置个人概览和团队管理概览的公告。"
   },
-  "CreatedAt": {
-    "One": "创建时间"
+  "AnnouncementSettings": {
+    "One": "公告设置"
   },
-  "UpdatedAt": {
-    "One": "更新时间"
+  "AnnouncementSettingsDescription": {
+    "One": "发布在所有用户概览页重点展示的管理员公告。"
   },
-  "Memory": {
-    "One": "内存"
+  "AppID": {
+    "One": "客户端 ID"
   },
-  "Os": {
-    "One": "操作系统"
+  "AppSecret": {
+    "One": "客户端密钥"
   },
-  "Uuid": {
-    "One": "UUID"
+  "ApplyConfigAction": {
+    "One": "应用配置"
   },
-  "Version": {
-    "One": "版本"
+  "ApplyCrop": {
+    "One": "应用裁剪"
   },
-  "Type": {
-    "One": "类型"
+  "ApplyExactPlan": {
+    "One": "应用已核对的变更"
   },
-  "Group": {
-    "One": "组"
+  "ApplyLinks": {
+    "One": "应用并重载"
   },
-  "CommonGroup": {
-    "One": "普通组"
+  "ApprovedManifest": {
+    "One": "清单用完整版本号对应文件的 SHA-256，请填入核对过的 64 位小写十六进制值。容器从 /approved 只读加载。"
   },
-  "CommonGroupNote": {
-    "One": "只有管理员才能查看群组成员及其设备"
+  "AreaNameAF": {
+    "One": "非洲"
   },
-  "SharedGroup": {
-    "One": "共享组"
+  "AreaNameAN": {
+    "One": "南极洲"
   },
-  "SharedGroupNote": {
-    "One": "所有用户都可以查看群组成员及其设备"
+  "AreaNameAS": {
+    "One": "亚洲"
   },
-  "Nickname": {
-    "One": "昵称"
+  "AreaNameEU": {
+    "One": "欧洲"
   },
-  "UserTags": {
-    "One": "用户标签"
+  "AreaNameNA": {
+    "One": "北美洲"
   },
-  "UserAddressBook": {
-    "One": "用户地址簿"
+  "AreaNameOC": {
+    "One": "大洋洲"
   },
-  "IsAdmin": {
-    "One": "是否管理员"
+  "AreaNameSA": {
+    "One": "南美洲"
   },
-  "PleaseInputNewPassword": {
-    "One": "请输入新密码"
+  "AttemptWindow": {
+    "One": "统计失败次数的时间范围"
+  },
+  "Audit": {
+    "One": "审计"
+  },
+  "AuditConnLog": {
+    "One": "连接日志"
+  },
+  "AuditFileLog": {
+    "One": "文件日志"
+  },
+  "AuditLocalAddress": {
+    "One": "仅上报了本机地址"
+  },
+  "AuditReportedName": {
+    "One": "客户端名称"
+  },
+  "AuditRequested": {
+    "One": "已提交请求"
+  },
+  "AuditScope": {
+    "One": "按操作对象查看管理请求和节点回执。进程输出请查看"
+  },
+  "AuthIntroduction": {
+    "One": "随时继续工作。"
+  },
+  "AuthMetricAllowed": {
+    "One": "验证通过"
+  },
+  "AuthMetricAllowedHelp": {
+    "One": "令牌通过验证的连接数。仅因审计模式而放行的连接单独统计。"
+  },
+  "AuthMetricAttempts": {
+    "One": "验证总次数"
+  },
+  "AuthMetricAttemptsHelp": {
+    "One": "Starry 启动或计数重置后检查的连接总数，包括放行、拦截和仅记录的连接。"
+  },
+  "AuthMetricAuditWouldDeny": {
+    "One": "仅审计放行"
+  },
+  "AuthMetricAuditWouldDenyHelp": {
+    "One": "这些连接在审计模式下已放行。切换到强制验证后会被拦截。"
+  },
+  "AuthMetricCacheHits": {
+    "One": "复用验证结果"
+  },
+  "AuthMetricCacheHitsHelp": {
+    "One": "Starry 直接使用本地保存的验证结果，无需再次请求 Kessoku 的次数。"
+  },
+  "AuthMetricDenied": {
+    "One": "已拦截"
+  },
+  "AuthMetricDeniedHelp": {
+    "One": "启用强制验证后，因令牌缺失、无效或权限不足而拦截的连接数。"
+  },
+  "AuthMetricIntrospectionFailures": {
+    "One": "在线核验失败"
+  },
+  "AuthMetricIntrospectionFailuresHelp": {
+    "One": "请求超时、连接验证失败或响应异常的次数。如果持续增加，请检查网络和证书。"
+  },
+  "AuthMetricIntrospectionRequests": {
+    "One": "在线核验请求"
+  },
+  "AuthMetricIntrospectionRequestsHelp": {
+    "One": "Starry 向 Kessoku 查询令牌和会话状态的次数。"
+  },
+  "AuthTotals": {
+    "One": "计数来自当前 hbbs 进程，重启后重新统计。认证关闭时，放行次数也可能增加。"
+  },
+  "AuthenticationMetricHelp": {
+    "One": "Starry 上报的“{name}”累计次数。"
+  },
+  "AuthenticationMetrics": {
+    "One": "认证指标"
+  },
+  "AuthenticatorCode": {
+    "One": "身份验证器代码"
+  },
+  "AuthenticatorName": {
+    "One": "验证器中的服务名称"
+  },
+  "AuthenticatorSecret": {
+    "One": "身份验证器密钥"
+  },
+  "AuthorizationCompleted": {
+    "One": "授权已完成"
+  },
+  "AuthorizationRequest": {
+    "One": "授权请求"
   },
   "AutoRegister": {
     "One": "自动注册"
@@ -167,119 +401,926 @@
   "AutoRegisterNote": {
     "One": "如果启用，则当用户使用 OAuth 登录时，将自动注册一个帐户，而无需绑定现有帐户"
   },
-  "ThirdName": {
-    "One": "第三方名称"
+  "AutoRouteHelp": {
+    "One": "一键生成会保留已有规则，为未覆盖的国家依次安排本国、同洲、其他节点。跨国时，先匹配到的一端优先。"
   },
-  "Close": {
-    "One": "关闭"
+  "AutomaticRelay": {
+    "One": "留空（自动选择）"
   },
-  "OauthBinding": {
-    "One": "您正在授权绑定"
+  "AutomaticUpdateInterval": {
+    "One": "自动更新间隔"
   },
-  "OauthLogining": {
-    "One": "您正在授权登录"
+  "Available": {
+    "One": "可用"
   },
-  "OauthCloseNote": {
-    "One": "如不是您发起的授权，请直接关闭页面"
+  "AvailableRelayNodes": {
+    "One": "可选中继节点"
   },
-  "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "操作成功，3秒后将自动关闭页面"
+  "AvatarCrop": {
+    "One": "裁剪头像"
   },
-  "ConfirmOauth": {
-    "One": "确认授权"
+  "AvatarUpdated": {
+    "One": "头像已更新"
   },
-  "Device": {
-    "One": "设备"
+  "AvatarUploadFailed": {
+    "One": "头像上传失败，请选择符合大小限制的 PNG、JPEG 或 WebP 图片。"
   },
-  "ChangeLang": {
-    "One": "切换语言"
+  "Back": {
+    "One": "返回"
   },
-  "My": {
-    "One": "我的"
+  "BackLoginAction": {
+    "One": "返回登录"
   },
-  "Info": {
-    "One": "信息"
+  "BackToUsers": {
+    "One": "返回用户列表"
   },
-  "AddressBooks": {
-    "One": "地址簿"
+  "BackToWorkspace": {
+    "One": "返回工作区"
   },
-  "System": {
-    "One": "系统"
+  "BackupCopy": {
+    "One": "加密备份整个持久目录、.env、模板、镜像版本和各中继的 data。保留权限与属主。外部数据库同时做一致性备份。"
   },
-  "PeerManage": {
-    "One": "设备管理"
+  "BackupRestore": {
+    "One": "导入或迁移时，将同一次备份还原到空目录，恢复外库。使用同版镜像和新路径启动，核对用户、设备、密钥指纹和中继状态。"
   },
-  "AddressBookManage": {
-    "One": "地址簿管理"
+  "BackupRollback": {
+    "One": "禁止新旧实例同时写入。回退前先停新服务，保留新数据，再恢复整组旧备份并核对已撤销的节点。"
   },
-  "GroupManage": {
-    "One": "群组管理"
+  "BackupStart": {
+    "One": "仅备份时，在原目录重新启动。迁移时保持旧服务停机。"
   },
-  "UserManage": {
-    "One": "用户管理"
+  "BackupStop": {
+    "One": "在维护窗口暂停所有写入，进入 Compose 目录停服。"
   },
-  "UserAdd": {
-    "One": "用户添加"
+  "BadPeer": {
+    "One": "请检查设备 ID"
   },
-  "UserEdit": {
-    "One": "用户编辑"
+  "BanHint": {
+    "One": "按来源 IP 统计，输错图形验证码也计入。默认 10 次。"
   },
-  "TagsManage": {
-    "One": "标签管理"
+  "BanLimit": {
+    "One": "暂时限制登录前的失败次数"
   },
-  "OauthManage": {
-    "One": "OAuth管理"
+  "BaseDN": {
+    "One": "搜索起点 · Base DN"
   },
-  "LoginLog": {
-    "One": "登录日志"
+  "BaseGeneration": {
+    "One": "原配置版本"
   },
-  "LastOnlineTime": {
-    "One": "最后在线时间"
+  "BasicSignIn": {
+    "One": "登录方式"
   },
-  "JustNow": {
-    "One": "刚刚"
-  },
-  "MinutesAgo": {
-    "One": "{param} 分钟前"
-  },
-  "HoursAgo": {
-    "One": "{param} 小时前"
-  },
-  "DaysAgo": {
-    "One": "{param} 天前"
-  },
-  "MonthsAgo": {
-    "One": "{param} 月前"
-  },
-  "YearsAgo": {
-    "One": "{param} 年前"
-  },
-  "MinutesLess": {
-    "One": "{param} 分钟内"
-  },
-  "HoursLess": {
-    "One": "{param} 小时内"
-  },
-  "DaysLess": {
-    "One": "{param} 天内"
-  },
-  "Export": {
-    "One": "导出"
-  },
-  "AddToAddressBook": {
-    "One": "添加到地址簿"
+  "BatchAddToAB": {
+    "One": "批量添加到地址簿"
   },
   "BatchDelete": {
     "One": "批量删除"
   },
-  "PleaseSelectData": {
-    "One": "请选择数据"
+  "BatchEditTags": {
+    "One": "批量编辑标签"
   },
-  "PasswordType": {
-    "One": "密码类型"
+  "BatchPreflight": {
+    "One": "检查整批节点的升级包和回退版本"
   },
-  "OncePassword": {
-    "One": "一次性密码"
+  "BinaryFresh": {
+    "One": "全新安装时可用管理员身份执行以下命令，或使用下方临时启动命令。两种方式选一种。"
+  },
+  "Bind": {
+    "One": "绑定"
+  },
+  "BindDN": {
+    "One": "绑定账号 · Bind DN"
+  },
+  "BindPassword": {
+    "One": "绑定密码"
+  },
+  "BindingCompleted": {
+    "One": "账户绑定已完成"
+  },
+  "BindingRequest": {
+    "One": "账户绑定"
+  },
+  "BlockScope": {
+    "One": "兼容官方客户端时，禁止接入会阻止注册和被控。设备仍可能主动发起远控或文件传输，已有会话也可能继续。"
+  },
+  "BlockWindow": {
+    "One": "限制登录时长"
+  },
+  "BodyCopy": {
+    "One": "介绍文案"
+  },
+  "BookHint": {
+    "One": "旧版客户端通过 /ab/personal 获取个人地址簿。关闭后不再返回地址簿编号，已有设备和联系人仍会保留。"
+  },
+  "BothClientIPsRequired": {
+    "One": "必须填写两个客户端 IP 地址"
+  },
+  "Branding": {
+    "One": "品牌个性化"
+  },
+  "BrandingDescription": {
+    "One": "在一个页面集中管理登录页、后台面板和 WebClient 的部署品牌。"
+  },
+  "BriefView": {
+    "One": "简要视图"
+  },
+  "BrowserSetup": {
+    "One": "网页接入地址"
+  },
+  "Cancel": {
+    "One": "取消"
+  },
+  "Candidate": {
+    "One": "候选节点"
+  },
+  "CandidateDigest": {
+    "One": "候选摘要"
+  },
+  "CandidateOrder": {
+    "One": "尝试顺序"
+  },
+  "CannotOpenSchemaForm": {
+    "One": "无法读取配置，请检查 YAML。{message}"
+  },
+  "Captcha": {
+    "One": "验证码"
+  },
+  "CaptchaHint": {
+    "One": "同一 IP 达到次数后，客户端需等统计窗口结束再试。−1 仅使用临时封禁，0 会阻止客户端密码登录。"
+  },
+  "CaptchaLimit": {
+    "One": "客户端登录失败限制"
+  },
+  "CenterHelp": {
+    "One": "启用中心后可查看运行状态。开启节点管理后，中心将同步中继配置并接收节点上报。"
+  },
+  "CenterLinksHint": {
+    "One": "中心接入、节点管理与告警"
+  },
+  "CenterPurpose": {
+    "One": "这里显示所选 Starry 中心的配置文件。中心服务 hbbs 负责让两台设备建立连接，使用这个文件设置连接认证、固定中继和默认选路。"
+  },
+  "CentersImpact": {
+    "One": "关闭节点管理会停止同步，节点的租约到期后将无法继续接收新连接。"
+  },
+  "CentreCombined": {
+    "One": "如果同一 live 目录有 manifest.json，启动时会核对文件。请备份整个目录，在独立部署副本中验证并切换，保留原部署以便回退。不要直接改原文件或清单。"
+  },
+  "CentreEdit": {
+    "One": "备份现用文件。核对已校验的草稿和原文件，只替换确认过的内容，保留原属主和权限。文件可能含站点信息，请私下交接。"
+  },
+  "CentreLatency": {
+    "One": "中心探测延迟"
+  },
+  "CentreLocate": {
+    "One": "联合部署可在这里找到现用文件"
+  },
+  "CentreManual": {
+    "One": "只读时，如何手动更新中心配置？"
+  },
+  "CentreOther": {
+    "One": "独立部署请先核对启动参数和 Agent 的文件路径，确认它们指向同一份配置"
+  },
+  "CentreReload": {
+    "One": "安排维护时间，重启 hbbs，期间新连接可能短暂中断。使用 Compose 且服务名为 hbbs 时，在部署目录运行"
+  },
+  "CentreVerify": {
+    "One": "刷新页面，核对配置内容和部署检查。若启动失败，恢复备份并再次重启。"
+  },
+  "CentreWriteSteps": {
+    "One": "修改草稿后先校验，再创建变更计划。确认影响和回滚方式后才应用。重新加载会读取磁盘文件，不会保存草稿。"
+  },
+  "CertScope": {
+    "One": "这里显示本机信任的 CA 和 Kessoku 证书。联合部署的维护命令会一并检查 Agent 证书。公网 HTTPS 由反向代理续期。"
+  },
+  "Change": {
+    "One": "变更"
+  },
+  "ChangeLang": {
+    "One": "切换语言"
+  },
+  "ChangeLogLevel": {
+    "One": "更改日志级别"
+  },
+  "ChangePassword": {
+    "One": "修改密码"
+  },
+  "Check your IdP docs, without": {
+    "One": "检查IdP的文档, 不包含"
+  },
+  "CheckGeneration": {
+    "One": "生效代次或摘要未核实，请先查看操作结果。"
+  },
+  "CheckLinks": {
+    "One": "检查并预览"
+  },
+  "CheckNodeHost": {
+    "One": "请填写域名或 IP，可在末尾加端口，例如 relay.example.com:21117。"
+  },
+  "CheckNodeWSS": {
+    "One": "请按 wss://域名/ws/relay 的格式填写地址。"
+  },
+  "CheckPackageHint": {
+    "One": "请在该节点检查批准清单、目标文件和上一版本，修复后重新发起升级。"
+  },
+  "ChooseAlternative": {
+    "One": "请为例外连接选择其他节点，或调整节点顺序。"
+  },
+  "ChooseColor": {
+    "One": "请选择颜色"
+  },
+  "ChooseEndpoints": {
+    "One": "请至少填写一个匹配条件。"
+  },
+  "ChooseIdentityProvider": {
+    "One": "请选择身份提供方以继续。"
+  },
+  "City": {
+    "One": "城市"
+  },
+  "CityDatabaseURL": {
+    "One": "GeoLite2 City MMDB 地址"
+  },
+  "ClearSearchFilters": {
+    "One": "清除搜索和筛选条件"
+  },
+  "ClientAIP": {
+    "One": "客户端 A IP"
+  },
+  "ClientAPIHelp": {
+    "One": "请输入 HTTPS 地址，如 https://api.example.com"
+  },
+  "ClientBIP": {
+    "One": "客户端 B IP"
+  },
+  "ClientConfigurationIncomplete": {
+    "One": "服务接入信息尚未配置完整"
+  },
+  "ClientConfigurationStepOne": {
+    "One": "打开 RustDesk 设置，进入网络或 ID/Relay 服务器设置。"
+  },
+  "ClientConfigurationStepThree": {
+    "One": "保存设置，确认两台设备使用同一服务。通常可将中继服务器留空。"
+  },
+  "ClientConfigurationStepTwo": {
+    "One": "扫描二维码、粘贴配置字符串，或逐项填写 ID、API 与 Key。"
+  },
+  "ClientDefault": {
+    "One": "默认登录时长"
+  },
+  "ClientDesktop": {
+    "One": "客户端"
+  },
+  "ClientExportHelp": {
+    "One": "地址用于“关于服务”的客户端配置和二维码。请先确认新地址可用。已安装的客户端需重新导入。网页连接和外部登录回调地址保持不变。"
+  },
+  "ClientIDHelp": {
+    "One": "请输入地址和端口，如 id.example.com:21116"
+  },
+  "ClientImpact": {
+    "One": "应用后，新打开的网页和新导出的连接配置使用这些地址。请同步核对反向代理。"
+  },
+  "ClientLinksHint": {
+    "One": "静态中继与网页连接"
+  },
+  "ClientLoginValidity": {
+    "One": "桌面和移动客户端"
+  },
+  "ClientLoginValidityHelp": {
+    "One": "适用于桌面与移动端官方客户端。"
+  },
+  "ClientRelayHint": {
+    "One": "此节点仅为客户端提供中继，未开启网页连接。"
+  },
+  "ClientRelayOnly": {
+    "One": "仅客户端"
+  },
+  "ClientType": {
+    "One": "客户端类型"
+  },
+  "Close": {
+    "One": "关闭"
+  },
+  "CloseTime": {
+    "One": "关闭时间"
+  },
+  "Code": {
+    "One": "代码"
+  },
+  "CodeIssued": {
+    "One": "已生成配对码"
+  },
+  "Color": {
+    "One": "颜色"
+  },
+  "Columns": {
+    "One": "列"
+  },
+  "Comment": {
+    "One": "备注"
+  },
+  "Common": {
+    "One": "普通"
+  },
+  "CommonGroup": {
+    "One": "普通组"
+  },
+  "CommonGroupNote": {
+    "One": "只有管理员才能查看群组成员及其设备"
+  },
+  "CommonTasksDescription": {
+    "One": "继续处理常用任务"
+  },
+  "CompareHint": {
+    "One": "填写两端到各中继的实测往返延迟，可包含第三国节点。分数为两端之和加上差值的四分之一，仅供编排规则，留空不参与。"
+  },
+  "CompareHops": {
+    "One": "比较跨地区线路"
+  },
+  "Compatibility": {
+    "One": "客户端兼容性"
+  },
+  "ConfigDriftDetected": {
+    "One": "检测到磁盘与运行配置漂移，请先协调一致再应用变更。"
+  },
+  "ConfigReload": {
+    "One": "重启后生效"
+  },
+  "Configuration": {
+    "One": "配置"
+  },
+  "ConfigurationRootMapping": {
+    "One": "配置根节点必须是映射对象"
+  },
+  "ConfigurationString": {
+    "One": "一键配置字符串"
+  },
+  "ConfigurationStringDescription": {
+    "One": "包含 ID 服务器、API 服务器与公钥，中继保持自动选择"
+  },
+  "ConfigureLinks": {
+    "One": "查看与配置"
+  },
+  "ConfiguredAuth": {
+    "One": "配置的验证方式"
+  },
+  "ConfiguredAuthHelp": {
+    "One": "关闭时不检查令牌。审计模式记录验证失败的连接，强制模式会拦截这些连接。"
+  },
+  "Confirm": {
+    "One": "确认"
+  },
+  "Confirm?": {
+    "One": "确定{param}?"
+  },
+  "ConfirmApplyPlan": {
+    "One": "{risk}确定应用计划 {id} 中已审核的 {count} 项变更吗？"
+  },
+  "ConfirmAuditedRuntimeReload": {
+    "One": "确认审计式运行配置重载"
+  },
+  "ConfirmExactPlanApply": {
+    "One": "确认应用变更"
+  },
+  "ConfirmGuardedRollback": {
+    "One": "确认受保护回滚"
+  },
+  "ConfirmOauth": {
+    "One": "确认授权"
+  },
+  "ConfirmPassword": {
+    "One": "确认密码"
+  },
+  "ConfirmRollbackRevision": {
+    "One": "确定回滚到修订 {id}（代次 {generation}）吗？"
+  },
+  "ConfirmRuntimeReload": {
+    "One": "仅当磁盘源摘要仍为 {digest} 时重载运行配置？"
+  },
+  "ConnectionLogRetention": {
+    "One": "连接日志"
+  },
+  "ConnectionLogRetentionHelp": {
+    "One": "保留远程桌面、文件、隧道、摄像头与终端连接记录。"
+  },
+  "ConnectionManagement": {
+    "One": "团队管理"
+  },
+  "ConnectionServerInformation": {
+    "One": "ID/中继服务器"
+  },
+  "ConnectionServerInformationDescription": {
+    "One": "用于官方 RustDesk 客户端接入本服务的网络与公钥信息。"
+  },
+  "ConnectionTypeHelp": {
+    "One": "0 远程桌面；1 文件传输；2 TCP 隧道/端口转发；3 查看摄像头；4 终端。"
+  },
+  "Continent": {
+    "One": "洲"
+  },
+  "ContractAndAuthentication": {
+    "One": "协议与认证"
+  },
+  "ControlAuditRetention": {
+    "One": "服务端控制审计"
+  },
+  "ControlAuditRetentionHelp": {
+    "One": "仅清理 Starry 实例相关的服务端控制审计。"
+  },
+  "ControlMax": {
+    "One": "中心响应上限（字节）"
+  },
+  "ControlModeGuide": {
+    "One": "如何开启配置写入"
+  },
+  "ControlModeReadOnlyDescription": {
+    "One": "当前只读，可以编辑并校验临时草稿。校验通过后可下载交给服务器管理员，刷新或离开前请保存。"
+  },
+  "ControlModeReadOnlyTitle": {
+    "One": "当前 Starry Agent 处于只读控制模式"
+  },
+  "ControlModeRiskDescription": {
+    "One": "错误的路由、认证或监听配置可能使客户端掉线或管理员失联。开启前必须保留带外管理通道、已验证的回滚历史和 YAML 恢复副本。"
+  },
+  "ControlModeRiskTitle": {
+    "One": "写入模式可能中断远程接入"
+  },
+  "ControlModeStepFour": {
+    "One": "刷新中心状态。确认支持配置更改和回滚后，再创建并核对变更计划。"
+  },
+  "ControlModeStepOne": {
+    "One": "备份当前 Starry YAML、签名密钥和 TLS 材料，并先在预发布实例验证应用与回滚流程。"
+  },
+  "ControlModeStepThree": {
+    "One": "请部署管理员为 Agent 开启配置写入，并允许 Kessoku 管理中心配置。随后在“平台设置 → 部署与服务”中关闭“中心配置只读”。"
+  },
+  "ControlModeStepTwo": {
+    "One": "让 Starry Control Agent 独占受管 YAML 的读写权限，并使用 0700 的私有历史目录；HBBS 只读挂载该 YAML。"
+  },
+  "ControlOnly": {
+    "One": "中心配置只读"
+  },
+  "ControlPace": {
+    "One": "中心请求较多，请稍等一分钟再刷新。"
+  },
+  "ControlPlaneAudit": {
+    "One": "运维操作记录"
+  },
+  "ControlProtocol": {
+    "One": "控制协议"
+  },
+  "ControlSide": {
+    "One": "控制端"
+  },
+  "ControlUnavailable": {
+    "One": "暂时无法连接中心，请检查服务状态。"
+  },
+  "ControlWait": {
+    "One": "中心请求超时（毫秒）"
+  },
+  "ControlledDevice": {
+    "One": "受控端"
+  },
+  "ControlledFullPath": {
+    "One": "受控端完整路径"
+  },
+  "ControlledID": {
+    "One": "受控端 ID"
+  },
+  "ControlledToController": {
+    "One": "受控端 → 控制端"
+  },
+  "Controller": {
+    "One": "控制端"
+  },
+  "ControllerID": {
+    "One": "控制端 ID"
+  },
+  "ControllerToControlled": {
+    "One": "控制端 → 受控端"
+  },
+  "Copied": {
+    "One": "已复制"
+  },
+  "Copy": {
+    "One": "复制"
+  },
+  "CopyConfig": {
+    "One": "复制配置"
+  },
+  "CopyFailed": {
+    "One": "复制失败"
+  },
+  "CopySuccess": {
+    "One": "复制成功"
+  },
+  "Country": {
+    "One": "国家/地区"
+  },
+  "CountryDatabaseHelp": {
+    "One": "City 数据库通常已经包含国家信息；独立且更小的 Country 数据库会在 City 数据缺失或暂时不可用时作为后备，并非重复查询。"
+  },
+  "CountryDatabaseURL": {
+    "One": "GeoLite2 Country MMDB 地址"
+  },
+  "Create": {
+    "One": "创建"
+  },
+  "CreateAccount": {
+    "One": "创建账户"
+  },
+  "CreateAccountDescription": {
+    "One": "为当前 Kessoku 工作区创建账户。"
+  },
+  "CreateReviewPlan": {
+    "One": "创建审核计划"
+  },
+  "Created": {
+    "One": "创建时间"
+  },
+  "CreatedAt": {
+    "One": "创建时间"
+  },
+  "CreatedIP": {
+    "One": "创建 IP"
+  },
+  "CredentialsStayPrivate": {
+    "One": "凭据只会发送到你配置的 Kessoku 服务。"
+  },
+  "CurrentAccount": {
+    "One": "当前账号"
+  },
+  "CurrentGroupRetained": {
+    "One": "保留当前用户组"
+  },
+  "CurrentPolicy": {
+    "One": "当前策略"
+  },
+  "CurrentPolicyHelp": {
+    "One": "自适应模式优先测试首选节点，并行模式同时测试多个节点。"
+  },
+  "CurrentSessionActive": {
+    "One": "当前会话有效"
+  },
+  "CurrentStatus": {
+    "One": "当前状态"
+  },
+  "CustomCSS": {
+    "One": "自定义 CSS"
+  },
+  "CustomCSSSafety": {
+    "One": "样式仅作用于自定义内容；远程 URL、导入、固定定位及主动式 CSS 会被拒绝。"
+  },
+  "CustomHTML": {
+    "One": "自定义 HTML"
+  },
+  "CustomHTMLSafety": {
+    "One": "内容在隔离并净化的容器中渲染；脚本、表单、媒体和行内样式会被移除。"
+  },
+  "CustomNotice": {
+    "One": "自定义公告"
+  },
+  "DarkMode": {
+    "One": "深色模式"
+  },
+  "DataGuide": {
+    "One": "备份、恢复与迁移"
+  },
+  "DataHome": {
+    "One": "联合部署默认把配置和数据保存在 Compose 目录的 deployment 下。自定义位置请查看 .env 的 STARRYDESK_HOME。"
+  },
+  "DataRetention": {
+    "One": "日志与记录有效期"
+  },
+  "DataRetentionDescription": {
+    "One": "到期记录会定时分批清理，限制数据库持续增长。"
+  },
+  "DatabaseNotDownloaded": {
+    "One": "数据库尚未下载"
+  },
+  "DatabaseSource": {
+    "One": "数据库下载地址"
+  },
+  "DateRange": {
+    "One": "日期范围"
+  },
+  "DayUnit": {
+    "One": "天"
+  },
+  "Days": {
+    "One": "{param} 天"
+  },
+  "DaysAgo": {
+    "One": "{param} 天前"
+  },
+  "DaysLess": {
+    "One": "{param} 天内"
+  },
+  "DefaultAnnouncementMarkdown": {
+    "One": "### 欢迎使用 RustDesk API Kessoku\n\n在这里查看管理员发布的远程支持与维护公告。"
+  },
+  "DefaultAsset": {
+    "One": "默认素材"
+  },
+  "DefaultBackground": {
+    "One": "默认渐变背景"
+  },
+  "DefaultCustomHTML": {
+    "One": "<p><strong>集中式远程支持</strong></p>\n<p>在统一工作区内管理设备、身份与连接。</p>"
+  },
+  "DefaultSetting": {
+    "One": "使用默认值"
+  },
+  "Delete": {
+    "One": "删除"
+  },
+  "DeploymentManagedLevel": {
+    "One": "由部署配置管理级别"
+  },
+  "DeploymentOnly": {
+    "One": "由部署环境提供"
+  },
+  "DeploymentVersions": {
+    "One": "部署与节点版本"
+  },
+  "DeploymentVersionsDescription": {
+    "One": "查看中心和中继节点最近上报的版本。"
+  },
+  "DesktopTabletMobile": {
+    "One": "桌面 · 平板 · 手机"
+  },
+  "Details": {
+    "One": "详情"
+  },
+  "Device": {
+    "One": "设备"
+  },
+  "DeviceAccess": {
+    "One": "账号与接入"
+  },
+  "DeviceEntry": {
+    "One": "设备条目"
+  },
+  "DeviceGroupManage": {
+    "One": "设备组管理"
+  },
+  "Devices": {
+    "One": "设备"
+  },
+  "DiagnosticLogs": {
+    "One": "Kessoku、Starry 与 Relay 诊断日志"
+  },
+  "DigitPrompt": {
+    "One": "输入图中 4 位数字"
+  },
+  "DirectoryHelp": {
+    "One": "使用只读服务账号查询目录。更换地址或绑定账号后，请重新输入密码。"
+  },
+  "DirectoryImpact": {
+    "One": "从下次登录开始使用新的目录和权限映射。"
+  },
+  "DirectoryMap": {
+    "One": "用户属性与组映射"
+  },
+  "DirectorySync": {
+    "One": "登录时同步用户资料"
+  },
+  "DirectoryTest": {
+    "One": "试查用户名（可选）"
+  },
+  "DirectoryURL": {
+    "One": "目录地址"
+  },
+  "Disable": {
+    "One": "停用"
+  },
+  "DisableTwoFactor": {
+    "One": "停用双重验证"
+  },
+  "DiscardAndReload": {
+    "One": "放弃更改并重新加载"
+  },
+  "DiscardDraft": {
+    "One": "放弃尚未保存的更改？"
+  },
+  "DiscardSettings": {
+    "One": "放弃未保存的设置？"
+  },
+  "DisconnectHint": {
+    "One": "此设备需要重新登录，其他设备不受影响。"
+  },
+  "DownloadDraft": {
+    "One": "下载已校验的草稿"
+  },
+  "DraftDirty": {
+    "One": "未保存"
+  },
+  "DraftOnly": {
+    "One": "新规则会置顶并在草稿中启用 GEO。请核对顺序、数据库和中继，再校验并应用。"
+  },
+  "DraftPreview": {
+    "One": "试选两端所在地区"
+  },
+  "Drop file here or click to upload": {
+    "One": "将文件拖到此处或单击上传"
+  },
+  "EagerCandidate": {
+    "One": "并行测试节点"
+  },
+  "EagerSimulationFlow": {
+    "One": "客户端将同时测试 {candidates}，再根据结果选择中继。"
+  },
+  "Edit": {
+    "One": "编辑"
+  },
+  "EditPersonalInformation": {
+    "One": "编辑个人信息"
+  },
+  "EditSite": {
+    "One": "编辑站点外观"
+  },
+  "EffectiveAuth": {
+    "One": "当前验证方式"
+  },
+  "EffectiveAuthHelp": {
+    "One": "hbbs 正在使用的验证方式。重载后请与配置值核对。"
+  },
+  "EffectiveNow": {
+    "One": "当前生效"
+  },
+  "EitherSide": {
+    "One": "任一端"
+  },
+  "Eligible": {
+    "One": "符合条件"
+  },
+  "EligibleFor": {
+    "One": "可用于"
+  },
+  "Email": {
+    "One": "邮箱"
+  },
+  "EmailNotSet": {
+    "One": "尚未设置邮箱"
+  },
+  "EmptyList": {
+    "One": "暂无记录"
+  },
+  "EmptyNotice": {
+    "One": "未设置默认公告"
+  },
+  "Enable": {
+    "One": "启用"
+  },
+  "EnableTwoFactor": {
+    "One": "启用双重验证"
+  },
+  "EnabledAttr": {
+    "One": "账号状态属性"
+  },
+  "EnabledValue": {
+    "One": "启用状态值"
+  },
+  "EndDate": {
+    "One": "结束日期"
+  },
+  "EndSession": {
+    "One": "结束此会话"
+  },
+  "EnterAuthenticatorCode": {
+    "One": "请输入身份验证器中的六位代码"
+  },
+  "EnterCaptcha": {
+    "One": "请输入验证码"
+  },
+  "EnterCredentials": {
+    "One": "请输入用户名和密码"
+  },
+  "EnterEmail": {
+    "One": "请输入邮箱地址"
+  },
+  "EnterPassword": {
+    "One": "请输入密码"
+  },
+  "EnterUsername": {
+    "One": "请输入用户名"
+  },
+  "Error": {
+    "One": "错误"
+  },
+  "EstimatedProbeAttemptsSaved": {
+    "One": "预计减少的探测次数"
+  },
+  "EstimatedProbeAttemptsSavedHelp": {
+    "One": "Starry 根据分阶段探测结果估算的探测减少次数。"
+  },
+  "EventFeed": {
+    "One": "最近事件"
+  },
+  "EventRecorded": {
+    "One": "已记录"
+  },
+  "EventWarning": {
+    "One": "需关注"
+  },
+  "EventsTab": {
+    "One": "事件与告警"
+  },
+  "EveryInstance": {
+    "One": "所有实例"
+  },
+  "EverySource": {
+    "One": "全部组件"
+  },
+  "ExceptionHint": {
+    "One": "例外先匹配，再处理其余连接。请指定替代节点。"
+  },
+  "Exclude": {
+    "One": "排除"
+  },
+  "Excluded": {
+    "One": "已排除"
+  },
+  "ExclusionReason": {
+    "One": "排除原因"
+  },
+  "ExistingPermissionModel": {
+    "One": "面向企业的分层权限与资源隔离"
+  },
+  "ExpansionTriggeredRatio": {
+    "One": "追加探测率"
+  },
+  "ExpansionTriggeredRatioHelp": {
+    "One": "在已选用首选节点或继续探测的次数中，继续测试其他节点的比例。"
+  },
+  "ExpireTime": {
+    "One": "过期时间"
+  },
+  "Expired": {
+    "One": "已过期"
+  },
+  "Expires": {
+    "One": "过期时间"
+  },
+  "ExpiresLabel": {
+    "One": "有效至"
+  },
+  "ExplicitApplyPlan": {
+    "One": "变更清单"
+  },
+  "Export": {
+    "One": "导出"
+  },
+  "FactorWindow": {
+    "One": "验证请求有效期"
+  },
+  "FallbackReasons": {
+    "One": "回退原因"
+  },
+  "FamilyName": {
+    "One": "姓"
+  },
+  "File": {
+    "One": "文件"
+  },
+  "FileAuditTypeHelp": {
+    "One": "0 表示受控端向控制端发送；1 表示控制端向受控端发送。"
+  },
+  "FileCount": {
+    "One": "{count} 个文件"
+  },
+  "FileInfo": {
+    "One": "文件信息"
+  },
+  "FileLogRetention": {
+    "One": "文件日志"
+  },
+  "FileLogRetentionHelp": {
+    "One": "保留文件传输方向、端点与文件信息。"
+  },
+  "FileName": {
+    "One": "文件名"
+  },
+  "FileTransfer": {
+    "One": "文件传输"
+  },
+  "Filter": {
+    "One": "筛选"
+  },
+  "FilterLogs": {
+    "One": "筛选当前日志"
+  },
+  "FindOperation": {
+    "One": "查询操作 ID"
+  },
+  "FirstPassword": {
+    "One": "设置登录密码"
+  },
+  "FirstReading": {
+    "One": "连续采样后会在这里显示趋势。"
+  },
+  "FixValidationBeforePlanning": {
+    "One": "请先修复验证问题再制定计划"
   },
   "FixedPassword": {
     "One": "固定密码"
@@ -287,35 +1328,1508 @@
   "FixedPasswordWarning": {
     "One": "固定密码可能存在泄露风险，请谨慎使用，建议使用一次性密码"
   },
-  "ExpireTime": {
-    "One": "过期时间"
+  "FleetActivateAtLeastOnePairedNodeFirst": {
+    "One": "请先完成一台节点的配对和验证。"
   },
-  "Minutes": {
-    "One": "{param} 分钟"
+  "FleetAddARelayThenGiveHBBRThe": {
+    "One": "添加节点后，请在中继服务器上填写后台地址和配对码。"
   },
-  "Hours": {
-    "One": "{param} 小时"
+  "FleetAddRegion": {
+    "One": "添加地区"
   },
-  "Days": {
-    "One": "{param} 天"
+  "FleetAdmission": {
+    "One": "接收新会话"
   },
-  "Weeks": {
-    "One": "{param} 周"
+  "FleetAfterActivationAndIdentityPersistenceEmptyThe": {
+    "One": "节点身份持久化并激活后，清空配对码文件，保留空文件，检查重新启动后的状态。"
   },
-  "Months": {
-    "One": "{param} 月"
+  "FleetAgentIdentityAndCapabilities": {
+    "One": "管理服务身份和可用功能"
+  },
+  "FleetAllPaths": {
+    "One": "全部连接方式"
+  },
+  "FleetAllRegions": {
+    "One": "全部地区"
+  },
+  "FleetAllRegistered": {
+    "One": "全部节点"
+  },
+  "FleetAllStates": {
+    "One": "全部状态"
+  },
+  "FleetAllowClipboardAccess": {
+    "One": "无法自动复制，请手动选择并复制。"
+  },
+  "FleetAlreadyIssuedCommandsMayStillRunCheck": {
+    "One": "仅停止后续步骤。已发出的命令仍可能执行，取消后请检查节点并手工恢复。"
+  },
+  "FleetAvailability": {
+    "One": "可用率"
+  },
+  "FleetAvailabilityOnlyCoversObservedTimeLightBars": {
+    "One": "可用率仅计算有监测数据的时间。浅色柱标出缺失或估算时段。"
+  },
+  "FleetAwaitingCentre": {
+    "One": "等待中心确认"
+  },
+  "FleetAwaitingCentreAcknowledgementCheckRoutingAgainLater": {
+    "One": "中心尚未确认更改。查看同步进度"
+  },
+  "FleetBack": {
+    "One": "返回"
+  },
+  "FleetBandwidthCapacity": {
+    "One": "带宽与会话上限"
+  },
+  "FleetBillingTimeZone": {
+    "One": "计费时区"
+  },
+  "FleetBinary": {
+    "One": "直接运行二进制文件"
+  },
+  "FleetCalendarMonth": {
+    "One": "自然月"
+  },
+  "FleetCancelRemainingSteps": {
+    "One": "取消后续升级"
+  },
+  "FleetCancelled": {
+    "One": "已取消"
+  },
+  "FleetCentreConfirmed": {
+    "One": "中心已确认"
+  },
+  "FleetCheckAgentAndSampleTime": {
+    "One": "检查管理服务和上次更新时间"
+  },
+  "FleetCheckClientConfigurationAndHTTPS": {
+    "One": "检查客户端设置和 HTTPS 连接"
+  },
+  "FleetCheckHBBRAndPorts": {
+    "One": "检查中继服务和端口"
+  },
+  "FleetCheckPublicKey": {
+    "One": "公钥待核对"
+  },
+  "FleetCheckRequired": {
+    "One": "待核对"
+  },
+  "FleetCheckServiceAndHeartbeat": {
+    "One": "检查节点服务和上次联系时间"
+  },
+  "FleetCheckTelemetryEndpointAndVersion": {
+    "One": "检查监测地址和版本"
+  },
+  "FleetCheckTheRelayAddressAndAPIOrigin": {
+    "One": "请检查中继地址和后台地址"
+  },
+  "FleetCheckTheWSSProxyAndNativePort": {
+    "One": "检查网页转发设置和客户端中继端口"
+  },
+  "FleetChecking": {
+    "One": "验证中"
+  },
+  "FleetChooseANodeAndRemoveUnavailableReferences": {
+    "One": "请至少选择一台节点，并移除失效引用"
+  },
+  "FleetChooseOnlineActiveNodesWithDrainAnd": {
+    "One": "仅可选择已激活、在线、支持排空和升级且无待执行操作的节点。服务器按勾选顺序逐台排空，等待会话归零，升级并恢复。出现异常即停止。"
+  },
+  "FleetClear": {
+    "One": "清空选择"
+  },
+  "FleetClearDraft": {
+    "One": "清空当前规则草稿"
+  },
+  "FleetClosed": {
+    "One": "已暂停分配"
+  },
+  "FleetCodeExpiredOrUsedPairAgainIf": {
+    "One": "配对码已失效或已使用。先查看节点状态，再决定是否重新配对。"
+  },
+  "FleetCodeExpiredPairAgain": {
+    "One": "配对码已过期，请重新配对。"
+  },
+  "FleetCodeExpires": {
+    "One": "配对码有效至"
+  },
+  "FleetComplete": {
+    "One": "已完成"
+  },
+  "FleetCompleted": {
+    "One": "已完成"
+  },
+  "FleetConfigureWSS": {
+    "One": "设置网页连接"
+  },
+  "FleetConfirmCancellation": {
+    "One": "取消后续升级"
+  },
+  "FleetConfirmRollingUpgrade": {
+    "One": "确认逐台升级"
+  },
+  "FleetCopied": {
+    "One": "已复制"
+  },
+  "FleetCopyClientSettings": {
+    "One": "复制客户端配置"
+  },
+  "FleetCopyCode": {
+    "One": "复制配对码"
+  },
+  "FleetCopyLaunchCommand": {
+    "One": "复制启动命令"
+  },
+  "FleetCopyTheCodeManually": {
+    "One": "请手动复制配对码"
+  },
+  "FleetCopyTheCommandManually": {
+    "One": "请手动复制启动命令"
+  },
+  "FleetCouldNotFetchStatisticsRetry": {
+    "One": "暂时无法获取流量数据，请重试。"
+  },
+  "FleetCountriesOrRegions": {
+    "One": "国家或地区"
+  },
+  "FleetCoverage": {
+    "One": "覆盖"
+  },
+  "FleetCoverage215": {
+    "One": "有监测数据的时间占比"
+  },
+  "FleetCreateCode": {
+    "One": "生成配对码"
+  },
+  "FleetCurrentCycle": {
+    "One": "本账期"
+  },
+  "FleetCurrentStateUnconfirmedShowingLastReadings": {
+    "One": "无法确认当前状态，以下为上次更新的数据。"
+  },
+  "FleetCycleUsage": {
+    "One": "本账期已用流量"
+  },
+  "FleetDefault": {
+    "One": "默认路由"
+  },
+  "FleetDegraded": {
+    "One": "连接异常"
+  },
+  "FleetDeleteRevoke": {
+    "One": "删除并撤销配对"
+  },
+  "FleetDetailsControls": {
+    "One": "查看详情"
+  },
+  "FleetDisk": {
+    "One": "磁盘"
+  },
+  "FleetDown": {
+    "One": "下移"
+  },
+  "FleetDownload": {
+    "One": "下载"
+  },
+  "FleetDownloadDeploymentFilesAndLaunchCommands": {
+    "One": "查看安装步骤"
+  },
+  "FleetDrain": {
+    "One": "暂停分配新会话"
+  },
+  "FleetDrainResume": {
+    "One": "暂停和恢复分配"
+  },
+  "FleetDraining": {
+    "One": "等待现有会话结束"
+  },
+  "FleetDraining122": {
+    "One": "正在等待会话结束"
+  },
+  "FleetDraining174": {
+    "One": "正在暂停分配"
+  },
+  "FleetEarlier": {
+    "One": "上移"
+  },
+  "FleetEnabledFeaturesEachMustPass": {
+    "One": "选择节点功能"
+  },
+  "FleetEnterADistinctNonEmptyName": {
+    "One": "请填写规则名称，名称不能重复。"
+  },
+  "FleetEnterTheHTTPSOriginWithoutDashQuery": {
+    "One": "填写完整 HTTPS 来源，去掉 /dash/、查询参数和路径。"
+  },
+  "FleetEstimatesOrGaps": {
+    "One": "含估算或缺失数据"
+  },
+  "FleetEventsAlerts": {
+    "One": "事件与告警"
+  },
+  "FleetExpires": {
+    "One": "有效至"
+  },
+  "FleetExportRedactedChecks": {
+    "One": "导出检查结果（已隐藏敏感信息）"
+  },
+  "FleetFailed": {
+    "One": "验证失败"
+  },
+  "FleetFailed74": {
+    "One": "失败"
+  },
+  "FleetFailed88": {
+    "One": "失败"
+  },
+  "FleetFallbackIncludingUnknownLocations": {
+    "One": "其他地区（含无法识别的地区）"
+  },
+  "FleetFindARelayOrGEORule": {
+    "One": "查找节点或地区规则"
+  },
+  "FleetFindByNameAddressOrRegion": {
+    "One": "搜索节点、地址或地区"
+  },
+  "FleetFindEventsNodesOrErrorCodes": {
+    "One": "搜索事件、节点或错误码"
+  },
+  "FleetForDirectLaunchPlaceHbbrAndPrivate": {
+    "One": "临时运行时，将 hbbr 和 pair.code 放在当前目录。长期运行请下载下方的 systemd 服务文件，按文件中的路径存放程序和配对码。"
+  },
+  "FleetFull": {
+    "One": "已达会话上限"
+  },
+  "FleetGEORouting": {
+    "One": "地区路由"
+  },
+  "FleetGap": {
+    "One": "上次记录后有一段时间未采样"
+  },
+  "FleetGaps": {
+    "One": "缺少采样的时段"
+  },
+  "FleetGenerateFromRegions": {
+    "One": "按节点所在地生成规则"
+  },
+  "FleetHBBRHostnameOrIPDefaultPort21117": {
+    "One": "中继服务器地址（默认端口 21117）"
+  },
+  "FleetHealthy": {
+    "One": "正常"
+  },
+  "FleetHide": {
+    "One": "收起"
+  },
+  "FleetHighestLoad": {
+    "One": "按负载降序排列"
+  },
+  "FleetHighestProbeLatency": {
+    "One": "按检查延迟降序排列"
+  },
+  "FleetHistory": {
+    "One": "历史趋势"
+  },
+  "FleetHostMetrics": {
+    "One": "系统资源"
+  },
+  "FleetInspectTheLastNodeSVersionDrain": {
+    "One": "检查最后一台节点的版本、排空状态和操作回执。确认健康后手动恢复接收。"
+  },
+  "FleetInstallPair": {
+    "One": "安装与配对"
+  },
+  "FleetInstallTheLocationInTheExistingHTTPS": {
+    "One": "将转发段加入现有 HTTPS 站点。外部 Nginx 负责证书，后端使用本机 21119。"
+  },
+  "FleetInstallationChecks": {
+    "One": "部署检查"
+  },
+  "FleetInvalidCodeOrAlreadyUsedInAnother": {
+    "One": "请选择有效的地区，每个地区只能用于一条规则。"
+  },
+  "FleetInventoryChangedCloseAndCheckTheLatest": {
+    "One": "清单已变更。请关闭窗口核对最新状态。"
+  },
+  "FleetInventoryOrNodeStateChangedReviewAgain": {
+    "One": "清单或节点状态已变化，请重新核对。"
+  },
+  "FleetInventoryUnavailable": {
+    "One": "无法加载节点列表"
+  },
+  "FleetInvited": {
+    "One": "等待配对"
+  },
+  "FleetIssues": {
+    "One": "异常"
+  },
+  "FleetIssuesFirst": {
+    "One": "先看异常"
+  },
+  "FleetKeepAnotherOnlineRelayAvailableToAccept": {
+    "One": "请先准备另一台能接收新会话的在线中继节点。"
+  },
+  "FleetLastAction": {
+    "One": "最近操作"
+  },
+  "FleetLastHealthySample": {
+    "One": "上次正常"
+  },
+  "FleetLastIssueSample": {
+    "One": "上次异常"
+  },
+  "FleetLastSeen": {
+    "One": "上次联系"
+  },
+  "FleetLastSync": {
+    "One": "最近同步"
+  },
+  "FleetLater": {
+    "One": "下移"
+  },
+  "FleetLifetime": {
+    "One": "累计"
+  },
+  "FleetMaintenance": {
+    "One": "安排维护"
+  },
+  "FleetMaintenanceUntil": {
+    "One": "维护至"
+  },
+  "FleetMapTheAdvertisedPortToLocalTCP": {
+    "One": "确认外部端口已映射到本机 TCP 21117 端口。"
+  },
+  "FleetMatchEitherEndpointFromTopToBottom": {
+    "One": "按顺序检查规则。控制端或被控端任意一方的地区匹配时，就使用该条规则。其余连接使用最后一条。中心通过 MMDB 识别地区。"
+  },
+  "FleetMemory": {
+    "One": "内存"
+  },
+  "FleetMetric": {
+    "One": "监测数据"
+  },
+  "FleetMixedReady": {
+    "One": "支持混合连接"
+  },
+  "FleetMixedVersions": {
+    "One": "版本不一致"
+  },
+  "FleetMonthlyResetDay": {
+    "One": "每月重置日"
+  },
+  "FleetName": {
+    "One": "节点名称"
+  },
+  "FleetNativePathProbe": {
+    "One": "客户端中继连通性"
+  },
+  "FleetNativeRelay": {
+    "One": "客户端中继"
+  },
+  "FleetNewNode": {
+    "One": "添加节点"
+  },
+  "FleetNewRejections": {
+    "One": "新增拒绝次数"
+  },
+  "FleetNextReset": {
+    "One": "下次重置"
+  },
+  "FleetNo": {
+    "One": "否"
+  },
+  "FleetNoEligibleNodes": {
+    "One": "没有符合条件的节点。"
+  },
+  "FleetNoMatchingNodes": {
+    "One": "没有符合筛选条件的节点。"
+  },
+  "FleetNoReadingsInThisRange": {
+    "One": "这段时间没有监测数据。"
+  },
+  "FleetNoRecentEvents": {
+    "One": "暂无事件"
+  },
+  "FleetNoSamples": {
+    "One": "暂无监测数据"
+  },
+  "FleetNoSnapshotRequestFreshLogsAndWait": {
+    "One": "暂无日志。选择“获取最新日志”后，请等待节点上报。"
+  },
+  "FleetNoTelemetry": {
+    "One": "未上报监测数据"
+  },
+  "FleetNodePairingIsOffForThisCentre": {
+    "One": "当前中心尚未开启节点配对。"
+  },
+  "FleetNodeState": {
+    "One": "节点状态"
+  },
+  "FleetNodeTraffic": {
+    "One": "节点流量"
+  },
+  "FleetNotConfigured": {
+    "One": "未配置"
+  },
+  "FleetNotProvided": {
+    "One": "未提供"
+  },
+  "FleetOfficialClientSettingsForThisAPI": {
+    "One": "当前服务的客户端配置"
+  },
+  "FleetOffline": {
+    "One": "离线"
+  },
+  "FleetOnline": {
+    "One": "在线"
+  },
+  "FleetOnlyTheFinalRuleMustOmitCountries": {
+    "One": "请为每条规则选择地区。最后一条用于其他地区。"
+  },
+  "FleetPairAgain": {
+    "One": "重新配对"
+  },
+  "FleetPairingRequiresStarry140And": {
+    "One": "配对需要 Starry 1.4.0 及中心支持。可在“连接质量”中查看现有中继。"
+  },
+  "FleetPassed": {
+    "One": "通过"
+  },
+  "FleetPathProbe": {
+    "One": "中继连通性"
+  },
+  "FleetPause": {
+    "One": "暂停"
+  },
+  "FleetPeakBandwidth": {
+    "One": "峰值带宽"
+  },
+  "FleetPeakSessions": {
+    "One": "峰值会话数"
+  },
+  "FleetPending": {
+    "One": "待配对"
+  },
+  "FleetPending106": {
+    "One": "等待验证"
+  },
+  "FleetPerSessionMbitS": {
+    "One": "单个会话的带宽上限（Mbit/s）"
+  },
+  "FleetPointTheDomainAtThisNodeAnd": {
+    "One": "将域名指向此节点并预留 80 和 443。Caddyfile 与 compose.yaml 放在同一目录。"
+  },
+  "FleetPreviousCycle": {
+    "One": "上账期"
+  },
+  "FleetPriority": {
+    "One": "按顺序尝试"
+  },
+  "FleetPriorityTriesNodesInOrderWeightedUses": {
+    "One": "依次回退时，优先使用排在前面的节点。按权重分配时，权重越大，分到的连接越多。选择质量优选后，由中心挑选节点。"
+  },
+  "FleetProbe": {
+    "One": "连通性检查"
+  },
+  "FleetProxyWsRelayToLocal21119And": {
+    "One": "将 /ws/relay 反代到本机 21119，限制后端仅对代理开放。"
+  },
+  "FleetQuality": {
+    "One": "按连接质量选择"
+  },
+  "FleetQuotaGB0ForNone": {
+    "One": "流量套餐（GB，0 为未设置）"
+  },
+  "FleetReadLogSnapshot": {
+    "One": "查看最近日志"
+  },
+  "FleetReadLogs": {
+    "One": "读取日志"
+  },
+  "FleetReceived": {
+    "One": "接收量"
+  },
+  "FleetRegion": {
+    "One": "地区"
+  },
+  "FleetRegionTwoLetterCode": {
+    "One": "节点所在地"
+  },
+  "FleetRejected": {
+    "One": "累计拒绝"
+  },
+  "FleetRelayProbeResults": {
+    "One": "中继探测结果"
+  },
+  "FleetRelays": {
+    "One": "中继节点"
+  },
+  "FleetReload": {
+    "One": "重新加载"
+  },
+  "FleetRemainingSessions": {
+    "One": "剩余会话"
+  },
+  "FleetRemoteUpgrades": {
+    "One": "远程升级"
+  },
+  "FleetRemove": {
+    "One": "移除"
+  },
+  "FleetRequestFreshLogs": {
+    "One": "获取最新日志"
+  },
+  "FleetRequestRecordedCheckTheNodeAcknowledgementAnd": {
+    "One": "已提交。查看执行结果和同步进度"
+  },
+  "FleetReset": {
+    "One": "清除筛选"
+  },
+  "FleetResetDayDefaultCalendarMonth": {
+    "One": "每月重置日"
+  },
+  "FleetRestart": {
+    "One": "重启"
+  },
+  "FleetRestarts": {
+    "One": "重启"
+  },
+  "FleetResume": {
+    "One": "恢复分配"
+  },
+  "FleetResume204": {
+    "One": "继续"
+  },
+  "FleetResuming": {
+    "One": "正在恢复分配"
+  },
+  "FleetReviewFailedChecksAndPairAgain": {
+    "One": "查看未通过的项目，修复后重新配对。"
+  },
+  "FleetReviewRollout": {
+    "One": "核对升级计划"
+  },
+  "FleetRevocationAwaitingSync": {
+    "One": "已撤销，等待中心确认"
+  },
+  "FleetRevokeThisPairingGEOReferencesWillBe": {
+    "One": "删除后，中心会停止向此节点分配新连接，并将它从地区规则中移除。若要再次使用该节点，请等中心确认后重新配对。"
+  },
+  "FleetRevoked": {
+    "One": "已撤销"
+  },
+  "FleetRollingUpgrade": {
+    "One": "滚动升级"
+  },
+  "FleetRouteByRegion": {
+    "One": "按地区选择中继"
+  },
+  "FleetRoutingWeight": {
+    "One": "分配权重"
+  },
+  "FleetRuleName": {
+    "One": "规则名"
+  },
+  "FleetRunning": {
+    "One": "进行中"
+  },
+  "FleetRuntimeReady": {
+    "One": "运行状态"
+  },
+  "FleetSampleAge": {
+    "One": "上次采样"
+  },
+  "FleetSaveGEORouting": {
+    "One": "保存地区规则"
+  },
+  "FleetSaveOrReloadYourGEODraftBefore": {
+    "One": "请先保存地区规则，或放弃更改后再修改节点。"
+  },
+  "FleetSaveRouting": {
+    "One": "保存路由"
+  },
+  "FleetSaveTheFilesInADedicatedFolder": {
+    "One": "把文件放入同一空目录。将 env.example 改名为 .env，填入已加载的 Starry 1.4.0 镜像名 STARRY_IMAGE。保留 data 目录。"
+  },
+  "FleetSavedCheckCentreSync": {
+    "One": "已保存，正在等待中心确认。"
+  },
+  "FleetSearchByNameOrCode": {
+    "One": "搜索国家或地区"
+  },
+  "FleetSelectAStrategy": {
+    "One": "选择中继策略"
+  },
+  "FleetSelectNodesInOrder": {
+    "One": "按顺序选择节点"
+  },
+  "FleetSelectRolloutTargets": {
+    "One": "选择升级范围"
+  },
+  "FleetSent": {
+    "One": "发送量"
+  },
+  "FleetServiceControl": {
+    "One": "启停服务"
+  },
+  "FleetServiceMayBeInterruptedConfirmSpareCapacity": {
+    "One": "请确认备用中继可接入，且每台都保留了可回退的版本。失败时会停止批次，请按结果核对恢复状态。"
+  },
+  "FleetSessionLimit": {
+    "One": "最大会话数"
+  },
+  "FleetSessionTrend": {
+    "One": "会话趋势"
+  },
+  "FleetSessions": {
+    "One": "会话"
+  },
+  "FleetSessions27": {
+    "One": "会话"
+  },
+  "FleetSessionsLimit": {
+    "One": "当前会话数 / 上限"
+  },
+  "FleetSessionsLimit29": {
+    "One": "会话上限"
+  },
+  "FleetSessionsOverTheLastHourSamplesReset": {
+    "One": "这里显示近一小时查询到的会话数。页面暂停或关闭时可能没有采样。两次记录相隔超过 30 秒时，图表会留空。Kessoku 重启后重新记录。"
+  },
+  "FleetSettings": {
+    "One": "节点设置"
+  },
+  "FleetShortMonthsUseTheFinalDayChanging": {
+    "One": "当月没有对应日时按月末重置。修改计费设置保留历史数据。"
+  },
+  "FleetShownOnceSaveToAPrivateFile": {
+    "One": "配对码只显示一次。请单独保存在服务器的配对码文件中。"
+  },
+  "FleetSort": {
+    "One": "排序"
+  },
+  "FleetStale": {
+    "One": "数据已过期"
+  },
+  "FleetStart": {
+    "One": "启动"
+  },
+  "FleetStartHBBROnTheRelayHost": {
+    "One": "在中继服务器上启动服务"
+  },
+  "FleetStartRollingUpgrade": {
+    "One": "开始逐台升级"
+  },
+  "FleetStatus": {
+    "One": "状态"
+  },
+  "FleetStop": {
+    "One": "停止服务"
+  },
+  "FleetStopAdmittingNewConnectionsWaitForExisting": {
+    "One": "暂停分配后，将不再接收新连接。请等现有会话结束后再停止服务。"
+  },
+  "FleetStrategy": {
+    "One": "分配策略"
+  },
+  "FleetSyncedCurrentRevision": {
+    "One": "已生效版本 / 最新版本"
+  },
+  "FleetTargetVersion": {
+    "One": "目标版本"
+  },
+  "FleetTheInventoryChangedReloadBeforeEditing": {
+    "One": "中心清单已更新，请重新载入后编辑"
+  },
+  "FleetThisCanInterruptLiveSessionsDrainFirst": {
+    "One": "这可能中断当前会话。请先暂停分配，等现有会话结束。"
+  },
+  "FleetThisMonth": {
+    "One": "本月"
+  },
+  "FleetThisNodeIsInARolloutRevoking": {
+    "One": "本节点参加滚动升级。删除将取消整批后续步骤，已下发操作仍可能执行。"
+  },
+  "FleetThisReplacesPreviousCodesAndCredentialsRepeat": {
+    "One": "原配对码和节点身份会失效。请在服务器上使用新码，重新验证所选功能。"
+  },
+  "FleetThisSubmitsRoutingToTheCentreAnd": {
+    "One": "保存后将同步到中心，可能影响新连接使用的中继节点。"
+  },
+  "FleetToday": {
+    "One": "今日"
+  },
+  "FleetTotal": {
+    "One": "总数"
+  },
+  "FleetTotalMbitS": {
+    "One": "总带宽上限（Mbit/s）"
+  },
+  "FleetTotalSingleBandwidth": {
+    "One": "总带宽 / 单个会话上限"
+  },
+  "FleetTotalsAddReceivedAndSentInDecimal": {
+    "One": "本期流量为接收和发送之和，按十进制 GB 统计。服务商的计费方式可能不同。"
+  },
+  "FleetTrafficSessions": {
+    "One": "流量与会话"
+  },
+  "FleetTransport": {
+    "One": "连接方式"
+  },
+  "FleetUnassigned": {
+    "One": "未设置地区"
+  },
+  "FleetUnavailable": {
+    "One": "暂不可用"
+  },
+  "FleetUntilBrowserTimeZone": {
+    "One": "维护截止时间（本地时间）"
+  },
+  "FleetUp": {
+    "One": "上移"
+  },
+  "FleetUpTo128Rules": {
+    "One": "最多 128 条规则"
+  },
+  "FleetUpgrading": {
+    "One": "升级中"
+  },
+  "FleetVerifyDNSAndTLSProxyWsId": {
+    "One": "检查域名和证书。将 /ws/id 转发到中心的 21118 端口，将 /ws/relay 转发到对应中继的 21119 端口。"
+  },
+  "FleetVerifyThatHBBRCanReachThisAPI": {
+    "One": "请确认节点能访问以下后台地址，并已安装支持配对的 Starry 1.4.0。"
+  },
+  "FleetVerifying": {
+    "One": "验证中"
+  },
+  "FleetViewNode": {
+    "One": "查看节点"
+  },
+  "FleetWSSRelay": {
+    "One": "网页连接（WSS）"
+  },
+  "FleetWSSRelayURL": {
+    "One": "网页中继地址"
+  },
+  "FleetWaitForActiveSessionsToFinish": {
+    "One": "请等待现有会话结束。"
+  },
+  "FleetWaiting": {
+    "One": "等待开始"
+  },
+  "FleetWaiting200": {
+    "One": "等待首次上报"
+  },
+  "FleetWaitingForZeroSessions": {
+    "One": "等待现有会话结束"
+  },
+  "FleetWeighted": {
+    "One": "按权重"
+  },
+  "FleetYes": {
+    "One": "是"
+  },
+  "FollowPersonal": {
+    "One": "沿用个人公告"
+  },
+  "FooterHTML": {
+    "One": "页脚 HTML"
+  },
+  "FooterHTMLHelp": {
+    "One": "同时用于登录页、后台面板和 WebClient；支持安全链接与简单行内文本，不安全内容会被移除。"
+  },
+  "FooterText": {
+    "One": "页脚文案"
   },
   "Forever": {
     "One": "永久"
   },
-  "Error": {
-    "One": "错误"
+  "ForgotPassword": {
+    "One": "忘记密码"
+  },
+  "Fresh": {
+    "One": "新鲜"
+  },
+  "FromAdministrator": {
+    "One": "来自管理员的消息"
+  },
+  "FromDeployment": {
+    "One": "部署默认值"
+  },
+  "FromName": {
+    "One": "来源名称"
+  },
+  "FromPeer": {
+    "One": "来源设备"
+  },
+  "FromSite": {
+    "One": "本站设置"
+  },
+  "FullControl": {
+    "One": "完全控制"
+  },
+  "FullView": {
+    "One": "详细视图"
+  },
+  "GEOPrimary": {
+    "One": "地区首选节点"
+  },
+  "GEORule": {
+    "One": "GEO 规则"
+  },
+  "Generation": {
+    "One": "配置版本"
+  },
+  "GenerationHelp": {
+    "One": "每次配置成功激活后递增的修订编号。应用变更后，可用它确认运行中的服务确实收到了新配置。"
+  },
+  "GeoActive": {
+    "One": "当前生效"
+  },
+  "GeoActiveDraft": {
+    "One": "草稿"
+  },
+  "GeoAddNetwork": {
+    "One": "添加运营商组"
+  },
+  "GeoAny": {
+    "One": "不限"
+  },
+  "GeoApply": {
+    "One": "应用到中心"
+  },
+  "GeoAutoHint": {
+    "One": "自动模式优先本地、同国、同洲，再看其他节点。跨国时，两端数据充足且第三地线路明显更快，可优先选第三地。"
+  },
+  "GeoBackup": {
+    "One": "备用组"
+  },
+  "GeoBoth": {
+    "One": "双向匹配"
+  },
+  "GeoBridge": {
+    "One": "为两个国家设置优选线路"
+  },
+  "GeoBridgeHelp": {
+    "One": "选择两端的国家和候选中继，可包含第三地。按线路质量双向择优，所有候选均不可用时按默认策略处理。"
+  },
+  "GeoCheck": {
+    "One": "请检查规则中的条件和节点"
+  },
+  "GeoChecked": {
+    "One": "中心校验通过"
+  },
+  "GeoCityFiles": {
+    "One": "导入城市目录"
+  },
+  "GeoCityHint": {
+    "One": "搜索城市或输入 GeoNames ID"
+  },
+  "GeoCommitHint": {
+    "One": "只影响新连接。启用后，旧版国家规则将停止写入。确认应用？"
+  },
+  "GeoConvert": {
+    "One": "复制国家规则到草稿"
+  },
+  "GeoCost": {
+    "One": "综合代价"
+  },
+  "GeoCovered": {
+    "One": "与前面的规则重复"
+  },
+  "GeoDecisionID": {
+    "One": "分配记录 ID"
+  },
+  "GeoDefault": {
+    "One": "未命中规则时"
+  },
+  "GeoDirection": {
+    "One": "连接方向"
+  },
+  "GeoDisabled": {
+    "One": "中心尚未开启受管同步"
+  },
+  "GeoDraftChanged": {
+    "One": "已存草稿来自其他修订。请核对节点和条件后再应用。"
+  },
+  "GeoDraftPreview": {
+    "One": "预览草稿"
+  },
+  "GeoDraftSaved": {
+    "One": "已保存地区路由草稿"
+  },
+  "GeoEmpty": {
+    "One": "全部候选组不可用时"
+  },
+  "GeoFilesHint": {
+    "One": "选择 GeoNames 城市文件（TXT，最大 32 MB）。只在当前页面读取。"
+  },
+  "GeoForbidHint": {
+    "One": "所有受管规则、备用组和自动选路都将跳过这些节点。按地区禁用时，缺少所需标签的中继也会被排除。"
+  },
+  "GeoForbidden": {
+    "One": "全局禁用中继"
+  },
+  "GeoForward": {
+    "One": "仅正向"
+  },
+  "GeoGeneration": {
+    "One": "静态配置代次"
+  },
+  "GeoHealthSnap": {
+    "One": "健康快照"
+  },
+  "GeoIPSettingsDescription": {
+    "One": "管理后台各处 IP 悬浮卡片使用的国家、城市与网络数据库。"
+  },
+  "GeoIPUpdateFailed": {
+    "One": "MMDB 数据库更新失败：{message}"
+  },
+  "GeoIPUpdateInProgress": {
+    "One": "MMDB 正在更新，完成后会自动通知"
+  },
+  "GeoIPUpdateNotStarted": {
+    "One": "未能启动 MMDB 更新"
+  },
+  "GeoIPUpdateStarted": {
+    "One": "MMDB 更新已开始，完成后会自动通知"
+  },
+  "GeoIPUpdateStatusTimeout": {
+    "One": "MMDB 更新仍在后台运行，请稍后再次查看状态"
+  },
+  "GeoIPUpdateSucceeded": {
+    "One": "MMDB 数据库更新成功"
+  },
+  "GeoImpossible": {
+    "One": "所选条件已全部排除"
+  },
+  "GeoInclude": {
+    "One": "包含条件"
+  },
+  "GeoJitter": {
+    "One": "抖动"
+  },
+  "GeoLegacy": {
+    "One": "返回国家规则"
+  },
+  "GeoLegacyOnly": {
+    "One": "此中心仅提供国家规则，或尚未开启双端路由。"
+  },
+  "GeoLegacyPreview": {
+    "One": "传统选路预览"
+  },
+  "GeoLookup": {
+    "One": "按编号查询"
+  },
+  "GeoLoss": {
+    "One": "丢包"
+  },
+  "GeoLost": {
+    "One": "中心暂时无法使用双端路由。请检查版本和授权，保留现有策略。"
+  },
+  "GeoManaged": {
+    "One": "受管中继"
+  },
+  "GeoMatchHint": {
+    "One": "同一项可多选，任一值符合即可。不同项需要同时满足。任一排除条件命中，或无法判断所填条件时，继续下一条。"
+  },
+  "GeoMigration": {
+    "One": "复制时保留国家规则的顺序。最后一个默认组需要重新设置，请在应用前核对。"
+  },
+  "GeoMissing": {
+    "One": "要自动生成规则，请先在中继节点设置中选择所在地区。也可以直接添加地区。"
+  },
+  "GeoNear": {
+    "One": "优先本地"
+  },
+  "GeoNetworkHint": {
+    "One": "用字母、数字、短横线或下划线命名。输入 ASN 后按回车，每个 ASN 只属于一个组。"
+  },
+  "GeoNoDatabase": {
+    "One": "中心缺少相应地理库"
+  },
+  "GeoNoHistory": {
+    "One": "暂无近期分配"
+  },
+  "GeoOrderHint": {
+    "One": "按顺序使用第一条匹配规则。首选组不可用时依次尝试备用组，最后执行本条的兜底动作。"
+  },
+  "GeoOrg": {
+    "One": "网络组织名称"
+  },
+  "GeoPending": {
+    "One": "已提交地区路由，等待中心确认"
+  },
+  "GeoPerm": {
+    "One": "中心未授权此项操作"
+  },
+  "GeoPreview": {
+    "One": "选路预览"
+  },
+  "GeoPreviewActive": {
+    "One": "预览当前策略"
+  },
+  "GeoPrevious": {
+    "One": "上一版策略"
+  },
+  "GeoPrimary": {
+    "One": "首选组"
+  },
+  "GeoProvider": {
+    "One": "运营商组"
+  },
+  "GeoQualitySnap": {
+    "One": "线路质量快照"
+  },
+  "GeoReady": {
+    "One": "可按以下节点的位置生成规则。保存前，先选择控制端和被控端的地区，预览中继选择结果。"
+  },
+  "GeoRecent": {
+    "One": "近期分配"
+  },
+  "GeoRecentHint": {
+    "One": "中心最多保留 15 分钟的分配记录。“已分配”表示中心选定了节点，“已观测到转发”表示节点已记录到业务流量。"
+  },
+  "GeoRefreshHours": {
+    "One": "更新间隔（小时）"
+  },
+  "GeoRegionSnap": {
+    "One": "地理库快照"
+  },
+  "GeoRelations": {
+    "One": "两端还需满足"
+  },
+  "GeoRemoveRule": {
+    "One": "删除这条规则？"
+  },
+  "GeoRestore": {
+    "One": "载入已存草稿"
+  },
+  "GeoRevision": {
+    "One": "策略修订"
+  },
+  "GeoRuleIdentity": {
+    "One": "规则编号"
+  },
+  "GeoSamples": {
+    "One": "样本数"
+  },
+  "GeoSaveDraft": {
+    "One": "保存草稿"
+  },
+  "GeoScenario": {
+    "One": "按地区和网络"
+  },
+  "GeoSelectNodes": {
+    "One": "选择中继节点"
+  },
+  "GeoSiteHint": {
+    "One": "核对中继的国家或地区、城市和 ASN。位置未知时可留空。节点的地区代码可用于预填。"
+  },
+  "GeoSites": {
+    "One": "节点所在地与网络"
+  },
+  "GeoSkipRule": {
+    "One": "命中时跳过本条"
+  },
+  "GeoSources": {
+    "One": "质量数据"
+  },
+  "GeoSourcesTitle": {
+    "One": "中心使用的地理位置数据库"
+  },
+  "GeoTierContinent": {
+    "One": "任一端所在洲"
+  },
+  "GeoTierCountry": {
+    "One": "任一端所在国家或地区"
+  },
+  "GeoTrace": {
+    "One": "匹配过程与快照"
+  },
+  "GeoTry": {
+    "One": "配置双端路由"
+  },
+  "GeoTwoEnds": {
+    "One": "双端路由"
+  },
+  "GeoUpgrade": {
+    "One": "分别设置控制端和被控端条件。应用前，现有国家规则继续生效。"
+  },
+  "GeoUseDefault": {
+    "One": "使用推荐策略"
+  },
+  "GeoWeb": {
+    "One": "仅静态 WSS"
+  },
+  "GeoWeightHelp": {
+    "One": "同一地区优先同网节点，健康状况相近时优先权重高的节点。请补全各节点的国家、城市和 ASN。"
+  },
+  "GeoWeights": {
+    "One": "权重在节点管理中修改"
+  },
+  "GeoWhy_admission_closed": {
+    "One": "尚未开放新连接"
+  },
+  "GeoWhy_affinity_unknown": {
+    "One": "按权重预估，输入 IP 可查具体节点"
+  },
+  "GeoWhy_assigned": {
+    "One": "已分配"
+  },
+  "GeoWhy_better_path": {
+    "One": "两端综合更快"
+  },
+  "GeoWhy_client_probe": {
+    "One": "客户端实测"
+  },
+  "GeoWhy_cohort": {
+    "One": "同网历史估计"
+  },
+  "GeoWhy_cold_start": {
+    "One": "尚无线路样本"
+  },
+  "GeoWhy_comparable": {
+    "One": "可比较"
+  },
+  "GeoWhy_estimated": {
+    "One": "估算"
+  },
+  "GeoWhy_excluded": {
+    "One": "已排除"
+  },
+  "GeoWhy_forbidden": {
+    "One": "策略已禁用"
+  },
+  "GeoWhy_full": {
+    "One": "容量已满"
+  },
+  "GeoWhy_group_empty": {
+    "One": "节点组已空，请补充中继"
+  },
+  "GeoWhy_insufficient_samples": {
+    "One": "样本不足"
+  },
+  "GeoWhy_lease_expired": {
+    "One": "租约已到期"
+  },
+  "GeoWhy_lookup": {
+    "One": "按 IP 查询"
+  },
+  "GeoWhy_match": {
+    "One": "命中"
+  },
+  "GeoWhy_miss": {
+    "One": "未命中"
+  },
+  "GeoWhy_no_eligible": {
+    "One": "无可用中继"
+  },
+  "GeoWhy_no_wss": {
+    "One": "未配置 WSS"
+  },
+  "GeoWhy_offered": {
+    "One": "已提供候选"
+  },
+  "GeoWhy_one_sided": {
+    "One": "缺少一侧数据"
+  },
+  "GeoWhy_outside_group": {
+    "One": "不在当前组"
+  },
+  "GeoWhy_private_address": {
+    "One": "内网地址"
+  },
+  "GeoWhy_probe_missing": {
+    "One": "等待路径检查"
+  },
+  "GeoWhy_probe_stale": {
+    "One": "路径检查已过期"
+  },
+  "GeoWhy_proxy_only": {
+    "One": "仅测到代理"
+  },
+  "GeoWhy_relaying": {
+    "One": "已观测到转发"
+  },
+  "GeoWhy_server_health": {
+    "One": "中心健康检查"
+  },
+  "GeoWhy_stale": {
+    "One": "样本已过期"
+  },
+  "GeoWhy_sticky": {
+    "One": "沿用原线路"
+  },
+  "GeoWhy_unknown_exclusion": {
+    "One": "无法判断排除条件，跳过本条"
+  },
+  "GeoWorld": {
+    "One": "其他地区"
+  },
+  "Geo_auto": {
+    "One": "自动选择受管中继"
+  },
+  "Geo_auto_static": {
+    "One": "自动选择，最后尝试静态中继"
+  },
+  "Geo_same_asn": {
+    "One": "相同 ASN"
+  },
+  "Geo_same_city": {
+    "One": "同城"
+  },
+  "Geo_same_continent": {
+    "One": "同洲"
+  },
+  "Geo_same_country": {
+    "One": "同一国家或地区"
+  },
+  "Geo_same_provider": {
+    "One": "同一运营商组"
+  },
+  "Geo_static": {
+    "One": "仅使用静态中继"
+  },
+  "Geo_stop": {
+    "One": "停止分配中继"
+  },
+  "GivenName": {
+    "One": "名"
+  },
+  "Group": {
+    "One": "组"
+  },
+  "GroupCodes": {
+    "One": "按洲添加尚未分配的国家。排除会从本条规则移除这些国家。"
+  },
+  "GroupManage": {
+    "One": "用户组"
+  },
+  "GuardedImage": {
+    "One": "直接更新镜像会断开现有会话。如需在更新失败时自动恢复旧镜像，可选用随附的受控更新工具。请先暂停其他更新任务。"
+  },
+  "GuideSteps": {
+    "One": "查看接入步骤"
+  },
+  "GuidedCert": {
+    "One": "启动时会检查内部 CA。有效期不足 90 天时自动换发双方证书，服务器公钥保持不变。"
+  },
+  "GuidedData": {
+    "One": "程序数据保存在 deployment/live。Docker 使用命名卷。下载备份会短暂停服，请先安排维护窗口。"
+  },
+  "GuidedHelp": {
+    "One": "在持久化目录中修改中心配置，然后重启向导服务。"
+  },
+  "GuidedMode": {
+    "One": "向导安装"
+  },
+  "GuidedTools": {
+    "One": "备份、迁移与升级"
+  },
+  "HandshakeLimit": {
+    "One": "握手超时"
+  },
+  "HasBind": {
+    "One": "已绑定"
+  },
+  "Hash": {
+    "One": "哈希"
+  },
+  "HbbsAuth": {
+    "One": "远程连接认证 · hbbs"
+  },
+  "HbbsAuthOff": {
+    "One": "中心未启用连接令牌校验。网页登录和中继配对仍按各自的设置验证。"
+  },
+  "HbbsAuthScope": {
+    "One": "由中心检查远程连接令牌。拒绝次数持续增加时，请核对客户端和中心配置。"
+  },
+  "HeadingText": {
+    "One": "主标题"
+  },
+  "HeartbeatEvery": {
+    "One": "心跳间隔"
+  },
+  "HelloUser": {
+    "One": "你好，{name}"
+  },
+  "HideNotice": {
+    "One": "隐藏公告"
+  },
+  "HighRiskPrefix": {
+    "One": "此操作可能中断服务。"
+  },
+  "HistoryAll": {
+    "One": "全部"
+  },
+  "HistoryCoverage": {
+    "One": "仅显示登录此账号期间，RustDesk 客户端上报的远程桌面连接。"
+  },
+  "HistoryDirection": {
+    "One": "方向"
+  },
+  "HistoryDuration": {
+    "One": "连接时长"
+  },
+  "HistoryEmpty": {
+    "One": "暂无符合条件的连接记录"
+  },
+  "HistoryReceived": {
+    "One": "我收到的"
+  },
+  "HistorySent": {
+    "One": "我发起的"
+  },
+  "HistoryUnclosed": {
+    "One": "未收到结束时间"
+  },
+  "Hostname": {
+    "One": "主机名"
+  },
+  "HourSessions": {
+    "One": "会话趋势 · 近 1 小时"
+  },
+  "HourUnit": {
+    "One": "小时"
+  },
+  "Hours": {
+    "One": "{param} 小时"
+  },
+  "HoursAgo": {
+    "One": "{param} 小时前"
+  },
+  "HoursLess": {
+    "One": "{param} 小时内"
   },
   "IDNotExist": {
     "One": "ID 不存在"
   },
-  "RemoteDesktopOffline": {
-    "One": "远程电脑不在线"
+  "IDServer": {
+    "One": "ID 服务器"
+  },
+  "IPDatabaseUnavailable": {
+    "One": "IP 数据库尚不可用"
+  },
+  "IPGeolocation": {
+    "One": "IP 地理信息"
+  },
+  "IPGeolocationDescription": {
+    "One": "在所有 IP 地址上悬停时快速展示国家、城市和 ASN。"
+  },
+  "IPRefreshFailed": {
+    "One": "最近一次更新失败，请检查下载地址和网络连接。"
+  },
+  "IPUnavailable": {
+    "One": "IP 暂无"
+  },
+  "ISPName": {
+    "One": "运营商名称"
+  },
+  "Id": {
+    "One": "ID"
+  },
+  "IdP": {
+    "One": "身份提供商"
+  },
+  "IdWSS": {
+    "One": "ID 服务器 · WSS"
+  },
+  "IdentityProviderConnected": {
+    "One": "身份提供方已连接"
+  },
+  "IdentityProviderNotConnected": {
+    "One": "尚未连接"
+  },
+  "IdleTimeout": {
+    "One": "空闲超时"
+  },
+  "ImageLimit": {
+    "One": "上传图片上限（KiB）"
+  },
+  "ImageURL": {
+    "One": "图片链接"
+  },
+  "ImageUpdates": {
+    "One": "使用 Watchtower 更新镜像时，请保留 data 挂载。更新前先暂停接入并等待会话结束，重建后检查版本、心跳，再恢复接入。"
+  },
+  "ImageUploaded": {
+    "One": "图片已上传，请保存配置"
+  },
+  "Import": {
+    "One": "导入"
+  },
+  "IndexNum": {
+    "One": "序号"
+  },
+  "Info": {
+    "One": "信息"
+  },
+  "Information": {
+    "One": "信息"
+  },
+  "Initiator": {
+    "One": "发起连接的设备"
+  },
+  "InstallFiles": {
+    "One": "在中继服务器上准备文件"
+  },
+  "Instance": {
+    "One": "实例"
+  },
+  "InstanceReadOnlyNotice": {
+    "One": "此实例为只读模式；仍可验证和制定计划，但不能执行变更。"
+  },
+  "Invalid": {
+    "One": "无效"
+  },
+  "InvalidEmail": {
+    "One": "请输入有效的邮箱地址"
+  },
+  "InvalidParam": {
+    "One": "参数无效"
+  },
+  "InvalidReport": {
+    "One": "无效报告"
+  },
+  "InvalidReports": {
+    "One": "无效报告"
+  },
+  "InvalidReportsHelp": {
+    "One": "未通过 Starry 校验的报告数。"
+  },
+  "Ip": {
+    "One": "IP"
+  },
+  "IsAdmin": {
+    "One": "是否管理员"
+  },
+  "IssuedAt": {
+    "One": "签发时间"
+  },
+  "Item": {
+    "One": "项目"
+  },
+  "JustNow": {
+    "One": "刚刚"
+  },
+  "KeepFactor": {
+    "One": "仍有账号使用两步验证，暂时无法关闭。"
+  },
+  "KeepSecret": {
+    "One": "留空保留现有值"
+  },
+  "KeepSignIn": {
+    "One": "请先为当前管理员关联可用的外部登录账号。"
+  },
+  "KessokuProjectIntroduction": {
+    "One": "为自托管 RustDesk 部署提供账户、设备、地址簿、审计、品牌与访问权限管理平面。"
+  },
+  "Key": {
+    "One": "公钥"
   },
   "KeyMismatch": {
     "One": "KEY不匹配"
@@ -323,122 +2837,635 @@
   "KeyOveruse": {
     "One": "KEY使用过度"
   },
-  "Link": {
-    "One": "链接"
+  "Keys": {
+    "One": "密钥数"
   },
-  "CopySuccess": {
-    "One": "复制成功"
+  "KeysHelp": {
+    "One": "Starry 当前信任的 Kessoku 公钥数量。计划内密钥轮换期间同时存在多把公钥属于正常现象。"
   },
-  "CopyFailed": {
-    "One": "复制失败"
+  "KickerText": {
+    "One": "登录页品牌标题"
   },
-  "Timeout": {
-    "One": "超时"
+  "Kind": {
+    "One": "类型"
   },
-  "AuditConnLog": {
-    "One": "连接日志"
+  "LastError": {
+    "One": "最近错误"
   },
-  "Peer": {
-    "One": "设备"
-  },
-  "FromPeer": {
-    "One": "来源设备"
-  },
-  "FromName": {
-    "One": "来源名称"
-  },
-  "CloseTime": {
-    "One": "关闭时间"
-  },
-  "AuditFileLog": {
-    "One": "文件日志"
-  },
-  "Common": {
-    "One": "普通"
-  },
-  "File": {
-    "One": "文件"
-  },
-  "Num": {
-    "One": "数量"
-  },
-  "Ip": {
-    "One": "IP"
-  },
-  "FileName": {
-    "One": "文件名"
-  },
-  "FileInfo": {
-    "One": "文件信息"
-  },
-  "Path": {
-    "One": "路径"
-  },
-  "IndexNum": {
-    "One": "序号"
-  },
-  "ToRemote": {
-    "One": "到远程"
-  },
-  "ToLocal": {
-    "One": "到本地"
-  },
-  "AddressBookName": {
-    "One": "地址簿名称"
-  },
-  "AddressBookCollection": {
-    "One": "地址簿集"
-  },
-  "AddRule": {
-    "One": "添加规则"
-  },
-  "ShareRules": {
-    "One": "分享规则"
-  },
-  "Rule": {
-    "One": "规则"
-  },
-  "Read": {
-    "One": "读取"
-  },
-  "ReadWrite": {
-    "One": "读写"
-  },
-  "FullControl": {
-    "One": "完全控制"
-  },
-  "ShareTo": {
-    "One": "分享给"
-  },
-  "MyAddressBook": {
-    "One": "我的地址簿"
-  },
-  "AddressBook": {
-    "One": "地址簿"
-  },
-  "AddressBookNameManage": {
-    "One": "地址簿名称"
-  },
-  "MyAddressBookTips": {
-    "One": "\"我的地址簿\"是系统默认，不可修改、删除"
+  "LastErrorHelp": {
+    "One": "Starry 最近报告的加载、校验或激活错误；显示短横线表示本次启动后尚未报告错误。"
   },
   "LastOnlineIp": {
     "One": "最后在线IP"
   },
-  "or login in with": {
-    "One": "或使用以下登陆"
+  "LastOnlineTime": {
+    "One": "最后在线时间"
   },
-  "Optional, default is": {
-    "One": "可选, 默认值是"
+  "LastSample": {
+    "One": "上次更新"
   },
-  "Check your IdP docs, without": {
-    "One": "检查IdP的文档, 不包含"
+  "LastSnapshot": {
+    "One": "最近 24 小时内的中继日志快照"
   },
-  "For OIDC login without a password, enter any 4-20 letters": {
-    "One": "如果通过 OIDC 登录且未设置密码，请输入任意 4-20 个字符"
+  "LastUpdatedAt": {
+    "One": "上次更新：{time}"
   },
-  "OldPassword": {
-    "One": "旧密码"
+  "LateReports": {
+    "One": "逾期报告"
+  },
+  "LateReportsHelp": {
+    "One": "超过探测阶段时限后收到的报告数。"
+  },
+  "LatestChanges": {
+    "One": "最近事件"
+  },
+  "LeaveBlankRecommended": {
+    "One": "请留空（推荐）"
+  },
+  "LegacyBook": {
+    "One": "向兼容客户端提供个人地址簿"
+  },
+  "LegacyDefault": {
+    "One": "0 使用默认值，其他可选范围为 60 到 360 秒。"
+  },
+  "LegacyFallback": {
+    "One": "改用旧版选路"
+  },
+  "LegacyOnline": {
+    "One": "旧版设备在线判定（秒）"
+  },
+  "LegacyShareRecordsDescription": {
+    "One": "该列表仅保留旧版本创建的 WebClient 访客分享审计。v3 已停用无需登录的临时公开链接，因此当前没有新建分享入口；地址簿共享规则是另一项独立功能。"
+  },
+  "LegacyShareRecordsTitle": {
+    "One": "历史临时分享记录"
+  },
+  "LightAndDark": {
+    "One": "普通 · 夜间"
+  },
+  "LightMode": {
+    "One": "浅色模式"
+  },
+  "LimitHint": {
+    "One": "用于发起一次远程连接，最长 1 小时。"
+  },
+  "Lines": {
+    "One": "行"
+  },
+  "Link": {
+    "One": "连接"
+  },
+  "LinkBind": {
+    "One": "无法连接目录。请检查地址、证书、绑定账号和密码。"
+  },
+  "LinkCenter": {
+    "One": "无法启用，请检查中心身份、证书和 Agent 状态。"
+  },
+  "LinkHook": {
+    "One": "请填写完整的 HTTPS 通知地址。"
+  },
+  "LinkInvalid": {
+    "One": "请检查格式、必填项和重复值。"
+  },
+  "LinkKey": {
+    "One": "请填写服务器的 Ed25519 公钥。"
+  },
+  "LinkListen": {
+    "One": "网页服务无法启动，请检查监听端口和网页资源。"
+  },
+  "LinkMismatch": {
+    "One": "网页端和客户端应使用相同的服务器公钥。"
+  },
+  "LinkRelay": {
+    "One": "请填写中继域名或 IP 和端口。"
+  },
+  "LinkReview": {
+    "One": "预览已过期或内容有变化，请重新检查。"
+  },
+  "LinkSearch": {
+    "One": "未找到唯一匹配项，请检查搜索范围、过滤条件和组。"
+  },
+  "LinkStorage": {
+    "One": "无法读取本地加密密钥，请检查密钥文件和权限。"
+  },
+  "LinkTTL": {
+    "One": "网页连接授权"
+  },
+  "LinkTooLarge": {
+    "One": "配置内容过长，请减少映射数量。"
+  },
+  "LinkWeb": {
+    "One": "请检查域名、协议、路径和授权时长。"
+  },
+  "LinkedServices": {
+    "One": "服务连接"
+  },
+  "LinksApplied": {
+    "One": "设置已生效"
+  },
+  "LinksCenters": {
+    "One": "中心与节点管理"
+  },
+  "LinksClient": {
+    "One": "接入地址与公钥"
+  },
+  "LinksDirectory": {
+    "One": "目录服务 · LDAP"
+  },
+  "LinuxHelp": {
+    "One": "查看启动参数和工作目录。下方命令以名为 hbbs 的 systemd 服务为例，请替换为实际服务名。"
+  },
+  "LinuxMode": {
+    "One": "Linux 二进制"
+  },
+  "LiveRelays": {
+    "One": "在线中继"
+  },
+  "LoadProblem": {
+    "One": "无法读取数据，请重试。"
+  },
+  "LoadProtocol": {
+    "One": "负载"
+  },
+  "LockedControl": {
+    "One": "此部署只允许查看中心配置。"
+  },
+  "LogCaller": {
+    "One": "记录代码位置"
+  },
+  "LogCompress": {
+    "One": "压缩旧日志"
+  },
+  "LogCount": {
+    "One": "保留的备份数"
+  },
+  "LogDays": {
+    "One": "日志保留天数"
+  },
+  "LogDefault": {
+    "One": "默认日志级别"
+  },
+  "LogLevelUpdated": {
+    "One": "本进程的 Kessoku 日志级别已更新"
+  },
+  "LogLocal": {
+    "One": "归档文件名使用本地时间"
+  },
+  "LogRotation": {
+    "One": "日志轮转"
+  },
+  "LogSize": {
+    "One": "每份日志大小（MB）"
+  },
+  "LogSourcesNotConfigured": {
+    "One": "尚未配置可读取的部署日志"
+  },
+  "LogSourcesNotConfiguredDescription": {
+    "One": "Kessoku 会自动展示自身文件日志；Starry、Relay 与 Control Agent 日志必须由部署以只读文件挂载，并在 server-control.log-sources 白名单中逐项声明。"
+  },
+  "LogSourcesUnavailable": {
+    "One": "部分日志来源暂不可读取"
+  },
+  "LogSourcesUnavailableDescription": {
+    "One": "请检查只读挂载、文件权限及白名单文件名：{sources}"
+  },
+  "Login": {
+    "One": "登录"
+  },
+  "Login30": {
+    "One": "将客户端和上限设为 30 天"
+  },
+  "LoginApp": {
+    "One": "桌面和移动客户端"
+  },
+  "LoginBackground": {
+    "One": "登录页背景"
+  },
+  "LoginBrandTitleHelp": {
+    "One": "可选，显示在标题上方。标题和介绍留空时，会跟随访客语言。"
+  },
+  "LoginCap": {
+    "One": "登录时长上限"
+  },
+  "LoginCapHint": {
+    "One": "网页端和客户端的登录时长均不能超过此值。"
+  },
+  "LoginClientHelp": {
+    "One": "webadmin：后台网页；webclient：WebClient；client：当前官方客户端；app：旧版客户端兼容值。"
+  },
+  "LoginConflict": {
+    "One": "以下时长超过上限，请缩短时长或调高上限。"
+  },
+  "LoginExperience": {
+    "One": "登录页展示"
+  },
+  "LoginImpact": {
+    "One": "新设置用于下次登录，已登录设备保持原到期时间。"
+  },
+  "LoginLog": {
+    "One": "登录记录"
+  },
+  "LoginLogRetention": {
+    "One": "登录日志"
+  },
+  "LoginLogRetentionHelp": {
+    "One": "保留账号登录、OAuth 与授权登录记录。"
+  },
+  "LoginLogo": {
+    "One": "登录页 Logo"
+  },
+  "LoginName": {
+    "One": "登录名"
+  },
+  "LoginPreview": {
+    "One": "预览登录页"
+  },
+  "LoginProtection": {
+    "One": "登录保护"
+  },
+  "LoginSuccess": {
+    "One": "登录成功"
+  },
+  "LoginTypeHelp": {
+    "One": "账号登录使用用户名和密码。OAuth 使用外部账号。网页连接授权由已登录的会话确认。"
+  },
+  "LoginValidity": {
+    "One": "登录有效期"
+  },
+  "LoginValidityDescription": {
+    "One": "网页和客户端可分别设置，部署允许的上限为 {hours} 小时。"
+  },
+  "LoginValidityMaximumHelp": {
+    "One": "网页端和客户端的登录时长均不能超过此值。"
+  },
+  "LoginWeb": {
+    "One": "网页端"
+  },
+  "Logout": {
+    "One": "退出登录"
+  },
+  "Logs": {
+    "One": "日志"
+  },
+  "LogsTruncated": {
+    "One": "当前只展示受限窗口内的最新日志；可导出当前窗口，旧日志请到部署日志系统查看。"
+  },
+  "LookingUpIP": {
+    "One": "正在查询 IP…"
+  },
+  "MMDBHint": {
+    "One": "填写有权使用的 MMDB 文件下载地址。留空使用已有文件。缺少数据库时无法识别对应的国家、城市或网络。"
+  },
+  "MainTitle": {
+    "One": "主标题"
+  },
+  "ManageDevices": {
+    "One": "管理设备"
+  },
+  "ManageDevicesDescription": {
+    "One": "查看并连接你的设备"
+  },
+  "ManageItems": {
+    "One": "管理"
+  },
+  "ManageNode": {
+    "One": "管理节点"
+  },
+  "ManageSignInMethods": {
+    "One": "管理密码和已连接的身份提供方"
+  },
+  "ManagedIdDevices": {
+    "One": "指定 ID 设备"
+  },
+  "ManagedIdDevicesNote": {
+    "One": "用于补充授权不属于指定用户或用户组的单台设备。"
+  },
+  "ManagedInstance": {
+    "One": "当前管理实例"
+  },
+  "ManagedLive": {
+    "One": "在线受管节点"
+  },
+  "ManagedNode": {
+    "One": "受管中继"
+  },
+  "ManagedPublicAddressBooks": {
+    "One": "指定公共地址簿"
+  },
+  "ManagedPublicAddressBooksNote": {
+    "One": "可维护条目、标签和分享规则；分享目标仅限其管理的用户或用户组。"
+  },
+  "ManagedUserGroups": {
+    "One": "指定用户组"
+  },
+  "ManagedUserGroupsNote": {
+    "One": "管理员可管理组内普通用户，以及这些用户名下的设备。"
+  },
+  "ManagedUsers": {
+    "One": "指定用户"
+  },
+  "ManagedUsersNote": {
+    "One": "管理员可管理所选用户及其名下设备，但不会继承个人地址簿。"
+  },
+  "ManagedYAML": {
+    "One": "中心配置文件 · YAML"
+  },
+  "ManualFields": {
+    "One": "手动填写"
+  },
+  "ManualOverride": {
+    "One": "手动指定"
+  },
+  "ManualSetup": {
+    "One": "无法扫码？手动输入密钥"
+  },
+  "MarkdownSupported": {
+    "One": "支持 Markdown；展示前会移除不安全的 HTML。"
+  },
+  "MatchLimit": {
+    "One": "超出上限的时长一并改为"
+  },
+  "MatchReverse": {
+    "One": "同时匹配反方向"
+  },
+  "MeasuredOrder": {
+    "One": "建议顺序（分数越低越好）"
+  },
+  "Memory": {
+    "One": "内存"
+  },
+  "Message": {
+    "One": "消息"
+  },
+  "MinuteUnit": {
+    "One": "分钟"
+  },
+  "Minutes": {
+    "One": "{param} 分钟"
+  },
+  "MinutesAgo": {
+    "One": "{param} 分钟前"
+  },
+  "MinutesLess": {
+    "One": "{param} 分钟内"
+  },
+  "MixedConnection": {
+    "One": "混合连接"
+  },
+  "MonthlyDay": {
+    "One": "每月 {day} 日重置"
+  },
+  "Months": {
+    "One": "{param} 月"
+  },
+  "MonthsAgo": {
+    "One": "{param} 月前"
+  },
+  "More": {
+    "One": "更多"
+  },
+  "MoreActions": {
+    "One": "更多"
+  },
+  "MoreEvents": {
+    "One": "查看更多事件"
+  },
+  "MoreFields": {
+    "One": "显示更多列"
+  },
+  "MoveDown": {
+    "One": "下移"
+  },
+  "MoveUp": {
+    "One": "上移"
+  },
+  "My": {
+    "One": "我的"
+  },
+  "MyAddressBook": {
+    "One": "我的地址簿"
+  },
+  "MyAddressBookTips": {
+    "One": "默认地址簿，名称固定，无法删除。"
+  },
+  "MyPeer": {
+    "One": "我的设备"
+  },
+  "MySide": {
+    "One": "我的设备"
+  },
+  "Name": {
+    "One": "名称"
+  },
+  "Native": {
+    "One": "原生"
+  },
+  "Nav0": {
+    "One": "工作区导航"
+  },
+  "Nav1": {
+    "One": "全部功能"
+  },
+  "Nav10": {
+    "One": "地址簿"
+  },
+  "Nav11": {
+    "One": "设备条目、标签与共享"
+  },
+  "Nav12": {
+    "One": "我的记录"
+  },
+  "Nav13": {
+    "One": "查看远程连接和账号登录记录"
+  },
+  "Nav14": {
+    "One": "关于服务"
+  },
+  "Nav15": {
+    "One": "接入配置与服务版本"
+  },
+  "Nav16": {
+    "One": "团队管理"
+  },
+  "Nav17": {
+    "One": "管理概览"
+  },
+  "Nav18": {
+    "One": "团队概况和待办"
+  },
+  "Nav19": {
+    "One": "用户与用户组"
+  },
+  "Nav2": {
+    "One": "超级管理员"
+  },
+  "Nav20": {
+    "One": "用户、组与管理范围"
+  },
+  "Nav21": {
+    "One": "受管设备"
+  },
+  "Nav22": {
+    "One": "设备归属和设备组"
+  },
+  "Nav23": {
+    "One": "公用地址簿"
+  },
+  "Nav24": {
+    "One": "所有者、条目与共享范围"
+  },
+  "Nav25": {
+    "One": "审计记录"
+  },
+  "Nav26": {
+    "One": "登录、连接与文件传输"
+  },
+  "Nav27": {
+    "One": "服务运维"
+  },
+  "Nav28": {
+    "One": "运行概况"
+  },
+  "Nav29": {
+    "One": "服务状态与部署检查"
+  },
+  "Nav3": {
+    "One": "超级管理员 · 22 个功能入口"
+  },
+  "Nav30": {
+    "One": "中继节点"
+  },
+  "Nav31": {
+    "One": "配对、流量与滚动升级"
+  },
+  "Nav32": {
+    "One": "地区路由"
+  },
+  "Nav33": {
+    "One": "地区规则与选路预览"
+  },
+  "Nav34": {
+    "One": "运维记录"
+  },
+  "Nav35": {
+    "One": "告警、日志与操作记录"
+  },
+  "Nav36": {
+    "One": "中心配置"
+  },
+  "Nav37": {
+    "One": "检查、变更与历史版本"
+  },
+  "Nav38": {
+    "One": "平台设置"
+  },
+  "Nav39": {
+    "One": "登录与注册"
+  },
+  "Nav4": {
+    "One": "账号与安全"
+  },
+  "Nav40": {
+    "One": "登录方式与账号策略"
+  },
+  "Nav41": {
+    "One": "会话时长"
+  },
+  "Nav42": {
+    "One": "登录上限与各端有效期"
+  },
+  "Nav43": {
+    "One": "记录与日志"
+  },
+  "Nav44": {
+    "One": "保留期限与日志轮转"
+  },
+  "Nav45": {
+    "One": "客户端接入"
+  },
+  "Nav46": {
+    "One": "地址、端口与网页连接"
+  },
+  "Nav47": {
+    "One": "站点内容"
+  },
+  "Nav48": {
+    "One": "品牌、公告与默认语言"
+  },
+  "Nav49": {
+    "One": "IP 归属地"
+  },
+  "Nav5": {
+    "One": "个人工作区"
+  },
+  "Nav50": {
+    "One": "数据库与更新计划"
+  },
+  "Nav51": {
+    "One": "部署与服务"
+  },
+  "Nav52": {
+    "One": "服务开关与生效状态"
+  },
+  "Nav53": {
+    "One": "管理概览"
+  },
+  "Nav54": {
+    "One": "设备"
+  },
+  "Nav55": {
+    "One": "中继节点"
+  },
+  "Nav56": {
+    "One": "更多"
+  },
+  "Nav57": {
+    "One": "个人资料"
+  },
+  "Nav58": {
+    "One": "切换外观"
+  },
+  "Nav59": {
+    "One": "退出登录"
+  },
+  "Nav6": {
+    "One": "个人概览"
+  },
+  "Nav7": {
+    "One": "常用设备和最近活动"
+  },
+  "Nav8": {
+    "One": "我的设备"
+  },
+  "Nav9": {
+    "One": "查看设备、发起连接"
+  },
+  "NavShortBooks": {
+    "One": "地址簿"
+  },
+  "NavShortHome": {
+    "One": "个人概览"
+  },
+  "NavShortManaged": {
+    "One": "受管设备"
+  },
+  "NavShortPeople": {
+    "One": "用户与组"
+  },
+  "NeedsAttention": {
+    "One": "需要处理"
+  },
+  "NetworkFailure": {
+    "One": "无法连接服务器，请检查网络后重试。"
+  },
+  "NetworkProvider": {
+    "One": "网络 / 运营商"
+  },
+  "NeverCleanup": {
+    "One": "不清理"
+  },
+  "NewNode": {
+    "One": "添加节点"
   },
   "NewPassword": {
     "One": "新密码"
@@ -446,71 +3473,1250 @@
   "NewPasswordEqualOldPassword": {
     "One": "新密码不能与旧密码相同"
   },
-  "ConfirmPassword": {
-    "One": "确认密码"
+  "NewerValue": {
+    "One": "其他管理员已更新设置，请重新加载后核对。"
   },
-  "PasswordNotMatchConfirmPassword": {
-    "One": "密码与确认密码不匹配"
+  "NextStep": {
+    "One": "下一步"
   },
-  "ToLogin": {
-    "One": "去登录"
+  "Nickname": {
+    "One": "昵称"
   },
-  "UserToken": {
-    "One": "用户Token"
+  "NoAnnouncements": {
+    "One": "管理员暂未发布公告。"
   },
-  "Email": {
-    "One": "邮箱"
+  "NoBind": {
+    "One": "未绑定"
   },
-  "MyPeer": {
-    "One": "我的设备"
+  "NoDataSource": {
+    "One": "尚未接入"
   },
-  "View": {
-    "One": "查看"
+  "NoDevicesYet": {
+    "One": "暂无设备"
   },
-  "Information": {
-    "One": "信息"
+  "NoIdentityProviders": {
+    "One": "当前未配置外部身份提供方。"
   },
-  "BatchAddToAB": {
-    "One": "批量添加到地址簿"
+  "NoIssues": {
+    "One": "暂无需要处理的问题"
   },
-  "BatchEditTags": {
-    "One": "批量编辑标签"
+  "NoLinkChanges": {
+    "One": "检查通过，设置没有变化。"
   },
-  "User": {
-    "One": "用户"
+  "NoLinkedDevices": {
+    "One": "在客户端登录此账号后，设备会显示在这里。"
   },
-  "ShareRecord": {
-    "One": "分享记录"
+  "NoLogsAvailable": {
+    "One": "该来源暂时没有可展示的日志"
   },
-  "Second": {
-    "One": "秒"
+  "NoProbeHistory": {
+    "One": "本次启动后还没有静态中继探测记录。"
   },
-  "Captcha": {
-    "One": "验证码"
+  "NoQualityCandidateAlert": {
+    "One": "暂无可按连接质量选择的节点"
   },
-  "ServerControl": {
-    "One": "服务端控制"
+  "NoQualityCandidateAlertHelp": {
+    "One": "系统可能改用备用规则。请检查节点的连接方式、探测功能和最近上报的负载。"
   },
-  "Simple": {
-    "One": "简单"
+  "NoRelayNodesConfigured": {
+    "One": "当前部署未公布独立中继节点"
   },
-  "Advanced": {
-    "One": "高级"
+  "NoServerInstancesConfigured": {
+    "One": "部署尚未配置服务端管理实例"
   },
-  "Available": {
-    "One": "可用"
+  "NoSpareHint": {
+    "One": "请为这条线路保留一个在线且有空余容量的备用中继。"
+  },
+  "NoStarryInstance": {
+    "One": "尚未配置可用的 Starry 实例"
+  },
+  "NoStaticNodes": {
+    "One": "请先在 relay_servers 中添加静态中继。"
+  },
+  "NoVisibleStarryInstances": {
+    "One": "当前账户没有可查看的 Starry 实例详情"
+  },
+  "NodeActivated": {
+    "One": "节点已通过检查并上线"
+  },
+  "NodeHeartbeat": {
+    "One": "节点心跳"
+  },
+  "NodeHint": {
+    "One": "填写中继服务器的公网 IP 或域名。安装时，在这台服务器上输入后台地址和配对码。"
+  },
+  "NodeHint2": {
+    "One": "客户端中继和流量统计已默认开启。要支持浏览器连接，请勾选网页连接并填写 WSS 地址。其余功能按需选择。"
+  },
+  "NodeHint3": {
+    "One": "配对码生成后 15 分钟内有效。请在中继服务器上完成安装，再回到这里查看检查结果。"
+  },
+  "NodeIdentifier": {
+    "One": "节点 ID"
+  },
+  "NodeLiveRate": {
+    "One": "当前带宽"
+  },
+  "NodeManagement": {
+    "One": "管理节点"
+  },
+  "NodePaired": {
+    "One": "已配对，正在检查功能"
+  },
+  "NodePairing": {
+    "One": "节点配对"
+  },
+  "NodeStep1": {
+    "One": "填写地址"
+  },
+  "NodeStep2": {
+    "One": "选择功能"
+  },
+  "NodeStep3": {
+    "One": "确认并配对"
+  },
+  "NonBindingSimulation": {
+    "One": "选路预览"
+  },
+  "NonBindingSimulationHelp": {
+    "One": "按当前配置估算，实际节点会随负载和在线状态变化。"
+  },
+  "None": {
+    "One": "无"
   },
   "NotAvailable": {
     "One": "不可用"
   },
+  "NotConfigured": {
+    "One": "尚未配置"
+  },
+  "NotQualityCandidate": {
+    "One": "不参与质量评分"
+  },
+  "NoticePreview": {
+    "One": "公告预览"
+  },
+  "Num": {
+    "One": "数量"
+  },
+  "OIDCIssuer": {
+    "One": "签发方地址"
+  },
+  "OIDCScopes": {
+    "One": "授权范围"
+  },
+  "OTPAuthURI": {
+    "One": "OTPAuth URI"
+  },
+  "OauthBind": {
+    "One": "绑定 OAuth"
+  },
+  "OauthBinding": {
+    "One": "关联外部账号？"
+  },
+  "OauthCloseNote": {
+    "One": "如不是您发起的授权，请直接关闭页面"
+  },
+  "OauthLogin": {
+    "One": "OAuth 登录"
+  },
+  "OauthLogining": {
+    "One": "允许此设备登录吗？"
+  },
+  "OauthManage": {
+    "One": "外部登录"
+  },
+  "OffState": {
+    "One": "未开启"
+  },
+  "OfficialClientConfiguration": {
+    "One": "官方客户端配置"
+  },
+  "OfficialClientConfigurationRequired": {
+    "One": "RustDesk 原版客户端必须先填写这些信息"
+  },
+  "OfficialClientConfigurationRequiredDescription": {
+    "One": "使用原版 RustDesk 时，请先填写 ID 服务器、API 服务器和公钥，再登录账号。"
+  },
+  "OfficialFallback": {
+    "One": "官方回退"
+  },
+  "OldPassword": {
+    "One": "旧密码"
+  },
+  "OnState": {
+    "One": "已开启"
+  },
+  "OncePassword": {
+    "One": "一次性密码"
+  },
+  "Op": {
+    "One": "提供商代码"
+  },
+  "OpenAddressBook": {
+    "One": "打开地址簿"
+  },
+  "OpenAddressBookDescription": {
+    "One": "整理已保存的连接"
+  },
+  "OpenLogin": {
+    "One": "登录到工作区"
+  },
+  "Operation": {
+    "One": "操作"
+  },
+  "OperationConfirmed": {
+    "One": "节点已确认操作"
+  },
+  "OperationFailed": {
+    "One": "操作失败"
+  },
+  "OperationNonTerminal": {
+    "One": "操作仍未结束，请使用操作 ID 继续排查"
+  },
+  "OperationSucceededAcknowledged": {
+    "One": "操作成功，已收到运行时确认"
+  },
+  "OperationSuccess": {
+    "One": "操作成功"
+  },
+  "OperationSuccessAndCloseAfter3Seconds": {
+    "One": "操作成功，3秒后将自动关闭页面"
+  },
+  "OperatorContextPlaceholder": {
+    "One": "建议填写操作背景"
+  },
+  "Optional, default is": {
+    "One": "可选, 默认值是"
+  },
+  "OptionalField": {
+    "One": "选填"
+  },
+  "Order": {
+    "One": "顺序"
+  },
+  "OrderRules": {
+    "One": "规则顺序"
+  },
+  "OrdinaryUser": {
+    "One": "普通用户"
+  },
+  "OriginsHelp": {
+    "One": "网页端和 API 请使用不同的 HTTPS 域名。为每个中继地址填写对应的 WSS 网址。"
+  },
+  "Os": {
+    "One": "操作系统"
+  },
+  "OtherLogs": {
+    "One": "独立部署请在中心挂载日志目录并配置 log-sources。远程节点需授权读取日志，在中继节点详情中请求最新日志。"
+  },
+  "OtherRegions": {
+    "One": "其他地区"
+  },
+  "OtherSide": {
+    "One": "对方设备"
+  },
+  "OtherTargets": {
+    "One": "例外使用的中继"
+  },
+  "Overview": {
+    "One": "个人概览"
+  },
+  "OverviewDescription": {
+    "One": "查看常用设备和最近的登录记录，管理账号安全。"
+  },
+  "Owner": {
+    "One": "所有者"
+  },
+  "P2PCancelled": {
+    "One": "直连成功后取消探测"
+  },
+  "P2PCancelledHelp": {
+    "One": "两端已直连，停止测试首选中继的次数。"
+  },
+  "PageNotFound": {
+    "One": "没有找到这个页面"
+  },
+  "PageNotFoundDescription": {
+    "One": "页面地址可能已变化，或当前账户没有访问权限。"
+  },
+  "PageSize": {
+    "One": "每页显示条数"
+  },
+  "PageUnit": {
+    "One": "页"
+  },
+  "PairInventory": {
+    "One": "已配对节点"
+  },
+  "PairShell": {
+    "One": "在中继服务器的安装目录打开 Bash，分段执行。看到 pair.code 后粘贴配对码并回车。输入时不显示字符。"
+  },
+  "ParamRequired": {
+    "One": "请填写{param}"
+  },
+  "ParamsError": {
+    "One": "参数错误"
+  },
+  "Password": {
+    "One": "密码"
+  },
+  "PasswordByteLimit": {
+    "One": "密码过长，请缩短到 128 字节以内。"
+  },
+  "PasswordChangeNote": {
+    "One": "保存后需要重新登录。"
+  },
+  "PasswordLengthInvalid": {
+    "One": "请使用 12 至 128 个字符"
+  },
+  "PasswordNotMatchConfirmPassword": {
+    "One": "密码与确认密码不匹配"
+  },
+  "PasswordSecurityDescription": {
+    "One": "更新当前工作区使用的密码"
+  },
+  "PasswordType": {
+    "One": "密码类型"
+  },
+  "PastAccount": {
+    "One": "已删除的用户"
+  },
+  "Path": {
+    "One": "路径"
+  },
+  "PathAdmission": {
+    "One": "连接与准入"
+  },
+  "PathDesktopDown": {
+    "One": "客户端中继不可用"
+  },
+  "PathWebDown": {
+    "One": "网页中继异常"
+  },
+  "PathWebMissing": {
+    "One": "未配置网页中继"
+  },
+  "PauseAssignments": {
+    "One": "暂停分配新会话"
+  },
+  "Peer": {
+    "One": "设备"
+  },
+  "PeerManage": {
+    "One": "设备"
+  },
+  "PendingFields": {
+    "One": "已修改 {n} 项"
+  },
+  "PendingSection": {
+    "One": "请先保存或撤销左侧的更改。"
+  },
+  "PeriodVolume": {
+    "One": "本账期流量"
+  },
+  "PersonalWorkspace": {
+    "One": "个人工作区"
+  },
+  "PkceEnable": {
+    "One": "启用 PKCE"
+  },
+  "PkceMethod": {
+    "One": "PKCE 方法"
+  },
+  "PlanID": {
+    "One": "计划 ID"
+  },
+  "PlanMissingOrExpired": {
+    "One": "计划不存在或已过期，请重新创建"
+  },
+  "Platform": {
+    "One": "平台"
+  },
+  "PlatformIntro": {
+    "One": "适用于整个站点。各项设置可单独保存。"
+  },
+  "PlatformSettings": {
+    "One": "平台设置"
+  },
+  "PlatformSettingsDescription": {
+    "One": "站点设置可分项保存。"
+  },
+  "Please upload csv file": {
+    "One": "请上传csv文件"
+  },
+  "PleaseInputNewPassword": {
+    "One": "请输入新密码"
+  },
+  "PleaseSelectData": {
+    "One": "请选择数据"
+  },
+  "Pointer": {
+    "One": "配置位置"
+  },
+  "PoolHint": {
+    "One": "填写主机名和端口。新建受管中继请到“中继节点”配对。"
+  },
+  "PossibleAdaptiveFlow": {
+    "One": "探测顺序"
+  },
+  "PossibleExpansionCandidate": {
+    "One": "备选节点"
+  },
+  "PreviewRoute": {
+    "One": "选路预览"
+  },
+  "PreviousStep": {
+    "One": "上一步"
+  },
+  "PrimaryAcceptedRatio": {
+    "One": "首选节点采用率"
+  },
+  "PrimaryAcceptedRatioHelp": {
+    "One": "在已选用首选节点或继续探测的次数中，直接选用首选节点的比例。"
+  },
+  "Priority": {
+    "One": "优先级"
+  },
+  "PrivateNetwork": {
+    "One": "私有网络"
+  },
+  "ProbeDomain": {
+    "One": "启用 WSS 需要中继域名。不同的探测地址可在高级设置中指定。"
+  },
+  "ProbeFailure": {
+    "One": "探测失败"
+  },
+  "ProbeHint": {
+    "One": "中继连通性"
+  },
+  "ProbeProtocol": {
+    "One": "探测"
+  },
+  "ProfileUpdated": {
+    "One": "个人信息已更新"
+  },
+  "ProjectIdentity": {
+    "One": "项目标识"
+  },
+  "ProjectIdentityDescription": {
+    "One": "管理界面统一使用项目图标，并与 KESSOKU 名称搭配呈现。"
+  },
+  "Protocol": {
+    "One": "协议"
+  },
+  "ProtocolHelp": {
+    "One": "Kessoku 与 Starry Agent 通信时使用的接口版本。版本不兼容时，相关操作会停用。"
+  },
+  "PwdSwitch": {
+    "One": "允许密码登录"
+  },
+  "QualityAdaptive": {
+    "One": "自适应"
+  },
+  "QualityCandidate": {
+    "One": "参与质量评分"
+  },
+  "QualityEager": {
+    "One": "并行探测"
+  },
+  "QualityProtocolVersion": {
+    "One": "检测协议"
+  },
+  "QualityProtocolVersionHelp": {
+    "One": "Starry 当前使用的中继质量检测协议版本。"
+  },
+  "QuickAccess": {
+    "One": "快捷入口"
+  },
+  "QuickSetup": {
+    "One": "快速接入"
+  },
+  "QuotaReached": {
+    "One": "本账期流量已达限额"
+  },
+  "Read": {
+    "One": "读取"
+  },
+  "ReadAudit": {
+    "One": "查看运维审计记录"
+  },
+  "ReadCapabilities": {
+    "One": "查看 Agent 支持的功能"
+  },
+  "ReadConfig": {
+    "One": "查看中心配置"
+  },
+  "ReadFailed": {
+    "One": "未能加载，请重试。"
+  },
+  "ReadHealth": {
+    "One": "查看服务状态"
+  },
+  "ReadHistory": {
+    "One": "查看配置历史"
+  },
+  "ReadInstances": {
+    "One": "查看实例列表"
+  },
+  "ReadLogs": {
+    "One": "读取日志"
+  },
+  "ReadOnlyMode": {
+    "One": "只读模式"
+  },
+  "ReadOperation": {
+    "One": "查询操作进度"
+  },
+  "ReadRelays": {
+    "One": "查看中继节点"
+  },
+  "ReadSchema": {
+    "One": "查看配置项定义"
+  },
+  "ReadSources": {
+    "One": "查看日志来源"
+  },
+  "ReadWrite": {
+    "One": "读写"
+  },
+  "Ready": {
+    "One": "就绪"
+  },
+  "ReadyCheck": {
+    "One": "已就绪"
+  },
+  "ReadyHelp": {
+    "One": "表示三项条件是否同时满足：Kessoku 能连接 Starry 控制代理、代理能连接本机 HBBS 控制端口、运行配置已成功加载。若为 false，请先处理页面显示的错误，再进行配置变更。"
+  },
+  "Receiver": {
+    "One": "接受连接的设备"
+  },
+  "RecentBook": {
+    "One": "最近连接"
+  },
+  "RecentDevices": {
+    "One": "最近使用的设备"
+  },
+  "RecentExplain": {
+    "One": "登录同一账号的 RustDesk 可在只读地址簿中查看你最近连接过的 50 台设备。只同步 ID 和个人别名。关闭后，客户端刷新时会移除此地址簿，这里的记录会保留。"
+  },
+  "RecentSignIns": {
+    "One": "最近登录"
+  },
+  "RecentSync": {
+    "One": "跨设备同步最近连接"
+  },
+  "RecentVolume": {
+    "One": "近 30 天总流量"
+  },
+  "Recheck": {
+    "One": "重新检查"
+  },
+  "RedirectUrl": {
+    "One": "回调地址"
+  },
   "Refresh": {
     "One": "刷新"
+  },
+  "RefreshCaptcha": {
+    "One": "刷新验证码"
+  },
+  "RefreshOnStart": {
+    "One": "启动时更新地理库"
+  },
+  "RegApproval": {
+    "One": "新用户需要审核"
+  },
+  "RegChallenge": {
+    "One": "自行注册时必须填写邮箱。"
+  },
+  "RegOpen": {
+    "One": "开放注册"
+  },
+  "RegUnavailable": {
+    "One": "本站暂未开放注册"
+  },
+  "Register": {
+    "One": "注册"
+  },
+  "Relay": {
+    "One": "中继节点"
+  },
+  "RelayAutomatic": {
+    "One": "扫码配置保留自动选路。固定中继仅供需要手动指定节点的设备使用。"
+  },
+  "RelayCapability": {
+    "One": "中继能力"
+  },
+  "RelayCount": {
+    "One": "中继节点数"
+  },
+  "RelayInventory": {
+    "One": "中继节点清单"
+  },
+  "RelayLeaveBlankHelp": {
+    "One": "留空后由 ID 服务器自动选择兼容的中继方式。"
+  },
+  "RelayNodeStatus": {
+    "One": "中继节点与协议状态"
+  },
+  "RelayNodeStatusHelp": {
+    "One": "在部署信息中查看各节点的 Native、WSS 与版本状态，无需手动填写端口。"
+  },
+  "RelayQualityAcceptScoreHelp": {
+    "One": "首选节点达到这个分数并满足丢包率要求时，可直接选用。"
+  },
+  "RelayQualityControl": {
+    "One": "中继连接质量"
+  },
+  "RelayQualityDisabledFlow": {
+    "One": "未启用中继质量评分，将按备用规则选路。"
+  },
+  "RelayQualityLossGateHelp": {
+    "One": "首选节点允许的最高丢包率。每 100 个基点为 1%，超出后会继续测试备选节点。"
+  },
+  "RelayQualityP2PGraceHelp": {
+    "One": "自适应模式会先等待直连。等待期间连接成功就跳过中继探测。"
+  },
+  "RelayQualityPrimarySamplesHelp": {
+    "One": "自适应模式会先探测首选节点，再根据结果决定是否测试其他节点。"
+  },
+  "RelayQualityStrategyHelp": {
+    "One": "自适应模式先测试首选节点，质量不足时再测试其他节点。并行模式同时测试所有候选节点。"
+  },
+  "RelayQualityUnsupported": {
+    "One": "此中心不支持中继质量检测"
+  },
+  "RelayQualityUnsupportedHelp": {
+    "One": "仍可查看节点列表，暂时无法查看评分和探测统计。"
+  },
+  "RelaySelectionHelp": {
+    "One": "通常保持中继服务器为空即可自动选择；如需手动指定，两台参与连接的设备必须填写同一个 Relay 节点。"
+  },
+  "RelayServer": {
+    "One": "中继服务器"
+  },
+  "RelayTelemetryStaleAlert": {
+    "One": "中继数据已过期（{count} 个节点）"
+  },
+  "RelayTelemetryStaleAlertHelp": {
+    "One": "请检查节点的最后上报时间。收到新数据后，系统会重新评估这些节点。"
+  },
+  "RelayWSS": {
+    "One": "中继地址与 WSS 网址"
+  },
+  "RelaysAndSimulation": {
+    "One": "连接质量"
+  },
+  "ReloadRuntime": {
+    "One": "重载运行配置"
+  },
+  "Remark": {
+    "One": "备注"
+  },
+  "RemoteDesktop": {
+    "One": "远程桌面"
+  },
+  "RemoteDesktopOffline": {
+    "One": "远程电脑不在线"
+  },
+  "RemoteHistory": {
+    "One": "远程连接"
+  },
+  "RemoteSide": {
+    "One": "被控端"
+  },
+  "Remove": {
+    "One": "移除"
+  },
+  "RenewBack": {
+    "One": "复查中心状态和节点。仅在更新失败且旧证书仍有效时执行回退。"
+  },
+  "RenewImpact": {
+    "One": "换发会更新 CA 和双方证书，短暂重启 Agent 与 API。登录和管理会暂停，hbbs、hbbr 继续运行，客户端无需重新导入。"
+  },
+  "RenewPlan": {
+    "One": "在联合部署主机的 Compose 目录运行。建议每周安排一次，剩余 90 天内自动换发。独立证书请联系签发方。"
+  },
+  "Renewal": {
+    "One": "内部证书续期"
+  },
+  "RepairInstall": {
+    "One": "重新配对时请保留原数据目录，使用新配对码启动。配对成功后清空码文件，并移除 STARRY_FLEET_REPAIR。"
+  },
+  "ReportLate": {
+    "One": "报告逾期"
+  },
+  "RequestAccount": {
+    "One": "需要新账号？请联系本站管理员。"
+  },
+  "RequestID": {
+    "One": "请求 ID"
+  },
+  "RequestUnavailable": {
+    "One": "无法确认请求信息，请从原设备重新发起。"
+  },
+  "RequiredFeature": {
+    "One": "必选"
+  },
+  "ResetPassword": {
+    "One": "重置密码"
+  },
+  "ResponsiveInterface": {
+    "One": "响应式界面"
+  },
+  "ResponsiveInterfaceDescription": {
+    "One": "核心操作会随可用空间调整布局，同时保持原有权限模型不变。"
+  },
+  "RestartRequired": {
+    "One": "需要重启"
+  },
+  "RestoreAssignments": {
+    "One": "恢复分配新会话"
+  },
+  "RestoreDefault": {
+    "One": "恢复部署默认值"
+  },
+  "RestoreDefaults": {
+    "One": "恢复默认内容"
+  },
+  "RestorePrevious": {
+    "One": "恢复上一版"
+  },
+  "RestoreValue": {
+    "One": "恢复当前值"
+  },
+  "Result": {
+    "One": "结果"
+  },
+  "ResultsCount": {
+    "One": "共 {n} 条"
+  },
+  "RetentionCleanupHelp": {
+    "One": "清理不可恢复；建议先按合规要求确定保留期限，并定期备份数据库。"
+  },
+  "RetentionZeroHelp": {
+    "One": "设置为 0 表示永久保留，不执行自动清理。"
+  },
+  "ReviewLoginActivity": {
+    "One": "查看登录活动"
+  },
+  "ReviewLoginActivityDescription": {
+    "One": "检查近期账户访问记录"
+  },
+  "ReviewUpdate": {
+    "One": "预览变更"
+  },
+  "RevisionHistory": {
+    "One": "修订历史"
+  },
+  "RevisionLabel": {
+    "One": "版本"
+  },
+  "RevokeSessions": {
+    "One": "撤销会话"
+  },
+  "Revoked": {
+    "One": "已撤销"
+  },
+  "Risk": {
+    "One": "风险"
+  },
+  "Role": {
+    "One": "角色"
+  },
+  "RoleChange": {
+    "One": "确认变更用户角色？"
+  },
+  "RollBusy": {
+    "One": "维护中或已有待执行的操作"
+  },
+  "RollNotReady": {
+    "One": "节点离线、正在排空或状态未更新"
+  },
+  "RollPermissions": {
+    "One": "需要启用排空连接和升级功能"
+  },
+  "Rollback": {
+    "One": "回滚"
+  },
+  "RollbackToGeneration": {
+    "One": "回滚到代次 {generation}"
+  },
+  "RolloutTab": {
+    "One": "滚动升级"
+  },
+  "RouteBuilder": {
+    "One": "静态中继规则向导"
+  },
+  "RouteLeaseExpired": {
+    "One": "节点授权已到期"
+  },
+  "RouteMismatch": {
+    "One": "当前连接方式不可用"
+  },
+  "RouteOnly": {
+    "One": "仅此节点可用"
+  },
+  "RouteRotation": {
+    "One": "按顺序轮流分配"
+  },
+  "RouteSaved": {
+    "One": "已更新地区路由"
+  },
+  "RouteTargets": {
+    "One": "候选节点"
+  },
+  "RoutineActions": {
+    "One": "日常操作"
+  },
+  "Rule": {
+    "One": "规则"
+  },
+  "RulePreview": {
+    "One": "规则预览"
+  },
+  "Rules": {
+    "One": "规则"
+  },
+  "RunRelay": {
+    "One": "写入配对码并启动"
+  },
+  "RunSimulationForAdaptiveFlow": {
+    "One": "输入两端 IP 查看候选中继。"
+  },
+  "Runtime": {
+    "One": "运行状态"
+  },
+  "RuntimeGenerationAcknowledged": {
+    "One": "运行时代次 {generation} 已确认"
+  },
+  "RuntimeStateHelp": {
+    "One": "HBBS 当前实际使用的配置状态。active 表示加载成功；degraded 表示服务仍在运行但存在警告；error 表示最新配置未能激活。"
+  },
+  "SameArea": {
+    "One": "两端条件相同"
+  },
+  "SampleSource": {
+    "One": "数据来源"
   },
   "Save": {
     "One": "保存"
   },
-  "SendCustom": {
-    "One": "发送自定义"
+  "SaveAccessScope": {
+    "One": "保存管理范围"
+  },
+  "SaveProfile": {
+    "One": "保存个人信息"
+  },
+  "Saved": {
+    "One": "已保存"
+  },
+  "SavedValues": {
+    "One": "已保存的设置"
+  },
+  "ScanToConfigure": {
+    "One": "扫码添加服务器"
+  },
+  "ScanToConfigureDescription": {
+    "One": "在支持扫描服务器配置的 RustDesk 客户端中使用"
+  },
+  "Schema": {
+    "One": "配置格式版本"
+  },
+  "SchemaAuthHint": {
+    "One": "如果部署时已强制登录，这里只能选“强制验证”。"
+  },
+  "SchemaDigest": {
+    "One": "配置格式指纹"
+  },
+  "SchemaDigestHelp": {
+    "One": "配置 JSON Schema 的稳定摘要，用于保证表单与服务端契约一致。"
+  },
+  "SchemaFallbackHint": {
+    "One": "这些备用节点只在回退时使用，不占用候选名额。"
+  },
+  "SchemaFastHint": {
+    "One": "安全信令通过认证并选定中继后，才会签发短期授权。"
+  },
+  "SchemaFileHint": {
+    "One": "最近一次可用的公钥集文件路径，只读。"
+  },
+  "SchemaForm": {
+    "One": "可视化设置"
+  },
+  "SchemaHelp": {
+    "One": "Starry YAML 的格式版本，决定当前版本能够识别并在激活前校验哪些配置项。"
+  },
+  "SchemaKey_allocation_ttl_seconds": {
+    "One": "分配结果有效期 (s)"
+  },
+  "SchemaKey_allowed_origins": {
+    "One": "允许的网页来源"
+  },
+  "SchemaKey_asn": {
+    "One": "网络运营商 (ASN)"
+  },
+  "SchemaKey_audience": {
+    "One": "接收方"
+  },
+  "SchemaKey_authorization_ttl_seconds": {
+    "One": "授权有效期 (s)"
+  },
+  "SchemaKey_ca_file": {
+    "One": "CA 证书文件"
+  },
+  "SchemaKey_cache_ttl_seconds": {
+    "One": "缓存有效期 (s)"
+  },
+  "SchemaKey_cert_file": {
+    "One": "证书文件"
+  },
+  "SchemaKey_city": {
+    "One": "城市"
+  },
+  "SchemaKey_client_a": {
+    "One": "设备 A"
+  },
+  "SchemaKey_client_b": {
+    "One": "设备 B"
+  },
+  "SchemaKey_clock_skew_seconds": {
+    "One": "允许的时钟偏差 (s)"
+  },
+  "SchemaKey_connection_auth": {
+    "One": "连接认证"
+  },
+  "SchemaKey_country": {
+    "One": "国家或地区"
+  },
+  "SchemaKey_download_timeout_seconds": {
+    "One": "下载超时 (s)"
+  },
+  "SchemaKey_enabled": {
+    "One": "启用"
+  },
+  "SchemaKey_endpoints": {
+    "One": "检查地址"
+  },
+  "SchemaKey_failure_threshold": {
+    "One": "判定异常的连续失败次数"
+  },
+  "SchemaKey_fast_compat_enabled": {
+    "One": "启用快速兼容模式"
+  },
+  "SchemaKey_fast_mode": {
+    "One": "快速模式"
+  },
+  "SchemaKey_file": {
+    "One": "文件"
+  },
+  "SchemaKey_force_update": {
+    "One": "强制更新"
+  },
+  "SchemaKey_geo": {
+    "One": "按地区选路"
+  },
+  "SchemaKey_handshake_timeout_ms": {
+    "One": "握手超时 (ms)"
+  },
+  "SchemaKey_hysteresis_basis_points": {
+    "One": "切换节点所需的最小分差 (× 0.01%)"
+  },
+  "SchemaKey_idle_timeout_ms": {
+    "One": "空闲超时 (ms)"
+  },
+  "SchemaKey_interval_seconds": {
+    "One": "检查间隔 (s)"
+  },
+  "SchemaKey_introspection": {
+    "One": "在线验证令牌"
+  },
+  "SchemaKey_issuer": {
+    "One": "签发方"
+  },
+  "SchemaKey_jitter": {
+    "One": "延迟波动"
+  },
+  "SchemaKey_jitter_bad_ms": {
+    "One": "高抖动阈值 (ms)"
+  },
+  "SchemaKey_jwks": {
+    "One": "验证公钥集 (JWKS)"
+  },
+  "SchemaKey_keepalive_interval_ms": {
+    "One": "心跳间隔 (ms)"
+  },
+  "SchemaKey_key_file": {
+    "One": "私钥文件"
+  },
+  "SchemaKey_legacy_fallback_relays": {
+    "One": "备用中继"
+  },
+  "SchemaKey_load": {
+    "One": "负载"
+  },
+  "SchemaKey_loss": {
+    "One": "丢包率"
+  },
+  "SchemaKey_match": {
+    "One": "匹配条件"
+  },
+  "SchemaKey_max_allocations": {
+    "One": "分配记录上限"
+  },
+  "SchemaKey_max_bitrate_kbps": {
+    "One": "码率上限 (kbit/s)"
+  },
+  "SchemaKey_max_cache_entries": {
+    "One": "缓存条数上限"
+  },
+  "SchemaKey_max_candidates": {
+    "One": "候选节点上限"
+  },
+  "SchemaKey_max_frame_bytes": {
+    "One": "单帧上限 (B)"
+  },
+  "SchemaKey_max_sessions": {
+    "One": "会话数上限"
+  },
+  "SchemaKey_max_sessions_per_effective_ip": {
+    "One": "每个来源 IP 的会话上限"
+  },
+  "SchemaKey_max_stale_seconds": {
+    "One": "允许使用旧数据的最长时间 (s)"
+  },
+  "SchemaKey_max_telemetry_age_seconds": {
+    "One": "监测数据有效期 (s)"
+  },
+  "SchemaKey_max_token_bytes": {
+    "One": "令牌大小上限 (B)"
+  },
+  "SchemaKey_minimum_bytes": {
+    "One": "文件大小下限 (B)"
+  },
+  "SchemaKey_missing_report_penalty_basis_points": {
+    "One": "缺少报告时的扣分 (× 0.01%)"
+  },
+  "SchemaKey_mmdb": {
+    "One": "IP 归属地数据库"
+  },
+  "SchemaKey_mode": {
+    "One": "模式"
+  },
+  "SchemaKey_name": {
+    "One": "名称"
+  },
+  "SchemaKey_negative_cache_seconds": {
+    "One": "拒绝结果缓存时间 (s)"
+  },
+  "SchemaKey_outbound_queue_capacity": {
+    "One": "发送队列容量"
+  },
+  "SchemaKey_p2p_probe_grace_ms": {
+    "One": "直连优先等待时间 (ms)"
+  },
+  "SchemaKey_path": {
+    "One": "文件路径"
+  },
+  "SchemaKey_positive_cache_seconds": {
+    "One": "通过结果缓存时间 (s)"
+  },
+  "SchemaKey_primary_accept_score": {
+    "One": "首选节点最低得分 (× 0.01%)"
+  },
+  "SchemaKey_primary_max_loss_basis_points": {
+    "One": "首选节点丢包率上限 (× 0.01%)"
+  },
+  "SchemaKey_primary_probe_samples": {
+    "One": "首选节点探测次数"
+  },
+  "SchemaKey_probe_interval_ms": {
+    "One": "探测间隔 (ms)"
+  },
+  "SchemaKey_probe_samples": {
+    "One": "每次探测的样本数"
+  },
+  "SchemaKey_probe_timeout_ms": {
+    "One": "探测超时 (ms)"
+  },
+  "SchemaKey_refresh_interval_seconds": {
+    "One": "刷新间隔 (s)"
+  },
+  "SchemaKey_registration_rate_per_minute": {
+    "One": "每分钟注册上限"
+  },
+  "SchemaKey_registration_timeout_ms": {
+    "One": "注册超时 (ms)"
+  },
+  "SchemaKey_relay": {
+    "One": "中继"
+  },
+  "SchemaKey_relay_health": {
+    "One": "中继健康检查"
+  },
+  "SchemaKey_relay_quality": {
+    "One": "中继质量与选路"
+  },
+  "SchemaKey_relay_servers": {
+    "One": "中继服务器"
+  },
+  "SchemaKey_relays": {
+    "One": "候选中继"
+  },
+  "SchemaKey_report_timeout_ms": {
+    "One": "上报超时 (ms)"
+  },
+  "SchemaKey_required": {
+    "One": "必须验证"
+  },
+  "SchemaKey_required_scope": {
+    "One": "所需权限范围"
+  },
+  "SchemaKey_rtt": {
+    "One": "往返延迟"
+  },
+  "SchemaKey_rtt_bad_ms": {
+    "One": "高延迟阈值 (ms)"
+  },
+  "SchemaKey_rules": {
+    "One": "路由规则"
+  },
+  "SchemaKey_secure_tcp": {
+    "One": "加密 TCP 连接"
+  },
+  "SchemaKey_server_name": {
+    "One": "服务器名称"
+  },
+  "SchemaKey_strategy": {
+    "One": "选择策略"
+  },
+  "SchemaKey_success_threshold": {
+    "One": "恢复所需连续成功次数"
+  },
+  "SchemaKey_symmetric": {
+    "One": "双向匹配"
+  },
+  "SchemaKey_telemetry_secret_file": {
+    "One": "监测密钥文件"
+  },
+  "SchemaKey_timeout_ms": {
+    "One": "超时 (ms)"
+  },
+  "SchemaKey_token_use": {
+    "One": "令牌用途"
+  },
+  "SchemaKey_trusted_proxies": {
+    "One": "可信代理"
+  },
+  "SchemaKey_update_interval_hours": {
+    "One": "更新间隔 (h)"
+  },
+  "SchemaKey_update_on_start": {
+    "One": "启动时更新"
+  },
+  "SchemaKey_url": {
+    "One": "地址"
+  },
+  "SchemaKey_version": {
+    "One": "配置版本"
+  },
+  "SchemaKey_websocket_signal": {
+    "One": "WebSocket 信令"
+  },
+  "SchemaKey_weights": {
+    "One": "评分权重"
+  },
+  "SchemaOptadaptive": {
+    "One": "自适应"
+  },
+  "SchemaOptaudit": {
+    "One": "仅记录"
+  },
+  "SchemaOptauto": {
+    "One": "自动"
+  },
+  "SchemaOpteager": {
+    "One": "并行探测"
+  },
+  "SchemaOptenforce": {
+    "One": "强制验证"
+  },
+  "SchemaOptoff": {
+    "One": "关闭"
+  },
+  "SchemaPickSection": {
+    "One": "设置分组"
+  },
+  "SchemaWeightHint": {
+    "One": "四项权重合计应为 10000，每 100 代表 1%。"
+  },
+  "ScopeUnionDescription": {
+    "One": "下方选中的资源都会授权给管理员。选择用户或用户组时，也会授权其名下的设备。公共地址簿和其他设备需单独选择。留空则无权查看团队资源。"
+  },
+  "ScopeUnionNotice": {
+    "One": "管理员可以查看哪些资源？"
+  },
+  "ScopedAdministrator": {
+    "One": "管理员"
+  },
+  "SearchDevice": {
+    "One": "搜索设备名、别名或 ID"
+  },
+  "SearchIdDevices": {
+    "One": "按 ID、主机名或别名搜索"
+  },
+  "SearchLogin": {
+    "One": "搜索设备、平台或 IP"
+  },
+  "SearchNow": {
+    "One": "查询"
+  },
+  "SearchPeers": {
+    "One": "搜索控制端或被控端 ID"
+  },
+  "SearchPublicAddressBooks": {
+    "One": "搜索并选择公共地址簿"
+  },
+  "SearchSessions": {
+    "One": "搜索设备 ID 或客户端"
+  },
+  "SearchUser": {
+    "One": "搜索用户名、昵称或邮箱"
+  },
+  "SearchUserGroups": {
+    "One": "搜索并选择用户组"
+  },
+  "SearchUsers": {
+    "One": "搜索并选择普通用户"
+  },
+  "Second": {
+    "One": "秒"
+  },
+  "SecondUnit": {
+    "One": "秒"
+  },
+  "SecureAuto": {
+    "One": "自动协商加密 TCP"
+  },
+  "SecureHelp": {
+    "One": "兼容普通 TCP，优先与支持加密的客户端协商。"
+  },
+  "SecureManagementConsole": {
+    "One": "安全管理控制台"
+  },
+  "SelectInstance": {
+    "One": "选择可用实例"
+  },
+  "SelectLogSource": {
+    "One": "选择日志来源"
+  },
+  "SelectedCount": {
+    "One": "已选 {n} 项"
+  },
+  "Selection": {
+    "One": "选路结果"
   },
   "Send": {
     "One": "发送"
@@ -518,282 +4724,619 @@
   "SendCmd": {
     "One": "发送命令"
   },
-  "Result": {
-    "One": "结果"
+  "SendCustom": {
+    "One": "发送自定义"
   },
-  "DeviceGroupManage": {
-    "One": "设备组管理"
+  "SeparateInstall": {
+    "One": "联合部署使用受管清单。若要调整目录或开启写入，请在独立副本上配置和验证，保留原部署以便回退。"
   },
-  "Import": {
-    "One": "导入"
+  "ServerControl": {
+    "One": "服务运维"
   },
-  "Drop file here or click to upload": {
-    "One": "将文件拖到此处或单击上传"
+  "ServerControlDescription": {
+    "One": "查看服务状态，管理中继节点和地区路由。"
   },
-  "Please upload csv file": {
-    "One": "请上传csv文件"
+  "ServerHealthAtAGlance": {
+    "One": "快速掌握服务健康与中继状态"
   },
-  "Columns": {
-    "One": "列"
+  "ServerInstanceNameFallback": {
+    "One": "留空时显示部署配置名称：{name}"
+  },
+  "ServerInstanceNames": {
+    "One": "服务端管理实例名称"
+  },
+  "ServerInstanceNamesHelp": {
+    "One": "只修改界面中的显示名称；实例 ID、地址与认证配置保持不变。"
+  },
+  "ServerTime": {
+    "One": "服务器时间"
+  },
+  "ServiceActions": {
+    "One": "服务维护"
+  },
+  "ServiceInformation": {
+    "One": "服务信息"
+  },
+  "ServiceTotals": {
+    "One": "中心 {centers} · 中继 {relays}"
+  },
+  "SessionIdentifier": {
+    "One": "会话标识"
+  },
+  "SetupChecks": {
+    "One": "部署检查"
+  },
+  "SetupComplete": {
+    "One": "基础检查通过"
+  },
+  "SetupTitle": {
+    "One": "部署检查"
+  },
+  "Severity": {
+    "One": "严重性"
+  },
+  "ShareRecord": {
+    "One": "分享记录"
+  },
+  "ShareRules": {
+    "One": "分享规则"
+  },
+  "ShareTo": {
+    "One": "分享给"
+  },
+  "SharedBrandAssets": {
+    "One": "全局品牌素材"
+  },
+  "SharedGroup": {
+    "One": "共享组"
+  },
+  "SharedGroupNote": {
+    "One": "所有用户都可以查看群组成员及其设备"
+  },
+  "ShowDetails": {
+    "One": "查看详情"
+  },
+  "SidebarUsesAdminIcon": {
+    "One": "工作区和登录页会根据明暗主题选用对应的标志。浏览器标签页使用图标。"
+  },
+  "SignInToContinue": {
+    "One": "登录后进入你的管理工作区。"
+  },
+  "SignalHelp": {
+    "One": "为 Web 客户端和支持 WSS 的桌面端提供信令。"
+  },
+  "SignalSettings": {
+    "One": "连接与信令"
+  },
+  "SignedIn": {
+    "One": "已登录"
+  },
+  "Simple": {
+    "One": "简单"
+  },
+  "Simulate": {
+    "One": "预览选路"
+  },
+  "SingleUpgrade": {
+    "One": "单独更新前先暂停接入，等在线节点的会话降到 0。升级完成后请核对版本，再恢复接入。"
+  },
+  "SiteLang": {
+    "One": "站点默认语言"
+  },
+  "Size": {
+    "One": "大小"
+  },
+  "SizeUnknown": {
+    "One": "大小未知"
+  },
+  "SourceDigest": {
+    "One": "源摘要"
+  },
+  "SourceDigestHelp": {
+    "One": "当前 YAML 内容的 SHA-256 指纹。Kessoku 会将它与磁盘文件比较，用来发现绕过面板的编辑，避免覆盖尚未审核的变更。"
+  },
+  "SsoSwitch": {
+    "One": "客户端单点登录"
+  },
+  "StageTimeouts": {
+    "One": "探测超时"
+  },
+  "StageTimeoutsHelp": {
+    "One": "探测阶段结束时仍未得到可用结果的次数。"
+  },
+  "Stale": {
+    "One": "过期"
+  },
+  "StaleReading": {
+    "One": "数据已过期"
+  },
+  "StarryProjectIntroduction": {
+    "One": "Starry 基于 RustDesk Server，支持中继选路、服务管理和 WebSocket 接入。"
+  },
+  "StarryRuntimeLevelUnavailable": {
+    "One": "Starry patch v1.2 尚未提供安全的运行时日志级别接口；请在维护窗口修改部署中的 RUST_LOG 并重启。"
+  },
+  "StarryVersionHelp": {
+    "One": "此受管实例报告的 RustDesk Server Starry 版本。"
+  },
+  "StartDate": {
+    "One": "开始日期"
+  },
+  "State": {
+    "One": "状态"
+  },
+  "StaticAddressError": {
+    "One": "请检查主机、端口和重复地址。"
+  },
+  "StaticDependency": {
+    "One": "这个地址仍用于监测或路由，请先在高级设置中更新关联项。"
+  },
+  "StaticEntry": {
+    "One": "要按两端城市、洲或运营商分配静态中继？"
+  },
+  "StaticHelp": {
+    "One": "由中心配置，可查看连接质量"
+  },
+  "StaticPool": {
+    "One": "固定中继列表"
+  },
+  "StaticQualityOff": {
+    "One": "静态中继未启用质量评分。受管中继的地区路由独立生效。"
+  },
+  "StaticQualityScope": {
+    "One": "这里统计静态中继的探测与回退。受管中继的选路请到「地区路由」查看。"
+  },
+  "StaticRelay": {
+    "One": "静态中继"
+  },
+  "StaticScope": {
+    "One": "此处只设置固定中继。受管节点请在地区路由中配置。每端的所有条件都需满足，留空不限。"
+  },
+  "Status": {
+    "One": "状态"
+  },
+  "StrategyHelp": {
+    "One": "如何选择中继节点"
+  },
+  "Submit": {
+    "One": "提交"
+  },
+  "Subtitle": {
+    "One": "副标题"
+  },
+  "Success": {
+    "One": "成功"
+  },
+  "SuperAdministrator": {
+    "One": "超级管理员"
+  },
+  "Supported": {
+    "One": "支持"
+  },
+  "SwapSides": {
+    "One": "交换两端"
+  },
+  "System": {
+    "One": "系统"
+  },
+  "SystemManagement": {
+    "One": "系统管理"
+  },
+  "SystemSettings": {
+    "One": "系统设置"
+  },
+  "SystemSettingsDescription": {
+    "One": "管理工作区公告与整个部署共用的运行数据源。"
+  },
+  "SystemTitle": {
+    "One": "系统标题"
+  },
+  "TCPTunnel": {
+    "One": "TCP 隧道"
+  },
+  "Tags": {
+    "One": "标签"
+  },
+  "TagsManage": {
+    "One": "标签管理"
+  },
+  "TechDetails": {
+    "One": "技术详情"
+  },
+  "TelemetryFreshness": {
+    "One": "上报状态"
+  },
+  "TemplateHint": {
+    "One": "可先下载模板，启动前需在 .env 填写 KESSOKU_URL。"
+  },
+  "Terminal": {
+    "One": "终端"
+  },
+  "ThemeAdaptation": {
+    "One": "主题适配"
+  },
+  "ThemeAdaptationDescription": {
+    "One": "界面会按照当前主题自动选择专用的明暗版本图稿。"
+  },
+  "ThirdName": {
+    "One": "第三方名称"
+  },
+  "Time": {
+    "One": "时间"
+  },
+  "Timeout": {
+    "One": "超时"
+  },
+  "To": {
+    "One": "至"
+  },
+  "ToBind": {
+    "One": "绑定"
+  },
+  "ToLocal": {
+    "One": "到本地"
+  },
+  "ToLogin": {
+    "One": "去登录"
+  },
+  "ToRemote": {
+    "One": "到远程"
+  },
+  "ToggleNavigation": {
+    "One": "展开或收起导航"
+  },
+  "Token": {
+    "One": "令牌"
+  },
+  "TotalUsers": {
+    "One": "用户数"
+  },
+  "TrafficScope": {
+    "One": "受管中继收发合计"
+  },
+  "TransferDirection": {
+    "One": "传输方向"
+  },
+  "Transport": {
+    "One": "传输方式"
+  },
+  "TransportEligibility": {
+    "One": "支持此连接方式"
+  },
+  "TwoEndRule": {
+    "One": "从上往下匹配规则。两端地区不同时，以最先匹配任一端的规则为准。"
+  },
+  "TwoFactorAuthentication": {
+    "One": "两步验证"
+  },
+  "TwoFactorChangedRelogin": {
+    "One": "安全设置已变更，请重新登录。"
+  },
+  "TwoFactorDisabledDescription": {
+    "One": "添加 TOTP 身份验证器以保护密码登录。"
+  },
+  "TwoFactorEnabledDescription": {
+    "One": "密码登录时必须提供 TOTP 身份验证器代码。"
+  },
+  "TwoFactorReauthentication": {
+    "One": "生成身份验证器密钥前，请确认当前密码。无本地密码的身份提供商账户可留空继续。"
+  },
+  "TwoFactorRequired": {
+    "One": "此账户需要双重验证"
+  },
+  "TwoFactorSetupNotice": {
+    "One": "请将密钥添加到身份验证器，然后输入当前六位代码。设置变更后所有会话都会被撤销。"
+  },
+  "Type": {
+    "One": "类型"
+  },
+  "TypedStarryControlAPI": {
+    "One": "类型安全的 Starry 控制 API"
+  },
+  "TypedStarryControlDescription": {
+    "One": "本页面只向部署方拥有的实例发送版本化 DTO，不接受 Shell、任意命令、URL、路径或 Docker Socket 输入。"
+  },
+  "UnBind": {
+    "One": "解绑"
+  },
+  "UnifiedDeviceManagement": {
+    "One": "统一管理设备与地址簿"
+  },
+  "UnitPackage": {
+    "One": "直接运行时使用当前目录下的 approved。使用 systemd 时，请将软件包放入 /opt/starry-relay/approved，并确保服务账户可以读取和执行。"
+  },
+  "Unknown": {
+    "One": "未知"
+  },
+  "UnknownType": {
+    "One": "未知类型"
+  },
+  "Unsupported": {
+    "One": "不支持"
+  },
+  "Update": {
+    "One": "更新"
+  },
+  "UpdateNow": {
+    "One": "立即更新"
+  },
+  "UpdatedAt": {
+    "One": "更新时间"
+  },
+  "UpgradeChoice": {
+    "One": "使用 Watchtower 更新镜像时，保留「远程升级」未勾选即可。选择远程升级会同时启用暂停接入，需要在服务器上提前准备软件包。"
+  },
+  "UploadImage": {
+    "One": "上传图片"
+  },
+  "UploadLimit": {
+    "One": "文件数量已达上限"
+  },
+  "UpstreamVersion": {
+    "One": "上游版本"
+  },
+  "UseAutomatic": {
+    "One": "自动分配"
+  },
+  "UseDefault": {
+    "One": "使用默认"
+  },
+  "UseNativeKey": {
+    "One": "使用客户端公钥"
+  },
+  "User": {
+    "One": "用户"
+  },
+  "UserAdd": {
+    "One": "新增用户"
+  },
+  "UserAddressBook": {
+    "One": "用户地址簿"
+  },
+  "UserEdit": {
+    "One": "编辑用户"
+  },
+  "UserManage": {
+    "One": "用户管理"
+  },
+  "UserTags": {
+    "One": "用户标签"
+  },
+  "UserToken": {
+    "One": "登录会话"
+  },
+  "UserTokenRetention": {
+    "One": "登录会话记录"
+  },
+  "UserTokenRetentionHelp": {
+    "One": "仅在会话已过期或撤销后开始计算，不会删除有效会话。"
+  },
+  "Userinfo": {
+    "One": "用户信息"
+  },
+  "Username": {
+    "One": "用户名"
+  },
+  "UsernameRange": {
+    "One": "用户名需为 2 到 32 个字符"
+  },
+  "UsersDN": {
+    "One": "用户搜索起点"
+  },
+  "Uuid": {
+    "One": "UUID"
+  },
+  "Valid": {
+    "One": "有效"
+  },
+  "Validate": {
+    "One": "验证"
+  },
+  "ValidateConfig": {
+    "One": "校验配置"
+  },
+  "Validation": {
+    "One": "验证结果"
+  },
+  "ValidationPassed": {
+    "One": "配置已通过中心校验。"
+  },
+  "Verifier": {
+    "One": "验证器"
+  },
+  "VerifierHelp": {
+    "One": "Starry 是否已成功加载受信任的 Kessoku 签名公钥并能验证连接令牌；切换到 enforce 前应确认状态为 healthy 或 online。"
+  },
+  "VerifyLogin": {
+    "One": "保存前，请确认至少保留一种可用的登录方式。"
+  },
+  "VerifyWrites": {
+    "One": "重启 Agent 和 Kessoku，再次检查读写状态。校验和预览不会应用草稿。"
+  },
+  "Version": {
+    "One": "版本"
+  },
+  "VersionNotReported": {
+    "One": "此中继未上报"
+  },
+  "View": {
+    "One": "查看"
+  },
+  "ViewCamera": {
+    "One": "查看摄像头"
+  },
+  "ViewChecks": {
+    "One": "查看检查结果"
+  },
+  "ViewDetails": {
+    "One": "查看详情"
+  },
+  "ViewRelayNodeStatus": {
+    "One": "查看节点状态"
+  },
+  "WSSLatency": {
+    "One": "WSS 延迟（毫秒）"
+  },
+  "WaitingState": {
+    "One": "等待中"
+  },
+  "WarnState": {
+    "One": "需留意"
+  },
+  "WebChallenge": {
+    "One": "登录和注册图形验证码"
+  },
+  "WebChallengeHint": {
+    "One": "网页密码登录和自行注册时，输入图中数字。关闭后仍会限制连续登录失败的地址。"
+  },
+  "WebClientBackground": {
+    "One": "WebClient 背景"
+  },
+  "WebClientBrand": {
+    "One": "网页控制端"
+  },
+  "WebClientIcon": {
+    "One": "WebClient 图标"
+  },
+  "WebClientLogo": {
+    "One": "WebClient Logo"
+  },
+  "WebEntry": {
+    "One": "网页端"
+  },
+  "WebKey": {
+    "One": "网页端公钥"
+  },
+  "WebLoginValidity": {
+    "One": "网页端"
+  },
+  "WebLoginValidityHelp": {
+    "One": "适用于后台面板与 WebClient 的标准登录会话。"
+  },
+  "WebOpenFailed": {
+    "One": "网页客户端窗口已关闭或没有响应。请单独打开网页客户端，确认页面可以访问后再试。"
+  },
+  "WebProbeSummary": {
+    "One": "WSS 可用 / 已启用"
+  },
+  "Weeks": {
+    "One": "{param} 周"
+  },
+  "WeightHelp": {
+    "One": "权重只用于按权重分配。默认 1，可填 1 到 100 的整数。设为 2 的节点分到的设备组合约为权重 1 的两倍，实际流量会有差异。"
+  },
+  "WelcomeBack": {
+    "One": "欢迎回来"
+  },
+  "WelcomeToKessoku": {
+    "One": "连接你的设备"
+  },
+  "WorkQuick": {
+    "One": "常用操作"
+  },
+  "WorkerApproved": {
+    "One": "Kessoku 更新工作进程"
+  },
+  "WorkerExternal": {
+    "One": "外部工具更新镜像"
+  },
+  "WorkerFiles": {
+    "One": "在每台 Linux 节点准备 approved 目录，放入与系统架构匹配的可执行文件和 approved.json。目录和文件应归 root 或运行用户所有，禁止组和其他用户写入，保留在用版本和回退版本。"
+  },
+  "WorkerLegacy": {
+    "One": "旧版节点在本机检查升级包"
+  },
+  "WorkerMethod": {
+    "One": "更新方式"
+  },
+  "WorkerPreflight": {
+    "One": "复核当前节点的升级包"
+  },
+  "WorkerPrerequisites": {
+    "One": "升级前要准备什么？"
+  },
+  "WorkerRecovery": {
+    "One": "上次恢复原因"
+  },
+  "WorkerRestored": {
+    "One": "升级失败，已恢复上一版本和接入。后续节点未升级。"
+  },
+  "WorkerRollback": {
+    "One": "正在确认上一版本已恢复"
+  },
+  "WorkerRunning": {
+    "One": "正在运行的 hbbr"
+  },
+  "WorkerSupervisor": {
+    "One": "管理进程版本"
+  },
+  "WorkerUpgrade": {
+    "One": "逐台更新 hbbr 工作进程"
+  },
+  "WorkerWatchtower": {
+    "One": "Kessoku 只切换节点上预先批准的 hbbr 程序，容器镜像和管理进程仍需单独更新。新生成的升级配置会排除 Watchtower，已有容器请核对标签，避免两个任务同时重启。"
+  },
+  "Workspace": {
+    "One": "工作区"
+  },
+  "WriteControlEnabled": {
+    "One": "控制写入已开启"
+  },
+  "YAMLEditor": {
+    "One": "YAML 编辑器"
+  },
+  "YearsAgo": {
+    "One": "{param} 年前"
   },
   "You can reference export file": {
     "One": "您可以参考导出文件"
   },
-  "Remark": {
-    "One": "备注"
+  "Your IdP Name": {
+    "One": "身份提供商名称"
   },
-  "Workspace": { "One": "工作区" },
-  "Administrator": { "One": "管理员" },
-  "PersonalWorkspace": { "One": "个人工作区" },
-  "SignedIn": { "One": "已登录" },
-  "ToggleNavigation": { "One": "展开或收起导航" },
-  "Overview": { "One": "概览" },
-  "Devices": { "One": "设备" },
-  "More": { "One": "更多" },
-  "LightMode": { "One": "浅色模式" },
-  "DarkMode": { "One": "深色模式" },
-  "SecureManagementConsole": { "One": "安全管理控制台" },
-  "WelcomeToKessoku": { "One": "清晰管理每一次远程连接" },
-  "AuthIntroduction": { "One": "集中管理设备、用户、地址簿与服务状态，安全发起并审计 RustDesk 远程连接" },
-  "UnifiedDeviceManagement": { "One": "统一管理设备与地址簿" },
-  "ServerHealthAtAGlance": { "One": "快速掌握服务健康与中继状态" },
-  "ExistingPermissionModel": { "One": "面向企业的分层权限与资源隔离" },
-  "WelcomeBack": { "One": "欢迎回来" },
-  "ChooseIdentityProvider": { "One": "请选择身份提供方以继续。" },
-  "SignInToContinue": { "One": "登录后进入你的管理工作区。" },
-  "EnterUsername": { "One": "请输入用户名" },
-  "EnterPassword": { "One": "请输入密码" },
-  "EnterCaptcha": { "One": "请输入验证码" },
-  "RefreshCaptcha": { "One": "刷新验证码" },
-  "CreateAccount": { "One": "创建账户" },
-  "CredentialsStayPrivate": { "One": "凭据只会发送到你配置的 Kessoku 服务。" },
-  "EnterCredentials": { "One": "请输入用户名和密码" },
-  "CreateAccountDescription": { "One": "为当前 Kessoku 工作区创建账户。" },
-  "EnterEmail": { "One": "请输入邮箱地址" },
-  "AlreadyHaveAccount": { "One": "已有账户？" },
-  "HelloUser": { "One": "你好，{name}" },
-  "OverviewDescription": { "One": "在一个页面查看设备、近期活动与账户安全。" },
-  "EmailNotSet": { "One": "尚未设置邮箱" },
-  "AccountProtected": { "One": "当前会话由已配置的服务保护" },
-  "AccountAndSecurity": { "One": "账户与安全" },
-  "ManageSignInMethods": { "One": "管理密码和已连接的身份提供方" },
-  "PasswordSecurityDescription": { "One": "更新当前工作区使用的密码" },
-  "Change": { "One": "修改" },
-  "IdentityProviderConnected": { "One": "身份提供方已连接" },
-  "IdentityProviderNotConnected": { "One": "尚未连接" },
-  "NoIdentityProviders": { "One": "当前未配置外部身份提供方。" },
-  "QuickAccess": { "One": "快捷入口" },
-  "CommonTasksDescription": { "One": "继续处理常用任务" },
-  "ManageDevices": { "One": "管理设备" },
-  "ManageDevicesDescription": { "One": "查看并连接你的设备" },
-  "OpenAddressBook": { "One": "打开地址簿" },
-  "OpenAddressBookDescription": { "One": "整理已保存的连接" },
-  "ReviewLoginActivity": { "One": "查看登录活动" },
-  "ReviewLoginActivityDescription": { "One": "检查近期账户访问记录" },
-  "Announcement": { "One": "公告" },
-  "FromAdministrator": { "One": "来自管理员的消息" },
-  "ServerControlDescription": { "One": "查看运行状态，并通过类型化接口安全管理 Starry 配置。" },
-  "ReadOnlyMode": { "One": "只读模式" },
-  "ManagedInstance": { "One": "当前管理实例" },
-  "SelectInstance": { "One": "选择可用实例" },
-  "AuthorizationRequest": { "One": "授权请求" },
-  "AuthorizationCompleted": { "One": "授权已完成" },
-  "BindingRequest": { "One": "账户绑定" },
-  "BindingCompleted": { "One": "账户绑定已完成" },
-  "PageNotFound": { "One": "没有找到这个页面" },
-  "PageNotFoundDescription": { "One": "页面地址可能已变化，或当前账户没有访问权限。" },
-  "BackToWorkspace": { "One": "返回工作区" },
-  "AdminOverviewDescription": { "One": "掌握核心资源概况，并快速进入常用管理任务。" },
-  "AllDevicesDescription": { "One": "查看全部受管用户的设备" },
-  "AllUsersDescription": { "One": "管理账户、访问权限与状态" },
-  "Back": { "One": "返回" },
-  "Role": { "One": "角色" },
-  "OrdinaryUser": { "One": "普通用户" },
-  "ScopedAdministrator": { "One": "管理员" },
-  "SuperAdministrator": { "One": "超级管理员" },
-  "AccessScope": { "One": "管理范围" },
-  "RevokeSessions": { "One": "撤销会话" },
-  "AdminAccessScope": { "One": "管理员管理范围" },
-  "AdminAccessScopeDescription": { "One": "为管理员分配可管理的用户、用户组、公共地址簿和 ID 设备。" },
-  "ManagedUserGroups": { "One": "指定用户组" },
-  "SearchUserGroups": { "One": "搜索并选择用户组" },
-  "ManagedUserGroupsNote": { "One": "管理员可管理组内普通用户，以及这些用户名下的设备。" },
-  "ManagedUsers": { "One": "指定用户" },
-  "SearchUsers": { "One": "搜索并选择普通用户" },
-  "ManagedUsersNote": { "One": "管理员可管理所选用户及其名下设备，但不会继承个人地址簿。" },
-  "ManagedPublicAddressBooks": { "One": "指定公共地址簿" },
-  "SearchPublicAddressBooks": { "One": "搜索并选择公共地址簿" },
-  "ManagedPublicAddressBooksNote": { "One": "可维护条目、标签和分享规则；分享目标仅限其管理的用户或用户组。" },
-  "ManagedIdDevices": { "One": "指定 ID 设备" },
-  "SearchIdDevices": { "One": "按 ID、主机名或别名搜索" },
-  "ManagedIdDevicesNote": { "One": "用于补充授权不属于指定用户或用户组的单台设备。" },
-  "ScopeUnionNotice": { "One": "四类授权按并集生效" },
-  "ScopeUnionDescription": { "One": "用户组和用户会自动带入其设备；公共地址簿与单台设备必须单独授权。未分配任何资源时，该管理员默认无法查看企业资源。" },
-  "SaveAccessScope": { "One": "保存管理范围" },
-  "CurrentGroupRetained": { "One": "保留当前用户组" },
-  "About": { "One": "关于" },
-  "AboutDescription": { "One": "RustDesk API Kessoku 提供用户、设备、地址簿、审计与品牌管理；RustDesk Server Starry 在官方服务端基础上提供安全控制、智能中继与 WebSocket 连接能力。" },
-  "ProjectIdentity": { "One": "项目标识" },
-  "ProjectIdentityDescription": { "One": "管理界面统一使用项目图标，并与 KESSOKU 名称搭配呈现。" },
-  "ResponsiveInterface": { "One": "响应式界面" },
-  "DesktopTabletMobile": { "One": "桌面 · 平板 · 手机" },
-  "ResponsiveInterfaceDescription": { "One": "核心操作会随可用空间调整布局，同时保持原有权限模型不变。" },
-  "ThemeAdaptation": { "One": "主题适配" },
-  "LightAndDark": { "One": "普通 · 夜间" },
-  "ThemeAdaptationDescription": { "One": "界面会按照当前主题自动选择专用的明暗版本图稿。" },
-  "Branding": { "One": "品牌个性化" },
-  "BrandingDescription": { "One": "在一个页面集中管理登录页、后台面板和 WebClient 的部署品牌。" },
-  "SharedBrandAssets": { "One": "全局品牌素材" },
-  "AdminBrand": { "One": "后台面板" },
-  "WebClientBrand": { "One": "WebClient" },
-  "SystemTitle": { "One": "系统标题" },
-  "AdminLogo": { "One": "统一 Logo" },
-  "AdminIcon": { "One": "统一图标" },
-  "WebClientLogo": { "One": "WebClient Logo" },
-  "WebClientIcon": { "One": "WebClient 图标" },
-  "LoginExperience": { "One": "登录页展示" },
-  "LoginLogo": { "One": "登录页 Logo" },
-  "LoginBackground": { "One": "登录页背景" },
-  "WebClientBackground": { "One": "WebClient 背景" },
-  "KickerText": { "One": "登录页品牌标题" },
-  "HeadingText": { "One": "主标题" },
-  "BodyCopy": { "One": "介绍文案" },
-  "FooterText": { "One": "页脚文案" },
-  "LoginBrandTitleHelp": { "One": "使用两行：第一行为颜色较深的主标题，第二行为颜色较浅的副标题。" },
-  "FooterHTML": { "One": "页脚 HTML" },
-  "FooterHTMLHelp": { "One": "同时用于登录页、后台面板和 WebClient；支持安全链接与简单行内文本，不安全内容会被移除。" },
-  "CustomHTML": { "One": "自定义 HTML" },
-  "CustomCSS": { "One": "自定义 CSS" },
-  "CustomHTMLSafety": { "One": "内容在隔离并净化的容器中渲染；脚本、表单、媒体和行内样式会被移除。" },
-  "CustomCSSSafety": { "One": "样式仅作用于自定义内容；远程 URL、导入、固定定位及主动式 CSS 会被拒绝。" },
-  "UploadImage": { "One": "上传图片" },
-  "Saved": { "One": "已保存" },
-  "RestoreDefaults": { "One": "恢复默认内容" },
-  "DefaultAsset": { "One": "默认素材" },
-  "DefaultBackground": { "One": "默认渐变背景" },
-  "ImageURL": { "One": "图片链接" },
-  "UseDefault": { "One": "使用默认" },
-  "ImageUploaded": { "One": "图片已上传，请保存配置" },
-  "AnnouncementContent": { "One": "公告内容（Markdown）" },
-  "AnnouncementHelp": { "One": "公告会与概览页用户身份区并排展示，留空则使用部署配置中的欢迎内容。" },
-  "DefaultCustomHTML": { "One": "<p><strong>集中式远程支持</strong></p>\n<p>在统一工作区内管理设备、身份与连接。</p>" },
-  "DefaultAnnouncementMarkdown": { "One": "### 欢迎使用 RustDesk API Kessoku\n\n在这里查看管理员发布的远程支持与维护公告。" },
-  "EditPersonalInformation": { "One": "编辑个人信息" },
-  "SaveProfile": { "One": "保存个人信息" },
-  "ProfileUpdated": { "One": "个人信息已更新" },
-  "PasswordLengthInvalid": { "One": "密码长度必须为 12–128 个字符" },
-  "AvatarCrop": { "One": "裁剪头像" },
-  "Zoom": { "One": "缩放" },
-  "ApplyCrop": { "One": "应用裁剪" },
-  "TypedStarryControlAPI": { "One": "类型安全的 Starry 控制 API" },
-  "TypedStarryControlDescription": { "One": "本页面只向部署方拥有的实例发送版本化 DTO，不接受 Shell、任意命令、URL、路径或 Docker Socket 输入。" },
-  "NoStarryInstance": { "One": "尚未配置可用的 Starry 实例" },
-  "Runtime": { "One": "运行状态" }, "Ready": { "One": "就绪" }, "State": { "One": "状态" }, "Generation": { "One": "代次" }, "Schema": { "One": "模式版本" },
-  "SourceDigest": { "One": "源摘要" }, "LastError": { "One": "最近错误" }, "ContractAndAuthentication": { "One": "协议与认证" },
-  "Protocol": { "One": "协议" }, "ConfiguredAuth": { "One": "配置认证" }, "EffectiveAuth": { "One": "生效认证" }, "Verifier": { "One": "验证器" }, "Keys": { "One": "密钥数" },
-  "SchemaDigest": { "One": "模式摘要" }, "AuthenticationMetrics": { "One": "认证指标" }, "RelaysAndSimulation": { "One": "中继与模拟" },
-  "ReadyHelp": { "One": "表示三项条件是否同时满足：Kessoku 能连接 Starry 控制代理、代理能连接本机 HBBS 控制端口、运行配置已成功加载。若为 false，请先处理页面显示的错误，再进行配置变更。" },
-  "RuntimeStateHelp": { "One": "HBBS 当前实际使用的配置状态。active 表示加载成功；degraded 表示服务仍在运行但存在警告；error 表示最新配置未能激活。" },
-  "GenerationHelp": { "One": "每次配置成功激活后递增的修订编号。应用变更后，可用它确认运行中的服务确实收到了新配置。" },
-  "SchemaHelp": { "One": "Starry YAML 的格式版本，决定当前版本能够识别并在激活前校验哪些配置项。" },
-  "SourceDigestHelp": { "One": "当前 YAML 内容的 SHA-256 指纹。Kessoku 会将它与磁盘文件比较，用来发现绕过面板的编辑，避免覆盖尚未审核的变更。" },
-  "LastErrorHelp": { "One": "Starry 最近报告的加载、校验或激活错误；显示短横线表示本次启动后尚未报告错误。" },
-  "ProtocolHelp": { "One": "Kessoku 与 Starry 控制代理共同使用的 API 契约版本；版本不兼容时会停用相关操作，避免猜测字段造成误配置。" },
-  "StarryVersionHelp": { "One": "此受管实例报告的 RustDesk Server Starry 版本。" },
-  "ConfiguredAuthHelp": { "One": "Starry YAML 中写明的连接认证策略：off 表示关闭，audit 表示只记录本应拒绝的连接，enforce 表示真正拒绝无效连接令牌。" },
-  "EffectiveAuthHelp": { "One": "运行中 HBBS 当前真正执行的认证策略。应与“配置认证”对照，确认最近一次重载已经生效。" },
-  "VerifierHelp": { "One": "Starry 是否已成功加载受信任的 Kessoku 签名公钥并能验证连接令牌；切换到 enforce 前应确认状态为 healthy 或 online。" },
-  "KeysHelp": { "One": "Starry 当前信任的 Kessoku 公钥数量。计划内密钥轮换期间同时存在多把公钥属于正常现象。" },
-  "SchemaDigestHelp": { "One": "配置 JSON Schema 的稳定摘要，用于保证表单与服务端契约一致。" },
-  "AuthenticationMetricHelp": { "One": "{name} 的累计认证计数，由 Starry 控制代理报告。" },
-  "RelayInventory": { "One": "中继节点清单" }, "Relay": { "One": "中继节点" }, "Order": { "One": "顺序" }, "Native": { "One": "原生" }, "WSSLatency": { "One": "WSS 延迟（毫秒）" },
-  "EligibleFor": { "One": "可用于" }, "Rules": { "One": "规则" }, "AllocationSimulation": { "One": "无副作用分配模拟" },
-  "RelayQualityControl": { "One": "Relay 质量控制" }, "Supported": { "One": "支持" }, "Unsupported": { "One": "不支持" },
-  "RelayQualityUnsupported": { "One": "此 Starry 实例不支持 Relay Quality" }, "RelayQualityUnsupportedHelp": { "One": "该实例未协商 relay_quality capability。patch-v1.2 的 Relay 清单仍可正常使用，但 adaptive 聚合指标和每个 Relay 的质量状态会明确显示为“不支持”。" },
-  "RelayTelemetryStaleAlert": { "One": "有 {count} 个 Relay 的遥测已过期" }, "RelayTelemetryStaleAlertHelp": { "One": "Starry 已明确把这些遥测标记为过期。请检查每个 Relay 的新鲜度；遥测过期的 Relay 不能成为当前质量候选。" },
-  "NoQualityCandidateAlert": { "One": "Relay Quality 已启用，但当前没有质量候选" }, "NoQualityCandidateAlertHelp": { "One": "adaptive 决策可能进入回退流程。请检查 Starry 报告的探测/负载 capability、传输资格和遥测新鲜度。" },
-  "CurrentPolicy": { "One": "当前策略" }, "CurrentPolicyHelp": { "One": "Starry 在 Relay Quality 脱敏聚合运行状态中报告的 adaptive 或 eager 策略。" }, "QualityProtocolVersion": { "One": "质量协议" }, "QualityProtocolVersionHelp": { "One": "Starry 报告的已冻结 Relay Quality 协议版本；Kessoku 不会根据二进制版本字符串猜测协议。" },
-  "PrimaryAcceptedRatio": { "One": "primary accepted 比例" }, "PrimaryAcceptedRatioHelp": { "One": "primary accepted 除以 primary probes，使用 Starry 的服务端聚合计数；它不是客户端质量分。" }, "ExpansionTriggeredRatio": { "One": "expansion triggered 比例" }, "ExpansionTriggeredRatioHelp": { "One": "expansion triggered 除以 primary probes，表示 adaptive 流程继续到 primary 之后的频率。" },
-  "P2PCancelled": { "One": "P2P cancelled 数" }, "P2PCancelledHelp": { "One": "P2P 成功后取消 primary 阶段的聚合次数；不会暴露 allocation 或 session 标识。" }, "EstimatedProbeAttemptsSaved": { "One": "预计节省探测次数" }, "EstimatedProbeAttemptsSavedHelp": { "One": "Starry 对 adaptive 分阶段处理所避免探测次数的聚合估算；它不是实测客户端延迟。" },
-  "StageTimeouts": { "One": "阶段超时" }, "StageTimeoutsHelp": { "One": "在得到可用结果前达到截止时间的 Relay Quality 阶段聚合数。" }, "InvalidReports": { "One": "无效报告" }, "InvalidReportsHelp": { "One": "被 Starry 校验拒绝的报告聚合数；Kessoku 永远不会接收单次报告。" }, "LateReports": { "One": "迟到报告" }, "LateReportsHelp": { "One": "在对应阶段截止时间之后到达的报告聚合数。" },
-  "FallbackReasons": { "One": "回退原因聚合" }, "LegacyFallback": { "One": "旧版回退" }, "ProbeFailure": { "One": "探测失败" }, "ManualOverride": { "One": "人工覆盖" }, "InvalidReport": { "One": "无效报告" }, "ReportLate": { "One": "报告迟到" },
-  "RelayCapability": { "One": "Relay capability" }, "TelemetryFreshness": { "One": "遥测新鲜度" }, "QualityCandidate": { "One": "质量候选" }, "ProbeProtocol": { "One": "探测" }, "LoadProtocol": { "One": "负载" }, "Fresh": { "One": "新鲜" }, "Stale": { "One": "过期" },
-  "ClientAIP": { "One": "客户端 A IP" }, "ClientBIP": { "One": "客户端 B IP" }, "Transport": { "One": "传输方式" }, "Simulate": { "One": "开始模拟" },
-  "OfficialFallback": { "One": "官方回退" }, "Selection": { "One": "选择结果" }, "Candidate": { "One": "候选节点" }, "Eligible": { "One": "符合条件" }, "Priority": { "One": "优先级" }, "ExclusionReason": { "One": "排除原因" },
-  "NonBindingSimulation": { "One": "非约束性模拟" }, "NonBindingSimulationHelp": { "One": "该轨迹只使用 GEO 规则、配置顺序和传输资格；没有真实客户端探测数据，不会给出最终质量分或预测客户端 RTT。" }, "GEORule": { "One": "GEO 规则" }, "GEOPrimary": { "One": "GEO primary" }, "PossibleAdaptiveFlow": { "One": "可能的 adaptive 流程" },
-  "CandidateOrder": { "One": "候选顺序" }, "TransportEligibility": { "One": "传输资格" }, "AdaptiveRole": { "One": "可能的质量角色" }, "RunSimulationForAdaptiveFlow": { "One": "运行模拟后可查看非约束性的候选流程。" }, "RelayQualityDisabledFlow": { "One": "Relay Quality 已停用；Starry 将采用普通回退行为。" },
-  "EagerSimulationFlow": { "One": "eager 可能在同一阶段探测当前符合条件的所有质量候选（{candidates}）。这只是可能流程，并非最终选择。" }, "AdaptiveSimulationFlow": { "One": "adaptive 可能先尝试 GEO primary {primary}；若未通过 Starry 的配置门槛，再扩展到符合条件的质量候选 {expansion}。P2P 可在宽限窗口内取消该阶段。此结果不具约束力。" },
-  "None": { "One": "无" }, "Excluded": { "One": "已排除" }, "NotQualityCandidate": { "One": "不是质量候选" }, "EagerCandidate": { "One": "可能的 eager 候选" }, "PossibleExpansionCandidate": { "One": "可能的扩展候选" },
-  "RelayQualityStrategyHelp": { "One": "adaptive 先探测 GEO primary，仅在未达到 Starry 的 accept score 或 loss gate 时扩展；eager 在同一阶段考虑全部符合条件的质量候选。最终校验仍以 Starry 为准。" }, "RelayQualityPrimarySamplesHelp": { "One": "adaptive primary 阶段请求的主动探测样本数；Starry 据此判断是否可能需要扩展。" },
-  "RelayQualityAcceptScoreHelp": { "One": "无需扩展即可接受 primary 的最低聚合分数，以基点表示；Kessoku 不复制 Starry 的评分公式。" }, "RelayQualityLossGateHelp": { "One": "允许 primary 被接受的最大丢包率，以基点表示；即使聚合分数达标，超过该门槛仍可能触发扩展。" }, "RelayQualityP2PGraceHelp": { "One": "primary 探测前预留的时间，让成功的 P2P 连接可以取消不必要的 Relay 探测；仅用于 adaptive primary 阶段。" },
-  "Configuration": { "One": "配置" }, "ConfigDriftDetected": { "One": "检测到磁盘与运行配置漂移，请先协调一致再应用变更。" },
-  "InstanceReadOnlyNotice": { "One": "此实例为只读模式；仍可验证和制定计划，但不能执行变更。" },
-  "ManagedYAML": { "One": "受管 YAML" }, "DiscardAndReload": { "One": "放弃编辑并重载" }, "Validate": { "One": "验证" }, "CreateReviewPlan": { "One": "创建审核计划" }, "ReloadRuntime": { "One": "重载运行配置" },
-  "YAMLEditor": { "One": "YAML 编辑器" }, "SchemaForm": { "One": "模式表单" }, "Validation": { "One": "验证结果" }, "Valid": { "One": "有效" }, "Invalid": { "One": "无效" },
-  "Severity": { "One": "严重性" }, "Code": { "One": "代码" }, "Pointer": { "One": "配置位置" }, "Message": { "One": "消息" },
-  "ExplicitApplyPlan": { "One": "明确的应用计划" }, "Risk": { "One": "风险" }, "Unknown": { "One": "未知" }, "PlanID": { "One": "计划 ID" }, "Expires": { "One": "过期时间" },
-  "BaseGeneration": { "One": "基础代次" }, "RestartRequired": { "One": "需要重启" }, "CandidateDigest": { "One": "候选摘要" }, "Change": { "One": "变更" }, "Details": { "One": "详情" },
-  "OperatorContextPlaceholder": { "One": "建议填写操作背景" }, "ApplyExactPlan": { "One": "应用已审核的准确计划" }, "Operation": { "One": "操作" }, "Kind": { "One": "类型" },
-  "Error": { "One": "错误" }, "RevisionHistory": { "One": "修订历史" }, "Created": { "One": "创建时间" }, "Actor": { "One": "操作者" }, "Comment": { "One": "备注" }, "Result": { "One": "结果" },
-  "Action": { "One": "操作" }, "Rollback": { "One": "回滚" }, "Audit": { "One": "审计" }, "ControlPlaneAudit": { "One": "已脱敏的控制面审计" }, "Time": { "One": "时间" }, "Instance": { "One": "实例" }, "RequestID": { "One": "请求 ID" },
-  "ConfigurationRootMapping": { "One": "配置根节点必须是映射对象" }, "CannotOpenSchemaForm": { "One": "无法打开模式表单：{message}" }, "ValidationPassed": { "One": "已通过 Agent 权威验证" },
-  "FixValidationBeforePlanning": { "One": "请先修复验证问题再制定计划" }, "PlanMissingOrExpired": { "One": "计划不存在或已过期，请重新创建" },
-  "HighRiskPrefix": { "One": "高风险变更。" }, "ConfirmApplyPlan": { "One": "{risk}确定应用计划 {id} 中已审核的 {count} 项变更吗？" }, "ConfirmExactPlanApply": { "One": "确认应用准确计划" },
-  "ConfirmRollbackRevision": { "One": "确定回滚到修订 {id}（代次 {generation}）吗？这将授权一次精确的高风险回滚，并可能重新启用 FastMedia 或其他曾生效的设置。" }, "ConfirmGuardedRollback": { "One": "确认高风险受保护回滚" }, "RollbackToGeneration": { "One": "回滚到代次 {generation}" },
-  "OperationSucceededAcknowledged": { "One": "操作成功，已收到运行时确认" }, "OperationNonTerminal": { "One": "操作仍未结束，请使用操作 ID 继续排查" },
-  "ConfirmRuntimeReload": { "One": "仅当磁盘源摘要仍为 {digest} 时重载运行配置？" }, "ConfirmAuditedRuntimeReload": { "One": "确认审计式运行配置重载" },
-  "RuntimeGenerationAcknowledged": { "One": "运行时代次 {generation} 已确认" }, "BothClientIPsRequired": { "One": "必须填写两个客户端 IP 地址" }, "OperationFailed": { "One": "操作失败" },
-  "KessokuProjectIntroduction": { "One": "为自托管 RustDesk 部署提供账户、设备、地址簿、审计、品牌与访问权限管理平面。" },
-  "StarryProjectIntroduction": { "One": "面向部署的 RustDesk Server 增强层，在保留官方中继的同时提供受管路由、安全控制与 WebSocket 信令。" },
-  "DeploymentVersions": { "One": "部署与节点版本" }, "DeploymentVersionsDescription": { "One": "展示各已配置中心和中继清单实时上报的版本。" },
-  "NoVisibleStarryInstances": { "One": "当前账户没有可查看的 Starry 实例详情" }, "UpstreamVersion": { "One": "上游版本" }, "ControlProtocol": { "One": "控制协议" },
-  "VersionNotReported": { "One": "此中继未上报" }, "Version": { "One": "版本" },
-  "AuthenticatorCode": { "One": "身份验证器代码" }, "EnterAuthenticatorCode": { "One": "请输入身份验证器中的六位代码" }, "TwoFactorRequired": { "One": "此账户需要双重验证" },
-  "TwoFactorAuthentication": { "One": "双重验证" }, "TwoFactorEnabledDescription": { "One": "密码登录时必须提供 TOTP 身份验证器代码。" }, "TwoFactorDisabledDescription": { "One": "添加 TOTP 身份验证器以保护密码登录。" },
-  "EnableTwoFactor": { "One": "启用双重验证" }, "DisableTwoFactor": { "One": "停用双重验证" }, "TwoFactorSetupNotice": { "One": "请将密钥添加到身份验证器，然后输入当前六位代码。设置变更后所有会话都会被撤销。" },
-  "AuthenticatorSecret": { "One": "身份验证器密钥" }, "OTPAuthURI": { "One": "OTPAuth URI" }, "Copied": { "One": "已复制" }, "TwoFactorChangedRelogin": { "One": "安全设置已变更，请重新登录。" }, "AvatarUpdated": { "One": "头像已更新" },
-  "TwoFactorReauthentication": { "One": "生成身份验证器密钥前，请确认当前密码。无本地密码的身份提供商账户可留空继续。" },
-  "Enable": { "One": "启用" }, "Disable": { "One": "停用" },
-  "MainTitle": { "One": "主标题" }, "Subtitle": { "One": "副标题" }, "SidebarUsesAdminIcon": { "One": "统一图标用于左侧导航与浏览器页签；明暗主题 Logo 会同步用于登录页、概览、关于和 WebClient。" },
-  "ConnectionManagement": { "One": "连接管理" }, "SystemManagement": { "One": "系统管理" }, "AnnouncementSettings": { "One": "公告设置" }, "AnnouncementSettingsDescription": { "One": "发布在所有用户概览页重点展示的管理员公告。" },
-  "SystemSettings": { "One": "系统设置" }, "SystemSettingsDescription": { "One": "管理工作区公告与整个部署共用的运行数据源。" }, "MarkdownSupported": { "One": "支持 Markdown；展示前会移除不安全的 HTML。" },
-  "IPGeolocation": { "One": "IP 地理信息" }, "GeoIPSettingsDescription": { "One": "管理后台各处 IP 悬浮卡片使用的国家、城市与网络数据库。" }, "IPGeolocationDescription": { "One": "在所有 IP 地址上悬停时快速展示国家、城市和 ASN。" }, "CityDatabaseURL": { "One": "GeoLite2 City MMDB 地址" }, "CountryDatabaseURL": { "One": "GeoLite2 Country MMDB 地址" }, "CountryDatabaseHelp": { "One": "City 数据库通常已经包含国家信息；独立且更小的 Country 数据库会在 City 数据缺失或暂时不可用时作为后备，并非重复查询。" }, "ASNDatabaseURL": { "One": "GeoLite2 ASN MMDB 地址" }, "AutomaticUpdateInterval": { "One": "自动更新间隔" }, "HourUnit": { "One": "小时" }, "UpdateNow": { "One": "立即更新" }, "DatabaseNotDownloaded": { "One": "数据库尚未下载" }, "LastUpdatedAt": { "One": "上次更新：{time}" }, "GeoIPUpdateStarted": { "One": "MMDB 更新已开始，完成后会自动通知" }, "GeoIPUpdateInProgress": { "One": "MMDB 正在更新，完成后会自动通知" }, "GeoIPUpdateSucceeded": { "One": "MMDB 数据库更新成功" }, "GeoIPUpdateFailed": { "One": "MMDB 数据库更新失败：{message}" }, "GeoIPUpdateStatusTimeout": { "One": "MMDB 更新仍在后台运行，请稍后再次查看状态" }, "GeoIPUpdateNotStarted": { "One": "未能启动 MMDB 更新" },
-  "Country": { "One": "国家/地区" }, "City": { "One": "城市" }, "NetworkProvider": { "One": "网络 / 运营商" }, "PrivateNetwork": { "One": "私有网络" }, "LookingUpIP": { "One": "正在查询 IP…" }, "IPDatabaseUnavailable": { "One": "IP 数据库尚不可用" },
-  "SessionIdentifier": { "One": "会话标识" }, "ClientType": { "One": "客户端类型" }, "CreatedIP": { "One": "创建 IP" }, "IssuedAt": { "One": "签发时间" }, "Active": { "One": "有效" }, "Revoked": { "One": "已撤销" }, "Expired": { "One": "已过期" },
-  "CurrentSessionActive": { "One": "当前会话有效" }, "NoAnnouncements": { "One": "管理员暂未发布公告。" }, "AvatarUploadFailed": { "One": "头像上传失败，请选择符合大小限制的 PNG、JPEG 或 WebP 图片。" },
-  "ControlModeReadOnlyTitle": { "One": "当前 Starry Agent 处于只读控制模式" }, "ControlModeReadOnlyDescription": { "One": "状态、Relay 清单、YAML 查看和验证仍可使用；审核计划、应用、回滚和运行时重载必须同时显式开启 Agent 与 Kessoku 两道写入开关。" }, "ControlModeGuide": { "One": "如何安全开启控制写入" }, "WriteControlEnabled": { "One": "控制写入已开启" },
-  "ControlModeStepOne": { "One": "备份当前 Starry YAML、签名密钥和 TLS 材料，并先在预发布实例验证应用与回滚流程。" }, "ControlModeStepTwo": { "One": "让 Starry Control Agent 独占受管 YAML 的读写权限，并使用 0700 的私有历史目录；HBBS 只读挂载该 YAML。" }, "ControlModeStepThree": { "One": "在 control-agent.yaml 设置 config.write_enabled: true，同时把 Kessoku 的 server-control.read-only 设置为 false；mTLS、服务 JWT 和本地控制令牌必须保持启用。" }, "ControlModeStepFour": { "One": "仅重启 Control Agent 与 Kessoku，确认出现 config_transaction 和 config_rollback 能力，再创建审核计划并逐项核对后应用。" }, "ControlModeRiskTitle": { "One": "写入模式可能中断远程接入" }, "ControlModeRiskDescription": { "One": "错误的路由、认证或监听配置可能使客户端掉线或管理员失联。开启前必须保留带外管理通道、已验证的回滚历史和 YAML 恢复副本。" },
-  "AuthMetricAttemptsHelp": { "One": "Attempts 是本次 Starry 进程启动（或指标重置）以来评估过的连接认证决策总数，包含允许、拒绝和仅审计决策；它不是某个用户输错密码的次数。" }, "AuthMetricAllowedHelp": { "One": "通过令牌验证并获准连接的次数。审计模式下本应失败但仍被放行的连接会另外计入 Audit would deny。" }, "AuthMetricDeniedHelp": { "One": "强制模式下因令牌缺失、无效、过期、签名密钥不受信任或权限不足而被阻止的连接数。" }, "AuthMetricAuditWouldDenyHelp": { "One": "仅因处于审计模式而被放行、切换到强制模式后将被拒绝的连接数。启用强制认证前应把该值降到接近零。" }, "AuthMetricCacheHitsHelp": { "One": "Starry 使用本地缓存完成验证、无需再次请求 Kessoku 的次数；缓存命中用于降低延迟，并不绕过认证。" }, "AuthMetricIntrospectionRequestsHelp": { "One": "Starry 请求 Kessoku 受保护的内部内省接口、确认令牌和会话状态的次数。" }, "AuthMetricIntrospectionFailuresHelp": { "One": "内省请求超时、TLS/身份验证失败或返回不可用结果的次数；持续增加通常表示内部网络或信任配置有问题。" },
-  "Logs": { "One": "日志" }, "DiagnosticLogs": { "One": "Kessoku、Starry 与 Relay 诊断日志" }, "SelectLogSource": { "One": "选择日志来源" }, "Lines": { "One": "行" }, "FilterLogs": { "One": "筛选当前日志" }, "NoLogsAvailable": { "One": "该来源暂时没有可展示的日志" }, "LogsTruncated": { "One": "当前只展示受限窗口内的最新日志；可导出当前窗口，旧日志请到部署日志系统查看。" }, "LogLevelUpdated": { "One": "本进程的 Kessoku 日志级别已更新" }, "DeploymentManagedLevel": { "One": "由部署配置管理级别" }, "StarryRuntimeLevelUnavailable": { "One": "Starry patch v1.2 尚未提供安全的运行时日志级别接口；请在维护窗口修改部署中的 RUST_LOG 并重启。" },
-  "AddItem": { "One": "添加{item}" }, "Item": { "One": "项目" }, "Remove": { "One": "移除" }, "Copy": { "One": "复制" }, "Email": { "One": "邮箱" }, "Size": { "One": "大小" }, "View": { "One": "查看" }, "Information": { "One": "信息" }, "Import": { "One": "导入" }, "ParamsError": { "One": "参数错误" },
-  "Bind": { "One": "绑定" }, "Id": { "One": "ID" }, "IdP": { "One": "身份提供商" }, "InvalidParam": { "One": "参数无效" }, "Op": { "One": "提供商代码" }, "PkceEnable": { "One": "启用 PKCE" }, "PkceMethod": { "One": "PKCE 方法" }, "Success": { "One": "成功" }, "Your IdP Name": { "One": "身份提供商名称" },
-  "OauthLogin": { "One": "OAuth 登录" }, "OauthBind": { "One": "绑定 OAuth" }, "首页": { "One": "首页" },
-  "AboutService": { "One": "关于服务" }, "ConnectionServerInformation": { "One": "ID/中继服务器" }, "ConnectionServerInformationDescription": { "One": "用于官方 RustDesk 客户端接入本服务的网络与公钥信息。" }, "OfficialClientConfiguration": { "One": "官方客户端配置" },
-  "IDServer": { "One": "ID 服务器" }, "RelayServer": { "One": "中继服务器" }, "APIServer": { "One": "API 服务器" }, "NotConfigured": { "One": "尚未配置" }, "AutomaticRelay": { "One": "留空（自动选择）" }, "AvailableRelayNodes": { "One": "可选中继节点" }, "NoRelayNodesConfigured": { "One": "当前部署未公布独立中继节点" }, "RelaySelectionHelp": { "One": "通常保持中继服务器为空即可自动选择；如需手动指定，两台参与连接的设备必须填写同一个 Relay 节点。" },
-  "ConfigurationString": { "One": "一键配置字符串" }, "ConfigurationStringDescription": { "One": "包含 ID 服务器、API 服务器与公钥，中继保持自动选择" }, "ClientConfigurationIncomplete": { "One": "服务接入信息尚未配置完整" }, "ScanToConfigure": { "One": "扫码添加服务器" }, "ScanToConfigureDescription": { "One": "在支持扫描服务器配置的 RustDesk 客户端中使用" },
-  "ClientConfigurationStepOne": { "One": "打开 RustDesk 设置，进入网络或 ID/Relay 服务器设置。" }, "ClientConfigurationStepTwo": { "One": "扫描二维码、粘贴配置字符串，或逐项填写 ID、API 与 Key。" }, "ClientConfigurationStepThree": { "One": "保存后在两端确认使用同一服务；仅在需要时手动指定相同的 Relay。" }, "OfficialClientConfigurationRequired": { "One": "RustDesk 原版客户端必须先填写这些信息" }, "OfficialClientConfigurationRequiredDescription": { "One": "未配置 ID 服务器、API 服务器与 Key 时，原版客户端无法登录此 Kessoku 服务，也无法正确发现和审计设备。" },
-  "LogSourcesNotConfigured": { "One": "尚未配置可读取的部署日志" }, "LogSourcesNotConfiguredDescription": { "One": "Kessoku 会自动展示自身文件日志；Starry、Relay 与 Control Agent 日志必须由部署以只读文件挂载，并在 server-control.log-sources 白名单中逐项声明。" }, "LogSourcesUnavailable": { "One": "部分日志来源暂不可读取" }, "LogSourcesUnavailableDescription": { "One": "请检查只读挂载、文件权限及白名单文件名：{sources}" },
-  "ServiceInformation": { "One": "服务信息" }, "ViewDetails": { "One": "查看详情" }, "LeaveBlankRecommended": { "One": "请留空（推荐）" }, "RelayLeaveBlankHelp": { "One": "留空后由 ID 服务器自动选择兼容的中继方式。" }, "RelayNodeStatus": { "One": "中继节点与协议状态" }, "RelayNodeStatusHelp": { "One": "在部署信息中查看各节点的 Native、WSS 与版本状态，无需手动填写端口。" }, "ViewRelayNodeStatus": { "One": "查看节点状态" },
-  "ServerInstanceNames": { "One": "服务端管理实例名称" }, "ServerInstanceNamesHelp": { "One": "只修改界面中的显示名称；实例 ID、地址与认证配置保持不变。" }, "NoServerInstancesConfigured": { "One": "部署尚未配置服务端管理实例" }, "ServerInstanceNameFallback": { "One": "留空时显示部署配置名称：{name}" },
-  "PlatformSettings": { "One": "平台设置" }, "PlatformSettingsDescription": { "One": "集中管理 Kessoku 登录会话与数据库记录保留策略。" }, "LoginValidity": { "One": "登录有效期" }, "LoginValidityDescription": { "One": "网页和客户端可分别设置，部署允许的上限为 {hours} 小时。" }, "WebLoginValidity": { "One": "API 网页登录" }, "WebLoginValidityHelp": { "One": "适用于后台面板与 WebClient 的标准登录会话。" }, "ClientLoginValidity": { "One": "RustDesk 客户端登录" }, "ClientLoginValidityHelp": { "One": "适用于桌面与移动端官方客户端。" }, "LoginValidityMaximumHelp": { "One": "安全上限由配置文件 auth.maximum-token-ttl 控制，当前最多 {hours} 小时，界面设置不能突破此上限。" },
-  "DataRetention": { "One": "日志与记录有效期" }, "DataRetentionDescription": { "One": "到期记录会定时分批清理，限制数据库持续增长。" }, "UserTokenRetention": { "One": "用户 Token" }, "UserTokenRetentionHelp": { "One": "仅在会话已过期或撤销后开始计算，不会删除有效会话。" }, "LoginLogRetention": { "One": "登录日志" }, "LoginLogRetentionHelp": { "One": "保留账号登录、OAuth 与授权登录记录。" }, "ConnectionLogRetention": { "One": "连接日志" }, "ConnectionLogRetentionHelp": { "One": "保留远程桌面、文件、隧道、摄像头与终端连接记录。" }, "FileLogRetention": { "One": "文件日志" }, "FileLogRetentionHelp": { "One": "保留文件传输方向、端点与文件信息。" }, "ControlAuditRetention": { "One": "服务端控制审计" }, "ControlAuditRetentionHelp": { "One": "仅清理 Starry 实例相关的服务端控制审计。" }, "RetentionCleanupHelp": { "One": "清理不可恢复；建议先按合规要求确定保留期限，并定期备份数据库。" }, "DayUnit": { "One": "天" },
-  "DateRange": { "One": "日期范围" }, "To": { "One": "至" }, "StartDate": { "One": "开始日期" }, "EndDate": { "One": "结束日期" }, "ControllerID": { "One": "控制端 ID" }, "ControlledID": { "One": "受控端 ID" }, "Controller": { "One": "控制端" }, "ControlledDevice": { "One": "受控端" }, "IPUnavailable": { "One": "IP 暂无" },
-  "ConnectionTypeHelp": { "One": "0 远程桌面；1 文件传输；2 TCP 隧道/端口转发；3 查看摄像头；4 终端。" }, "RemoteDesktop": { "One": "远程桌面" }, "FileTransfer": { "One": "文件传输" }, "TCPTunnel": { "One": "TCP 隧道" }, "ViewCamera": { "One": "查看摄像头" }, "Terminal": { "One": "终端" }, "UnknownType": { "One": "未知类型" },
-  "FileAuditTypeHelp": { "One": "0 表示受控端向控制端发送；1 表示控制端向受控端发送。" }, "ControllerToControlled": { "One": "控制端 → 受控端" }, "ControlledToController": { "One": "受控端 → 控制端" }, "FileCount": { "One": "{count} 个文件" }, "SizeUnknown": { "One": "大小未知" }, "LoginClientHelp": { "One": "webadmin：后台网页；webclient：WebClient；client：当前官方客户端；app：旧版客户端兼容值。" }, "LoginTypeHelp": { "One": "account：账号密码登录；oauth：OAuth 登录；grant：已登录会话授予 WebClient 连接权限。" },
-  "NeverCleanup": { "One": "不清理" }, "RetentionZeroHelp": { "One": "设置为 0 表示永久保留，不执行自动清理。" }, "ControlledFullPath": { "One": "受控端完整路径" },
-  "LegacyShareRecordsTitle": { "One": "历史临时分享记录" }, "LegacyShareRecordsDescription": { "One": "该列表仅保留旧版本创建的 WebClient 访客分享审计。v3 已停用无需登录的临时公开链接，因此当前没有新建分享入口；地址簿共享规则是另一项独立功能。" },
-  "RelayFastMode": { "One": "Relay FastCompat / FastMediaV1" }, "FastRelayUnsupported": { "One": "当前 Starry 不支持 Relay 极速授权" }, "FastRelayUnsupportedHelp": { "One": "能力字段完全缺失，因此 Kessoku 明确显示“不支持”，而不是“配置关闭”；普通 Relay 与 Relay Quality 管理仍可使用。" },
-  "ServerCountersOnly": { "One": "仅为服务端聚合事件" }, "ServerCountersOnlyHelp": { "One": "这些计数只表示 Starry 或 Relay 处理过事件，不能证明某个客户端已进入 FastMedia；界面不会接收或展示客户端报告、客户端/allocation/session UUID、地址、token、nonce 或签名 grant。" }, "RelayUDPCountersHelp": { "One": "展开项仅包含脱敏后的 Relay 聚合，不含单客户端或单会话记录。" },
-  "FastRelayProtocol": { "One": "授权协议" }, "FastRelayProtocolHelp": { "One": "来自明确的 fast_relay_authorization capability 与运行时协议，绝不根据 Starry 版本字符串推断。" }, "FastCompatStateHelp": { "One": "FastCompat 与 FastMedia 是两个独立开关；授权中只表示服务端事件，不代表客户端实际路径。" }, "FastMediaStateHelp": { "One": "FastMedia 还要求 telemetry schema 2、AKR1 capability、Relay 新鲜且健康，以及配置端口与上报端口一致。" },
-  "ConfigurationDisabled": { "One": "配置关闭" }, "DependencyUnmet": { "One": "依赖未满足" }, "EnabledNoHealthyCandidate": { "One": "已启用但无健康候选" }, "AuthorizedServerEvent": { "One": "已授权（服务端事件）" }, "UDPActivityUnknown": { "One": "UDP 活跃度未知" }, "CurrentlyAuthorizable": { "One": "当前可授权" }, "ReliableFallback": { "One": "已观察到可靠回退" },
-  "ActiveAuthorizations": { "One": "有效授权数" }, "ActiveAuthorizationsHelp": { "One": "尚未过期的 FastCompat 与 FastMedia 服务端授权总数。" }, "ActiveFastMediaAuthorizations": { "One": "有效 FastMedia 授权数" }, "ActiveFastMediaAuthorizationsHelp": { "One": "通过服务端 FastMedia 门禁且尚未过期的授权；它不能证明 UDP 媒体正在传输。" }, "FastMediaUnavailable": { "One": "FastMedia 不可用" }, "FastMediaUnavailableHelp": { "One": "因能力、新鲜度、endpoint、健康或选择门禁未满足而无法签发 FastMedia 的次数。" }, "ReliableFallbacks": { "One": "可靠回退次数" }, "ReliableFallbacksHelp": { "One": "保留或回到可靠 Relay 路径的服务端事件数。" }, "ResponseMisses": { "One": "响应错失" }, "ResponseMissesHelp": { "One": "授权响应已无可投递机会的服务端事件数。" },
-  "FastMediaUDPEndpoint": { "One": "FastMedia UDP endpoint" }, "CurrentAuthorizability": { "One": "当前可授权性" }, "RedactedPort": { "One": "配置端口" }, "ReportedPort": { "One": "上报端口" },
-  "FastCompatConfigHelp": { "One": "启用短期、由服务端选定 Relay 的 FastCompat 授权；与 FastMedia 开关相互独立，默认关闭。" }, "FastMediaConfigHelp": { "One": "仅在 Relay capability、认证 telemetry 新鲜度、endpoint 与健康门禁全部通过时启用 AKR1 UDP 授权；默认关闭。" }, "AuthorizationTTLHelp": { "One": "短期 Relay 授权有效期，范围 30–300 秒。" }, "MaxBitrateHelp": { "One": "每次 FastMedia 授权的限速上限，范围 1,000–200,000 kbps；变更属于高风险。" }, "RelayMaxDatagramHelp": { "One": "完整 UDP datagram 上限，包含 32 字节 AKR1 Relay header，范围 608–1,400 字节；变更属于高风险。" },
-  "SP1PairingBroker": { "One": "SP1 配对 Broker" }, "PairingDisabled": { "One": "SP1 配对未启用" }, "PairingDisabledHelp": { "One": "现有静态 mTLS/JWT 控制不受影响。只有配置精确 HTTPS Broker origin、SPKI pin 和 Agent origin allowlist 后才应启用配对。" }, "RegistryInitializationRequired": { "One": "需要初始化配对注册表" }, "RegistryInitializationHelp": { "One": "配置的数据路径中没有现有 registry 身份。启动和状态预检绝不会静默生成替代身份；请先核对 KESSOKU_DATA_DIR 与备份。只有经过二次确认的新建 pair 动作才能初始化真正的新 registry。" },
-  "RegistryGeneration": { "One": "注册表代次" }, "InstallationID": { "One": "安装实例 ID" }, "BrokerTLSPin": { "One": "Broker TLS SPKI pin" }, "PairingSecurityTitle": { "One": "一次性身份引导" }, "PairingSecurityHelp": { "One": "Kessoku 只保存 secret 摘要，第一次 claim 会原子绑定一个 CSR 公钥。这里只能选择部署 allowlist 项，不能提交任意 Agent URL 或 callback。" },
-  "ManagedID": { "One": "受管 ID" }, "ApprovedAgentOrigin": { "One": "已批准 Agent origin" }, "PairingAction": { "One": "配对动作" }, "TargetInstanceID": { "One": "目标实例 UUID" }, "CreateOneTimeCode": { "One": "创建单次 code" }, "OneTimeCodeTitle": { "One": "请立即复制这段敏感 code" }, "OneTimeCodeHelp": { "One": "它将在 {expires} 过期，只暂存在当前页面内存。请通过 Starry 工具的交互式 stdin 粘贴，绝不能放入命令参数、环境变量、日志或工单。" }, "ClearCode": { "One": "清除 code" }, "RevokeUnclaimedCode": { "One": "撤销未领取 code" }, "ConfirmPairingCodeRevoke": { "One": "撤销尚未领取的配对 enrollment {id}？原 code 将立即失效，并且不会被回传。" },
-  "EnableManagedWrites": { "One": "启用受管写入" }, "ReturnToReadOnly": { "One": "恢复只读" }, "ConfirmControlPairing": { "One": "为受管实例 {id} 创建 {action} code？系统会绑定精确 allowlist origin 并生成实例独立凭据。" }, "HighRiskConfirmation": { "One": "高风险二次确认" }, "ConfirmEnableManagedWrites": { "One": "为 {id} 开启 Kessoku 写入？还必须独立、显式开启 Starry 的 write_enabled 门禁。" }, "ConfirmReturnReadOnly": { "One": "将受管实例 {id} 恢复为 Kessoku 只读模式？" },
-  "RelayEnrollment": { "One": "Relay enrollment" }, "RelayEnrollmentUnsupported": { "One": "当前 Starry 不支持 Relay enrollment" }, "RelayEnrollmentUnsupportedHelp": { "One": "缺少精确 relay_enrollment 与 relay_enrollment_write capability；普通 Relay 清单仍可使用。" }, "RelayEnrollmentAuthorityTitle": { "One": "已认证 Starry Agent 是唯一授权方" }, "RelayEnrollmentAuthorityHelp": { "One": "Agent 会先批准 endpoint、池、profile、容量和配置 digest，Kessoku 才生成 code。Kessoku 不接收 Relay 私钥，也不保留返回的 telemetry secret。" },
-  "RelayNodeID": { "One": "Relay 节点 ID" }, "PublicEndpoint": { "One": "公网 endpoint" }, "RelayPool": { "One": "Relay 池" }, "Profile": { "One": "Profile" }, "FastMediaUDPPort": { "One": "FastMedia UDP 端口" }, "MaxSessions": { "One": "最大会话数" }, "CapacityBandwidthBPS": { "One": "容量（bit/s）" }, "Draining": { "One": "正在 drain" }, "ActivateAfterHealth": { "One": "不可变 activate-after-health 预授权" },
-  "ConfirmAutoRelayEnrollment": { "One": "为 {node} 创建不可变的高风险 activate-after-health enrollment？最终启用仍要求精确的成功代次与健康快照。" }, "ConfirmRelayEnrollment": { "One": "请求 Starry 为 {node} 准备这份精确的 pending Relay enrollment？" }, "Actions": { "One": "操作" }, "Activate": { "One": "启用" }, "Revoke": { "One": "撤销" }, "ActivateRelayEnrollment": { "One": "启用 Relay enrollment" }, "ActivationEvidenceTitle": { "One": "必须提供精确 Agent 证据" }, "ActivationEvidenceHelp": { "One": "只能提交已完成 validate → plan → apply → activation ACK 流程产生的 operation ID、结果代次和健康快照；DNS、防火墙或健康假设绝不会被当作成功。" }, "OperationID": { "One": "操作 ID" }, "HealthSnapshotID": { "One": "健康快照 ID" }, "ConfirmRelayActivationEvidence": { "One": "将这组精确 operation/代次/健康证据提交给 Agent 进行权威启用？" }, "ConfirmRelayRevoke": { "One": "撤销 Relay enrollment {node}？" }
+  "Zoom": {
+    "One": "缩放"
+  },
+  "or login in with": {
+    "One": "或用其他方式登录"
+  },
+  "首页": {
+    "One": "首页"
+  },
+  "BrowserClient": {
+    "One": "网页客户端"
+  },
+  "BrowserClientHint": {
+    "One": "在浏览器中远程控制设备，无需安装客户端。"
+  },
+  "WebTarget": {
+    "One": "远程设备 ID"
+  },
+  "WebInputHint": {
+    "One": "点击“连接”，在新标签页输入远程设备的密码。"
+  },
+  "WebStandalone": {
+    "One": "单独打开网页客户端"
+  },
+  "WebSwitch": {
+    "One": "前往 HTTPS 工作区"
+  },
+  "WebSwitchHint": {
+    "One": "当前地址无法为网页客户端授权。请从下方的 HTTPS 地址登录工作区，再选择设备或输入设备 ID。"
+  },
+  "WebDisabled": {
+    "One": "此站点未启用网页客户端。"
+  },
+  "WebOriginInvalid": {
+    "One": "网页客户端地址配置有误。请联系管理员检查工作区和网页客户端的 HTTPS 域名。"
+  },
+  "WebConfigReadFailed": {
+    "One": "未能读取网页客户端设置，请刷新页面后重试。"
+  },
+  "WebGrantFailed": {
+    "One": "未能获取连接授权。请重试，若仍失败，请联系管理员检查网页客户端权限。"
+  },
+  "WebSignInAgain": {
+    "One": "登录已过期，请重新登录再连接。"
+  }
 }

@@ -25,7 +25,7 @@ concurrency:
 
 env:
   DEBIAN_TEST_IMAGE: debian:bookworm-slim@sha256:abd67ffcfa541b485a3dff59865ab629aa048a6c613e639d36e7456b0b229241
-  GO_VERSION: 1.26.6
+  GO_VERSION: 1.26.12
   NODE_VERSION: 24.15.0
   NPM_VERSION: 11.12.1
 
@@ -34,7 +34,7 @@ jobs:
     name: Verify source and build Linux amd64 runtime
     runs-on: ubuntu-24.04
     container:
-      image: golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36
+      image: golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
     timeout-minutes: 60
     outputs:
       artifact_label: ${{ steps.version.outputs.artifact_label }}
@@ -90,8 +90,7 @@ jobs:
           release_tag="$(sed -n 's/^release_tag: //p' RELEASE_STATUS)"
           keys="$(sed -n 's/^\([a-z_]*\): .*/\1/p' RELEASE_STATUS | LC_ALL=C sort | tr '\n' ' ')"
           test "$keys" = "release_tag status "
-          printf '%s' "$status" \
-            | grep -Eq '^(PREVIEW_APPROVED|APPROVED)$'
+          test "$status" = APPROVED
           test "${GITHUB_REF_TYPE}" = branch
           test "${GITHUB_REF_NAME}" = master
           printf '%s' "$release_tag" \
@@ -536,6 +535,12 @@ jobs:
           cp examples/config.docker-builtin.yaml \
             candidate/release-assets/config.docker-builtin.yaml
 
+          tar --sort=name --mtime='UTC 1970-01-01' \
+            --owner=0 --group=0 --numeric-owner -C examples -cf - \
+            guided/.env.example guided/Dockerfile guided/compose.yaml \
+            guided/kessoku.service guided/README.md guided/README.zh-CN.md \
+            | gzip -n > "candidate/release-assets/guided-setup-${ARTIFACT_LABEL}.tar.gz"
+
       - name: Generate candidate-filesystem SBOM and checksums
         run: |
           set -euo pipefail
@@ -573,16 +578,22 @@ jobs:
           test -s candidate/release-assets/kessoku-runtime.spdx.json
           test -s candidate/release-assets/kessoku-candidate.spdx.json
           test "$(find candidate/release-assets -maxdepth 1 -name '*.deb' | wc -l)" -eq 1
-          test "$(find candidate/release-assets -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 1
+          test "$(find candidate/release-assets -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 2
+          release_tag="$(sed -n 's/^release_tag: //p' RELEASE_STATUS)"
+          setup_file="candidate/release-assets/guided-setup-${release_tag}.tar.gz"
+          test -s "$setup_file"
+          for file in .env.example Dockerfile compose.yaml kessoku.service README.md README.zh-CN.md; do
+            tar -xOzf "$setup_file" "guided/$file" | cmp - "examples/guided/$file"
+          done
           test -x candidate/docker/release/kessoku-api
-          tar -tvzf candidate/release-assets/*.tar.gz release/kessoku-api \
+          tar -tvzf "candidate/release-assets/kessoku-${release_tag}-linux-amd64.tar.gz" release/kessoku-api \
             | grep -Eq '^-rwxr-xr-x '
           test -d candidate/docker/release/resources/admin
           test -s candidate/docker/release/resources/client/index.html
           test -s candidate/docker/release/resources/client/third-party-licenses/@bufbuild-protobuf-2.9.0.txt
           test ! -e candidate/docker/release/resources/web
           test ! -e candidate/docker/release/resources/web2
-          if tar -tzf candidate/release-assets/*.tar.gz \
+          if tar -tzf "candidate/release-assets/kessoku-${release_tag}-linux-amd64.tar.gz" \
             | grep -Eq '(^|/)(web|web2)/'; then
             echo "browser-client directory entered archive" >&2
             exit 1

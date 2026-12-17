@@ -1,0 +1,29 @@
+version: 1
+instance_id_file: /control-state/instance-id
+listen: 127.0.0.1:21120
+
+tls:
+  ca_file: /agent/ca.pem
+  cert_file: /agent/tls.pem
+  key_file: /agent/tls.key
+  allowed_client_uri_sans:
+    - spiffe://kessoku.example/starry-control
+
+service_jwt:
+  issuer: https://kessoku.example
+  jwks_file: /agent/service-jwks.json
+  audience_prefix: "urn:starry-control:"
+
+local_control:
+  address: 127.0.0.1:21115
+  token_file: /shared/local-control.token
+
+config:
+  # Opt in only after testing apply and rollback against this instance.
+  write_enabled: false
+  path: /starry/config.yaml
+  backup_dir: /control-state/config-history
+  max_bytes: 1048576
+
+# Starry 1.4.0 only, opt in before the first deployment.
+# fleet_sync_enabled: true

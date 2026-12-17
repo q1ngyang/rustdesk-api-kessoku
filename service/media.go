@@ -30,7 +30,7 @@ func StoreImage(reader io.Reader, area string) (string, error) {
 	if area != "branding" && area != "avatars" {
 		return "", errors.New("invalid media area")
 	}
-	limit := Config.Media.MaxImageBytes
+	limit := CurrentPolicy(Config).ImageBytes
 	if limit == 0 {
 		limit = 1 << 20
 	}

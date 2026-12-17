@@ -1,11 +1,11 @@
 # Kessoku + Starry single-host Nginx example.
-# Obtain three certificates first, replace every example.com value, then run
+# Obtain both certificates first, replace every example.com value, then run
 # nginx -t before reloading. Do not proxy ports 21120 or 21121 publicly.
 
 server {
     listen 80;
     listen [::]:80;
-    server_name api.example.com client.example.com rustdesk.example.com;
+    server_name api.example.com desk.example.com;
     return 301 https://$host$request_uri;
 }
 
@@ -35,32 +35,10 @@ server {
 server {
     listen 443 ssl;
     listen [::]:443 ssl;
-    server_name client.example.com;
+    server_name desk.example.com;
 
-    ssl_certificate /etc/letsencrypt/live/client.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/client.example.com/privkey.pem;
-    ssl_protocols TLSv1.2 TLSv1.3;
-
-    location / {
-        proxy_pass http://127.0.0.1:21122;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto https;
-        proxy_connect_timeout 5s;
-        proxy_read_timeout 60s;
-        proxy_send_timeout 60s;
-    }
-}
-
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    server_name rustdesk.example.com;
-
-    ssl_certificate /etc/letsencrypt/live/rustdesk.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/rustdesk.example.com/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/desk.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/desk.example.com/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
 
     location = /ws/id {
@@ -80,6 +58,26 @@ server {
     }
 
     location = /ws/relay {
+        proxy_pass http://127.0.0.1:21119;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_socket_keepalive on;
+        proxy_read_timeout 120s;
+        proxy_send_timeout 120s;
+    }
+
+    location = /ws/telemetry {
+        # Use the actual HBBS source address as seen by this proxy.
+        allow 127.0.0.1;
+        allow ::1;
+        deny all;
         proxy_pass http://127.0.0.1:21119;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;

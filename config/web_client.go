@@ -81,36 +81,8 @@ func (w WebClient) Validate(auth Auth) error {
 	if err := validExplicitListen(w.Listen); err != nil {
 		return fmt.Errorf("web-client listen: %w", err)
 	}
-	publicOrigin, err := fixedHTTPSURL(w.PublicOrigin, true)
-	if err != nil {
-		return fmt.Errorf("web-client public-origin: %w", err)
-	}
-	apiOrigin, err := fixedHTTPSURL(w.APIOrigin, true)
-	if err != nil {
-		return fmt.Errorf("web-client api-origin: %w", err)
-	}
-	if canonicalOrigin(publicOrigin) == canonicalOrigin(apiOrigin) {
-		return errors.New("web-client public-origin must be different from api-origin")
-	}
-	if w.PublicOrigin != canonicalOrigin(publicOrigin) || w.APIOrigin != canonicalOrigin(apiOrigin) {
-		return errors.New("web-client public-origin and api-origin must use canonical lowercase origins without a default port")
-	}
-	if _, err := fixedWSSURL(w.RendezvousWSSURL, webClientRendezvousWSSPath); err != nil {
-		return fmt.Errorf("web-client rendezvous-wss-url: %w", err)
-	}
-	if len(w.RelayWSSURLs) == 0 || len(w.RelayWSSURLs) > 64 {
-		return errors.New("web-client relay-wss-urls must contain between 1 and 64 exact mappings")
-	}
-	for relayName, relayURL := range w.RelayWSSURLs {
-		if !validGovernanceText(relayName, 255) {
-			return errors.New("web-client relay-wss-urls contains an invalid relay name")
-		}
-		if _, err := fixedWSSURL(relayURL, webClientRelayWSSPath); err != nil {
-			return fmt.Errorf("web-client relay-wss-urls[%q]: %w", relayName, err)
-		}
-	}
-	if _, err := decodeWebClientPublicKey(w.ServerPublicKey); err != nil {
-		return fmt.Errorf("web-client server-public-key: %w", err)
+	if err := w.ValidateEndpoints(false); err != nil {
+		return err
 	}
 	if w.ProfileGeneration == 0 || w.ProfileGeneration > maximumWebClientGeneration {
 		return errors.New("web-client profile-generation must be a positive JavaScript-safe integer")
@@ -194,6 +166,10 @@ func validExplicitListen(value string) error {
 	return nil
 }
 
+// DecodeServerPublicKey validates the same Ed25519 encoding for both clients.
+func DecodeServerPublicKey(value string) (ed25519.PublicKey, error) {
+	return decodeWebClientPublicKey(value)
+}
 func decodeWebClientPublicKey(value string) (ed25519.PublicKey, error) {
 	if value == "" || strings.TrimSpace(value) != value || len(value) > 128 {
 		return nil, errors.New("must be a base64 Ed25519 public key")
@@ -206,4 +182,41 @@ func decodeWebClientPublicKey(value string) (ed25519.PublicKey, error) {
 		return nil, errors.New("must decode to exactly 32 bytes")
 	}
 	return append(ed25519.PublicKey(nil), decoded...), nil
+}
+
+// ValidateEndpoints allows missing values in an inactive draft. Any supplied
+// endpoint still follows exactly the same rules as an active profile.
+func (w WebClient) ValidateEndpoints(partial bool) error {
+	publicOrigin, err := fixedHTTPSURL(w.PublicOrigin, true)
+	if err != nil && (!partial || w.PublicOrigin != "") {
+		return fmt.Errorf("web-client public-origin: %w", err)
+	}
+	apiOrigin, err := fixedHTTPSURL(w.APIOrigin, true)
+	if err != nil && (!partial || w.APIOrigin != "") {
+		return fmt.Errorf("web-client api-origin: %w", err)
+	}
+	if w.PublicOrigin != "" && w.APIOrigin != "" && canonicalOrigin(publicOrigin) == canonicalOrigin(apiOrigin) {
+		return errors.New("web-client public-origin must be different from api-origin")
+	}
+	if w.PublicOrigin != "" && w.PublicOrigin != canonicalOrigin(publicOrigin) || w.APIOrigin != "" && w.APIOrigin != canonicalOrigin(apiOrigin) {
+		return errors.New("web-client public-origin and api-origin must use canonical lowercase origins without a default port")
+	}
+	if _, err := fixedWSSURL(w.RendezvousWSSURL, webClientRendezvousWSSPath); err != nil && (!partial || w.RendezvousWSSURL != "") {
+		return fmt.Errorf("web-client rendezvous-wss-url: %w", err)
+	}
+	if !partial && len(w.RelayWSSURLs) == 0 || len(w.RelayWSSURLs) > 64 {
+		return errors.New("web-client relay-wss-urls must contain between 1 and 64 exact mappings")
+	}
+	for relayName, relayURL := range w.RelayWSSURLs {
+		if !validGovernanceText(relayName, 255) {
+			return errors.New("web-client relay-wss-urls contains an invalid relay name")
+		}
+		if _, err := fixedWSSURL(relayURL, webClientRelayWSSPath); err != nil {
+			return fmt.Errorf("web-client relay-wss-urls[%q]: %w", relayName, err)
+		}
+	}
+	if _, err := decodeWebClientPublicKey(w.ServerPublicKey); err != nil && (!partial || w.ServerPublicKey != "") {
+		return fmt.Errorf("web-client server-public-key: %w", err)
+	}
+	return nil
 }

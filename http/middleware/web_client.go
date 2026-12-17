@@ -20,8 +20,13 @@ func WebClientCORS() gin.HandlerFunc {
 		// successful controller responses.
 		c.Header("Cache-Control", "no-store")
 		c.Header("Pragma", "no-cache")
+		web := service.RuntimeConfig(&global.Config).WebClient
+		if !web.Enabled() {
+			c.AbortWithStatus(404)
+			return
+		}
 		origin := c.GetHeader("Origin")
-		if origin == "" || global.Config.WebClient.Enabled() && origin == global.Config.WebClient.APIOrigin {
+		if origin == "" || origin == web.APIOrigin {
 			if c.Request.Method == http.MethodOptions {
 				c.AbortWithStatus(http.StatusForbidden)
 				return
@@ -29,7 +34,7 @@ func WebClientCORS() gin.HandlerFunc {
 			c.Next()
 			return
 		}
-		if !global.Config.WebClient.Enabled() || origin != global.Config.WebClient.PublicOrigin {
+		if origin != web.PublicOrigin {
 			c.AbortWithStatus(http.StatusForbidden)
 			return
 		}

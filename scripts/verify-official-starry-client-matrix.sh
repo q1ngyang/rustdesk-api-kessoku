@@ -19,7 +19,7 @@ starry_hbbr_sha256=${STARRY_MATRIX_HBBR_SHA256:-b01fd38d4dac7d54a81268b793de2551
 starry_agent_sha256=${STARRY_MATRIX_AGENT_SHA256:-9788b4d226cecd0ac39ee01b1dec9c6a535e4dc12815f5adadced31ca608a7fe}
 client_image=starry-release-client:rustdesk-1.4.9-qa3
 tls_proxy_image=starry-release-tls-proxy:socat
-go_image=golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36
+go_image=golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
 
 printf '%s' "$starry_digest" | grep -Eq '^sha256:[0-9a-f]{64}$'
 printf '%s' "$starry_revision" | grep -Eq '^[0-9a-f]{40}$'

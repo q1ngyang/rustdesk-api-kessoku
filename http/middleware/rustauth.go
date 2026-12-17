@@ -37,6 +37,7 @@ func RustAuth() gin.HandlerFunc {
 		}
 
 		c.Set("curUser", user)
+		c.Set("rustdeskDeviceID", ut.DeviceId)
 		c.Set("token", token)
 
 		c.Next()

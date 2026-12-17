@@ -13,6 +13,7 @@ type Login struct {
 }
 
 type LoginLogQuery struct {
+	Search      string `form:"search" binding:"max=128"`
 	UserId      int    `form:"user_id"`
 	IsMy        int    `form:"is_my"`
 	CreatedFrom string `form:"created_from"`
@@ -20,6 +21,7 @@ type LoginLogQuery struct {
 	PageQuery
 }
 type LoginTokenQuery struct {
+	Search      string `form:"search" binding:"max=128"`
 	UserId      int    `form:"user_id"`
 	CreatedFrom string `form:"created_from"`
 	CreatedTo   string `form:"created_to"`

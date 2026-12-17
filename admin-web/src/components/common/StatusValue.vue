@@ -2,13 +2,26 @@
 
 <script setup>
 import { computed } from 'vue'
+import { T } from '@/utils/i18n'
 const props = defineProps({ value: { type: [String, Boolean, Number], default: '-' }, text: { type: String, default: '' } })
 const normalized = computed(() => String(props.value ?? '-').trim().toLowerCase())
-const display = computed(() => props.text || (props.value === true ? 'true' : props.value === false ? 'false' : String(props.value ?? '-')))
+const labels = new Map(Object.entries({
+  intent:'AuditRequested', failure:'FleetFailed74', allowed:'AuthMetricAllowed', denied:'AuthMetricDenied',
+  unknown:'FleetNotProvided', unconfigured:'FleetNotConfigured', mixed:'MixedConnection', audit:'SchemaOptaudit', enforce:'SchemaOptenforce', off:'SchemaOptoff', auto:'SchemaOptauto',
+  active: 'Active', true: 'Available', false: 'NotAvailable', online: 'FleetOnline', offline: 'FleetOffline',
+  healthy: 'FleetHealthy', unhealthy: 'FleetDegraded', available: 'Available', unavailable: 'NotAvailable',
+  ready: 'Ready', succeeded: 'Success', success: 'Success', enabled: 'OnState', disabled: 'OffState',
+  valid: 'Valid', invalid: 'Invalid', pending: 'WaitingState', running: 'FleetRunning', degraded: 'FleetDegraded',
+  warning: 'WarnState', 'read-only': 'ReadOnlyMode', readonly: 'ReadOnlyMode', failed: 'FleetFailed74', error: 'Error',
+}))
+const display = computed(() => {
+  const label = labels.get(normalized.value)
+  return props.text || (label ? T(label) : String(props.value ?? '-'))
+})
 const tone = computed(() => {
-  if (['active', 'true', 'online', 'healthy', 'available', 'ready', 'succeeded', 'enabled', 'valid'].includes(normalized.value)) return 'success'
+  if (['active', 'success', 'allowed', 'true', 'online', 'healthy', 'available', 'ready', 'succeeded', 'enabled', 'valid'].includes(normalized.value)) return 'success'
   if (['pending', 'running', 'degraded', 'warning', 'read-only', 'readonly'].includes(normalized.value)) return 'warning'
-  if (['false', 'offline', 'unhealthy', 'failed', 'error', 'disabled', 'unavailable', 'invalid'].includes(normalized.value)) return 'danger'
+  if (['false', 'failure', 'denied', 'offline', 'unhealthy', 'failed', 'error', 'unavailable', 'invalid'].includes(normalized.value)) return 'danger'
   return 'neutral'
 })
 </script>

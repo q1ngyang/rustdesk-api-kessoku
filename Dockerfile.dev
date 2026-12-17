@@ -1,4 +1,4 @@
-FROM golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36 AS builder-backend
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS builder-backend
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -10,7 +10,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go mod verify && \
     go install github.com/swaggo/swag/cmd/swag@v1.16.6 && \
     swag init -g cmd/apimain.go --output docs/api --instanceName api --exclude http/controller/admin && \
-    swag init -g cmd/apimain.go --output docs/admin --instanceName admin --exclude http/controller/api,http/controller/internalapi
+    swag init -g cmd/apimain.go --output docs/admin --instanceName admin --exclude http/controller/api
 
 # This development-only source build intentionally receives no .git directory
 # through .dockerignore. Published images consume the separately verified
@@ -19,6 +19,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=1 GOOS=linux go build -trimpath -buildvcs=false \
     -ldflags "-s -w" -o /out/kessoku-api ./cmd
+RUN --mount=type=cache,target=/go/pkg/mod CGO_ENABLED=0 GOOS=linux go build -trimpath -buildvcs=false -o /out/combined-init ./cmd/combined-init
 
 FROM node:24.15.0-bookworm@sha256:f22d6a1f082c02f292e86929b5b0442ac2e5eaf438a5dea9b1566601c3e05940 AS builder-admin-frontend
 
@@ -31,6 +32,7 @@ RUN --mount=type=cache,target=/root/.npm \
 # The reviewed UI source is part of the same Kessoku commit. No repository,
 # branch, URL, or alternate path can be supplied as a build argument.
 COPY admin-web/ ./
+COPY examples/managed-relay/ /src/examples/managed-relay/
 COPY .github/workflows/build.yml /src/.github/workflows/build.yml
 # Admin source-policy tests verify the cross-origin WebClient contract as one
 # reviewed monorepo surface. Keep the required peer sources visible in this
@@ -79,6 +81,7 @@ FROM debian:bookworm-slim@sha256:abd67ffcfa541b485a3dff59865ab629aa048a6c613e639
 
 WORKDIR /app
 COPY --from=builder-backend /out/kessoku-api /app/kessoku-api
+COPY --from=builder-backend /out/combined-init /app/combined-init
 COPY --from=builder-backend /src/conf /app/conf/
 COPY --from=builder-backend /src/resources/i18n /app/resources/i18n/
 COPY --from=builder-backend /src/resources/public /app/resources/public/

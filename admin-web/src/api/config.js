@@ -1,8 +1,9 @@
 import request from '@/utils/request'
 
-export function app () {
+export function app ({ suppressErrorMessage = false } = {}) {
   return request({
     url: '/config/app',
+    suppressErrorMessage,
     method: 'get',
   })
 }
@@ -29,8 +30,8 @@ export function uploadBrandAsset (file) {
   return request({ url: '/config/branding/upload', method: 'post', data })
 }
 
-export function about () {
-  return request({ url: '/config/about' })
+export function about (connectionOnly = false) {
+  return request({ url: '/config/about', params: connectionOnly ? { connection_only: '1' } : undefined })
 }
 
 export function systemSettings () {
@@ -47,4 +48,11 @@ export function updateGeoIPDatabase () {
 
 export function lookupIP (ip) {
   return request({ url: '/config/geoip/lookup', params: { ip } })
+}
+
+export function linkedServices () {
+  return request({ url: '/config/system-settings/services' })
+}
+export function changeServices (data) {
+  return request({ url: '/config/system-settings/services', method:'post', data })
 }

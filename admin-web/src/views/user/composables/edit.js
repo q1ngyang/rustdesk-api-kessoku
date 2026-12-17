@@ -1,3 +1,4 @@
+import { passwordRule } from '@/utils/passwordRule'
 import { ref, onMounted, reactive, watch } from 'vue'
 import { create, detail, update, remove } from '@/api/user'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -21,12 +22,12 @@ export function useGetDetail (id) {
     form.value = { role: 'user', ...res.data }
     ensureCurrentGroup()
   }
-  if (id > 0) {
-    onMounted(_ => {getDetail(id)})
+  if (id != null) {
+    onMounted(async () => { try { await getDetail(id) } catch { ElMessage.error(T('LoadProblem')) } })
   }
 
   const getGroups = async () => {
-    const res = await groups({ page_size: 9999 }).catch(_ => false)
+    const res = await groups({ page_size: 1000 }).catch(_ => false)
     if (res) {
       groupsList.value = res.data.list
       ensureCurrentGroup()
@@ -45,10 +46,11 @@ export function useSubmit (form, id) {
   const root = ref(null)
   const router = useRouter()
   const rules = reactive({
+    initial_password: [passwordRule],
     username: [{ required: true, message: T('ParamRequired', { param: T('Username') }) }],
-    // email: [{ required: true, message: T('ParamRequired', { param: T('Email') }) }],
+    email: [{type:'email',message:T('InvalidEmail'),trigger:'blur'}],
     group_id: [{ required: true, message: T('ParamRequired', { param: T('Group') }) }],
-    // nickname: [{ required: true, message: '昵称是必须的' }],
+
     status: [{ required: true, message: T('ParamRequired', { param: T('Status') }) }],
     role: [{ required: true, message: T('ParamRequired', { param: T('Role') }) }],
   })
@@ -74,6 +76,7 @@ export function useSubmit (form, id) {
   const submitFunc = id > 0 ? submitUpdate : submitCreate
 
   const submit = async () => {
+    if (id != null && String(form.value.id) !== String(id)) return
     const v = await validate()
     if (!v) {
       return
@@ -82,12 +85,12 @@ export function useSubmit (form, id) {
     const res = await submitFunc()
     if (res) {
       ElMessage.success(T('OperationSuccess'))
-      router.back()
+      router.replace({ name: 'UserList' })
     }
   }
 
   const cancel = () => {
-    router.back()
+    router.replace({ name: 'UserList' })
   }
 
   return {

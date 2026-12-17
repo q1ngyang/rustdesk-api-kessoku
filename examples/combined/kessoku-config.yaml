@@ -1,35 +1,36 @@
-# Replace every example.com hostname and the public key before starting
-# kessoku-api. Secrets are referenced as files under /run/secrets.
 lang: "zh-CN"
-
 app:
-  web-client: 0
-  register: false
-  register-status: 1
-  captcha-threshold: 3
-  ban-threshold: 10
-  show-swagger: 0
+  web-client: 0  # 已移除的兼容键；非 0 会拒绝启动
+  register: false #是否开启注册
+  register-status: 1 # 注册用户默认状态 1:启用 2:禁用
+  captcha-threshold: 3 # client password failures per IP before a cooldown
+  ban-threshold: 10 # repeated login failures per IP, 0 uses the default of 10
+  show-swagger: 0 # 1:启用 0:禁用
   token-expire: 168h
-  web-sso: true
-  disable-pwd-login: false
+  web-sso: true #web auth sso
+  disable-pwd-login: false #禁用密码登录
 
+# Repository-owned browser client. It is built into the same image but must be
+# exposed on an HTTPS origin distinct from the API/admin origin.
 web-client:
-  mode: "builtin"
-  listen: "0.0.0.0:21122"
+  mode: "WEB_MODE" # disabled | builtin
+  listen: "127.0.0.1:21122"
   public-origin: "https://client.example.com"
   api-origin: "https://api.example.com"
   rendezvous-wss-url: "wss://rustdesk.example.com/ws/id"
-  # The key must exactly match the Relay name returned by Starry HBBS.
   relay-wss-urls:
     "rustdesk.example.com:21117": "wss://rustdesk.example.com/ws/relay"
-  server-public-key: "REPLACE_WITH_DATA_STARRY_ID_ED25519_PUB"
+  server-public-key: "HBBS_KEY" # 32-byte Ed25519 public key encoded with base64
   profile-generation: 1
   connection-token-ttl: 15m
 
+# Persistent raster assets used by deployment branding and user avatars.
 media:
   directory: "./data/media"
   max-image-bytes: 1048576
 
+# RFC 6238 TOTP. The 32-byte encryption key is generated with mode 0600 on
+# first startup and must be included in /app/data backups.
 two-factor:
   enabled: true
   issuer: "RustDesk API Kessoku"
@@ -37,85 +38,143 @@ two-factor:
   challenge-ttl: 5m
 
 admin:
-  title: "Kessoku 管理后台"
-  hello-file: "./conf/admin/hello.html"
-  id-server-port: 21116
-  relay-server-port: 21117
-
+  title: "Kessoku Admin"
+  hello-file: "./conf/admin/hello.html"  #优先使用file
+  hello: ""
+  # ID Server and Relay Server ports https://github.com/lejianwen/rustdesk-api/issues/257
+  id-server-port: 21116  # ID Server port (for server cmd)
+  relay-server-port: 21117 # ID Server port (for server cmd)
 gin:
-  api-addr: "0.0.0.0:21114"
-  mode: "release"
-  resources-path: "resources"
+  api-addr: "127.0.0.1:21114"
+  mode: "release" #release,debug,test
+  resources-path: 'resources'  #对外静态文件目录
   trust-proxy: ""
-
 gorm:
   type: "sqlite"
   max-idle-conns: 10
   max-open-conns: 100
+mysql:
+  username: ""
+  password: ""
+  addr: ""
+  dbname: ""
+  tls: "true" # MySQL deployments require certificate-verified TLS
+  ca-file: "" # optional additional CA bundle for private database PKI
+
+postgresql:
+  host: "127.0.0.1"
+  port: "5432"
+  user: ""
+  password: ""
+  dbname: "postgres"
+  sslmode: "verify-full" # PostgreSQL deployments require certificate and hostname verification
+  ssl-root-cert: "" # optional CA bundle path for private database PKI
+  time-zone: "Asia/Shanghai" # Time zone for PostgreSQL connection
 
 rustdesk:
-  # Compose overrides these four scalar values from .env.
+  # For longer idle API heartbeats, allow for scheduling jitter. 0 keeps 60s.
+  legacy-online-timeout-seconds: 0
   id-server: "rustdesk.example.com:21116"
   relay-server: "rustdesk.example.com:21117"
   api-server: "https://api.example.com"
   key: ""
-  key-file: ""
+  key-file: "/local/id_ed25519.pub"
   personal: 1
-
 logger:
   path: "./runtime/log.txt"
-  level: "info"
-  report-caller: false
+  level: "info" #trace,debug,info,warn,error,fatal
+  report-caller: true
   max-size-mb: 20
   max-backups: 5
   max-age-days: 14
   compress: true
   local-time: true
-
 proxy:
-  enable: false
-
+  enable: false # must remain false; OAuth/OIDC proxy mode is rejected
+  host: "http://127.0.0.1:1080"
+# Ed25519 access-token profile. Keep disabled only during the one-time opaque
+# token migration window; connection-auth audit/enforce requires it enabled.
 auth:
   enabled: true
   issuer: "https://api.example.com"
   audiences:
     - "kessoku-api"
     - "rustdesk-connect"
+  # RustDesk clients currently retain a single long-lived login token and do
+  # not implement an access-token refresh flow.
   access-token-ttl: 168h
   maximum-token-ttl: 168h
   clock-skew: 30s
   max-token-bytes: 8192
   legacy-token-read-enabled: false
   current-key:
-    id: "kessoku-main-2026"
-    private-key-file: "/run/secrets/kessoku-access-ed25519.pem"
+    id: "kessoku-2026-01"
+    private-key-file: "/local/access.pem"
   previous-keys: []
   internal:
     enabled: false
     listen: "127.0.0.1:21121"
+    server-cert-file: "/run/secrets/kessoku-internal-server.pem"
+    server-key-file: "/run/secrets/kessoku-internal-server-key.pem"
+    client-ca-file: "/run/secrets/starry-client-ca.pem"
+    allowed-uri-sans:
+      - "spiffe://example.com/starry/production"
+    allowed-dns-sans: []
+    max-body-bytes: 1048576
+    request-timeout: 2s
+    global-requests-per-second: 200
+    per-cert-requests-per-second: 100
 
+# Removed HS256 compatibility keys are intentionally not supported. Existing
+# jwt.* values, if present in an older deployment file, are ignored.
+
+# Typed Starry control plane. Instances are fixed by deployment configuration;
+# the browser cannot submit an Agent URL. Credential values are file references.
 server-control:
+  fleet-webhook: "" # Optional HTTPS endpoint for fleet events
   legacy-command-enabled: false
   read-only: true
   request-timeout: 5s
   response-max-bytes: 1048576
-  # logger.path is listed automatically. To show Starry/Relay files too, have
-  # the deployment log collector write them into one mounted directory, set
-  # that absolute in-container directory here, and allowlist simple filenames.
+  # Kessoku's logger.path is exposed automatically when it is a regular file.
+  # Starry/Relay/Agent logs remain an explicit allowlist of deployment-owned
+  # regular files. Mount their shared directory into Kessoku read-only where
+  # possible; never expose the Docker socket just to read container logs.
   log-directory: ""
   log-sources: []
-  # Persist the independent SP1 registry with /app/data. Enable only after
-  # pinning the Broker certificate and pre-approving exact Agent origins.
-  registry-directory: "/app/data/server-control"
-  host-identity-file: "/run/kessoku-host-machine-id"
-  pairing:
-    enabled: false
-    broker-origin: ""
-    broker-spki-sha256: ""
-    code-ttl: 10m
-    recovery-ttl: 10m
-    agent-origins: []
-  instances: []
-
+  instances:
+    - id: local
+      fleet-enabled: false # managed pool requires Starry 1.4.0
+      name: Local
+      enabled: true
+      base-url: https://127.0.0.1:21120
+      expected-instance-id: INSTANCE_UUID
+      tls-server-name: agent.internal
+      ca-file: /local/ca.pem
+      client-cert-file: /local/tls.pem
+      client-key-file: /local/tls.key
+      control-key-file: /local/control.pem
+      control-key-id: local-control
+      control-issuer: https://api.example.com
+      authorized-party: spiffe://api.example.com/starry-control
 ldap:
   enable: false
+  url: "ldaps://ldap.example.com:636"
+  tls-ca-file: "/run/secrets/ldap-ca.pem"
+  tls-verify: true
+  base-dn: "dc=example,dc=com"
+  bind-dn: "cn=admin,dc=example,dc=com"
+  bind-password: ""
+
+  user:
+    base-dn: "ou=users,dc=example,dc=com"
+    enable-attr: ""       #The attribute name of the user for enabling, in AD it is "userAccountControl", empty means no enable attribute, all users are enabled
+    enable-attr-value: "" # The value of the enable attribute when the user is enabled. If you are using AD, just set random value, it will be ignored.
+    filter: "(cn=*)"
+    username: "uid"       # The attribute name of the user for usernamem if you are using AD, it should be "sAMAccountName"
+    email: "mail"
+    first-name: "givenName"
+    last-name: "sn"
+    sync: false         # If true, the user will be synchronized to the database when the user logs in. If false, the user will be synchronized to the database when the user be created.
+    admin-group: "cn=admin,dc=example,dc=com" # The group name of the admin group, if the user is in this group, the user will be an admin.
+    allow-group: "cn=users,dc=example,dc=com" # The group name of the users group, if the user is in this group, the user will be an login.

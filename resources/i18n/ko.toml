@@ -1,17 +1,12 @@
-[Test]
-description = "test"
-one = "테스트1 {{.P0}}"
-other = "테스트2 {{.P0}}"
-
 [ParamsError]
 description = "Params validation failed."
-one = "매개변수 검증에 실패했습니다."
-other = "매개변수 검증에 실패했습니다."
+one = "입력 내용을 확인해 주세요."
+other = "입력 내용을 확인해 주세요."
 
 [OperationFailed]
 description = "OperationFailed."
-one = "작업 실패."
-other = "작업 실패."
+one = "작업을 완료하지 못했습니다. 다시 시도해 주세요."
+other = "작업을 완료하지 못했습니다. 다시 시도해 주세요."
 
 [OperationSuccess]
 description = "OperationSuccess."
@@ -45,8 +40,8 @@ other = "사용자 이름이나 비밀번호가 올바르지 않습니다."
 
 [SystemError]
 description = "System error."
-one = "시스템 오류."
-other = "시스템 오류."
+one = "현재 서비스를 이용할 수 없습니다. 잠시 후 다시 시도해 주세요."
+other = "현재 서비스를 이용할 수 없습니다. 잠시 후 다시 시도해 주세요."
 
 [ConfigNotFound]
 description = "Config not found."
@@ -161,3 +156,23 @@ other = "금지됨."
 description = "Register success wait admin confirm."
 one = "가입 성공, 관리자 확인 대기 중."
 other = "가입 성공, 관리자 확인 대기 중."
+
+[LoginBanned]
+one = "로그인 시도가 너무 많습니다. 잠시 후 다시 시도하세요."
+other = "로그인 시도가 너무 많습니다. 잠시 후 다시 시도하세요."
+
+[LoginFailed]
+one = "로그인하지 못했습니다. 다시 시도하세요."
+other = "로그인하지 못했습니다. 다시 시도하세요."
+
+[UserDisabled]
+one = "사용 중지된 계정입니다. 관리자에게 문의하세요."
+other = "사용 중지된 계정입니다. 관리자에게 문의하세요."
+
+[NoCaptchaRequired]
+one = "이번 로그인에는 인증 코드가 필요하지 않습니다."
+other = "이번 로그인에는 인증 코드가 필요하지 않습니다."
+
+[UserNotFound]
+one = "사용자를 찾을 수 없습니다."
+other = "사용자를 찾을 수 없습니다."

@@ -1,17 +1,12 @@
-[Test]
-description = "test"
-one = "prueba1"
-other = "Prueba2 {{.P0}}"
-
 [ParamsError]
 description = "Params validation failed."
-one = "La validación de los parámetros falló."
-other = "La validación de los parámetros falló."
+one = "Comprueba los datos introducidos."
+other = "Comprueba los datos introducidos."
 
 [OperationFailed]
 description = "OperationFailed."
-one = "La operación falló."
-other = "La operación falló."
+one = "No se pudo completar la operación. Inténtalo de nuevo."
+other = "No se pudo completar la operación. Inténtalo de nuevo."
 
 [OperationSuccess]
 description = "OperationSuccess."
@@ -45,8 +40,8 @@ other = "Error de usuario o contraseña."
 
 [SystemError]
 description = "System error."
-one = "Error del sistema."
-other = "Error del sistema."
+one = "Servicio no disponible. Inténtalo más tarde."
+other = "Servicio no disponible. Inténtalo más tarde."
 
 [ConfigNotFound]
 description = "Config not found."
@@ -167,3 +162,23 @@ other = "Prohibido."
 description = "Register success, wait admin confirm."
 one = "Registro exitoso, espere la confirmación del administrador."
 other = "Registro exitoso, espere la confirmación del administrador."
+
+[LoginBanned]
+one = "Demasiados intentos de inicio de sesión. Inténtalo más tarde."
+other = "Demasiados intentos de inicio de sesión. Inténtalo más tarde."
+
+[LoginFailed]
+one = "No se pudo iniciar sesión. Inténtalo de nuevo."
+other = "No se pudo iniciar sesión. Inténtalo de nuevo."
+
+[UserDisabled]
+one = "Esta cuenta está desactivada. Contacta con el administrador."
+other = "Esta cuenta está desactivada. Contacta con el administrador."
+
+[NoCaptchaRequired]
+one = "No necesitas un código para este inicio de sesión."
+other = "No necesitas un código para este inicio de sesión."
+
+[UserNotFound]
+one = "No se encontró al usuario."
+other = "No se encontró al usuario."

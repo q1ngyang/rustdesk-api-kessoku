@@ -3,8 +3,8 @@ app:
   web-client: 0  # 已移除的兼容键；非 0 会拒绝启动
   register: false #是否开启注册
   register-status: 1 # 注册用户默认状态 1:启用 2:禁用
-  captcha-threshold: 3 #   <0:disabled, 0 always, >0:enabled
-  ban-threshold: 0 # 0:disabled, >0:enabled
+  captcha-threshold: 3 # client password failures per IP before a cooldown
+  ban-threshold: 10 # repeated login failures per IP, 0 uses the default of 10
   show-swagger: 0 # 1:启用 0:禁用
   token-expire: 168h
   web-sso: true #web auth sso
@@ -72,6 +72,8 @@ postgresql:
   time-zone: "Asia/Shanghai" # Time zone for PostgreSQL connection
 
 rustdesk:
+  # For longer idle API heartbeats, allow for scheduling jitter. 0 keeps 60s.
+  legacy-online-timeout-seconds: 0
   id-server: "192.168.1.66:21116"
   relay-server: "192.168.1.66:21117"
   api-server: "http://127.0.0.1:21114"
@@ -129,6 +131,7 @@ auth:
 # Typed Starry control plane. Instances are fixed by deployment configuration;
 # the browser cannot submit an Agent URL. Credential values are file references.
 server-control:
+  fleet-webhook: "" # Optional HTTPS endpoint for fleet events
   legacy-command-enabled: false
   read-only: true
   request-timeout: 5s
@@ -160,4 +163,4 @@ ldap:
     last-name: "sn"
     sync: false         # If true, the user will be synchronized to the database when the user logs in. If false, the user will be synchronized to the database when the user be created.
     admin-group: "cn=admin,dc=example,dc=com" # The group name of the admin group, if the user is in this group, the user will be an admin.
-    allow-group: "cn=users,dc=example,dc=com" # The group name of the users group, if the user is in this group, the user will be an login. 
+    allow-group: "cn=users,dc=example,dc=com" # The group name of the users group, if the user is in this group, the user will be an login.

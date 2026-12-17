@@ -3,6 +3,9 @@ package model
 import "github.com/q1ngyang/rustdesk-api-kessoku/v3/model/custom_types"
 
 type AdminAuditEvent struct {
+	ActorUsername string `json:"actor_username,omitempty" gorm:"-"`
+	Component     string `json:"component,omitempty" gorm:"-"`
+	TargetName    string `json:"target_name,omitempty" gorm:"-"`
 	IdModel
 	ActorUserID uint                  `json:"actor_user_id" gorm:"not null;index"`
 	Action      string                `json:"action" gorm:"size:96;not null;index"`

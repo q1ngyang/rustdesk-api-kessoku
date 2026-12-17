@@ -380,7 +380,12 @@ func postgresqlDSNForConfig(cfg *config.Config) string {
 		query.Set("sslrootcert", settings.Sslrootcert)
 	}
 	if settings.TimeZone != "" {
-		query.Set("TimeZone", settings.TimeZone)
+		// gorm postgres v1.6.0 extracts timezone from the raw DSN for
+		// time.LoadLocation, before URL decoding. Keep IANA separators
+		// literal without changing escaped database names or CA paths.
+		zone := strings.NewReplacer("%2F", "/", "%2B", "+").Replace(url.QueryEscape(settings.TimeZone))
+		dsn.RawQuery = query.Encode() + "&timezone=" + zone
+		return dsn.String()
 	}
 	dsn.RawQuery = query.Encode()
 	return dsn.String()

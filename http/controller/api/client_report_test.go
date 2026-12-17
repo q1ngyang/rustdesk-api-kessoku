@@ -377,7 +377,7 @@ func clientReportDatabase(t *testing.T) *gorm.DB {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := database.AutoMigrate(&model.User{}, &model.UserToken{}, &model.Peer{}, &model.PeerPresenceLease{}, &model.AddressBook{}, &model.LoginLog{}, &model.AuditConn{}, &model.AuditFile{}); err != nil {
+	if err := database.AutoMigrate(&model.User{}, &model.UserToken{}, &model.Peer{}, &model.PeerPresenceLease{}, &model.AddressBook{}, &model.LoginLog{}, &model.AuditConn{}, &model.AuditFile{}, &model.NativeAuditReceipt{}); err != nil {
 		t.Fatal(err)
 	}
 	logger := logrus.New()

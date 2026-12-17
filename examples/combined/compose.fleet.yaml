@@ -1,0 +1,7 @@
+# Optional for the compatible Starry 1.4.0 HBBS and Agent only.
+# Keep the existing HBBS state directory and its single writer across upgrades.
+services:
+  hbbs:
+    environment:
+      STARRY_FLEET_STATE_FILE: /root/fleet-v1.json
+      STARRY_WEBRTC_SIGNAL: ${STARRY_WEBRTC_SIGNAL:-false}

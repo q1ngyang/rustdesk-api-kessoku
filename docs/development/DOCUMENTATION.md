@@ -2,12 +2,6 @@
 
 使用文档入口见[文档目录](../README.zh-CN.md)。本页供维护文档和发布脚本时参考。
 
-## README 维护
-
-根目录和 `docs/` 下的中英文 README 只在发布重大功能或现有说明与实际行为不符时同步更新。
-日常发版在 [GitHub Releases](https://github.com/q1ngyang/rustdesk-api-kessoku/releases) 记录变更和升级注意事项。
-README 保留稳定版和发布说明入口，避免逐版列出更新、候选状态或固定的镜像版本号。
-
 ## 链接规则
 
 - `docs/wiki/` 内的页间导航使用完整的 `https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/页面名`

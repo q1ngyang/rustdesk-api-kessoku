@@ -42,6 +42,9 @@ func (a *Audit) ConnList(c *gin.Context) {
 		return
 	}
 	res := service.AllService.AuditService.AuditConnList(query.Page, query.PageSize, func(tx *gorm.DB) *gorm.DB {
+		if query.Search != "" {
+			tx = tx.Where("(from_peer LIKE ? OR peer_id LIKE ?)", "%"+utils.NormalizeRustDeskID(query.Search)+"%", "%"+utils.NormalizeRustDeskID(query.Search)+"%")
+		}
 		tx = dateRange.Apply(tx)
 		if query.PeerId != "" {
 			tx = tx.Where("peer_id like ?", "%"+query.PeerId+"%")
@@ -151,6 +154,9 @@ func (a *Audit) FileList(c *gin.Context) {
 		return
 	}
 	res := service.AllService.AuditService.AuditFileList(query.Page, query.PageSize, func(tx *gorm.DB) *gorm.DB {
+		if query.Search != "" {
+			tx = tx.Where("(from_peer LIKE ? OR peer_id LIKE ?)", "%"+utils.NormalizeRustDeskID(query.Search)+"%", "%"+utils.NormalizeRustDeskID(query.Search)+"%")
+		}
 		tx = dateRange.Apply(tx)
 		if query.PeerId != "" {
 			tx = tx.Where("peer_id like ?", "%"+query.PeerId+"%")

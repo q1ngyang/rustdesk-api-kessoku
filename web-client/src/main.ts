@@ -150,7 +150,13 @@ languageControl.title = t("language");
 languageControl.setAttribute("aria-label", t("language"));
 languageControl.setAttribute("aria-haspopup", "menu");
 languageControl.setAttribute("aria-expanded", "false");
-languageControl.append(element("span", "preference-control__glyph", "文/A"));
+const languageGlyph = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+languageGlyph.setAttribute("viewBox", "0 0 24 24");
+languageGlyph.setAttribute("aria-hidden", "true");
+const strokes = document.createElementNS(languageGlyph.namespaceURI, "path");
+strokes.setAttribute("d", "M2 5h12M8 2v3m3.6 0C10 11 7 14 2.5 16M5 8c1.1 2.5 3.1 4.7 5.8 6.4M12 21l5-12 5 12m-8-4h6");
+languageGlyph.append(strokes);
+languageControl.append(languageGlyph);
 const languagePopup = element("div", "language-popup");
 languagePopup.setAttribute("role", "menu");
 languagePopup.hidden = true;
@@ -188,6 +194,7 @@ preferenceControls.append(languageMenu, themeButton);
 const status = element("div", "status");
 const statusDot = element("span", "status-dot");
 const statusText = element("span", "status-text", t("loading"));
+status.setAttribute("role", "status");
 status.append(statusDot, statusText);
 headerActions.append(preferenceControls, status);
 header.append(brand, headerActions);
@@ -319,7 +326,7 @@ function beginConnectionAudit(): void {
   if (profile === undefined || connectionToken === "" || activePeerID === "" || activeAuditPromise !== undefined) return;
   activeAuditToken = connectionToken;
   const peerID = activePeerID;
-  activeAuditPromise = startConnectionAudit(profile, activeAuditToken, peerID).then((audit) => {
+  activeAuditPromise = startConnectionAudit(profile, activeAuditToken, peerID, client.auditLink).then((audit) => {
     if (activePeerID === peerID && client.state === "connected" && audit.peerHostname !== "") {
       registeredRemoteHostname = audit.peerHostname;
       renderRemoteIdentity();
@@ -370,6 +377,13 @@ function setAccountSession(active: boolean, account = "", displayName = "", avat
   }
   sessionBar.hidden = !active;
   sessionIdentity.textContent = active ? t("signedInAs", { name: account }) : "";
+  if (active && avatar) {
+    const picture = element("img", "session-avatar");
+    picture.alt = "";
+    picture.addEventListener("error", () => picture.remove(), { once: true });
+    picture.src = avatar;
+    sessionIdentity.prepend(picture);
+  }
   sessionLogoutButton.disabled = busy || client.state === "connected";
   if (!accountGrantDelivered) {
     username.wrap.hidden = active;
@@ -483,7 +497,7 @@ void profileReady.then((loaded) => {
 	setThemedImage(panelBrandLogo, loaded.branding.logoLightUrl || defaultLogoLight, loaded.branding.logoDarkUrl || defaultLogoDark);
 	setThemedImage(pageBackground, loaded.branding.backgroundLightUrl, loaded.branding.backgroundDarkUrl);
 	renderSafeFooter(panelFooter, loaded.branding.footerHtml);
-  setState("idle", t("ready", { generation: loaded.generation }));
+  setState("idle", t("ready"));
   stopGrantReceiver = receiveAdminGrant(loaded, (grant) => {
     if (busy || client.state !== "idle") throw new Error("Client is not ready for an admin grant");
     connectionToken = grant.token;
@@ -506,7 +520,7 @@ void profileReady.then((loaded) => {
     username.input.required = false;
     accountPassword.input.required = false;
     panelCopy.textContent = t("grantReceived");
-    setState("idle", t("grantReady", { generation: loaded.generation }));
+    setState("idle", t("grantReady"));
     remotePassword.input.focus();
   });
   void browserSession(loaded).then(session => {
@@ -616,6 +630,7 @@ function appendChat(text: string, direction: "local" | "remote"): void {
   const displayName = direction === "local" ? localDisplayName : remoteDisplayName;
   if (direction === "local" && localAvatar !== "") {
     const image = element("img");
+    image.addEventListener("error", () => { avatar.textContent = Array.from(displayName.trim())[0]?.toUpperCase() || "K"; }, { once: true });
     image.src = localAvatar;
     image.alt = "";
     avatar.append(image);

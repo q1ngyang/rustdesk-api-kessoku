@@ -35,7 +35,7 @@ func TestVersionCommandNeedsNoConfigurationDatabaseOrKeys(t *testing.T) {
 	t.Cleanup(func() {
 		buildinfo.Version, buildinfo.GitCommit, buildinfo.BuildTime = oldVersion, oldCommit, oldBuildTime
 	})
-	buildinfo.Version, buildinfo.GitCommit, buildinfo.BuildTime = "3.0.7-test", "fixture-commit", "2026-08-31T00:00:00Z"
+	buildinfo.Version, buildinfo.GitCommit, buildinfo.BuildTime = "3.1.0-test", "fixture-commit", "2026-08-31T00:00:00Z"
 
 	stdout, stderr, err := executeRoot("--config", filepath.Join(directory, "missing.yaml"), "version", "--json")
 	if err != nil {
@@ -45,7 +45,7 @@ func TestVersionCommandNeedsNoConfigurationDatabaseOrKeys(t *testing.T) {
 	if err := json.Unmarshal(stdout, &result); err != nil {
 		t.Fatalf("decode version JSON: %v: %s", err, stdout)
 	}
-	if result.SchemaVersion != cliSchemaVersion || result.Component != buildinfo.Component || result.Version != "3.0.7-test" || result.DatabaseSchema != DatabaseVersion || result.GitCommit != "fixture-commit" || result.BuildTime != "2026-08-31T00:00:00Z" || result.GoVersion == "" {
+	if result.SchemaVersion != cliSchemaVersion || result.Component != buildinfo.Component || result.Version != "3.1.0-test" || result.DatabaseSchema != DatabaseVersion || result.GitCommit != "fixture-commit" || result.BuildTime != "2026-08-31T00:00:00Z" || result.GoVersion == "" {
 		t.Fatalf("unexpected version result: %+v", result)
 	}
 	if entries, err := os.ReadDir(directory); err != nil || len(entries) != 0 {
@@ -111,42 +111,6 @@ func TestConfigValidateFailureUsesExitCodeAndDoesNotLeakSecrets(t *testing.T) {
 	}
 }
 
-func TestConfigReferenceValidationRejectsUnsafeHostIdentity(t *testing.T) {
-	directory := t.TempDir()
-	valid := filepath.Join(directory, "machine-id")
-	if err := os.WriteFile(valid, []byte("host-a\n"), 0o444); err != nil {
-		t.Fatal(err)
-	}
-	configWithIdentity := func(path string) *config.Config {
-		return &config.Config{ServerControl: config.ServerControl{
-			HostIdentityFile: path,
-			Pairing:          config.PairingBroker{Enabled: true},
-		}}
-	}
-	if validationErrors, _ := validateConfigurationReferences(configWithIdentity(valid)); len(validationErrors) != 0 {
-		t.Fatalf("valid host identity rejected: %+v", validationErrors)
-	}
-
-	symlink := filepath.Join(directory, "machine-id-link")
-	if err := os.Symlink(valid, symlink); err != nil {
-		t.Fatal(err)
-	}
-	empty := filepath.Join(directory, "empty-id")
-	if err := os.WriteFile(empty, nil, 0o444); err != nil {
-		t.Fatal(err)
-	}
-	large := filepath.Join(directory, "large-id")
-	if err := os.WriteFile(large, bytes.Repeat([]byte{'x'}, 1025), 0o444); err != nil {
-		t.Fatal(err)
-	}
-	for _, path := range []string{symlink, empty, large, filepath.Join(directory, "missing-id")} {
-		validationErrors, _ := validateConfigurationReferences(configWithIdentity(path))
-		if len(validationErrors) != 1 || validationErrors[0].Field != "server-control.host-identity-file" || validationErrors[0].Code != "HOST_IDENTITY_REFERENCE_INVALID" {
-			t.Fatalf("unsafe host identity %s was not rejected precisely: %+v", path, validationErrors)
-		}
-	}
-}
-
 func TestDatabaseStatusStatesAreReadOnly(t *testing.T) {
 	tests := []struct {
 		name        string
@@ -159,7 +123,7 @@ func TestDatabaseStatusStatesAreReadOnly(t *testing.T) {
 	}{
 		{name: "missing is empty", state: databaseSchema.StateEmpty, migration: true, missingFile: true},
 		{name: "current", version: schemaValue(DatabaseVersion), state: databaseSchema.StateCurrent, safe: true},
-		{name: "upgrade required", version: schemaValue(DatabaseVersion - 1), state: databaseSchema.StateUpgradeRequired, migration: true},
+		{name: "upgrade required", version: schemaValue(313), state: databaseSchema.StateUpgradeRequired, migration: true},
 		{name: "newer than binary", version: schemaValue(DatabaseVersion + 1), state: databaseSchema.StateNewerThanBinary, exitCode: exitSchema},
 	}
 	for _, test := range tests {
@@ -384,7 +348,7 @@ func TestMigrationFailureNeverRecordsTargetVersion(t *testing.T) {
 	if err := database.Where("1 = 1").Delete(&model.Version{}).Error; err != nil {
 		t.Fatal(err)
 	}
-	if err := database.Create(&model.Version{Version: DatabaseVersion - 1}).Error; err != nil {
+	if err := database.Create(&model.Version{Version: 313}).Error; err != nil {
 		t.Fatal(err)
 	}
 	if err := database.Exec(`CREATE TRIGGER reject_version_success BEFORE INSERT ON versions
@@ -397,7 +361,7 @@ func TestMigrationFailureNeverRecordsTargetVersion(t *testing.T) {
 		t.Fatal("injected migration failure unexpectedly succeeded")
 	}
 	latest := &model.Version{}
-	if err := database.Order("id DESC").First(latest).Error; err != nil || latest.Version != DatabaseVersion-1 {
+	if err := database.Order("id DESC").First(latest).Error; err != nil || latest.Version != 313 {
 		t.Fatalf("failed migration marked success: version=%+v err=%v", latest, err)
 	}
 }
@@ -455,6 +419,10 @@ func TestSQLiteMigrationLockRejectsUnsafeLockFiles(t *testing.T) {
 	}
 	unsafe := filepath.Join(directory, "unsafe.lock")
 	if err := os.WriteFile(unsafe, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// Preserve the intended test permissions even when the runner uses umask 077.
+	if err := os.Chmod(unsafe, 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := withSQLiteFileLock(context.Background(), unsafe, func() error { return nil }); err == nil || !strings.Contains(err.Error(), "group or other") {
@@ -660,8 +628,8 @@ func TestCLIJSONGoldenContracts(t *testing.T) {
 		value interface{}
 	}{
 		{name: "version", value: versionOutput{SchemaVersion: cliSchemaVersion, Details: buildinfo.Details{
-			Component: buildinfo.Component, Version: "3.0.7", DatabaseSchema: DatabaseVersion,
-			GitCommit: "0123456789abcdef", BuildTime: "2026-08-31T00:00:00Z", GoVersion: "go1.26.6",
+			Component: buildinfo.Component, Version: "3.1.0", DatabaseSchema: DatabaseVersion,
+			GitCommit: "0123456789abcdef", BuildTime: "2026-08-31T00:00:00Z", GoVersion: "go1.26.12",
 		}}},
 		{name: "config-validation", value: configValidationOutput{
 			SchemaVersion: cliSchemaVersion, Valid: true, ConfigPath: "/etc/kessoku/config.yaml", DatabaseType: config.TypeSqlite,
@@ -705,6 +673,16 @@ func TestCLIJSONGoldenContracts(t *testing.T) {
 				t.Fatalf("JSON contract changed\nactual:   %s\nexpected: %s", actual.Bytes(), expected)
 			}
 		})
+	}
+}
+
+func TestFleetStatusUsage(t *testing.T) {
+	for _, args := range [][]string{{"--node", "invalid"}, {"extra"}} {
+		out, stderr, err := executeRoot(append([]string{"fleet", "image-status", "--json"}, args...)...)
+		var result cliErrorOutput
+		if commandExitCode(err) != exitUsage || stderr != "" || json.Unmarshal(out, &result) != nil || result.SchemaVersion != cliSchemaVersion || result.OK || result.Error.Code != "USAGE_INVALID" {
+			t.Fatalf("status usage %q: %s %s %v", args, out, stderr, err)
+		}
 	}
 }
 

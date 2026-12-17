@@ -1,7 +1,7 @@
 <template>
   <el-dialog v-model="visible" :title="T('AvatarCrop')" width="min(420px, calc(100vw - 28px))" destroy-on-close @closed="cleanup">
     <div class="avatar-cropper">
-      <div class="avatar-cropper__viewport" @pointerdown="startDrag" @pointermove="drag" @pointerup="stopDrag" @pointercancel="stopDrag">
+      <div class="avatar-cropper__viewport" :style="{width:size+'px',height:size+'px'}" @pointerdown="startDrag" @pointermove="drag" @pointerup="stopDrag" @pointercancel="stopDrag">
         <img v-if="src" :src="src" alt="" draggable="false" :style="imageStyle"/>
         <span class="avatar-cropper__mask" aria-hidden="true"></span>
       </div>
@@ -12,12 +12,14 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
+import { useWindowSize } from '@vueuse/core'
 import { ElMessage } from 'element-plus'
 import { T } from '@/utils/i18n'
 
 const emit = defineEmits(['cropped'])
-const size = 280
+const {width} = useWindowSize()
+const size = computed(() => Math.max(1,Math.min(280,width.value-80)))
 const visible = ref(false)
 const rendering = ref(false)
 const src = ref('')
@@ -27,7 +29,7 @@ const offset = reactive({ x: 0, y: 0 })
 const pointer = reactive({ active: false, id: 0, x: 0, y: 0 })
 let sourceImage = null
 
-const baseScale = computed(() => Math.max(size / natural.width, size / natural.height))
+const baseScale = computed(() => Math.max(size.value / natural.width, size.value / natural.height))
 const displayWidth = computed(() => natural.width * baseScale.value * zoom.value)
 const displayHeight = computed(() => natural.height * baseScale.value * zoom.value)
 const imageStyle = computed(() => ({
@@ -36,11 +38,12 @@ const imageStyle = computed(() => ({
 }))
 
 const clampOffset = () => {
-  const maxX = Math.max(0, (displayWidth.value - size) / 2)
-  const maxY = Math.max(0, (displayHeight.value - size) / 2)
+  const maxX = Math.max(0, (displayWidth.value - size.value) / 2)
+  const maxY = Math.max(0, (displayHeight.value - size.value) / 2)
   offset.x = Math.max(-maxX, Math.min(maxX, offset.x))
   offset.y = Math.max(-maxY, Math.min(maxY, offset.y))
 }
+watch(size, clampOffset)
 const startDrag = event => {
   pointer.active = true; pointer.id = event.pointerId; pointer.x = event.clientX; pointer.y = event.clientY
   event.currentTarget.setPointerCapture(event.pointerId)
@@ -76,10 +79,10 @@ const confirmCrop = async () => {
     canvas.width = 512; canvas.height = 512
     const context = canvas.getContext('2d', { alpha: false })
     context.fillStyle = '#ffffff'; context.fillRect(0, 0, 512, 512)
-    const ratio = 512 / size
+    const ratio = 512 / size.value
     const drawWidth = displayWidth.value * ratio
     const drawHeight = displayHeight.value * ratio
-    context.drawImage(sourceImage, (size / 2 - displayWidth.value / 2 + offset.x) * ratio, (size / 2 - displayHeight.value / 2 + offset.y) * ratio, drawWidth, drawHeight)
+    context.drawImage(sourceImage, (size.value / 2 - displayWidth.value / 2 + offset.x) * ratio, (size.value / 2 - displayHeight.value / 2 + offset.y) * ratio, drawWidth, drawHeight)
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9))
     if (!blob) throw new Error('avatar render failed')
     emit('cropped', new File([blob], 'avatar.jpg', { type: 'image/jpeg' }))
@@ -96,5 +99,5 @@ defineExpose({ open })
 .avatar-cropper__viewport:active { cursor: grabbing; }
 .avatar-cropper__viewport img { position: absolute; top: 50%; left: 50%; max-width: none; pointer-events: none; }
 .avatar-cropper__mask { position: absolute; inset: 0; border: 2px solid rgba(255,255,255,.9); border-radius: 50%; box-shadow: 0 0 0 80px rgba(10,14,22,.55); pointer-events: none; }
-.avatar-cropper__zoom { display: grid; width: 100%; align-items: center; gap: 14px; grid-template-columns: auto minmax(0, 1fr); color: var(--text-secondary); font-size: 12px; }
+.avatar-cropper__zoom { display: grid; width: min(280px,calc(100vw - 80px)); align-items:center;gap:14px; grid-template-columns: auto minmax(0, 1fr); color: var(--text-secondary); font-size: 12px; }
 </style>

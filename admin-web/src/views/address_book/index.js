@@ -1,3 +1,4 @@
+import {useRoute} from 'vue-router'
 import { reactive, ref } from 'vue'
 import { create as admin_create, list as admin_list, remove as admin_remove, update as admin_update } from '@/api/address_book'
 import { batchUpdateTags, list as my_list, create as my_create, update as my_update, remove as my_remove } from '@/api/my/address_book'
@@ -14,6 +15,7 @@ const apis = {
 }
 
 export function useRepositories (api_type = 'my') {
+  const book=useRoute().query.book
   const {
     listRes: collectionListRes,
     listQuery: collectionListQuery,
@@ -31,7 +33,7 @@ export function useRepositories (api_type = 'my') {
     user_id: null,
     username: null,
     hostname: null,
-    collection_id: null,
+    collection_id: typeof book==='string' && /^\d+$/.test(book)?Number(book):null,
   })
 
   const getList = async () => {
@@ -154,7 +156,8 @@ export function useRepositories (api_type = 'my') {
     formData.tags = []
     formData.user_id = null
     formData.username = ''
-    formData.collection_id = null
+    formData.collection_id = api_type === "my" ? (listQuery.collection_id ?? 0) : null
+    if(api_type==="my") changeCollectionForUpdate(formData.collection_id)
 
   }
   const submit = async () => {
@@ -199,16 +202,18 @@ export function useRepositories (api_type = 'my') {
 
   const fromPeer = (peer) => {
     formData.id = peer.id
+    formData.alias = peer.alias || ''
+    const os = (peer.os || '').toLowerCase()
     formData.username = peer.username
     formData.hostname = peer.hostname
     //匹配os
-    if (peer.os.indexOf('windows') !== -1) {
+    if (os.indexOf('windows') !== -1) {
       formData.platform = platformList.find(item => item.label === 'Windows').value
-    } else if (peer.os.indexOf('linux') !== -1) {
+    } else if (os.indexOf('linux') !== -1) {
       formData.platform = platformList.find(item => item.label === 'Linux').value
-    } else if (peer.os.indexOf('android') !== -1) {
+    } else if (os.indexOf('android') !== -1) {
       formData.platform = platformList.find(item => item.label === 'Android').value
-    } else if (peer.os.indexOf('mac') !== -1) {
+    } else if (os.indexOf('mac') !== -1) {
       formData.platform = platformList.find(item => item.label === 'Mac OS').value
     }
     formData.uuid = peer.uuid

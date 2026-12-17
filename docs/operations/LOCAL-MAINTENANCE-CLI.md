@@ -1,6 +1,6 @@
 # Local maintenance CLI
 
-Kessoku v3.0.7 exposes a bounded local command surface for S6 supervisors and
+Kessoku v3.1.0 exposes a bounded local command surface for S6 supervisors and
 human recovery. These commands are process-local Cobra commands; no equivalent
 recovery HTTP route, arbitrary SQL runner, shell, or arbitrary-file reader is
 provided.
@@ -13,10 +13,11 @@ provided.
 | --- | --- | --- | --- |
 | `version` | Not loaded | Not opened | None |
 | `config validate` | Parsed and references checked | Not opened | None |
+| `fleet image-status --node UUID` | Parsed | Read-only, external image relays only | None |
 | `database status` | Parsed | Read-only connection | None |
 | `database migrate` | Parsed | Read/write, exclusive migration lock | Schema migration only |
-| `maintenance recover-admin` | Parsed | Exact schema 313 required | One audited transaction |
-| `maintenance reset-2fa` | Parsed | Exact schema 313 required | One audited transaction |
+| `maintenance recover-admin` | Parsed | Exact schema 327 required | One audited transaction |
+| `maintenance reset-2fa` | Parsed | Exact schema 327 required | One audited transaction |
 
 All commands accept `--json`; every JSON object contains `schema_version: 1`.
 JSON is written only to stdout. Human diagnostics use stderr. Structured

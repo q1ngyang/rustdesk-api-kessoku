@@ -46,6 +46,7 @@ export const useRouteStore = defineStore({
       this.addKeepAlive(this.routes)
     },
     resetRoutes () {
+      if (router.hasRoute('NotFoundFallback')) router.removeRoute('NotFoundFallback')
       asyncRoutes.forEach(route => {
         if (route.name && router.hasRoute(route.name)) router.removeRoute(route.name)
       })

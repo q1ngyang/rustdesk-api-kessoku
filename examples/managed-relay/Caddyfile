@@ -1,0 +1,8 @@
+{$RELAY_DOMAIN} {
+	handle /ws/relay {
+		reverse_proxy hbbr:21119
+	}
+	handle {
+		respond 404
+	}
+}

@@ -14,6 +14,9 @@ for connection authentication, Relay monitoring and configuration management.
 
 ## Features
 
+- Pair managed relays with one-time codes. Route by both endpoints, city, network and measured quality. Track per-node billing cycles.
+- Open the web client and review sessions from your workspace. Discover devices without account sign-in. Blocking in compatibility mode has limits.
+
 - **Accounts and permissions.** Use passwords, TOTP, LDAP, GitHub, Google or
   OpenID Connect. Limit administrators to specific users, groups and devices.
 - **Devices and address books.** Discover signed-in clients automatically,
@@ -38,11 +41,29 @@ for connection authentication, Relay monitoring and configuration management.
 | Starry Control Agent | Optional mTLS/scoped-JWT API for Relay visibility and safe configuration transactions. |
 | Official HBBR | Relay traffic between remote clients. |
 
-Deploy HBBS and HBBR separately. Kessoku communicates with configured Starry
+The guided profile combines the two images. Separate deployments are also supported. Kessoku communicates with configured Starry
 instances through the Control API. The admin console has no shell or Docker
 socket access.
 
-## Recommended deployment
+## Install on a new server
+
+Prepare Linux amd64, Docker Compose v2, a domain and Nginx or Caddy. Download the `guided-setup-<version>.tar.gz` archive and `SHA256SUMS` from the [stable release](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest) into an empty directory. With a single guided archive present, run the following commands.
+
+```sh
+sha256sum --ignore-missing -c SHA256SUMS && tar -xzf guided-setup-*.tar.gz
+cd guided
+cp -n .env.example .env
+docker compose up -d --build
+docker compose ps
+```
+
+1. Open `http://SERVER-IP:21114/` on a trusted network. Use the wizard to configure your reverse proxy and verify HTTPS.
+2. Open `https://YOUR-DOMAIN/_setup/`. When prompted, run `docker compose exec kessoku ./kessoku-api setup code` on the host and enter the code in the browser.
+3. Create an administrator or restore a backup into an empty site. Select the center, relays and device controls you need. Open `/dash/` for client settings. The web client requires a separate HTTPS origin.
+
+[Installation, backups and rescue](examples/guided/README.md) · [Upgrade and rollback](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Upgrade-and-Rollback). Retain the `/app/deployment` volume. Stop writes and back up existing systems before upgrading.
+
+## Standalone API deployment
 
 Use Docker Compose on Linux amd64. In a new directory, download
 `docker-compose.yaml`, `compose.env.example`, `config.docker-builtin.yaml` and

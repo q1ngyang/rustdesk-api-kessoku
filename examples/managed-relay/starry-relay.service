@@ -1,0 +1,24 @@
+[Unit]
+Description=Starry managed HBBR
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=starry-relay
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/starry-relay
+Environment=HOME=/var/lib/starry-relay
+EnvironmentFile=/etc/starry-relay/relay.env
+LoadCredential=pair.code:/etc/starry-relay/pair.code
+Environment=STARRY_PAIR_CODE_FILE=%d/pair.code
+ExecStart=/usr/local/bin/hbbr
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+LogNamespace=starry-relay
+
+[Install]
+WantedBy=multi-user.target

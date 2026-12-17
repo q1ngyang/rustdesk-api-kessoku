@@ -2,6 +2,14 @@
 
 [English](WEB-CLIENT.md) | **简体中文**
 
+## 在 v3.1.0 工作区中连接
+
+1. 请按[引导安装说明](../../examples/guided/README.zh-CN.md)启用网页客户端，设置独立 HTTPS 域名。网页客户端的入口位于“个人工作区 → 网页客户端”。个人概览右上角也有相同入口。普通用户和管理员均可使用。
+2. 输入远程设备 ID，或者在“最近使用的设备”中点“连接”。允许工作区弹出新窗口，然后填写被控端密码。“单独打开网页客户端”进入独立登录页，适合直接收藏。没有启用时，工作区会隐藏连接入口。
+3. 如果页面提示切换地址，请先复制设备 ID，打开提示中的 HTTPS 工作区并重新登录。HTTP、IP 和备用域名不能代替 `web-client.api-origin`。如果看到地址配置错误，请核对 `api-origin` 与 `public-origin` 是否为两个不同的 HTTPS 站点。
+
+浏览器连接使用静态 WSS 中继。请把中心实际下发的每一个静态中继地址和端口写入 `relay-wss-urls` 的键，对应值填写该节点的 `wss://域名/ws/relay`。确认浏览器信任域名证书。桌面客户端的 WebRTC 直连和受管地区路由另行测试。下文保留早期版本的实现背景。
+
 Kessoku v2.8.3 内置仓库自有、MIT 许可的浏览器远控 MVP。已审核 TypeScript 源码位于
 `web-client/`，release 只把可复现生产产物放入 `resources/client`。实现不使用历史
 `resources/web`、`resources/web2`、托管 WebClient2/V2、Flutter Web 输出、外部构建

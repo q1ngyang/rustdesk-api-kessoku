@@ -1,49 +1,34 @@
 package utils
 
 import (
-	"github.com/mojocn/base64Captcha"
+	"crypto/rand"
+	"fmt"
+	"image/color"
+	"math/big"
 	"time"
+
+	"github.com/mojocn/base64Captcha"
 )
 
-var capdString = base64Captcha.NewDriverString(50, 150, 0, 5, 4, "123456789abcdefghijklmnopqrstuvwxyz", nil, nil,
-	[]string{"3Dumb.ttf", "ApothecaryFont.ttf", "Comismsh.ttf", "Flim-Flam.ttf", "RitaSmith.ttf", "wqy-microhei.ttc"})
-
-var capdMath = base64Captcha.NewDriverMath(50, 150, 3, 10, nil, nil, nil)
+// A single familiar typeface without crossing lines or arithmetic. Only
+// rasterisation is delegated to the driver. IDs and codes use crypto/rand.
+var webDigits = base64Captcha.NewDriverString(50, 150, 0, 0, 4, "0123456789", &color.RGBA{R: 246, G: 248, B: 255, A: 255}, nil, []string{"wqy-microhei.ttc"})
 
 type B64StringCaptchaProvider struct{}
 
-func (p B64StringCaptchaProvider) Generate() (string, string, string, error) {
-	id, content, answer := capdString.GenerateIdQuestionAnswer()
-	return id, content, answer, nil
+func (B64StringCaptchaProvider) Generate() (string, string, string, error) {
+	n, err := rand.Int(rand.Reader, big.NewInt(10000))
+	if err != nil {
+		return "", "", "", err
+	}
+	code := fmt.Sprintf("%04d", n)
+	return rand.Text(), code, code, nil
 }
-
-func (p B64StringCaptchaProvider) Expiration() time.Duration {
-	return 5 * time.Minute
-}
-func (p B64StringCaptchaProvider) Draw(content string) (string, error) {
-	item, err := capdString.DrawCaptcha(content)
+func (B64StringCaptchaProvider) Expiration() time.Duration { return 5 * time.Minute }
+func (B64StringCaptchaProvider) Draw(content string) (string, error) {
+	item, err := webDigits.DrawCaptcha(content)
 	if err != nil {
 		return "", err
 	}
-	b64str := item.EncodeB64string()
-	return b64str, nil
-}
-
-type B64MathCaptchaProvider struct{}
-
-func (p B64MathCaptchaProvider) Generate() (string, string, string, error) {
-	id, content, answer := capdMath.GenerateIdQuestionAnswer()
-	return id, content, answer, nil
-}
-
-func (p B64MathCaptchaProvider) Expiration() time.Duration {
-	return 5 * time.Minute
-}
-func (p B64MathCaptchaProvider) Draw(content string) (string, error) {
-	item, err := capdMath.DrawCaptcha(content)
-	if err != nil {
-		return "", err
-	}
-	b64str := item.EncodeB64string()
-	return b64str, nil
+	return item.EncodeB64string(), nil
 }

@@ -122,121 +122,42 @@ func (ps *PeerService) BindLoginIdentity(deviceID, uuid string, userID uint) err
 	if deviceID == "" || uuid == "" || userID == 0 {
 		return nil
 	}
-	verifiedAt := time.Now().Unix()
-	return DB.Transaction(func(tx *gorm.DB) error {
-		byIDs := make([]model.Peer, 0, 2)
-		if err := tx.Where("id = ?", deviceID).Limit(2).Find(&byIDs).Error; err != nil {
-			return err
-		}
-		byUUIDs := make([]model.Peer, 0, 2)
-		if err := tx.Where("uuid = ?", uuid).Limit(2).Find(&byUUIDs).Error; err != nil {
-			return err
-		}
-		if len(byIDs) > 1 || len(byUUIDs) > 1 {
-			return ErrPeerIdentityConflict
-		}
-		byID := &model.Peer{}
-		if len(byIDs) == 1 {
-			byID = &byIDs[0]
-		}
-		byUUID := &model.Peer{}
-		if len(byUUIDs) == 1 {
-			byUUID = &byUUIDs[0]
-		}
-
-		if byID.RowId > 0 {
-			if byID.Uuid != "" && byID.Uuid != uuid {
-				return ErrPeerIdentityConflict
-			}
-			if byID.UserId != 0 && byID.UserId != userID {
-				return ErrPeerIdentityConflict
-			}
-			if byUUID.RowId > 0 && byUUID.RowId != byID.RowId {
-				return ErrPeerIdentityConflict
-			}
-			return tx.Model(byID).Updates(map[string]interface{}{
-				"uuid": uuid, "user_id": userID,
-				"identity_source": model.PeerIdentitySourceLogin, "identity_verified_at": verifiedAt,
-			}).Error
-		}
-		if byUUID.RowId > 0 {
-			if byUUID.UserId != 0 && byUUID.UserId != userID {
-				return ErrPeerIdentityConflict
-			}
-			return tx.Model(byUUID).Updates(map[string]interface{}{
-				"id": deviceID, "user_id": userID,
-				"identity_source": model.PeerIdentitySourceLogin, "identity_verified_at": verifiedAt,
-			}).Error
-		}
-		return tx.Create(&model.Peer{Id: deviceID, Uuid: uuid, UserId: userID, IdentitySource: model.PeerIdentitySourceLogin, IdentityVerifiedAt: verifiedAt}).Error
-	})
+	return ps.bindIdentity(deviceID, uuid, userID, model.PeerIdentitySourceLogin)
 }
 
-// BindRegistryIdentity reconciles Kessoku with the authoritative Starry
-// rendezvous identity. An established non-empty UUID is immutable for a device
-// ID: a different profile identity must never inherit that row's inventory,
-// account ownership, or presence.
+// Cloned operating systems can legitimately share a machine UUID. Only
+// the verified device ID and UUID together identify a row. In particular
+// a different ID must never inherit aliases, management scopes or blocks.
 func (ps *PeerService) BindRegistryIdentity(deviceID, uuid string, userID uint) error {
 	deviceID = utils.NormalizeRustDeskID(deviceID)
 	if deviceID == "" || uuid == "" {
 		return ErrPeerIdentityUnverified
 	}
-	verifiedAt := time.Now().Unix()
+	return ps.bindIdentity(deviceID, uuid, userID, model.PeerIdentitySourceStarry)
+}
+
+func (ps *PeerService) bindIdentity(deviceID, uuid string, userID uint, source string) error {
+	now := time.Now().Unix()
 	return DB.Transaction(func(tx *gorm.DB) error {
-		byIDs := make([]model.Peer, 0, 2)
-		if err := tx.Where("id = ?", deviceID).Limit(2).Find(&byIDs).Error; err != nil {
+		var peers []model.Peer
+		if err := tx.Where("id = ?", deviceID).Limit(2).Find(&peers).Error; err != nil {
 			return err
 		}
-		byUUIDs := make([]model.Peer, 0, 2)
-		if err := tx.Where("uuid = ?", uuid).Limit(2).Find(&byUUIDs).Error; err != nil {
-			return err
+		if len(peers) == 0 {
+			return tx.Create(&model.Peer{Id: deviceID, Uuid: uuid, UserId: userID, IdentitySource: source, IdentityVerifiedAt: now}).Error
 		}
-		if len(byIDs) > 1 || len(byUUIDs) > 1 {
+		p := peers[0]
+		if len(peers) != 1 || p.Uuid != "" && p.Uuid != uuid || p.UserId != 0 && userID != 0 && p.UserId != userID {
 			return ErrPeerIdentityConflict
 		}
-		var byID, byUUID *model.Peer
-		if len(byIDs) == 1 {
-			byID = &byIDs[0]
+		updates := map[string]any{"uuid": uuid, "identity_source": source, "identity_verified_at": now}
+		if userID > 0 {
+			updates["user_id"] = userID
 		}
-		if len(byUUIDs) == 1 {
-			byUUID = &byUUIDs[0]
+		if p.IdentitySource == model.PeerIdentitySourceStarry {
+			updates["identity_source"] = p.IdentitySource
 		}
-		if byID != nil {
-			if byUUID != nil && byUUID.RowId != byID.RowId {
-				return ErrPeerIdentityConflict
-			}
-			if byID.Uuid != "" && byID.Uuid != uuid {
-				return ErrPeerIdentityConflict
-			}
-			if byID.UserId != 0 && userID != 0 && byID.UserId != userID {
-				return ErrPeerIdentityConflict
-			}
-			updates := map[string]interface{}{
-				"uuid": uuid, "identity_source": model.PeerIdentitySourceStarry,
-				"identity_verified_at": verifiedAt,
-			}
-			if userID > 0 {
-				updates["user_id"] = userID
-			}
-			return tx.Model(byID).Updates(updates).Error
-		}
-		if byUUID != nil {
-			if byUUID.UserId != 0 && userID != 0 && byUUID.UserId != userID {
-				return ErrPeerIdentityConflict
-			}
-			updates := map[string]interface{}{
-				"id": deviceID, "identity_source": model.PeerIdentitySourceStarry,
-				"identity_verified_at": verifiedAt,
-			}
-			if userID > 0 {
-				updates["user_id"] = userID
-			}
-			return tx.Model(byUUID).Updates(updates).Error
-		}
-		return tx.Create(&model.Peer{
-			Id: deviceID, Uuid: uuid, UserId: userID,
-			IdentitySource: model.PeerIdentitySourceStarry, IdentityVerifiedAt: verifiedAt,
-		}).Error
+		return tx.Model(&p).Where("id = ? AND uuid = ? AND user_id = ?", p.Id, p.Uuid, p.UserId).Updates(updates).Error
 	})
 }
 
@@ -313,8 +234,7 @@ func (ps *PeerService) ListByUserIds(userIds []uint, page, pageSize uint) (res *
 	tx := DB.Model(&model.Peer{})
 	tx.Where("user_id in (?)", userIds)
 	tx.Count(&res.Total)
-	tx.Scopes(Paginate(page, pageSize))
-	tx.Find(&res.Peers)
+	tx.Order("row_id ASC").Scopes(Paginate(page, pageSize)).Find(&res.Peers)
 	ps.populateOnline(res.Peers, time.Now().Unix())
 	return
 }
@@ -328,8 +248,7 @@ func (ps *PeerService) List(page, pageSize uint, where func(tx *gorm.DB)) (res *
 		where(tx)
 	}
 	tx.Count(&res.Total)
-	tx.Scopes(Paginate(page, pageSize))
-	tx.Find(&res.Peers)
+	tx.Order("row_id ASC").Scopes(Paginate(page, pageSize)).Find(&res.Peers)
 	ps.populateOnline(res.Peers, time.Now().Unix())
 	return
 }
@@ -356,71 +275,50 @@ func (ps *PeerService) Create(u *model.Peer) error {
 	return res
 }
 
-// Delete 删除, 同时也应该删除token
 func (ps *PeerService) Delete(u *model.Peer) error {
-	uuid := u.Uuid
-	tx := DB.Begin()
-	if tx.Error != nil {
-		return tx.Error
+	if u == nil || u.RowId == 0 {
+		return ErrPeerIdentityUnverified
 	}
-	defer tx.Rollback()
-	if err := AllService.AdminScopeService.RemoveResourceScopes(tx, model.AdminScopeTypePeer, []uint{u.RowId}); err != nil {
-		return err
-	}
-	if err := tx.Where("peer_row_id = ?", u.RowId).Delete(&model.PeerPresenceLease{}).Error; err != nil {
-		return err
-	}
-	if err := tx.Delete(u).Error; err != nil {
-		return err
-	}
-	if err := tx.Commit().Error; err != nil {
-		return err
-	}
-	// 删除token
-	return AllService.UserService.FlushTokenByUuid(uuid)
+	return ps.BatchDelete([]uint{u.RowId})
 }
 
-// GetUuidListByIDs 根据ids获取uuid列表
-func (ps *PeerService) GetUuidListByIDs(ids []uint) ([]string, error) {
-	var uuids []string
-	err := DB.Model(&model.Peer{}).
-		Where("row_id in (?)", ids).
-		Pluck("uuid", &uuids).Error
-	//过滤uuids中的空字符串
-	var newUuids []string
-	for _, uuid := range uuids {
-		if uuid != "" {
-			newUuids = append(newUuids, uuid)
-		}
-	}
-	return newUuids, err
-}
-
-// BatchDelete 批量删除, 同时也应该删除token
 func (ps *PeerService) BatchDelete(ids []uint) error {
-	uuids, err := ps.GetUuidListByIDs(ids)
-	if err != nil {
-		return err
+	if len(ids) == 0 {
+		return nil
 	}
-	tx := DB.Begin()
-	if tx.Error != nil {
-		return tx.Error
-	}
-	defer tx.Rollback()
-	if err := AllService.AdminScopeService.RemoveResourceScopes(tx, model.AdminScopeTypePeer, ids); err != nil {
-		return err
-	}
-	if err := tx.Where("peer_row_id in (?)", ids).Delete(&model.PeerPresenceLease{}).Error; err != nil {
-		return err
-	}
-	if err := tx.Where("row_id in (?)", ids).Delete(&model.Peer{}).Error; err != nil {
-		return err
-	}
-	if err := tx.Commit().Error; err != nil {
-		return err
-	}
-	// 删除token
-	return AllService.UserService.FlushTokenByUuids(uuids)
+	return DB.Transaction(func(tx *gorm.DB) error {
+		var peers []model.Peer
+		if err := tx.Where("row_id IN ?", ids).Find(&peers).Error; err != nil {
+			return err
+		}
+		for _, p := range peers {
+			if p.NetworkBlocked || p.NetworkPending {
+				return ErrPeerIdentityConflict
+			}
+		}
+		if err := AllService.AdminScopeService.RemoveResourceScopes(tx, model.AdminScopeTypePeer, ids); err != nil {
+			return err
+		}
+		if err := tx.Where("peer_row_id IN ?", ids).Delete(&model.PeerPresenceLease{}).Error; err != nil {
+			return err
+		}
+		deleted := tx.Where("row_id IN ? AND network_blocked = ? AND network_pending = ?", ids, false, false).Delete(&model.Peer{})
+		if deleted.Error != nil {
+			return deleted.Error
+		}
+		if int(deleted.RowsAffected) != len(peers) {
+			return ErrPeerIdentityConflict
+		}
+		for _, p := range peers {
+			if p.Uuid == "" {
+				continue
+			}
+			if err := tx.Model(&model.UserToken{}).Where("device_id = ? AND device_uuid = ? AND revoked_at IS NULL", p.Id, p.Uuid).Updates(map[string]any{"revoked_at": time.Now().Unix(), "revoked_reason": "device_removed"}).Error; err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }
 
 // Update 更新
@@ -428,7 +326,21 @@ func (ps *PeerService) Update(u *model.Peer) error {
 	if u.Id != "" {
 		u.Id = utils.NormalizeRustDeskID(u.Id)
 	}
-	return DB.Model(u).Updates(u).Error
+	// Discovered identities are read-only. Renaming cannot redirect a future block.
+	current := ps.InfoByRowId(u.RowId)
+	if current.RowId == 0 {
+		return ErrPeerIdentityUnverified
+	}
+	values := map[string]any{"alias": u.Alias, "group_id": u.GroupId}
+	if current.IdentitySource == model.PeerIdentitySourceManual {
+		if u.Id != "" {
+			values["id"] = u.Id
+		}
+		values["hostname"], values["os"], values["username"], values["cpu"], values["memory"], values["version"] = u.Hostname, u.Os, u.Username, u.Cpu, u.Memory, u.Version
+	} else if (u.Id != "" && current.Id != u.Id) || (u.Uuid != "" && current.Uuid != u.Uuid) {
+		return ErrPeerIdentityConflict
+	}
+	return DB.Model(u).Where("identity_source = ?", current.IdentitySource).Updates(values).Error
 }
 
 func (ps *PeerService) populateOnline(peers []*model.Peer, now int64) {

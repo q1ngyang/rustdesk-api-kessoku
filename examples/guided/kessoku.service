@@ -1,0 +1,19 @@
+[Unit]
+Description=StarryDesk guided site
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=kessoku
+Group=kessoku
+WorkingDirectory=/opt/kessoku
+ExecStart=/opt/kessoku/kessoku-api setup
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+KillMode=mixed
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

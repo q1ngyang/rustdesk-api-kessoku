@@ -1,18 +1,21 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="auto">
+    <RecordPanel :result="listRes" :query="listQuery" caption="AuditFileLog" @search="handlerQuery" :search="T('SearchPeers')" :filters="['from_peer', 'peer_id', 'date_range']" columns v-model:technical="technical" :selected="multipleSelection.length">
+      <template #actions>
+        <el-button :icon="DownloadFile" @click="toExport">{{ T('Export') }}</el-button>
+      </template>
+      <template #filters>
         <el-form-item :label="T('ControllerID')"><el-input v-model="listQuery.from_peer" clearable/></el-form-item>
         <el-form-item :label="T('ControlledID')"><el-input v-model="listQuery.peer_id" clearable/></el-form-item>
         <el-form-item :label="T('DateRange')"><DateRangeFilter v-model="listQuery.date_range"/></el-form-item>
-        <el-form-item><el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button><el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button><el-button type="success" @click="toExport">{{ T('Export') }}</el-button></el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border max-height="750" @selection-change="handleSelectionChange">
+      </template>
+      <template #bulk>
+        <el-button type="danger" plain @click="toBatchDelete">{{T('BatchDelete')}}</el-button>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
         <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="id" :label="T('IndexNum')" align="center" width="86"/>
-        <el-table-column :label="T('Controller')" min-width="180"><template #default="{ row }"><AuditEndpoint :id="row.from_peer" :ip="row.ip" :username="row.controller_username || row.from_name"/></template></el-table-column>
+        <template v-if="technical"><el-table-column prop="id" :label="T('IndexNum')" align="center" width="86"/></template>
+        <el-table-column :label="T('Controller')" min-width="180"><template #default="{ row }"><AuditEndpoint :id="row.from_peer" :ip="row.ip" :username="row.controller_username" :reported-name="row.from_name"/></template></el-table-column>
         <el-table-column :label="T('ControlledDevice')" min-width="180"><template #default="{ row }"><AuditEndpoint :id="row.peer_id" :ip="row.controlled_ip" :username="row.controlled_username"/></template></el-table-column>
         <el-table-column align="center" width="184">
           <template #header><InfoLabel compact :label="T('Type')" :help="T('FileAuditTypeHelp')"/></template>
@@ -26,12 +29,11 @@
         <el-table-column :label="T('ControlledFullPath')" min-width="260" show-overflow-tooltip>
           <template #default="{ row }"><div class="controlled-path"><code>{{ controlledPaths(row)[0] || '-' }}</code><small v-if="controlledPaths(row).length > 1">+{{ controlledPaths(row).length - 1 }}</small></div></template>
         </el-table-column>
-        <el-table-column prop="uuid" label="UUID" align="center" min-width="190" show-overflow-tooltip><template #default="{ row }">{{ row.uuid || '-' }}</template></el-table-column>
+        <el-table-column v-if="technical" prop="uuid" label="UUID" align="center" min-width="190" show-overflow-tooltip><template #default="{ row }">{{ row.uuid || '-' }}</template></el-table-column>
         <el-table-column :label="T('CreatedAt')" align="center" width="168"><template #default="{ row }"><DateTimeCell :value="row.created_at"/></template></el-table-column>
-        <el-table-column :label="T('Actions')" align="center" width="110" fixed="right"><template #default="{ row }"><el-button type="danger" plain @click="del(row)">{{ T('Delete') }}</el-button></template></el-table-column>
+        <el-table-column :label="T('Actions')" align="center" width="110" fixed="right"><template #default="{ row }"><el-button type="danger" text @click="del(row)">{{ T('Delete') }}</el-button></template></el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover"><el-pagination v-model:page-size="listQuery.page_size" v-model:current-page="listQuery.page" background layout="prev, pager, next, sizes, jumper" :page-sizes="[10,20,50,100]" :total="listRes.total"/></el-card>
+    </RecordPanel>
     <el-dialog v-model="allFilesVisible" :title="T('FileInfo')" width="min(620px, calc(100vw - 28px))">
       <el-table :data="showFiles" max-height="520"><el-table-column type="index" :label="T('IndexNum')" width="76" align="center"/><el-table-column prop="0" :label="T('FileName')" min-width="220" show-overflow-tooltip/><el-table-column :label="T('Size')" width="130"><template #default="{ row }">{{ sizeFormat(row[1]) }}</template></el-table-column></el-table>
       <template #footer><el-button type="primary" @click="allFilesVisible = false">{{ T('Close') }}</el-button></template>
@@ -40,6 +42,10 @@
 </template>
 
 <script setup>
+import {Download as DownloadFile} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import {ref as makeFlag} from 'vue'
+const technical=makeFlag(false)
 import { onActivated, onMounted, ref, watch } from 'vue'
 import { useFileRepositories } from '@/views/audit/reponsitories'
 import AuditEndpoint from '@/components/common/AuditEndpoint.vue'

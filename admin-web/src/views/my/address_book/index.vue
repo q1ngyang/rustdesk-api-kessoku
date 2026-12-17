@@ -1,7 +1,10 @@
 <template>
   <div>
-    <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="120px">
+    <RecordPanel :result="listRes" :query="listQuery" caption="AddressBooks" @search="handlerQuery" :filters="['collection_id', 'id', 'username', 'hostname']" columns v-model:technical="technical" :selected="multipleSelection.length">
+      <template #primary>
+        <el-button type="primary" :icon="AddIcon" @click="toAdd">{{T('Add')}}</el-button>
+      </template>
+      <template #filters>
         <el-form-item :label="T('AddressBookName')">
           <el-select v-model="listQuery.collection_id" clearable>
             <el-option :value="0" :label="T('MyAddressBook')"></el-option>
@@ -17,15 +20,11 @@
         <el-form-item :label="T('Hostname')">
           <el-input v-model="listQuery.hostname" clearable></el-input>
         </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
-          <el-button type="primary" @click="showBatchEditTags">{{ T('BatchEditTags') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-    <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
+      </template>
+      <template #bulk>
+        <el-button @click="showBatchEditTags">{{T('BatchEditTags')}}</el-button>
+      </template>
+      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center"></el-table-column>
         <el-table-column prop="id" label="ID" align="center" width="200">
           <template #default="{row}">
@@ -44,33 +43,24 @@
             <span v-else>{{ collectionListRes.list.find(c => c.id === row.collection_id)?.name }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="username" :label="T('Username')" align="center" width="150"/>
+        <el-table-column v-if="technical" prop="username" :label="T('Username')" align="center" width="150"/>
         <el-table-column prop="hostname" :label="T('Hostname')" align="center" width="150"/>
-        <!--        <el-table-column prop="platform" :label="T('Platform')" align="center" width="120"/>-->
+
         <el-table-column prop="tags" :label="T('Tags')" align="center"/>
-        <!--        <el-table-column prop="created_at" label="创建时间" align="center"/>-->
-        <!--        <el-table-column prop="updated_at" label="更新时间" align="center"/>-->
+
+
         <el-table-column prop="alias" :label="T('Alias')" align="center" width="150"/>
-        <el-table-column prop="peer.version" :label="T('Version')" align="center" width="100"/>
-        <el-table-column prop="hash" :label="T('Hash')" align="center" width="150" show-overflow-tooltip/>
+        <el-table-column v-if="technical" prop="peer.version" :label="T('Version')" align="center" width="100"/>
+        <el-table-column v-if="technical" prop="hash" :label="T('Hash')" align="center" width="150" show-overflow-tooltip/>
         <el-table-column :label="T('Actions')" align="center" class-name="table-actions" width="230" fixed="right">
           <template #default="{row}">
-            <el-button type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
+            <el-button v-if="appStore.webClientEnabled" type="primary" text @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
             <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
-    <el-card class="list-page" shadow="hover">
-      <el-pagination background
-                     layout="prev, pager, next, sizes, jumper"
-                     :page-sizes="[10,20,50,100]"
-                     v-model:page-size="listQuery.page_size"
-                     v-model:current-page="listQuery.page"
-                     :total="listRes.total">
-      </el-pagination>
-    </el-card>
+    </RecordPanel>
     <el-dialog v-model="formVisible" width="800" :title="!formData.row_id?T('Create') :T('Update') ">
       <el-form class="dialog-form" ref="form" :model="formData" label-width="120px">
         <el-form-item :label="T('AddressBookName')" required prop="collection_id">
@@ -166,6 +156,19 @@
 </template>
 
 <script setup>
+  import { useAppStore } from '@/store/app'
+  import {useRoute as bookRoute,useRouter as bookRouter} from 'vue-router'
+  const entryRoute=bookRoute(),entryRouter=bookRouter()
+  onMounted(()=>{
+    if(entryRoute.query.add==='1'){
+      toAdd()
+      entryRouter.replace({query:{book:entryRoute.query.book}})
+    }
+  })
+import {Plus as AddIcon} from '@element-plus/icons-vue'
+import RecordPanel from '@/components/common/RecordPanel.vue'
+import {ref as makeFlag} from 'vue'
+const technical=makeFlag(false)
   import { onActivated, onMounted, ref, watch } from 'vue'
   import { useBatchUpdateTagsRepositories, useRepositories } from '@/views/address_book'
   import { T } from '@/utils/i18n'
@@ -173,6 +176,7 @@
   import { handleClipboard } from '@/utils/clipboard'
   import { CopyDocument } from '@element-plus/icons-vue'
   import PlatformIcons from '@/components/icons/platform.vue'
+  const appStore = useAppStore()
 
   const {
     listRes,

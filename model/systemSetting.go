@@ -3,6 +3,13 @@ package model
 // SystemSetting holds operator-managed workspace settings that are not tenant
 // brand assets. It is a singleton row so updates can be audited atomically.
 type SystemSetting struct {
+	Revision             uint64 `json:"revision" gorm:"not null;default:0"`
+	WorkspaceJSON        string `json:"-" gorm:"type:text"`
+	LimitHistory         string `json:"-" gorm:"type:text"`
+	TeamAnnouncement     string `json:"team_announcement" gorm:"type:text"`
+	TeamAnnouncementMode string `json:"team_announcement_mode" gorm:"size:12"`
+	AnnouncementMode     string `json:"announcement_mode" gorm:"size:12"`
+
 	IdModel
 	Announcement              string `json:"announcement" gorm:"type:text;not null"`
 	GeoIPEnabled              bool   `json:"geoip_enabled" gorm:"not null;default:true"`

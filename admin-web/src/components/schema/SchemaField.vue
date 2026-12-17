@@ -1,16 +1,19 @@
 <template>
-  <section class="schema-field">
+  <section class="schema-field" :class="['kind-'+kind,{root:!path}]" :title="path || undefined">
     <template v-if="kind === 'object'">
       <h4 v-if="label">{{ label }} <span v-if="required" class="required">*</span></h4>
       <p v-if="fieldHelp" class="description">{{ fieldHelp }}</p>
+      <div v-if="!path && propertyEntries.length" class="schema-groups" role="group" :aria-label="T('SchemaPickSection')">
+        <button v-for="entry in propertyEntries" :key="entry.path" type="button" :aria-pressed="group===entry.name" :title="entry.name" @click="selected=entry.name">{{fieldName(entry)}}</button>
+      </div>
       <div v-if="propertyEntries.length" class="object-fields">
         <SchemaField
-          v-for="entry in propertyEntries"
+          v-for="entry in visibleEntries"
           :key="entry.name"
           :schema="entry.schema"
           :root-schema="rootSchema"
           :model-value="objectValue[entry.name]"
-          :label="entry.schema.title || entry.name"
+          :label="fieldName(entry)"
           :required="requiredProperties.includes(entry.name)"
           :ui-schema="entry.uiSchema"
           :path="entry.path"
@@ -35,7 +38,7 @@
           :schema="effectiveSchema.items || {}"
           :root-schema="rootSchema"
           :model-value="item"
-          :label="`${label || 'item'} ${index + 1}`"
+          :label="`${label || T('Item')} ${index + 1}`"
           :ui-schema="effectiveUISchema.items || {}"
           :path="`${path}/${index}`"
           :help-overrides="helpOverrides"
@@ -49,25 +52,25 @@
     <el-form-item v-else :label="label" :required="required">
       <el-radio-group
         v-if="effectiveSchema.enum && widget === 'radio'"
-        :model-value="modelValue"
+        :model-value="inputValue"
         :disabled="fieldDisabled"
         @update:model-value="updateScalar"
       >
-        <el-radio v-for="option in effectiveSchema.enum" :key="String(option)" :value="option">{{ String(option) }}</el-radio>
+        <el-radio v-for="option in effectiveSchema.enum" :key="String(option)" :value="option">{{ optionName(option) }}</el-radio>
       </el-radio-group>
       <el-select
         v-else-if="effectiveSchema.enum"
-        :model-value="modelValue"
+        :model-value="inputValue"
         clearable
         :disabled="fieldDisabled"
         :placeholder="effectiveUISchema['ui:placeholder']"
         @update:model-value="updateScalar"
       >
-        <el-option v-for="option in effectiveSchema.enum" :key="String(option)" :label="String(option)" :value="option" />
+        <el-option v-for="option in effectiveSchema.enum" :key="String(option)" :label="optionName(option)" :value="option" />
       </el-select>
       <el-radio-group
         v-else-if="kind === 'boolean' && widget === 'radio'"
-        :model-value="modelValue"
+        :model-value="inputValue"
         :disabled="fieldDisabled"
         @update:model-value="updateScalar"
       >
@@ -76,23 +79,23 @@
       </el-radio-group>
       <el-switch
         v-else-if="kind === 'boolean'"
-        :model-value="Boolean(modelValue)"
+        :model-value="Boolean(inputValue)"
         :disabled="fieldDisabled"
         @update:model-value="updateScalar"
       />
       <el-input-number
         v-else-if="kind === 'integer' || kind === 'number'"
-        :model-value="modelValue"
+        :model-value="inputValue"
         :min="effectiveSchema.minimum"
         :max="effectiveSchema.maximum"
-        :step="effectiveSchema.multipleOf"
+        :step="effectiveSchema.multipleOf || 1"
         :disabled="fieldDisabled"
         @update:model-value="updateScalar"
       />
       <el-input
         v-else
         :type="widget === 'password' ? 'password' : widget === 'textarea' ? 'textarea' : 'text'"
-        :model-value="modelValue == null ? '' : String(modelValue)"
+        :model-value="inputValue == null ? '' : String(inputValue)"
         :disabled="fieldDisabled"
         :placeholder="effectiveUISchema['ui:placeholder']"
         :show-password="widget === 'password'"
@@ -104,7 +107,8 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed,ref } from 'vue'
+import { schemaResolver, valueMatchesType } from './resolver'
 import { T } from '@/utils/i18n'
 
 const props = defineProps({
@@ -120,86 +124,9 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
-function resolvePointer (reference) {
-  if (!reference?.startsWith('#/')) return {}
-  return reference.slice(2).split('/').reduce((value, part) => {
-    const key = part.replace(/~1/g, '/').replace(/~0/g, '~')
-    return value?.[key]
-  }, props.rootSchema) || {}
-}
-
-function matchesCondition (condition, value) {
-  if (!condition) return true
-  if (condition.required && !condition.required.every(key => value && Object.prototype.hasOwnProperty.call(value, key))) {
-    return false
-  }
-  return Object.entries(condition.properties || {}).every(([key, rule]) => {
-    const candidate = value?.[key]
-    if (rule.const !== undefined) return candidate === rule.const
-    if (rule.enum) return rule.enum.includes(candidate)
-    if (rule.type && candidate !== undefined) return valueMatchesType(candidate, rule.type)
-    return true
-  })
-}
-
-function valueMatchesType (value, type) {
-  const types = Array.isArray(type) ? type : [type]
-  return types.some(candidate => {
-    if (candidate === 'null') return value == null
-    if (candidate === 'array') return Array.isArray(value)
-    if (candidate === 'object') return value !== null && typeof value === 'object' && !Array.isArray(value)
-    if (candidate === 'integer') return Number.isInteger(value)
-    if (candidate === 'number') return typeof value === 'number'
-    return typeof value === candidate
-  })
-}
-
-function variantScore (schema, value) {
-  const resolved = materialize(schema, value)
-  let score = 0
-  if (resolved.type && valueMatchesType(value, resolved.type)) score += 4
-  if (resolved.const !== undefined && value === resolved.const) score += 8
-  if (resolved.enum?.includes(value)) score += 6
-  if (resolved.required?.every(key => value && Object.prototype.hasOwnProperty.call(value, key))) score += resolved.required.length * 2
-  if (matchesCondition(resolved, value)) score += 1
-  return score
-}
-
-function mergeSchema (base, addition) {
-  return {
-    ...base,
-    ...addition,
-    properties: { ...(base.properties || {}), ...(addition.properties || {}) },
-    required: [...new Set([...(base.required || []), ...(addition.required || [])])],
-  }
-}
-
-function materialize (input, value, seen = new Set()) {
-	if (input === true) return {}
-	if (input === false || !input || typeof input !== 'object') return {}
-  let result = { ...(input || {}) }
-  if (result.$ref && !seen.has(result.$ref)) {
-    const nextSeen = new Set(seen)
-    nextSeen.add(result.$ref)
-    result = mergeSchema(materialize(resolvePointer(result.$ref), value, nextSeen), result)
-    delete result.$ref
-  }
-  for (const clause of result.allOf || []) {
-    const selected = clause.if
-      ? (matchesCondition(clause.if, value) ? clause.then : clause.else)
-      : clause
-    if (selected) result = mergeSchema(result, materialize(selected, value, seen))
-  }
-	for (const variants of [result.oneOf, result.anyOf]) {
-	  if (!Array.isArray(variants) || variants.length === 0) continue
-	  const selected = [...variants].sort((left, right) => variantScore(right, value) - variantScore(left, value))[0]
-	  result = mergeSchema(result, materialize(selected, value, seen))
-	}
-	delete result.allOf
-	delete result.oneOf
-	delete result.anyOf
-  return result
-}
+const resolver = computed(() => schemaResolver(props.rootSchema))
+const materialize = (schema,value) => resolver.value(schema,value)
+const inputValue = computed(() => props.modelValue === undefined ? effectiveSchema.value.default : props.modelValue)
 
 const effectiveSchema = computed(() => materialize(props.schema, props.modelValue))
 const effectiveUISchema = computed(() => props.uiSchema && typeof props.uiSchema === 'object' ? props.uiSchema : {})
@@ -234,6 +161,22 @@ const propertyEntries = computed(() => {
     return { name, schema: declared[name] || fallback, uiSchema: effectiveUISchema.value[name] || {}, path: `${props.path}/${escaped}` }
   })
 })
+const selected = ref('relay_servers')
+const group = computed(() => propertyEntries.value.find(e => e.name === selected.value)?.name || propertyEntries.value[0]?.name)
+const visibleEntries = computed(() => props.path ? propertyEntries.value : propertyEntries.value.filter(entry => entry.name === group.value))
+
+// Keep the agent's original names and values for all writes, including newer schemas.
+function fieldName (entry) {
+  const key = 'SchemaKey_' + entry.name
+  const label = T(key)
+  return label === key ? entry.schema.title || entry.name : label
+}
+function optionName (value) {
+  const key = 'SchemaOpt' + value
+  const label = T(key)
+  return label === key ? String(value) : label
+}
+
 const jsonValue = computed(() => JSON.stringify(objectValue.value, null, 2))
 
 function defaultValue (schema) {
@@ -278,9 +221,22 @@ function updateJSON (value) {
 </script>
 
 <style scoped lang="scss">
-.schema-field { margin-bottom: 12px; }
-.object-fields { border-left: 2px solid var(--el-border-color); padding-left: 16px; }
+.schema-field { min-width:0;overflow-wrap:anywhere; }
+.schema-groups{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.schema-groups button{border:1px solid var(--border-subtle);min-height:38px;font:inherit;font-size:13px;border-radius:10px;color:var(--text-secondary);cursor:pointer;background:var(--surface-1);padding:6px 12px}
+.schema-groups button:hover,.schema-groups button[aria-pressed=true]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+.object-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 18px}
+.root>.object-fields,.object-fields>.kind-object,.object-fields>.kind-array{grid-column:1/-1}
+.root>.object-fields{grid-template-columns:minmax(0,1fr)}
+.kind-object:not(.root),.kind-array{padding:clamp(12px,1.5vw,20px);border:1px solid var(--border-subtle);border-radius:14px;background:var(--surface-1)}
+.kind-object:not(.root) .kind-object,.kind-object:not(.root) .kind-array{background:var(--surface-2);padding:12px}
+h4{font-size:15px;margin:0 0 12px}
+.schema-field :deep(.el-form-item){margin:0 0 6px}
+.schema-field :deep(.el-input-number){width:100%;max-width:270px}
+.schema-field :deep(.el-radio-group){gap:2px 16px}
+.schema-field :deep(.el-radio){margin:0}
+@media(max-width:560px){.schema-groups button{flex:auto;padding:6px 8px}.kind-object:not(.root),.kind-array{padding:10px}.array-item :deep(.el-card__body){padding:8px}}
 .array-item { margin-bottom: 10px; }
 .required { color: var(--el-color-danger); }
-.description { color: var(--el-text-color-secondary); font-size: 12px; margin: 4px 0 8px; }
+.description { line-height:1.55; color: var(--el-text-color-secondary); font-size: 12px; margin: 4px 0 8px; }
 </style>

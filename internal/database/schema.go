@@ -85,6 +85,9 @@ func InspectSchema(db *gorm.DB) (SchemaStatus, error) {
 	installed := uint(maximum.Int64)
 	status.InstalledSchema = &installed
 	switch {
+	case installed > 313 && installed < 322:
+		// These numbers belong to a separate experimental migration chain.
+		return status, fmt.Errorf("%w: schema %d is not on the stable migration path", ErrSchemaMismatch, installed)
 	case installed == status.TargetSchema:
 		status.State = StateCurrent
 		status.SafeToStart = true

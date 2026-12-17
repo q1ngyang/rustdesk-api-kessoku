@@ -1,6 +1,7 @@
 package router
 
 import (
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/service"
 	"net/http"
 	"path/filepath"
 	"strings"
@@ -11,13 +12,18 @@ import (
 )
 
 func webClientSecurityHeaders() gin.HandlerFunc {
-	connectSources := append([]string{"'self'"}, global.Config.WebClient.CSPConnectSources()...)
-	imageSources := []string{"'self'", "data:", "https:"}
-	if global.Config.WebClient.APIOrigin != "" {
-		imageSources = append(imageSources, global.Config.WebClient.APIOrigin)
-	}
-	csp := "default-src 'none'; base-uri 'none'; connect-src " + strings.Join(connectSources, " ") + "; font-src 'self'; form-action 'none'; frame-ancestors 'none'; img-src " + strings.Join(imageSources, " ") + "; manifest-src 'self'; media-src 'none'; object-src 'none'; script-src 'self'; style-src 'self'; worker-src 'none'"
 	return func(c *gin.Context) {
+		web := service.RuntimeConfig(&global.Config).WebClient
+		if !web.Enabled() {
+			c.AbortWithStatus(404)
+			return
+		}
+		connectSources := append([]string{"'self'"}, web.CSPConnectSources()...)
+		imageSources := []string{"'self'", "data:", "https:"}
+		if web.APIOrigin != "" {
+			imageSources = append(imageSources, web.APIOrigin)
+		}
+		csp := "default-src 'none'; base-uri 'none'; connect-src " + strings.Join(connectSources, " ") + "; font-src 'self'; form-action 'none'; frame-ancestors 'none'; img-src " + strings.Join(imageSources, " ") + "; manifest-src 'self'; media-src 'none'; object-src 'none'; script-src 'self'; style-src 'self'; worker-src 'none'"
 		if strings.HasPrefix(c.Request.URL.Path, "/assets/") {
 			c.Header("Cache-Control", "public, max-age=31536000, immutable")
 		} else {

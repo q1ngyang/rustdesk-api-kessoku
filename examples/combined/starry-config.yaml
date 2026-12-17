@@ -1,6 +1,4 @@
-# Starry HBBS single-host profile used by the combined tutorial.
-# Replace every example.com hostname before starting HBBS.
-version: 3
+version: 4
 
 relay_servers:
   - rustdesk.example.com:21117
@@ -11,8 +9,6 @@ secure_tcp:
   idle_timeout_ms: 30000
   max_frame_bytes: 65536
 
-# Required by Kessoku's built-in browser client. Nginx must publish the exact
-# /ws/id and /ws/relay paths with a certificate trusted by browsers.
 websocket_signal:
   enabled: true
   registration_timeout_ms: 10000
@@ -26,8 +22,9 @@ websocket_signal:
   trusted_proxies:
     - 127.0.0.1/32
     - ::1/128
-  allowed_origins:
-    - https://client.example.com
+  # Desktop clients normally send no Origin. Add an exact HTTPS origin only
+  # when a browser client is intentionally deployed.
+  allowed_origins: []
   relay_health:
     interval_seconds: 60
     timeout_ms: 5000
@@ -35,15 +32,25 @@ websocket_signal:
     failure_threshold: 2
     endpoints:
       - relay: rustdesk.example.com:21117
-        url: wss://rustdesk.example.com/ws/relay
+        url: wss://rustdesk.example.com/ws/telemetry
+        telemetry_secret_file: /relay/telemetry
 
-# Start with off. Follow the connection-authentication guide and spend a full
-# validation period in audit before changing this to enforce.
+# Account/API integration is optional. Keep connection authentication off in a
+# Starry-only deployment. Follow the API provider's staged audit/enforce guide
+# before changing this value.
 connection_auth:
   mode: off
 
-# The image contains no licensed MMDB. Add lawful files/URLs before enabling
-# Geo rules. The catch-all rule keeps this single Relay usable afterwards.
+# Requires authenticated Secure TCP/WSS signalling and Relay quality. The
+# default keeps every client on the ordinary Relay data path.
+fast_mode:
+  relay:
+    fast_compat_enabled: false
+    authorization_ttl_seconds: 90
+    max_bitrate_kbps: 50000
+
+# Supply licensed MMDB files manually under data/mmdb, or add lawful HTTPS
+# direct-download URLs below. Empty URLs disable automatic downloads.
 mmdb:
   update_interval_hours: 168
   update_on_start: false
@@ -60,13 +67,8 @@ mmdb:
     path: mmdb/GeoLite2-ASN.mmdb
     url: ""
 
+# Enable only after at least a Country or City MMDB is present. The final
+# catch-all keeps the single Relay usable when a country lookup is unavailable.
 geo:
   enabled: false
-  rules:
-    - name: Default Relay
-      symmetric: true
-      match:
-        client_a: "*"
-        client_b: "*"
-      relays:
-        - rustdesk.example.com:21117
+  rules: []

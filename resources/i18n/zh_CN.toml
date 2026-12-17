@@ -1,17 +1,12 @@
-[Test]
-description = "test"
-one = "测试1 {{.P0}}"
-other = "测试2 {{.P0}}"
-
 [ParamsError]
 description = "Params validation failed."
-one = "参数错误。"
-other = "参数错误。"
+one = "请检查填写的内容。"
+other = "请检查填写的内容。"
 
 [OperationFailed]
 description = "OperationFailed."
-one = "操作失败。"
-other = "操作失败。"
+one = "未能完成操作，请重试。"
+other = "未能完成操作，请重试。"
 
 [OperationSuccess]
 description = "OperationSuccess."
@@ -30,8 +25,8 @@ other = "数据不存在。"
 
 [NoAccess]
 description = "No access."
-one = "无权限。"
-other = "无权限。"
+one = "你没有执行此操作的权限。"
+other = "你没有执行此操作的权限。"
 
 [NeedLogin]
 description = "Need login."
@@ -40,81 +35,81 @@ other = "请先登录。"
 
 [UsernameOrPasswordError]
 description = "Username or password error."
-one = "用户名或密码错误。"
-other = "用户名或密码错误。"
+one = "用户名或密码不正确，请重新输入。"
+other = "用户名或密码不正确，请重新输入。"
 
 [SystemError]
 description = "System error."
-one = "系统错误。"
-other = "系统错误。"
+one = "服务暂时不可用，请稍后重试。"
+other = "服务暂时不可用，请稍后重试。"
 
 [ConfigNotFound]
 description = "Config not found."
-one = "配置不存在。"
-other = "配置不存在。"
+one = "找不到这项配置。"
+other = "找不到这项配置。"
 
 #授权过期
 [OauthExpired]
 description = "OAuth expired."
-one = "授权过期，请重新授权。"
-other = "授权过期，请重新授权。"
+one = "授权已过期，请重新授权。"
+other = "授权已过期，请重新授权。"
 
 [OauthFailed]
 description = "OAuth failed."
-one = "授权失败。"
-other = "授权失败。"
+one = "未能完成授权，请重试。"
+other = "未能完成授权，请重试。"
 
 [OauthHasBindOtherUser]
 description = "OAuth has bind other user."
-one = "授权已绑定其他用户。"
-other = "授权已绑定其他用户。"
+one = "此外部账号已关联其他用户。"
+other = "此外部账号已关联其他用户。"
 
 [ParamIsEmpty]
 description = "Param is empty."
-one = "{{.P0}} 为空。"
-other = "{{.P0}} 为空。"
+one = "请填写{{.P0}}。"
+other = "请填写{{.P0}}。"
 
 [BindFail]
 description = "Bind fail."
-one = "绑定失败。"
-other = "绑定失败。"
+one = "未能关联账号，请重试。"
+other = "未能关联账号，请重试。"
 [BindSuccess]
 description = "Bind success."
-one = "绑定成功。"
-other = "绑定成功。"
+one = "已关联账号。"
+other = "已关联账号。"
 [OauthHasBeenSuccess]
 description = "OAuth has been success."
-one = "授权已成功。"
-other = "授权已成功。"
+one = "这次授权已完成。"
+other = "这次授权已完成。"
 [OauthSuccess]
 description = "OAuth success."
-one = "授权成功。"
-other = "授权成功。"
+one = "已授权。"
+other = "已授权。"
 [OauthRegisterSuccess]
 description = "OAuth register success."
-one = "授权注册成功。"
-other = "授权注册成功。"
+one = "已用外部账号完成注册。"
+other = "已用外部账号完成注册。"
 [OauthRegisterFailed]
 description = "OAuth register failed."
-one = "授权注册失败。"
-other = "授权注册失败。"
+one = "未能用此账号注册，请联系管理员。"
+other = "未能用此账号注册，请联系管理员。"
 [GetOauthTokenError]
 description = "Get OAuth token error."
-one = "获取授权token失败。"
-other = "获取授权token失败。"
+one = "未能完成授权，请重试。"
+other = "未能完成授权，请重试。"
 [GetOauthUserInfoError]
 description = "Get OAuth user info error."
-one = "获取授权用户信息失败。"
-other = "获取授权用户信息失败。"
+one = "未能获取外部账号资料，请重新授权。"
+other = "未能获取外部账号资料，请重新授权。"
 [DecodeOauthUserInfoError]
 description = "Decode OAuth user info error."
-one = "解析授权用户信息失败。"
-other = "解析授权用户信息失败。"
+one = "无法读取外部账号资料，请重新授权。"
+other = "无法读取外部账号资料，请重新授权。"
 
 [OldPasswordError]
 description = "Old password error."
-one = "旧密码错误。"
-other = "旧密码错误。"
+one = "当前密码不正确，请重新输入。"
+other = "当前密码不正确，请重新输入。"
 
 
 [DefaultGroup]
@@ -128,35 +123,55 @@ one = "共享组"
 other = "共享组"
 [RegisterClosed]
 description = "Register closed."
-one = "注册已关闭。"
-other = "注册已关闭。"
+one = "此站点暂未开放注册。"
+other = "此站点暂未开放注册。"
 
 [CaptchaRequired]
 description = "Captcha required."
-one = "需要验证码。"
-other = "需要验证码。"
+one = "请输入验证码。"
+other = "请输入验证码。"
 
 [CaptchaError]
 description = "Captcha error."
-one = "验证码错误。"
-other = "验证码错误。"
+one = "验证码有误，请重新输入。"
+other = "验证码有误，请重新输入。"
 
 [PwdLoginDisabled]
 description = "Password login disabled."
-one = "密码登录已禁用。"
-other = "密码登录已禁用。"
+one = "此站点已关闭密码登录。请选择其他登录方式。"
+other = "此站点已关闭密码登录。请选择其他登录方式。"
 
 [CannotShareToSelf]
 description = "Cannot share to self."
-one = "不能共享给自己。"
-other = "不能共享给自己。"
+one = "不能与自己共享。"
+other = "不能与自己共享。"
 
 [Banned]
 description = "Banned."
-one = "已被封禁。"
-other = "已被封禁。"
+one = "此账号已被停用。"
+other = "此账号已被停用。"
 
 [RegisterSuccessWaitAdminConfirm]
 description = "Register success, wait for admin confirm."
-one = "注册成功，请等待管理员审核。"
-other = "注册成功，请等待管理员审核。"
+one = "已提交注册申请，请等待管理员审核。"
+other = "已提交注册申请，请等待管理员审核。"
+
+[LoginBanned]
+one = "登录尝试过多，请稍后再试。"
+other = "登录尝试过多，请稍后再试。"
+
+[LoginFailed]
+one = "登录失败，请重试。"
+other = "登录失败，请重试。"
+
+[UserDisabled]
+one = "此账号已停用，请联系管理员。"
+other = "此账号已停用，请联系管理员。"
+
+[NoCaptchaRequired]
+one = "本次登录无需验证码。"
+other = "本次登录无需验证码。"
+
+[UserNotFound]
+one = "找不到该用户。"
+other = "找不到该用户。"
