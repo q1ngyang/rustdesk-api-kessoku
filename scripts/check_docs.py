@@ -21,7 +21,7 @@ RELEASE_TAG = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+(?:[.-][A-Za-z0-9.]+)?$")
 def current_release_tag(root: Path = ROOT) -> str:
     """Read the single approved release identity used by docs and workflows."""
     values: dict[str, str] = {}
-    for raw in (root / "RELEASE_STATUS").read_text(encoding="utf-8").splitlines():
+    for raw in (root / "docs/releases/RELEASE_STATUS").read_text(encoding="utf-8").splitlines():
         if not raw or raw.startswith("#"):
             continue
         key, separator, value = raw.partition(": ")
@@ -90,7 +90,7 @@ def paired_documents() -> list[tuple[Path, Path]]:
     release_dir = ROOT / "docs" / "releases" / release_tag
     pairs = [
         (ROOT / "README.md", ROOT / "README.zh-CN.md"),
-        (ROOT / "CHANGELOG.md", ROOT / "CHANGELOG.zh-CN.md"),
+        (ROOT / "docs/releases/CHANGELOG.md", ROOT / "docs/releases/CHANGELOG.zh-CN.md"),
         (ROOT / "docs/README.md", ROOT / "docs/README.zh-CN.md"),
         (ROOT / "docs/deployment/CONTAINER.md", ROOT / "docs/deployment/CONTAINER.zh-CN.md"),
         (

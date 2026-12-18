@@ -17,7 +17,7 @@ import (
 	"time"
 
 	mysqlDriver "github.com/go-sql-driver/mysql"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/config"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/config"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/buildinfo"
 	databaseSchema "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/database"
 	"github.com/sirupsen/logrus"

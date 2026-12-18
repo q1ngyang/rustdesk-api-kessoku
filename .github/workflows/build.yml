@@ -86,9 +86,9 @@ jobs:
           REQUESTED_RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -euo pipefail
-          status="$(sed -n 's/^status: //p' RELEASE_STATUS)"
-          release_tag="$(sed -n 's/^release_tag: //p' RELEASE_STATUS)"
-          keys="$(sed -n 's/^\([a-z_]*\): .*/\1/p' RELEASE_STATUS | LC_ALL=C sort | tr '\n' ' ')"
+          status="$(sed -n 's/^status: //p' docs/releases/RELEASE_STATUS)"
+          release_tag="$(sed -n 's/^release_tag: //p' docs/releases/RELEASE_STATUS)"
+          keys="$(sed -n 's/^\([a-z_]*\): .*/\1/p' docs/releases/RELEASE_STATUS | LC_ALL=C sort | tr '\n' ' ')"
           test "$keys" = "release_tag status "
           test "$status" = APPROVED
           test "${GITHUB_REF_TYPE}" = branch
@@ -142,11 +142,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: |
-            admin-web/package-lock.json
-            web-client/package-lock.json
+            frontend/admin-web/package-lock.json
+            frontend/web-client/package-lock.json
 
       - name: Verify embedded admin web
-        working-directory: admin-web
+        working-directory: frontend/admin-web
         run: |
           set -euo pipefail
           test "$(npm --version)" = "${NPM_VERSION}"
@@ -166,11 +166,11 @@ jobs:
           npm sbom --omit=dev --sbom-format cyclonedx \
             > "${RUNNER_TEMP}/kessoku-admin-web.cdx.json"
           node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1]));if(s.components.some(c=>!(c.licenses||[]).length))throw new Error("missing production licence metadata")' "${RUNNER_TEMP}/kessoku-admin-web.cdx.json"
-          mkdir -p ../resources/admin
-          cp -a dist/. ../resources/admin/
+          mkdir -p ../../resources/admin
+          cp -a dist/. ../../resources/admin/
 
       - name: Verify embedded open-source web client
-        working-directory: web-client
+        working-directory: frontend/web-client
         run: |
           set -euo pipefail
           test "$(npm --version)" = "${NPM_VERSION}"
@@ -191,9 +191,9 @@ jobs:
           npm sbom --sbom-format cyclonedx \
             > "${RUNNER_TEMP}/kessoku-web-client.cdx.json"
           node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1]));if(s.components.some(c=>!(c.licenses||[]).length))throw new Error("missing licence metadata");if(!s.components.some(c=>c.name==="@bufbuild/protobuf"&&c.version==="2.9.0"&&(c.licenses||[]).length))throw new Error("web client runtime dependency missing from SBOM")' "${RUNNER_TEMP}/kessoku-web-client.cdx.json"
-          mkdir -p ../resources/client
-          cp -a dist/. ../resources/client/
-          test -s ../resources/client/third-party-licenses/@bufbuild-protobuf-2.9.0.txt
+          mkdir -p ../../resources/client
+          cp -a dist/. ../../resources/client/
+          test -s ../../resources/client/third-party-licenses/@bufbuild-protobuf-2.9.0.txt
 
       - name: Verify locks, formatting, tests, races, and generated docs
         run: |
@@ -262,9 +262,9 @@ jobs:
             candidate/WEB-CLIENT-DIST-SHA256SUMS
           install -m 0644 "${RUNNER_TEMP}/kessoku-web-client.cdx.json" \
             candidate/kessoku-web-client.cdx.json
-          install -m 0644 admin-web/LICENSE candidate/ADMIN-WEB-LICENSE
-          install -m 0644 web-client/LICENSE candidate/WEB-CLIENT-LICENSE
-          install -m 0644 web-client/NOTICE.md candidate/WEB-CLIENT-NOTICE.md
+          install -m 0644 frontend/admin-web/LICENSE candidate/ADMIN-WEB-LICENSE
+          install -m 0644 frontend/web-client/LICENSE candidate/WEB-CLIENT-LICENSE
+          install -m 0644 frontend/web-client/NOTICE.md candidate/WEB-CLIENT-NOTICE.md
           install -m 0755 "$binary_stage/kessoku-api" \
             candidate/release/kessoku-api
           install -m 0644 "$binary_stage/GO-BUILD-INFO.txt" \
@@ -274,12 +274,13 @@ jobs:
             candidate/release/resources resources require-admin require-client
           printf '%s\n' "$ARTIFACT_LABEL" > candidate/release/resources/version
           cp -a conf docs candidate/release/
-          cp -a README.md README.zh-CN.md README_EN.md RELEASE_STATUS LICENSE \
+          cp -a README.md candidate/release/README_EN.md
+          cp -a README.md README.zh-CN.md docs/releases/RELEASE_STATUS LICENSE \
             candidate/release/
-          install -m 0644 admin-web/LICENSE \
+          install -m 0644 frontend/admin-web/LICENSE \
             candidate/release/ADMIN-WEB-LICENSE
-          install -m 0644 web-client/LICENSE candidate/release/WEB-CLIENT-LICENSE
-          install -m 0644 web-client/NOTICE.md candidate/release/WEB-CLIENT-NOTICE.md
+          install -m 0644 frontend/web-client/LICENSE candidate/release/WEB-CLIENT-LICENSE
+          install -m 0644 frontend/web-client/NOTICE.md candidate/release/WEB-CLIENT-NOTICE.md
           test ! -e candidate/release/resources/web
           test ! -e candidate/release/resources/web2
           test -s candidate/release/resources/client/index.html
@@ -290,11 +291,11 @@ jobs:
           release_tag=${RELEASE_TAG}
           artifact_label=${ARTIFACT_LABEL}
           go_version=${GO_VERSION}
-          admin_web_path=admin-web
+          admin_web_path=frontend/admin-web
           admin_web_source_commit=${GITHUB_SHA}
           admin_web_import_commit=2a9d037fc271cf96b39fd4add4b97c4ff4477f12
           admin_web_seed_commit=3998c2a9213fcd047252776d0f0db33e6717026c
-          web_client_path=web-client
+          web_client_path=frontend/web-client
           web_client_source_commit=${GITHUB_SHA}
           web_client_license=MIT
           EOF
@@ -517,7 +518,7 @@ jobs:
             runtime/kessoku-web-client.cdx.json \
             runtime/kessoku-source.spdx.json \
             runtime/kessoku-runtime.spdx.json candidate/release-assets/
-          cp RELEASE_STATUS docs/releases/RELEASE-CHECKLIST.md \
+          cp docs/releases/RELEASE_STATUS docs/releases/RELEASE-CHECKLIST.md \
             docs/releases/RELEASE-PROCESS.md \
             internal/starrycontrol/CONTRACT_VERSION candidate/release-assets/
           cp "$release_dir/STARRY-RELEASE-SUMMARY.json" \
@@ -525,7 +526,7 @@ jobs:
           cp docs/deployment/CONTAINER.md docs/deployment/CONTAINER.zh-CN.md \
             docs/operations/LOCAL-MAINTENANCE-CLI.md \
             docs/operations/LOCAL-MAINTENANCE-CLI.zh-CN.md \
-            CHANGELOG.md CHANGELOG.zh-CN.md \
+            docs/releases/CHANGELOG.md docs/releases/CHANGELOG.zh-CN.md \
             "$notes_file" "$chinese_notes" \
             "$migration_file" "$chinese_migration" "$migration_metadata" \
             docker-compose.yaml \
@@ -579,7 +580,7 @@ jobs:
           test -s candidate/release-assets/kessoku-candidate.spdx.json
           test "$(find candidate/release-assets -maxdepth 1 -name '*.deb' | wc -l)" -eq 1
           test "$(find candidate/release-assets -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 2
-          release_tag="$(sed -n 's/^release_tag: //p' RELEASE_STATUS)"
+          release_tag="$(sed -n 's/^release_tag: //p' docs/releases/RELEASE_STATUS)"
           setup_file="candidate/release-assets/guided-setup-${release_tag}.tar.gz"
           test -s "$setup_file"
           for file in .env.example Dockerfile compose.yaml kessoku.service README.md README.zh-CN.md; do

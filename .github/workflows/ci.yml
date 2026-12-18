@@ -128,11 +128,11 @@ jobs:
           node-version: 24.15.0
           cache: npm
           cache-dependency-path: |
-            admin-web/package-lock.json
-            web-client/package-lock.json
+            frontend/admin-web/package-lock.json
+            frontend/web-client/package-lock.json
 
       - name: Install, audit, test, and reproduce production build
-        working-directory: admin-web
+        working-directory: frontend/admin-web
         run: |
           set -euo pipefail
           test "$(node --version)" = v24.15.0
@@ -154,7 +154,7 @@ jobs:
           node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1]));if(s.components.some(c=>!(c.licenses||[]).length))throw new Error("missing production licence metadata")' "${RUNNER_TEMP}/admin-web.cdx.json"
 
       - name: Install, audit, test, and reproduce web client build
-        working-directory: web-client
+        working-directory: frontend/web-client
         run: |
           set -euo pipefail
           test "$(node --version)" = v24.15.0

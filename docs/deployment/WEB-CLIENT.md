@@ -11,7 +11,7 @@
 Browser sessions use static WSS relays. Map each static relay address and port returned by the ID server to the corresponding `wss://hostname/ws/relay` in `relay-wss-urls`. The browser must trust the hostname's certificate. Test WebRTC and managed geographic routing separately with desktop clients. The following sections retain the original implementation background.
 
 Kessoku v2.8.3 includes a repository-owned, MIT-licensed browser remote-
-desktop MVP. Its reviewed TypeScript source is in `web-client/`; release builds
+desktop MVP. Its reviewed TypeScript source is in `frontend/web-client/`; release builds
 place only the reproducible production output in `resources/client`. It does
 not use historical `resources/web`, `resources/web2`, hosted WebClient2/V2,
 Flutter Web output, externally built JavaScript, or downloaded WASM.
@@ -89,7 +89,7 @@ Increase `profile-generation` for a reviewed endpoint/key profile change.
 Node 24.15.0 and npm 11.12.1 are fixed. CI uses `npm ci`, lint, tests,
 production audit, registry-signature audit, two identical builds, a dedicated
 CycloneDX SBOM, distribution checksums, and MIT/third-party licence evidence.
-`web-client/LICENSE` covers repository-owned client code; the complete client
+`frontend/web-client/LICENSE` covers repository-owned client code; the complete client
 dependency/build graph and its licences are recorded in the client SBOM and
 `WEB-CLIENT-NOTICE.md` release notice. The complete Apache-2.0 and BSD-3-Clause
 text required by the runtime dependency is shipped at

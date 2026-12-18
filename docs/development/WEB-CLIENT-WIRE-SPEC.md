@@ -20,7 +20,7 @@ the profile below.
 - Browser transport is forced Relay over WSS. Direct TCP, UDP and P2P are not
   part of this profile.
 
-The minimal protobuf declaration in `web-client/proto/kessoku_wire.proto` is
+The minimal protobuf declaration in `frontend/web-client/proto/kessoku_wire.proto` is
 the normative codec input for this repository. Unknown fields must be ignored
 and unsupported message variants must never be reflected back to the peer.
 

@@ -206,7 +206,7 @@ See [WEB-CLIENT.md](../deployment/WEB-CLIENT.md).
   digest/hash. RustDesk 1.4.9 forced-Relay sessions passed audit native/native
   and enforce native/native, WSS/WSS, WSS/native, and native/WSS. Direct P2P
   and a separate Secure TCP case were not claimed by that matrix.
-- Both `admin-web/` and the MIT `web-client/` live in the same Kessoku commit,
+- Both `frontend/admin-web/` and the MIT `frontend/web-client/` live in the same Kessoku commit,
   use fixed lockfiles and independent SBOM/licence evidence, and are built with
   `npm ci`. The browser MVP deliberately excludes P2P/direct transport,
   incoming mode, file/clipboard/audio, display switching, and non-VP9 codecs.

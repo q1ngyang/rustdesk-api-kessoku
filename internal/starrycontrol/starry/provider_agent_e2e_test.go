@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/config"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/config"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/starrycontrol"
 )
 

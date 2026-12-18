@@ -5,8 +5,8 @@ Kessoku **3.1.0** · Starry **1.4.0** · official RustDesk desktop **1.5.5** or 
 **English** | [简体中文](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Web-Client)
 
 Kessoku v3.1.0 builds its MIT-licensed browser client from the repository's
-`web-client/` source and packages it as `resources/client`. The management UI
-in `admin-web/` remains a separate application. Historical `resources/web`,
+`frontend/web-client/` source and packages it as `resources/client`. The management UI
+in `frontend/admin-web/` remains a separate application. Historical `resources/web`,
 `resources/web2`, WebClient2/V2, and remote browser-client downloads are
 permanently rejected by build and packaging policy.
 

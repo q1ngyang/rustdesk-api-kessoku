@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/global"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/global"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/model"
 	internalAuth "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/auth"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/model"
 	"github.com/sirupsen/logrus"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"

@@ -1973,7 +1973,7 @@ const docTemplateadmin = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_q1ngyang_rustdesk-api-kessoku_v3_http_request_admin.Login"
+                            "$ref": "#/definitions/github_com_q1ngyang_rustdesk-api-kessoku_v3_backend_http_request_admin.Login"
                         }
                     }
                 ],
@@ -7224,7 +7224,7 @@ const docTemplateadmin = `{
                 }
             }
         },
-        "github_com_q1ngyang_rustdesk-api-kessoku_v3_http_request_admin.Login": {
+        "github_com_q1ngyang_rustdesk-api-kessoku_v3_backend_http_request_admin.Login": {
             "type": "object",
             "required": [
                 "username"

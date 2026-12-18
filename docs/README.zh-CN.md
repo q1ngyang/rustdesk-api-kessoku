@@ -13,12 +13,16 @@
 | 用途 | 位置 |
 | --- | --- |
 | 程序入口与命令行 | [cmd/](../cmd/) |
-| 请求处理、业务逻辑、数据模型 | [http/](../http/) · [service/](../service/) · [model/](../model/) |
-| 管理后台与浏览器客户端 | [admin-web/](../admin-web/) · [web-client/](../web-client/) |
-| 运行配置模板与 Go 配置代码 | [conf/](../conf/) · [config/](../config/) |
+| 内部共用模块（数据库、认证、Starry 协议等） | [internal/](../internal/) |
+| 请求处理、业务逻辑、数据模型 | [backend/http/](../backend/http/) · [backend/service/](../backend/service/) · [backend/model/](../backend/model/) |
+| 管理后台与浏览器客户端 | [frontend/admin-web/](../frontend/admin-web/) · [frontend/web-client/](../frontend/web-client/) |
+| 运行配置模板与 Go 配置代码 | [conf/](../conf/) · [backend/config/](../backend/config/) |
 | 部署方案与本地开发环境 | [部署示例](../examples/README.md) · [开发用 Compose](../examples/dev/compose.yaml) |
 | 源码构建与打包 | [Linux](../scripts/build/build.sh) · [Windows](../scripts/build/build.bat) · [Debian](../scripts/build/build-deb.sh) · [systemd 服务](../debian/systemd/kessoku-api.service) |
 | 数据库升级与历史迁移 | [迁移指南](releases/MIGRATION.md) · [按数据库版本查找](releases/migrations/) |
+| 发布状态与版本记录 | [发布状态](releases/RELEASE_STATUS) · [更新记录](releases/CHANGELOG.zh-CN.md) |
+
+在仓库根目录运行 `go test ./...` 检查后端和打包规则。安装 `swag v1.16.6` 后，运行 `go generate ./backend` 更新 API 文档。两个前端各有独立锁文件，在对应目录运行 `npm ci` 和 `npm test`。
 
 ## 快速入口
 

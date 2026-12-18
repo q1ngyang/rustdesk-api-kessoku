@@ -7,7 +7,7 @@ its final prepare step. Only that same workflow may consume the verified
 candidate source commit to create public artifacts. The remote GitHub tag
 object, rather than checkout's local tag representation, is authoritative.
 
-`RELEASE_STATUS` records the release owner's approval of `v3.1.0`. Approval
+`docs/releases/RELEASE_STATUS` records the release owner's approval of `v3.1.0`. Approval
 does not by itself prove that a tag, image, package, Release, or Wiki exists.
 
 ## Pre-tag approval

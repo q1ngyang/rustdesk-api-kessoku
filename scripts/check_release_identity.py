@@ -74,15 +74,15 @@ def main() -> int:
         if path.read_text(encoding="utf-8") != expected:
             errors.append(f"{path.relative_to(ROOT)} must equal {expected.strip()}")
 
-    package = json.loads((ROOT / "admin-web/package.json").read_text(encoding="utf-8"))
+    package = json.loads((ROOT / "frontend/admin-web/package.json").read_text(encoding="utf-8"))
     package_lock = json.loads(
-        (ROOT / "admin-web/package-lock.json").read_text(encoding="utf-8")
+        (ROOT / "frontend/admin-web/package-lock.json").read_text(encoding="utf-8")
     )
     for label, actual in (
-        ("admin-web/package.json", package.get("version")),
-        ("admin-web/package-lock.json", package_lock.get("version")),
+        ("frontend/admin-web/package.json", package.get("version")),
+        ("frontend/admin-web/package-lock.json", package_lock.get("version")),
         (
-            "admin-web/package-lock.json root package",
+            "frontend/admin-web/package-lock.json root package",
             package_lock.get("packages", {}).get("", {}).get("version"),
         ),
     ):
@@ -105,9 +105,9 @@ def main() -> int:
         errors.append("expected maintenance candidate v3.1.0")
     validate_migration(tag, 313, 327, "3.0.7", errors)
     for name in ("package.json", "package-lock.json"):
-        data = json.loads((ROOT / "web-client" / name).read_text())
+        data = json.loads((ROOT / "frontend/web-client" / name).read_text())
         if data["version"] != version or ("lock" in name and data["packages"][""]["version"] != version):
-            errors.append(f"web-client/{name} must name {version}")
+            errors.append(f"frontend/web-client/{name} must name {version}")
     info = (ROOT / "internal/buildinfo/info.go").read_text()
     if not re.search(r'Version\s*=\s*"3\.1\.0"', info) or "uint(327)" not in info:
         errors.append("buildinfo must identify 3.1.0 and database 327")
@@ -122,8 +122,8 @@ def main() -> int:
             errors.append(f"missing release document: docs/releases/{tag}/{name}")
 
     for path in (
-        ROOT / "CHANGELOG.md",
-        ROOT / "CHANGELOG.zh-CN.md",
+        ROOT / "docs/releases/CHANGELOG.md",
+        ROOT / "docs/releases/CHANGELOG.zh-CN.md",
         ROOT / "docs/operations/LOCAL-MAINTENANCE-CLI.md",
         ROOT / "docs/operations/LOCAL-MAINTENANCE-CLI.zh-CN.md",
     ):

@@ -10,8 +10,8 @@ import (
 	"testing"
 
 	mysqlDriver "github.com/go-sql-driver/mysql"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/config"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/global"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/config"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/global"
 )
 
 func TestDatabaseDSNBuildersPreserveCredentialsAndTLS(t *testing.T) {

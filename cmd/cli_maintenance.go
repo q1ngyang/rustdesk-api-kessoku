@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/service"
 	databaseSchema "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/database"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/service"
 	"github.com/spf13/cobra"
 )
 

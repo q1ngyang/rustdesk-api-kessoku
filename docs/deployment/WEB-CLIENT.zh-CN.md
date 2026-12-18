@@ -11,7 +11,7 @@
 浏览器连接使用静态 WSS 中继。请把中心实际下发的每一个静态中继地址和端口写入 `relay-wss-urls` 的键，对应值填写该节点的 `wss://域名/ws/relay`。确认浏览器信任域名证书。桌面客户端的 WebRTC 直连和受管地区路由另行测试。下文保留早期版本的实现背景。
 
 Kessoku v2.8.3 内置仓库自有、MIT 许可的浏览器远控 MVP。已审核 TypeScript 源码位于
-`web-client/`，release 只把可复现生产产物放入 `resources/client`。实现不使用历史
+`frontend/web-client/`，release 只把可复现生产产物放入 `resources/client`。实现不使用历史
 `resources/web`、`resources/web2`、托管 WebClient2/V2、Flutter Web 输出、外部构建
 JavaScript 或下载的 WASM。
 
@@ -77,7 +77,7 @@ web-client:
 
 Node 24.15.0 与 npm 11.12.1 固定。CI 执行 `npm ci`、lint、测试、生产依赖审计、registry
 签名审计、两次相同构建、独立 CycloneDX SBOM、产物 checksum 和 MIT/第三方许可证
-证据。`web-client/LICENSE` 覆盖仓库自有客户端代码；客户端完整依赖/构建图及其许可证
+证据。`frontend/web-client/LICENSE` 覆盖仓库自有客户端代码；客户端完整依赖/构建图及其许可证
 记录在独立 SBOM 与 release 的 `WEB-CLIENT-NOTICE.md` 中。运行时依赖要求的完整
 Apache-2.0 与 BSD-3-Clause 文本会随每个 archive、Debian 包和容器镜像发布在
 `resources/client/third-party-licenses/@bufbuild-protobuf-2.9.0.txt`。

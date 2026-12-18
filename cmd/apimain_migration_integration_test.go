@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/config"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/config"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/model"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/service"
 	databaseSchema "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/database"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/model"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/service"
 	"github.com/sirupsen/logrus"
 	"gorm.io/driver/mysql"
 	"gorm.io/driver/postgres"

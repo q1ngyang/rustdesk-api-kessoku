@@ -9,11 +9,11 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/config"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/global"
-	appHTTP "github.com/q1ngyang/rustdesk-api-kessoku/v3/http"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/config"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/global"
+	appHTTP "github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/http"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/service"
 	databaseSchema "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/database"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/service"
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
 )

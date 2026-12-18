@@ -35,8 +35,8 @@ for connection authentication, Relay monitoring and configuration management.
 | Component | Responsibility |
 | --- | --- |
 | Kessoku API | Login, users, address books, devices, token lifecycle, administration, and audit. |
-| Embedded `admin-web/` | Manage users, devices, permissions, branding and announcements. |
-| Embedded `web-client/` | Remote assistance through a dedicated HTTPS origin. |
+| Embedded `frontend/admin-web/` | Manage users, devices, permissions, branding and announcements. |
+| Embedded `frontend/web-client/` | Remote assistance through a dedicated HTTPS origin. |
 | Starry HBBS | Connection authentication, Relay allocation, and signalling. |
 | Starry Control Agent | Optional mTLS/scoped-JWT API for Relay visibility and safe configuration transactions. |
 | Official HBBR | Relay traffic between remote clients. |

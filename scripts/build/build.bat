@@ -14,9 +14,9 @@ if not "%KESSOKU_NPM_VERSION%"=="11.12.1" (
 set "KESSOKU_FRONTEND_EVIDENCE=%TEMP%\kessoku-frontends-%RANDOM%-%RANDOM%"
 mkdir "%KESSOKU_FRONTEND_EVIDENCE%"
 if errorlevel 1 exit /b 1
-call :build_frontend admin-web admin-web resources\admin admin-web\LICENSE
+call :build_frontend admin-web frontend\admin-web resources\admin frontend\admin-web\LICENSE
 if errorlevel 1 exit /b 1
-call :build_frontend web-client web-client resources\client web-client\LICENSE complete
+call :build_frontend web-client frontend\web-client resources\client frontend\web-client\LICENSE complete
 if errorlevel 1 exit /b 1
 rmdir /s /q release
 if not exist release\NUL mkdir release
@@ -24,9 +24,9 @@ set GO111MODULE=on
 set CGO_ENABLED=1
 set GOOS=windows
 set GOARCH=amd64
-go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/apimain.go --output docs/api --instanceName api --exclude http/controller/admin
+go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -d cmd,backend,internal/starrycontrol -g apimain.go --output docs/api --instanceName api --exclude backend/http/controller/admin
 if errorlevel 1 exit /b 1
-go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/apimain.go --output docs/admin --instanceName admin --exclude http/controller/api
+go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -d cmd,backend,internal/starrycontrol -g apimain.go --output docs/admin --instanceName admin --exclude backend/http/controller/api
 if errorlevel 1 exit /b 1
 for /f %%i in ('git rev-parse HEAD') do set KESSOKU_SOURCE_COMMIT=%%i
 if not defined KESSOKU_SOURCE_COMMIT exit /b 1
@@ -64,14 +64,14 @@ if exist release\resources\web2\NUL exit /b 1
 xcopy docs release\docs /E /I /Y
 xcopy conf release\conf /E /I /Y
 copy README.md release\README.md
-copy README_EN.md release\README_EN.md
+copy README.md release\README_EN.md
 copy README.zh-CN.md release\README.zh-CN.md
 rem Guides and release records were copied above into release\docs\.
-copy RELEASE_STATUS release\RELEASE_STATUS
+copy docs\releases\RELEASE_STATUS release\RELEASE_STATUS
 copy LICENSE release\LICENSE
-copy admin-web\LICENSE release\ADMIN-WEB-LICENSE
-copy web-client\LICENSE release\WEB-CLIENT-LICENSE
-copy web-client\NOTICE.md release\WEB-CLIENT-NOTICE.md
+copy frontend\admin-web\LICENSE release\ADMIN-WEB-LICENSE
+copy frontend\web-client\LICENSE release\WEB-CLIENT-LICENSE
+copy frontend\web-client\NOTICE.md release\WEB-CLIENT-NOTICE.md
 xcopy "%KESSOKU_FRONTEND_EVIDENCE%" release\frontend-evidence /E /I /Y
 mkdir release\runtime
 mkdir release\data

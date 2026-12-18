@@ -9,8 +9,7 @@ COPY . .
 RUN --mount=type=cache,target=/go/pkg/mod \
     go mod verify && \
     go install github.com/swaggo/swag/cmd/swag@v1.16.6 && \
-    swag init -g cmd/apimain.go --output docs/api --instanceName api --exclude http/controller/admin && \
-    swag init -g cmd/apimain.go --output docs/admin --instanceName admin --exclude http/controller/api
+    go generate ./backend
 
 # This development-only source build intentionally receives no .git directory
 # through .dockerignore. Published images consume the separately verified
@@ -23,21 +22,22 @@ RUN --mount=type=cache,target=/go/pkg/mod CGO_ENABLED=0 GOOS=linux go build -tri
 
 FROM node:24.15.0-bookworm@sha256:f22d6a1f082c02f292e86929b5b0442ac2e5eaf438a5dea9b1566601c3e05940 AS builder-admin-frontend
 
-WORKDIR /src/admin-web
-COPY admin-web/package.json admin-web/package-lock.json admin-web/.npmrc ./
+WORKDIR /src/frontend/admin-web
+COPY frontend/admin-web/package.json frontend/admin-web/package-lock.json frontend/admin-web/.npmrc ./
 RUN --mount=type=cache,target=/root/.npm \
     test "$(npm --version)" = "11.12.1" && \
     npm ci
 
 # The reviewed UI source is part of the same Kessoku commit. No repository,
 # branch, URL, or alternate path can be supplied as a build argument.
-COPY admin-web/ ./
+COPY frontend/admin-web/ ./
+COPY backend/service/starryControl.go /src/backend/service/starryControl.go
 COPY examples/managed-relay/ /src/examples/managed-relay/
 COPY .github/workflows/build.yml /src/.github/workflows/build.yml
 # Admin source-policy tests verify the cross-origin WebClient contract as one
 # reviewed monorepo surface. Keep the required peer sources visible in this
 # isolated build stage without installing or executing a second dependency tree.
-COPY web-client/src/ /src/web-client/src/
+COPY frontend/web-client/src/ /src/frontend/web-client/src/
 RUN --mount=type=cache,target=/root/.npm \
     npm audit --omit=dev --audit-level=high && \
     npm audit signatures && \
@@ -55,13 +55,13 @@ RUN --mount=type=cache,target=/root/.npm \
 
 FROM node:24.15.0-bookworm@sha256:f22d6a1f082c02f292e86929b5b0442ac2e5eaf438a5dea9b1566601c3e05940 AS builder-web-client
 
-WORKDIR /src/web-client
-COPY web-client/package.json web-client/package-lock.json ./
+WORKDIR /src/frontend/web-client
+COPY frontend/web-client/package.json frontend/web-client/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
     test "$(node --version)" = "v24.15.0" && \
     test "$(npm --version)" = "11.12.1" && \
     npm ci
-COPY web-client/ ./
+COPY frontend/web-client/ ./
 RUN --mount=type=cache,target=/root/.npm \
     npm audit --omit=dev --audit-level=high && \
     npm audit signatures && \
@@ -89,13 +89,13 @@ COPY --from=builder-backend /src/resources/templates /app/resources/templates/
 COPY --from=builder-backend /src/resources/version /app/resources/version
 COPY --from=builder-backend /src/docs /app/docs/
 COPY --from=builder-backend /src/LICENSE /app/LICENSE
-COPY --from=builder-admin-frontend /src/admin-web/dist/ /app/resources/admin/
-COPY --from=builder-admin-frontend /src/admin-web/LICENSE /app/ADMIN-WEB-LICENSE
+COPY --from=builder-admin-frontend /src/frontend/admin-web/dist/ /app/resources/admin/
+COPY --from=builder-admin-frontend /src/frontend/admin-web/LICENSE /app/ADMIN-WEB-LICENSE
 COPY --from=builder-admin-frontend /out/ /app/sbom/
-COPY --from=builder-web-client /src/web-client/dist/ /app/resources/client/
+COPY --from=builder-web-client /src/frontend/web-client/dist/ /app/resources/client/
 COPY --from=builder-web-client /out/ /app/sbom/
-COPY --from=builder-web-client /src/web-client/LICENSE /app/WEB-CLIENT-LICENSE
-COPY --from=builder-web-client /src/web-client/NOTICE.md /app/WEB-CLIENT-NOTICE.md
+COPY --from=builder-web-client /src/frontend/web-client/LICENSE /app/WEB-CLIENT-LICENSE
+COPY --from=builder-web-client /src/frontend/web-client/NOTICE.md /app/WEB-CLIENT-NOTICE.md
 
 RUN test ! -e /app/resources/web && \
     test ! -e /app/resources/web2 && \

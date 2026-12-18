@@ -9,13 +9,13 @@ if [[ $# -ne 0 ]]; then
 fi
 
 repo_root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-release_tag=$(sed -n 's/^release_tag: //p' "$repo_root/RELEASE_STATUS")
+release_tag=$(sed -n 's/^release_tag: //p' "$repo_root/docs/releases/RELEASE_STATUS")
 printf '%s' "$release_tag" \
   | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.]+)?$'
 local_artifact_label="${release_tag}-local-candidate"
 release_notes_relative="docs/releases/${release_tag}"
-admin_web_root="$repo_root/admin-web"
-web_client_root="$repo_root/web-client"
+admin_web_root="$repo_root/frontend/admin-web"
+web_client_root="$repo_root/frontend/web-client"
 evidence_dir=${KESSOKU_LOCAL_EVIDENCE_DIR:-}
 admin_import_commit=2a9d037fc271cf96b39fd4add4b97c4ff4477f12
 admin_seed_commit=3998c2a9213fcd047252776d0f0db33e6717026c
@@ -112,8 +112,8 @@ cleanup() {
 trap cleanup EXIT HUP INT TERM
 
 backend_source="$candidate_root/backend-source"
-admin_source="$backend_source/admin-web"
-web_client_source="$backend_source/web-client"
+admin_source="$backend_source/frontend/admin-web"
+web_client_source="$backend_source/frontend/web-client"
 build_output="$candidate_root/build"
 candidate="$candidate_root/candidate"
 mkdir -p "$build_output" \
@@ -126,9 +126,9 @@ test "$(git -C "$backend_source" rev-parse HEAD)" = "$source_sha"
 test -z "$(git -C "$backend_source" status --porcelain --untracked-files=all)"
 
 docker run --rm \
-  -v "$backend_source:/src" -w /src/admin-web "$node_image" \
+  -v "$backend_source:/src" -w /src/frontend/admin-web "$node_image" \
   bash -euo pipefail -c "
-    cleanup_admin() { chown -R ${current_uid}:${current_gid} /src/admin-web; }
+    cleanup_admin() { chown -R ${current_uid}:${current_gid} /src/frontend/admin-web; }
     trap cleanup_admin EXIT
     test \"\$(node --version)\" = v24.15.0
     test \"\$(npm --version)\" = 11.12.1
@@ -146,13 +146,13 @@ docker run --rm \
     diff -u dist-1.sha256 dist-2.sha256
     npm sbom --omit=dev --sbom-format cyclonedx > admin-web.cdx.json
     node -e 'const fs=require(\"fs\"); const s=JSON.parse(fs.readFileSync(\"admin-web.cdx.json\")); const m=s.components.filter(c=>!(c.licenses||[]).length); if(m.length) throw new Error(\"missing license metadata\"); console.log(\"production_components=\"+s.components.length+\" missing_licenses=0\")'
-    chown -R ${current_uid}:${current_gid} /src/admin-web
+    chown -R ${current_uid}:${current_gid} /src/frontend/admin-web
   "
 
 docker run --rm \
-  -v "$backend_source:/src" -w /src/web-client "$node_image" \
+  -v "$backend_source:/src" -w /src/frontend/web-client "$node_image" \
   bash -euo pipefail -c "
-    cleanup_client() { chown -R ${current_uid}:${current_gid} /src/web-client; }
+    cleanup_client() { chown -R ${current_uid}:${current_gid} /src/frontend/web-client; }
     trap cleanup_client EXIT
     test \"\$(node --version)\" = v24.15.0
     test \"\$(npm --version)\" = 11.12.1
@@ -171,7 +171,7 @@ docker run --rm \
     diff -u dist-1.sha256 dist-2.sha256
     npm sbom --sbom-format cyclonedx > web-client.cdx.json
     node -e 'const fs=require(\"fs\"); const s=JSON.parse(fs.readFileSync(\"web-client.cdx.json\")); const m=s.components.filter(c=>!(c.licenses||[]).length); if(m.length) throw new Error(\"missing license metadata\"); if(!s.components.some(c=>c.name===\"@bufbuild/protobuf\"&&c.version===\"2.9.0\"&&(c.licenses||[]).length)) throw new Error(\"web client runtime dependency missing from SBOM\"); console.log(\"components=\"+s.components.length+\" missing_licenses=0\")'
-    chown -R ${current_uid}:${current_gid} /src/web-client
+    chown -R ${current_uid}:${current_gid} /src/frontend/web-client
   "
 
 mkdir -p "$backend_source/resources/admin"
@@ -237,7 +237,8 @@ sh "$backend_source/scripts/build/copy-runtime-resources.sh" \
   "$release/resources" "$backend_source/resources" require-admin require-client
 printf '%s\n' "$local_artifact_label" > "$release/resources/version"
 cp -a "$backend_source/conf" "$backend_source/docs" "$release/"
-for document in README.md README.zh-CN.md README_EN.md RELEASE_STATUS LICENSE; do
+cp -a "$backend_source/README.md" "$release/README_EN.md"
+for document in README.md README.zh-CN.md docs/releases/RELEASE_STATUS LICENSE; do
   cp -a "$backend_source/$document" "$release/"
 done
 install -m 0644 "$admin_source/LICENSE" "$release/ADMIN-WEB-LICENSE"
@@ -257,11 +258,11 @@ install -m 0644 "$web_client_source/web-client.cdx.json" \
   printf 'release_tag=%s\n' 'UNPUBLISHED'
   printf 'artifact_label=%s\n' "$local_artifact_label"
   printf 'go_version=%s\n' '1.26.12'
-  printf 'admin_web_path=%s\n' 'admin-web'
+  printf 'admin_web_path=%s\n' 'frontend/admin-web'
   printf 'admin_web_source_commit=%s\n' "$source_sha"
   printf 'admin_web_import_commit=%s\n' "$admin_import_commit"
   printf 'admin_web_seed_commit=%s\n' "$admin_seed_commit"
-  printf 'web_client_path=%s\n' 'web-client'
+  printf 'web_client_path=%s\n' 'frontend/web-client'
   printf 'web_client_source_commit=%s\n' "$source_sha"
   printf 'web_client_license=%s\n' 'MIT'
 } > "$candidate/BUILD-INPUTS.txt"
@@ -452,7 +453,7 @@ done
 install -m 0644 "$admin_source/LICENSE" "$release_assets/ADMIN-WEB-LICENSE"
 install -m 0644 "$web_client_source/LICENSE" "$release_assets/WEB-CLIENT-LICENSE"
 install -m 0644 "$web_client_source/NOTICE.md" "$release_assets/WEB-CLIENT-NOTICE.md"
-install -m 0644 "$backend_source/RELEASE_STATUS" \
+install -m 0644 "$backend_source/docs/releases/RELEASE_STATUS" \
   "$backend_source/docs/releases/RELEASE-CHECKLIST.md" \
   "$backend_source/$release_notes_relative/RELEASE-NOTES-${release_tag}.md" \
   "$backend_source/$release_notes_relative/RELEASE-NOTES-${release_tag}.zh-CN.md" \

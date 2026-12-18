@@ -344,7 +344,7 @@ definitions:
     required:
     - ids
     type: object
-  github_com_q1ngyang_rustdesk-api-kessoku_v3_http_request_admin.Login:
+  github_com_q1ngyang_rustdesk-api-kessoku_v3_backend_http_request_admin.Login:
     properties:
       captcha:
         type: string
@@ -2935,7 +2935,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/github_com_q1ngyang_rustdesk-api-kessoku_v3_http_request_admin.Login'
+          $ref: '#/definitions/github_com_q1ngyang_rustdesk-api-kessoku_v3_backend_http_request_admin.Login'
       produces:
       - application/json
       responses:

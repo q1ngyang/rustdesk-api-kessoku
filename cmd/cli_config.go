@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/config"
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/config"
 	internalAuth "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/auth"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/controlauth"
 	starryProvider "github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/starrycontrol/starry"

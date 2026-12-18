@@ -14,12 +14,16 @@ Use Starry 1.4.0 and the official RustDesk desktop client 1.5.5 or later.
 | Task | Location |
 | --- | --- |
 | Start the server or work on the CLI | [cmd/](../cmd/) |
-| Trace a request through handlers, services and models | [http/](../http/) · [service/](../service/) · [model/](../model/) |
-| Work on the admin console or browser client | [admin-web/](../admin-web/) · [web-client/](../web-client/) |
-| Edit runtime templates or Go configuration code | [conf/](../conf/) · [config/](../config/) |
+| Shared database, authentication and Starry protocol code | [internal/](../internal/) |
+| Trace a request through handlers, services and models | [backend/http/](../backend/http/) · [backend/service/](../backend/service/) · [backend/model/](../backend/model/) |
+| Work on the admin console or browser client | [frontend/admin-web/](../frontend/admin-web/) · [frontend/web-client/](../frontend/web-client/) |
+| Edit runtime templates or Go configuration code | [conf/](../conf/) · [backend/config/](../backend/config/) |
 | Deploy or run locally | [Deployment examples](../examples/README.md) · [Development Compose](../examples/dev/compose.yaml) |
 | Build and package | [Linux](../scripts/build/build.sh) · [Windows](../scripts/build/build.bat) · [Debian](../scripts/build/build-deb.sh) · [systemd unit](../debian/systemd/kessoku-api.service) |
 | Find database migrations | [Migration guide](releases/MIGRATION.md) · [Historical schemas](releases/migrations/) |
+| Review release metadata | [Release status](releases/RELEASE_STATUS) · [Changelog](releases/CHANGELOG.md) |
+
+From the repository root, run `go test ./...` to check the backend and packaging rules. With `swag v1.16.6` installed, run `go generate ./backend` to refresh the API docs. Each frontend has its own lockfile. Run `npm ci` and `npm test` in its directory.
 
 ## Deployment guides
 

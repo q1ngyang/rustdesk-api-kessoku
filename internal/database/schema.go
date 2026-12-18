@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/q1ngyang/rustdesk-api-kessoku/v3/backend/model"
 	"github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/buildinfo"
-	"github.com/q1ngyang/rustdesk-api-kessoku/v3/model"
 	"gorm.io/gorm"
 )
 

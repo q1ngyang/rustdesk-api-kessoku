@@ -7,6 +7,7 @@ Dockerfile
 
 # Ignore the data directory
 data/
+runtime/
 
 # Ignore version control system directories
 .git/
@@ -32,14 +33,14 @@ resources/web2/
 
 # Embedded admin-web source is a reviewed build input; only local derivatives
 # are excluded from the source-build context.
-admin-web/node_modules/
-admin-web/dist/
-admin-web/candidate/
+frontend/admin-web/node_modules/
+frontend/admin-web/dist/
+frontend/admin-web/candidate/
 
 # The repository-owned web client is a reviewed source input; only local
 # derivatives are excluded. Its production dist is rebuilt in the image.
-web-client/node_modules/
-web-client/dist/
+frontend/web-client/node_modules/
+frontend/web-client/dist/
 
 # Local integration runtime data contains generated keys, databases, and
 # client profiles. It must never enter a source-build context.

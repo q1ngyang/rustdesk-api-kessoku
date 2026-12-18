@@ -62,8 +62,8 @@ build_frontend() {
 }
 
 # Both reviewed frontends are built from this exact repository revision.
-build_frontend admin-web admin-web resources/admin admin-web/LICENSE
-build_frontend web-client web-client resources/client web-client/LICENSE complete
+build_frontend admin-web frontend/admin-web resources/admin frontend/admin-web/LICENSE
+build_frontend web-client frontend/web-client resources/client frontend/web-client/LICENSE complete
 
 # Respect an explicitly supplied Go target architecture without persisting
 # toolchain settings into the developer's global Go environment.
@@ -77,8 +77,8 @@ go mod download
 # Generate Swagger documentation if DOCS is not empty
 if [ -n "${DOCS}" ]; then
     echo "Generating Swagger documentation with swag v1.16.6..."
-    go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/apimain.go --output docs/api --instanceName api --exclude http/controller/admin
-    go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/apimain.go --output docs/admin --instanceName admin --exclude http/controller/api
+    go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -d cmd,backend,internal/starrycontrol -g apimain.go --output docs/api --instanceName api --exclude backend/http/controller/admin
+    go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -d cmd,backend,internal/starrycontrol -g apimain.go --output docs/admin --instanceName admin --exclude backend/http/controller/api
 else
     echo "Skipping Swagger documentation generation due to DOCS is empty."
 fi
@@ -105,10 +105,11 @@ sh scripts/build/copy-runtime-resources.sh release/resources resources require-a
 cp -ar docs release/
 cp -ar conf release/
 # Guides and release records retain their categorized paths in release/docs/.
-cp README.md README.zh-CN.md README_EN.md RELEASE_STATUS LICENSE release/
-cp admin-web/LICENSE release/ADMIN-WEB-LICENSE
-cp web-client/LICENSE release/WEB-CLIENT-LICENSE
-cp web-client/NOTICE.md release/WEB-CLIENT-NOTICE.md
+cp README.md README.zh-CN.md docs/releases/RELEASE_STATUS LICENSE release/
+cp README.md release/README_EN.md
+cp frontend/admin-web/LICENSE release/ADMIN-WEB-LICENSE
+cp frontend/web-client/LICENSE release/WEB-CLIENT-LICENSE
+cp frontend/web-client/NOTICE.md release/WEB-CLIENT-NOTICE.md
 cp "${frontend_evidence}"/* release/
 
 # Create necessary directory structures

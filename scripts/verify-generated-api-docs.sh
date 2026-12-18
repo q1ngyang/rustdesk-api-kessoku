@@ -9,10 +9,7 @@ command -v swag >/dev/null 2>&1
 go version -m "$(command -v swag)" \
   | grep -F $'\tmod\tgithub.com/swaggo/swag\tv1.16.6\t' >/dev/null
 
-swag init -g cmd/apimain.go --output docs/api \
-  --instanceName api --exclude http/controller/admin
-swag init -g cmd/apimain.go --output docs/admin \
-  --instanceName admin --exclude http/controller/api
+go generate ./backend
 
 if ! git diff --exit-code -- docs; then
   echo "Generated API documentation is stale." >&2
