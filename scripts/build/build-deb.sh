@@ -43,7 +43,7 @@ case "$version" in
         ;;
 esac
 
-repo_root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+repo_root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 build_root=$(mktemp -d "${TMPDIR:-/tmp}/kessoku-deb.XXXXXX")
 trap 'rm -rf "$build_root"' EXIT HUP INT TERM
 
@@ -66,7 +66,7 @@ find "$state_root/conf" "$state_root/docs" "$state_root/resources" \
 find "$state_root/conf" "$state_root/docs" "$state_root/resources" \
     -type f -exec chmod 0644 {} +
 install -d -m 0700 "$state_root/data" "$state_root/runtime"
-install -m 0644 "$repo_root/systemd/kessoku-api.service" \
+install -m 0644 "$repo_root/debian/systemd/kessoku-api.service" \
     "$package_root/lib/systemd/system/kessoku-api.service"
 install -m 0644 "$repo_root/debian/copyright" \
     "$package_root/usr/share/doc/kessoku-api/copyright"

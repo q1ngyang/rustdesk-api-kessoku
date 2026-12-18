@@ -36,6 +36,7 @@ jobs:
 
       - name: Validate recommended Docker deployment
         run: |
+          docker compose -f examples/dev/compose.yaml config --quiet
           docker compose --env-file examples/compose.env.example \
             -f docker-compose.yaml config
           docker compose --env-file examples/compose.env.example \

@@ -310,7 +310,7 @@ func TestCompilerFrontendAndVulnerabilityScannerArePinned(t *testing.T) {
 			"go 1.26",
 			"toolchain go1.26.12",
 		},
-		"Dockerfile.dev": {
+		"examples/dev/Dockerfile": {
 			"golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
 			"node:24.15.0-bookworm@sha256:f22d6a1f082c02f292e86929b5b0442ac2e5eaf438a5dea9b1566601c3e05940",
 			`test "$(npm --version)" = "11.12.1"`,
@@ -368,7 +368,7 @@ func TestAdminWebIsEmbeddedWithReviewedProvenance(t *testing.T) {
 			}
 		}
 	}
-	for _, path := range []string{".github/workflows/build.yml", "Dockerfile.dev"} {
+	for _, path := range []string{".github/workflows/build.yml", "examples/dev/Dockerfile"} {
 		contents, err := os.ReadFile(path)
 		if err != nil {
 			t.Fatal(err)
@@ -422,11 +422,11 @@ func TestWebClientThirdPartyLicenceTextIsRequiredInEveryArtifact(t *testing.T) {
 	const licencePath = "third-party-licenses/@bufbuild-protobuf-2.9.0.txt"
 	for _, path := range []string{
 		"Dockerfile",
-		"Dockerfile.dev",
-		"build.sh",
-		"build.bat",
-		"scripts/build-deb.sh",
-		"scripts/copy-runtime-resources.sh",
+		"examples/dev/Dockerfile",
+		"scripts/build/build.sh",
+		"scripts/build/build.bat",
+		"scripts/build/build-deb.sh",
+		"scripts/build/copy-runtime-resources.sh",
 		"scripts/verify-local-admin-candidate.sh",
 		".github/workflows/ci.yml",
 		".github/workflows/build.yml",
@@ -445,7 +445,7 @@ func TestWebClientThirdPartyLicenceTextIsRequiredInEveryArtifact(t *testing.T) {
 
 func TestReleaseBuildsCompileTheModulePackageWithVCSEvidence(t *testing.T) {
 	files := map[string][]string{
-		"build.sh": {
+		"scripts/build/build.sh": {
 			"-buildvcs=true -ldflags \"${KESSOKU_BUILD_LDFLAGS}\" -o release/kessoku-api ./cmd",
 			"internal/buildinfo.Version=${KESSOKU_RELEASE_VERSION}",
 			"internal/buildinfo.GitCommit=${KESSOKU_SOURCE_COMMIT}",
@@ -455,7 +455,7 @@ func TestReleaseBuildsCompileTheModulePackageWithVCSEvidence(t *testing.T) {
 			"vcs.revision=${KESSOKU_SOURCE_COMMIT}",
 			"vcs.modified=false",
 		},
-		"build.bat": {
+		"scripts/build/build.bat": {
 			"-buildvcs=true -ldflags \"-X github.com/q1ngyang/rustdesk-api-kessoku/v3/internal/buildinfo.Version=",
 			"internal/buildinfo.GitCommit=%KESSOKU_SOURCE_COMMIT%",
 			"internal/buildinfo.BuildTime=%KESSOKU_BUILD_TIME%",
@@ -493,7 +493,7 @@ func TestReleaseBuildsCompileTheModulePackageWithVCSEvidence(t *testing.T) {
 		}
 	}
 
-	contents, err := os.ReadFile("Dockerfile.dev")
+	contents, err := os.ReadFile("examples/dev/Dockerfile")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -504,11 +504,11 @@ func TestReleaseBuildsCompileTheModulePackageWithVCSEvidence(t *testing.T) {
 		"-o /out/kessoku-api ./cmd",
 	} {
 		if !strings.Contains(developmentBuild, required) {
-			t.Fatalf("Dockerfile.dev is missing explicit non-release build control %q", required)
+			t.Fatalf("examples/dev/Dockerfile is missing explicit non-release build control %q", required)
 		}
 	}
 	if strings.Contains(developmentBuild, "-buildvcs=true") {
-		t.Fatal("Dockerfile.dev cannot claim VCS evidence when .git is excluded")
+		t.Fatal("examples/dev/Dockerfile cannot claim VCS evidence when .git is excluded")
 	}
 }
 
@@ -580,7 +580,7 @@ func TestWorkflowContainerImagesUseImmutableDigests(t *testing.T) {
 }
 
 func TestDockerBaseImagesUseImmutableDigests(t *testing.T) {
-	for _, path := range []string{"Dockerfile", "Dockerfile.dev"} {
+	for _, path := range []string{"Dockerfile", "examples/dev/Dockerfile"} {
 		contents, err := os.ReadFile(path)
 		if err != nil {
 			t.Fatal(err)

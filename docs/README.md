@@ -1,7 +1,5 @@
 # Documentation index
 
-Kessoku **3.1.0** · Starry **1.4.0** · official RustDesk desktop **1.5.5** or newer. Start with [guided installation](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.md) or review [upgrade and rollback](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.md).
-
 **English** | [简体中文](README.zh-CN.md)
 
 Start with the [online Wiki](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Home)
@@ -9,8 +7,24 @@ for deployment and daily use. This directory also keeps release history,
 operations procedures, security design, and developer references organized by
 purpose.
 
+Use Starry 1.4.0 and the official RustDesk desktop client 1.5.5 or later.
+
+## Repository layout
+
+| Task | Location |
+| --- | --- |
+| Start the server or work on the CLI | [cmd/](../cmd/) |
+| Trace a request through handlers, services and models | [http/](../http/) · [service/](../service/) · [model/](../model/) |
+| Work on the admin console or browser client | [admin-web/](../admin-web/) · [web-client/](../web-client/) |
+| Edit runtime templates or Go configuration code | [conf/](../conf/) · [config/](../config/) |
+| Deploy or run locally | [Deployment examples](../examples/README.md) · [Development Compose](../examples/dev/compose.yaml) |
+| Build and package | [Linux](../scripts/build/build.sh) · [Windows](../scripts/build/build.bat) · [Debian](../scripts/build/build-deb.sh) · [systemd unit](../debian/systemd/kessoku-api.service) |
+| Find database migrations | [Migration guide](releases/MIGRATION.md) · [Historical schemas](releases/migrations/) |
+
 ## Deployment guides
 
+- [Guided installation](../examples/guided/README.md)
+- [Upgrade and rollback](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Upgrade-and-Rollback)
 - [Kessoku with existing HBBS/HBBR](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Getting-Started)
 - [Complete Kessoku + Starry stack](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Complete-Deployment)
 - [Relay-only HBBR node](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Relay-Only-Deployment)

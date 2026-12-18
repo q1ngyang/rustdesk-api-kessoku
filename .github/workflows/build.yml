@@ -270,7 +270,7 @@ jobs:
           install -m 0644 "$binary_stage/GO-BUILD-INFO.txt" \
             candidate/GO-BUILD-INFO.txt
           install -m 0644 "$binary_stage/VERSION.json" candidate/VERSION.json
-          sh scripts/copy-runtime-resources.sh \
+          sh scripts/build/copy-runtime-resources.sh \
             candidate/release/resources resources require-admin require-client
           printf '%s\n' "$ARTIFACT_LABEL" > candidate/release/resources/version
           cp -a conf docs candidate/release/
@@ -355,7 +355,7 @@ jobs:
           DEB_VERSION: ${{ needs.build.outputs.deb_version }}
         run: |
           set -euo pipefail
-          scripts/build-deb.sh runtime/release "$DEB_VERSION" amd64 packages
+          scripts/build/build-deb.sh runtime/release "$DEB_VERSION" amd64 packages
           test "$(find packages -maxdepth 1 -name '*.deb' | wc -l)" -eq 1
           dpkg-deb --info packages/*.deb
           dpkg-deb --contents packages/*.deb

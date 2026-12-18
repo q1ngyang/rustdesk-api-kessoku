@@ -1,5 +1,6 @@
 @echo off
 setlocal
+cd /d "%~dp0..\.." || exit /b 1
 for /f %%i in ('node --version') do set KESSOKU_NODE_VERSION=%%i
 for /f %%i in ('npm --version') do set KESSOKU_NPM_VERSION=%%i
 if not "%KESSOKU_NODE_VERSION%"=="v24.15.0" (

@@ -1,11 +1,9 @@
 # Ignore Docker Compose configuration files
 docker-compose.yaml
-docker-compose-dev.yaml
+examples/dev/
 
-# Ignore development Dockerfile
+# The production Dockerfile consumes prebuilt release artifacts.
 Dockerfile
-Dockerfile.dev
-docker-dev.sh
 
 # Ignore the data directory
 data/

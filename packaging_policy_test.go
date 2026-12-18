@@ -29,7 +29,7 @@ func TestRuntimePackagingIncludesReviewedFrontendsAndExcludesHistoricalClients(t
 		}
 	}
 	destination := filepath.Join(t.TempDir(), "resources")
-	command := exec.Command("sh", "scripts/copy-runtime-resources.sh", destination, source, "require-admin", "require-client")
+	command := exec.Command("sh", "scripts/build/copy-runtime-resources.sh", destination, source, "require-admin", "require-client")
 	if output, err := command.CombinedOutput(); err != nil {
 		t.Fatalf("copy runtime resources: %v: %s", err, output)
 	}
@@ -54,7 +54,7 @@ func TestRuntimePackagingIncludesReviewedFrontendsAndExcludesHistoricalClients(t
 }
 
 func TestBuildDefinitionsCannotCopyAllResourceDirectories(t *testing.T) {
-	files := []string{"Dockerfile", "Dockerfile.dev", "build.sh", "build.bat", ".github/workflows/build.yml"}
+	files := []string{"Dockerfile", "examples/dev/Dockerfile", "scripts/build/build.sh", "scripts/build/build.bat", ".github/workflows/build.yml"}
 	for _, path := range files {
 		contents, err := os.ReadFile(path)
 		if err != nil {
@@ -79,14 +79,14 @@ func TestBuildDefinitionsCannotCopyAllResourceDirectories(t *testing.T) {
 }
 
 func TestLocalReleaseBuildsRequireBothReviewedFrontends(t *testing.T) {
-	linuxBuild, err := os.ReadFile("build.sh")
+	linuxBuild, err := os.ReadFile("scripts/build/build.sh")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(linuxBuild), "resources resources require-admin require-client") {
 		t.Fatal("Linux release build does not require reviewed frontend assets")
 	}
-	windowsBuild, err := os.ReadFile("build.bat")
+	windowsBuild, err := os.ReadFile("scripts/build/build.bat")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -136,7 +136,7 @@ func TestDebianPackageUsesKessokuIdentityAndUnprivilegedService(t *testing.T) {
 		"debian/kessoku-api.postinst",
 		"debian/kessoku-api.postrm",
 		"debian/kessoku-api.prerm",
-		"systemd/kessoku-api.service",
+		"debian/systemd/kessoku-api.service",
 	}
 	combined := strings.Builder{}
 	for _, path := range files {
@@ -160,7 +160,7 @@ func TestDebianPackageUsesKessokuIdentityAndUnprivilegedService(t *testing.T) {
 }
 
 func TestCandidateDebianBuilderRejectsBrowserClientsAndNormalizesMetadata(t *testing.T) {
-	contents, err := os.ReadFile("scripts/build-deb.sh")
+	contents, err := os.ReadFile("scripts/build/build-deb.sh")
 	if err != nil {
 		t.Fatal(err)
 	}

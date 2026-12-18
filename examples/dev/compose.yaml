@@ -1,9 +1,10 @@
+name: rustdesk-api-kessoku
 services:
   kessoku-api:
-    build: 
-      context: .
-      dockerfile: Dockerfile.dev
-    # Dockerfile.dev builds both frontends from this same repository commit.
+    build:
+      context: ../..
+      dockerfile: examples/dev/Dockerfile
+    # The development image builds both frontends from this same repository commit.
     image: rustdesk-api-kessoku:local
     container_name: rustdesk-api-kessoku
     environment:
@@ -16,7 +17,7 @@ services:
       - 21114:21114
       - 127.0.0.1:21122:21122
     volumes:
-      - ./data/rustdesk/api:/app/data #将数据库挂载出来方便备份
-      - ./conf:/app/conf # config
-      # - ./resources:/app/resources # 静态资源
+      - ../../data/rustdesk/api:/app/data #将数据库挂载出来方便备份
+      - ../../conf:/app/conf # config
+      # - ../../resources:/app/resources # 静态资源
     restart: unless-stopped

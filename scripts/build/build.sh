@@ -2,6 +2,9 @@
 
 set -eu
 
+repo_root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+cd "$repo_root"
+
 if [ "$(node --version)" != "v24.15.0" ] || [ "$(npm --version)" != "11.12.1" ]; then
     echo "Node.js 24.15.0 and npm 11.12.1 are required" >&2
     exit 1
@@ -98,7 +101,7 @@ grep -F "vcs.modified=false" release/GO-BUILD-INFO.txt >/dev/null
 
 # Copy only reviewed runtime resources, including both repository-owned
 # frontend builds; historical browser-client directories remain forbidden.
-sh scripts/copy-runtime-resources.sh release/resources resources require-admin require-client
+sh scripts/build/copy-runtime-resources.sh release/resources resources require-admin require-client
 cp -ar docs release/
 cp -ar conf release/
 # Guides and release records retain their categorized paths in release/docs/.

@@ -14,13 +14,13 @@ v3.0.2 会将 Kessoku 数据库依次升级到版本 `309`。迁移主要为增�
 - 全新数据库会直接创建为版本 309。
 
 每一阶段的详细记录见
-[`MIGRATION-303.md`](../MIGRATION-303.md)、
-[`MIGRATION-304.md`](../MIGRATION-304.md)、
-[`MIGRATION-305.md`](../MIGRATION-305.md)、
-[`MIGRATION-306.md`](../MIGRATION-306.md)、
-[`MIGRATION-307.md`](../MIGRATION-307.md)、
-[`MIGRATION-308.md`](../MIGRATION-308.md) 和
-[`MIGRATION-309.md`](../MIGRATION-309.md)。
+[`MIGRATION-303.md`](../migrations/MIGRATION-303.md)、
+[`MIGRATION-304.md`](../migrations/MIGRATION-304.md)、
+[`MIGRATION-305.md`](../migrations/MIGRATION-305.md)、
+[`MIGRATION-306.md`](../migrations/MIGRATION-306.md)、
+[`MIGRATION-307.md`](../migrations/MIGRATION-307.md)、
+[`MIGRATION-308.md`](../migrations/MIGRATION-308.md) 和
+[`MIGRATION-309.md`](../migrations/MIGRATION-309.md)。
 
 ## 升级前
 

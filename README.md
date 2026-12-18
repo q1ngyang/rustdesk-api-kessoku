@@ -10,7 +10,7 @@ Use your existing RustDesk HBBS and HBBR servers, or pair Kessoku with
 [`rustdesk-server-starry`](https://github.com/q1ngyang/rustdesk-server-starry)
 for connection authentication, Relay monitoring and configuration management.
 
-[Getting started](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Getting-Started) · [Latest stable release](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest) · [All releases and changes](https://github.com/q1ngyang/rustdesk-api-kessoku/releases)
+[Getting started](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/Getting-Started) · [Latest stable release](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest) · [All releases and changes](https://github.com/q1ngyang/rustdesk-api-kessoku/releases) · [Repository layout](docs/README.md#repository-layout) · [Deployment examples](examples/README.md)
 
 ## Features
 

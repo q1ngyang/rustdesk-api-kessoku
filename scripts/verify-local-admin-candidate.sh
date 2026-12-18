@@ -233,7 +233,7 @@ install -m 0644 "$build_output/GO-BUILD-INFO.txt" \
 install -m 0644 "$build_output/GO-VERIFY.txt" \
   "$candidate/GO-VERIFY.txt"
 install -m 0644 "$build_output/VERSION.json" "$candidate/VERSION.json"
-sh "$backend_source/scripts/copy-runtime-resources.sh" \
+sh "$backend_source/scripts/build/copy-runtime-resources.sh" \
   "$release/resources" "$backend_source/resources" require-admin require-client
 printf '%s\n' "$local_artifact_label" > "$release/resources/version"
 cp -a "$backend_source/conf" "$backend_source/docs" "$release/"
@@ -325,9 +325,9 @@ tar --sort=name --mtime='UTC 1970-01-01' \
 cmp "$candidate_root/candidate-a.tar.gz" \
   "$candidate_root/candidate-b.tar.gz"
 
-sh "$backend_source/scripts/build-deb.sh" "$release" \
+sh "$backend_source/scripts/build/build-deb.sh" "$release" \
   "$local_deb_version" amd64 "$candidate_root/packages-a"
-sh "$backend_source/scripts/build-deb.sh" "$release" \
+sh "$backend_source/scripts/build/build-deb.sh" "$release" \
   "$local_deb_version" amd64 "$candidate_root/packages-b"
 cmp "$candidate_root/packages-a/"*.deb "$candidate_root/packages-b/"*.deb
 dpkg-deb --contents "$candidate_root/packages-a/"*.deb \

@@ -16,13 +16,13 @@ upgrade against a restored production backup before the maintenance window.
 - A new database is created directly at version 309.
 
 The individual migration records are
-[`MIGRATION-303.md`](../MIGRATION-303.md),
-[`MIGRATION-304.md`](../MIGRATION-304.md),
-[`MIGRATION-305.md`](../MIGRATION-305.md),
-[`MIGRATION-306.md`](../MIGRATION-306.md),
-[`MIGRATION-307.md`](../MIGRATION-307.md),
-[`MIGRATION-308.md`](../MIGRATION-308.md), and
-[`MIGRATION-309.md`](../MIGRATION-309.md).
+[`MIGRATION-303.md`](../migrations/MIGRATION-303.md),
+[`MIGRATION-304.md`](../migrations/MIGRATION-304.md),
+[`MIGRATION-305.md`](../migrations/MIGRATION-305.md),
+[`MIGRATION-306.md`](../migrations/MIGRATION-306.md),
+[`MIGRATION-307.md`](../migrations/MIGRATION-307.md),
+[`MIGRATION-308.md`](../migrations/MIGRATION-308.md), and
+[`MIGRATION-309.md`](../migrations/MIGRATION-309.md).
 
 ## Preflight
 

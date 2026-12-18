@@ -35,7 +35,7 @@ dependency audit, registry signature verification, two production builds with
 identical file checksums, and CycloneDX generation. Only the verified `dist/`
 tree is copied into runtime `resources/admin`.
 
-`Dockerfile.dev` copies the lockfile before source and accepts no frontend
+[`examples/dev/Dockerfile`](../../examples/dev/Dockerfile) copies the lockfile before source and accepts no frontend
 location argument. `scripts/verify-local-admin-candidate.sh` snapshots the whole
 current Kessoku tree, including `admin-web/`, and records the same snapshot SHA
 for backend and frontend in `BUILD-INPUTS.txt`. It performs no push, image

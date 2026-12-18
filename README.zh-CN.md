@@ -9,7 +9,7 @@ Kessoku 不包含 HBBS/HBBR。它可以搭配官方 RustDesk Server；推荐搭�
 [`q1ngyang/rustdesk-server-starry`](https://github.com/q1ngyang/rustdesk-server-starry)，
 获得安全 TCP、WSS、按地理位置选择中继服务器、连接令牌认证和可选管理代理。
 
-[快速开始](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Getting-Started) · [最新稳定版](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest) · [全部版本与更新说明](https://github.com/q1ngyang/rustdesk-api-kessoku/releases)
+[快速开始](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Getting-Started) · [最新稳定版](https://github.com/q1ngyang/rustdesk-api-kessoku/releases/latest) · [全部版本与更新说明](https://github.com/q1ngyang/rustdesk-api-kessoku/releases) · [项目结构](docs/README.zh-CN.md#项目结构) · [部署示例](examples/README.md)
 
 ## 功能
 

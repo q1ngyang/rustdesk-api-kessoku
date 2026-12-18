@@ -1,15 +1,29 @@
 # 文档目录
 
-Kessoku **3.1.0** · Starry **1.4.0** · 官方 RustDesk 桌面端最低 **1.5.5**。新服务器请用[安装向导](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/examples/guided/README.zh-CN.md)，已有站点先读[升级与回退](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.1.0/docs/releases/v3.1.0/MIGRATION-v3.1.0.zh-CN.md)。
-
 [English](README.md) | **简体中文**
 
 部署和日常使用请优先阅读
 [在线 Wiki](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Home)。
 本目录按用途收纳使用指南、运维手册、发布历史、安全设计和开发参考资料。
 
+配套 Starry 1.4.0，官方 RustDesk 桌面客户端最低支持 1.5.5。
+
+## 项目结构
+
+| 用途 | 位置 |
+| --- | --- |
+| 程序入口与命令行 | [cmd/](../cmd/) |
+| 请求处理、业务逻辑、数据模型 | [http/](../http/) · [service/](../service/) · [model/](../model/) |
+| 管理后台与浏览器客户端 | [admin-web/](../admin-web/) · [web-client/](../web-client/) |
+| 运行配置模板与 Go 配置代码 | [conf/](../conf/) · [config/](../config/) |
+| 部署方案与本地开发环境 | [部署示例](../examples/README.md) · [开发用 Compose](../examples/dev/compose.yaml) |
+| 源码构建与打包 | [Linux](../scripts/build/build.sh) · [Windows](../scripts/build/build.bat) · [Debian](../scripts/build/build-deb.sh) · [systemd 服务](../debian/systemd/kessoku-api.service) |
+| 数据库升级与历史迁移 | [迁移指南](releases/MIGRATION.md) · [按数据库版本查找](releases/migrations/) |
+
 ## 快速入口
 
+- [新服务器安装向导](../examples/guided/README.zh-CN.md)
+- [升级与回退](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Upgrade-and-Rollback)
 - [已有 HBBS/HBBR，单独部署 Kessoku](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Getting-Started)
 - [从零部署 Kessoku + Starry](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Complete-Deployment)
 - [增加纯中继 HBBR 节点](https://github.com/q1ngyang/rustdesk-api-kessoku/wiki/ZH-CN-Relay-Only-Deployment)
